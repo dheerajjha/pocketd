@@ -348,6 +348,21 @@ public enum AnalyticsEvent: Sendable, Equatable {
     /// A Pocketd Pro purchase could not be verified or completed.
     case purchaseFailed(entry: PurchaseEntry)
 
+    // MARK: After 1.1.4
+
+    /// How one reply in Ask went: how it ended, how long it took, roughly how
+    /// long it was, and which brain and which kind of tool were behind it.
+    ///
+    /// One follows every `chatMessageSent`, unless the app died in between.
+    case answerFinished(AnswerReport)
+
+    /// Pocketd crashed. iOS reports it after a later launch.
+    case appCrashed(CrashReport)
+    /// Pocketd stopped responding for a while.
+    case appHung(HangReport)
+    /// How often iOS closed Pocketd in one day, and why.
+    case appExits(ExitReport)
+
     public var name: String {
         switch self {
         case .appForegrounded: "app_foregrounded"
@@ -396,6 +411,10 @@ public enum AnalyticsEvent: Sendable, Equatable {
         case .purchaseCancelled: "purchase_cancelled"
         case .purchasePending: "purchase_pending"
         case .purchaseFailed: "purchase_failed"
+        case .answerFinished: "answer_finished"
+        case .appCrashed: "app_crashed"
+        case .appHung: "app_hang"
+        case .appExits: "app_exits"
         }
     }
 
@@ -478,6 +497,10 @@ public enum AnalyticsEvent: Sendable, Equatable {
              let .purchasePending(entry),
              let .purchaseFailed(entry):
             ["purchase_entry": .string(entry.rawValue)]
+        case let .answerFinished(report): report.properties
+        case let .appCrashed(report): report.properties
+        case let .appHung(report): report.properties
+        case let .appExits(report): report.properties
         }
     }
 
@@ -549,11 +572,33 @@ public enum AnalyticsSchema {
         "purchase_completed": ["purchase_entry"],
         "purchase_cancelled": ["purchase_entry"],
         "purchase_pending": ["purchase_entry"],
-        "purchase_failed": ["purchase_entry"]
+        "purchase_failed": ["purchase_entry"],
+        "answer_finished": ["model_id", "outcome", "reason", "tool", "first_word_ms", "total_ms", "length"],
+        "app_crashed": [
+            "exception_type", "exception_code", "signal", "termination_cause", "termination_code",
+            "crash_frames", "crash_frame_top", "crash_stack_depth", "crash_binary_uuid",
+            "app_build", "os_version", "is_testflight", "payload_window_start"
+        ],
+        "app_hang": ["duration_seconds", "app_build", "os_version", "is_testflight", "payload_window_start"],
+        "app_exits": [
+            "exit_build", "os_version", "is_testflight", "includes_multiple_versions",
+            "payload_window_start", "payload_window_end", "fg_abnormal_total", "bg_abnormal_total",
+            "fg_normal", "fg_memory_limit", "fg_bad_access", "fg_abnormal", "fg_illegal_instruction", "fg_watchdog",
+            "bg_normal", "bg_memory_limit", "bg_cpu_limit", "bg_memory_pressure", "bg_bad_access", "bg_abnormal",
+            "bg_illegal_instruction", "bg_watchdog", "bg_file_lock", "bg_task_timeout"
+        ]
     ]
 
     public static let allowedProperties: [String: Set<String>] =
         eventSpecificProperties.mapValues { $0.union(commonProperties) }
+
+    /// Properties an event leaves out when there is nothing true to put in them.
+    ///
+    /// Written out for the reason the table above is: every other property is
+    /// sent every time, and the tests fail for one that goes missing.
+    public static let optionalProperties: [String: Set<String>] = [
+        "answer_finished": ["first_word_ms"]
+    ]
 
     public static let contextProperties: Set<String> = [
         "plan", "is_pro", "appearance", "dynamic_type", "notification_status",
@@ -573,6 +618,10 @@ public enum AnalyticsSchema {
         "address", "host", "ip", "ip_address", "hostname", "url", "endpoint",
         "filename", "file_name", "path", "file_path",
         "email", "name", "user_name", "username", "api_key", "key", "token",
+        // Sentences written by iOS or an engine. They can quote a file's path,
+        // an address or the text that set them off, so a closed reason or a
+        // number goes instead.
+        "error_message", "termination_reason", "exception_reason", "exception_message", "memory_region",
         // Not personal, just duplicated: the SDK attaches $ios_device_model
         // to every event already, and a second copy is schema drift.
         "device_model",

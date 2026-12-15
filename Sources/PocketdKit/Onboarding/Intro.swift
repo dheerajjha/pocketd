@@ -543,7 +543,7 @@ public extension Intro {
             ("wifi.slash", "Local brains work with no signal"),
         ]
         public static let usageData =
-            "Pocketd shares usage data — never what you ask or read. You can turn this off in You › Privacy."
+            "Pocketd shares usage data and crash reports — never what you ask or read. You can turn this off in You › Privacy."
         public static let getStarted = "Get started"
 
         // 2 · Choose how Pocketd thinks

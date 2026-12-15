@@ -1,4 +1,5 @@
 import Foundation
+import PocketdKit
 
 /// Whether this launch is the first one this install has ever had.
 ///
@@ -17,9 +18,10 @@ import Foundation
 /// such a trace is that this install has been used before.
 enum FirstLaunch {
     /// Namespaced under analytics rather than filed with `AppModel.Keys`,
-    /// because it is not app state: nothing outside this answer reads it, and
-    /// a key that looks like a preference invites someone to clear it.
-    private static let key = "pocketd.analytics.hasLaunchedBefore"
+    /// because it is not app state, and a key that looks like a preference
+    /// invites someone to clear it. The package owns the string because
+    /// `ProductAnalytics` reads it too.
+    private static let key = ProductAnalytics.launchedBeforeKey
 
     /// Returns true at most once per install, and writes the flag that makes
     /// every later call false.

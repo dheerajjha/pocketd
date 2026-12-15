@@ -517,6 +517,9 @@ struct StoredDataAuditRulesTests {
         // Every event carries the same random ID for the installation, so one
         // phone's events can be read together. That is not anonymous.
         "anonymous",
+        // `app_crashed`, `app_hang` and `app_exits`.
+        "no crash report",
+        "or send crash reports",
     ]
 
     @Test("no public claim survives that the events in AnalyticsSchema disprove")
@@ -642,13 +645,27 @@ struct StoredDataAuditRulesTests {
     private static let propertiesByType: [String: Set<String>] = [
         "ProductInteraction": [
             "ability", "action", "appearance", "area", "context", "destination", "dialect", "dynamic_type",
-            "enabled", "feature", "install_age_days", "install_env", "is_first_launch", "kind",
+            "enabled", "feature", "install_age_days", "install_env", "is_first_launch", "kind", "length",
             "model_id", "notification_status", "notifications_authorised", "outcome", "percent_complete",
             "permission", "placement", "positive", "screen", "seconds_since_install", "served_s", "setting",
-            "size_bytes", "source", "step", "surface", "template", "tile", "trigger", "via",
+            "size_bytes", "source", "step", "surface", "template", "tile", "tool", "trigger", "via",
         ],
         "PurchaseHistory": ["is_pro", "plan", "purchase_entry", "selected_plan"],
-        "PerformanceData": ["duration_ms", "duration_s", "load_ms", "ram_class"],
+        // How long things take and how the app holds up, down to iOS's daily
+        // counts of why it closed the app.
+        "PerformanceData": [
+            "duration_ms", "duration_s", "duration_seconds", "first_word_ms", "load_ms", "ram_class", "total_ms",
+            "exit_build", "includes_multiple_versions", "payload_window_end",
+            "fg_abnormal_total", "fg_normal", "fg_memory_limit", "fg_bad_access", "fg_abnormal",
+            "fg_illegal_instruction", "fg_watchdog",
+            "bg_abnormal_total", "bg_normal", "bg_memory_limit", "bg_cpu_limit", "bg_memory_pressure",
+            "bg_bad_access", "bg_abnormal", "bg_illegal_instruction", "bg_watchdog", "bg_file_lock", "bg_task_timeout",
+        ],
+        "CrashData": [
+            "app_build", "crash_binary_uuid", "crash_frame_top", "crash_frames", "crash_stack_depth",
+            "exception_code", "exception_type", "is_testflight", "os_version", "payload_window_start",
+            "signal", "termination_cause", "termination_code",
+        ],
         "OtherDiagnosticData": ["error_code", "reason"],
     ]
 

@@ -80,6 +80,7 @@ extension AppModel {
         // After the guard rather than at the top of the method: a tap with an
         // empty draft, or with nothing resident to answer it, sends no message.
         record(.chatMessageSent(modelID: loadedModelID ?? ""))
+        answerInFlight = AnswerTracker(modelID: loadedModelID ?? "")
 
         // Decided here, while `text` is still in hand and before `draft` is
         // cleared. Only when the model is actually being given tools: on a
@@ -197,6 +198,7 @@ extension AppModel {
                     case .token(let chunk):
                         await MainActor.run {
                             guard self.isWriting(serial) else { return }
+                            self.answerInFlight?.note(event)
                             // Compared before assigning: this runs per token,
                             // and writing nil over nil sixty times a second
                             // invalidates every view that reads it.
@@ -232,10 +234,14 @@ extension AppModel {
                     case .toolCallStarted(let name):
                         await MainActor.run {
                             guard self.isWriting(serial) else { return }
+                            self.answerInFlight?.note(event)
                             self.activeToolName = name
                         }
                     case .finished:
-                        break
+                        await MainActor.run {
+                            guard self.isWriting(serial) else { return }
+                            self.answerInFlight?.note(event)
+                        }
                     }
                 }
             } catch {
@@ -244,6 +250,11 @@ extension AppModel {
                 var stopped = Task.isCancelled || error is CancellationError
                 if case InferenceError.cancelled = error { stopped = true }
                 await MainActor.run {
+                    // Not for a change that was saved: its receipt is the
+                    // answer, whatever became of the sentence about it.
+                    if self.isWriting(serial), writeTurn?.preventsReplay != true {
+                        self.answerInFlight?.cutOff(stopped ? .interrupted : AnalyticsMapping.answerReason(for: error))
+                    }
                     // Kept OUT of the message. Appending it made the error
                     // part of the assistant's turn, and the next send
                     // replayed it as something the model had said — so it
@@ -276,6 +287,7 @@ extension AppModel {
                 // assistant." Taken out once the reply is complete, so the
                 // reader keeps what was an answer; a reply that was nothing
                 // but instructions is no reply, and says so.
+                var answered = true
                 if target.canWrite(to: self.currentConversationID, messages: self.conversation) {
                     let reply = self.conversation[target.slot]
                     let cleaned = writeTurn?.narrationReceipt ?? echo.clean(reply.content).text.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -286,6 +298,7 @@ extension AppModel {
                     // still a missing answer, even when echo cleanup changed
                     // nothing; never keep an empty assistant turn in history.
                     if cleaned.isEmpty, reply.cards.isEmpty {
+                        answered = false
                         self.discardEmptyReply()
                         if self.generationError == nil {
                             self.generationError = "That one didn't work."
@@ -294,6 +307,7 @@ extension AppModel {
                         }
                     }
                 }
+                self.reportAnswer { $0.report(answered: answered) }
                 self.inFlightTarget = nil
                 if writeTurn?.preventsReplay == true { self.pendingToolOffer = nil }
                 self.isGenerating = false
@@ -337,7 +351,12 @@ extension AppModel {
     /// "Stopped." on the reply rather than nothing: a reply stopped before its
     /// first word used to vanish, which left the question standing alone with
     /// no answer and no reason. Partial words are kept above the marker.
-    func stopGenerating() {
+    ///
+    /// - Parameter reason: What stopped it. Counted and never shown, and it has
+    ///   no default because a Stop tapped out of impatience and a reply the app
+    ///   ended for its own reasons are opposite facts.
+    func stopGenerating(_ reason: AnalyticsAnswerReason) {
+        reportAnswer { $0.report(stopped: reason) }
         // A stopped reply is still a reply: the partial text is on screen and
         // has to survive the same way a finished one does.
         var settling: (ModelWriteTurn, GenerationTarget, Date)?
@@ -826,7 +845,7 @@ extension AppModel {
             let saved: [Conversation]
             do { saved = try await conversations.saveAndList(outgoing) } catch { return .saveFailed }
             guard ownsEditor(), select(saved) != nil else { return .superseded }
-            if isGenerating { stopGenerating() }
+            if isGenerating { stopGenerating(.conversationClosed) }
             expectedGeneration = generationSerial
             saveTask?.cancel()
             snapshot = snapshotConversation()
@@ -880,7 +899,7 @@ extension AppModel {
         // pending write goes with it, or the debounced save lands 600ms after
         // the delete and puts the whole conversation back.
         if id == currentConversationID {
-            if isGenerating { stopGenerating() }
+            if isGenerating { stopGenerating(.conversationClosed) }
             saveTask?.cancel()
         }
         await conversations.delete(id)

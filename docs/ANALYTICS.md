@@ -1,13 +1,14 @@
 # Product analytics
 
-Pocketd reports bounded product interactions, not questions, answers, model output,
-conversation contents, Health/Calendar/Reminder readings, network addresses, hostnames,
-raw user agents, prices, product identifiers, transactions or Apple Account details.
-Every event carries the identifier the SDK makes for the installation, so one phone's
-events can be read together, and the privacy label and the manifest declare all of it as
-linked for that reason.
-The app adds no crash reporting. Mixpanel's existing SDK IP-geolocation default remains
-enabled; the app does not add Core Location or a custom IDFV. Debug uses `NoAnalytics`.
+Pocketd reports bounded product interactions, how each reply in Ask went, and the
+crash, hang and exit reports iOS makes about it. It never reports questions, answers,
+model output, conversation contents, Health/Calendar/Reminder readings, network
+addresses, hostnames, raw user agents, prices, product identifiers, transactions or
+Apple Account details. Every event carries the identifier the SDK makes for the
+installation, so one phone's events can be read together, and the privacy label and
+the manifest declare all of it as linked for that reason. Mixpanel's SDK
+IP-geolocation default remains enabled; the app does not add Core Location or a
+custom IDFV. Debug uses `NoAnalytics`.
 
 ## Runtime and consent
 
@@ -21,10 +22,15 @@ does not consume first value. SDK reset does not reset the product latch.
 Consent transitions also discard delayed requests started before the transition,
 so an opt-out generation finishing after opt-in is not replayed.
 
-The switch in You › Privacy is called Share Usage Data, and it governs every event.
+The switch in You › Privacy is called Share Usage Data. It governs every event,
+crash reports included. The moment it last changed is kept across launches as
+`pocketd.analytics.reportsSince`, because iOS reports a crash on a later launch: a
+report whose period began before that moment is dropped. An install that updates from
+a version without crash reports starts that clock at its first launch of one with them.
 
-The updated 1.1.3 build has 46 catalogue events (33 existing, 13 added).
-The [public privacy policy](index.html) distinguishes its additional event
+The updated 1.1.3 build has 46 catalogue events (33 existing, 13 added). Versions
+after 1.1.4 have 50; the four added are under "Replies and crash reports" below.
+The [public privacy policy](index.html) distinguishes the additional event
 categories and context from versions that send fewer events. App Store privacy
 labels and the privacy manifest are separate from that explanatory wording.
 
@@ -46,6 +52,8 @@ labels and the privacy manifest are separate from that explanatory wording.
 | Settings / sharing | Configuration persisted, address/diagnostic clipboard actions untracked | Changed authentication/reasoning/keep-awake booleans; address/diagnostic share kind only |
 | Retention / churn signals | Cold opens, task lapses, serving duration | Foreground exposures, install-age bucket, effective UI context, Desk Mode/control/intent/link/notification rollups |
 | Errors | Download/load bounded failure reasons; generation-refused enum currently unwired | Actual chat/server configuration/start notices, purchase failure and restore failure get numeric codes |
+| How a reply went | Only `chat_message_sent` and a numeric chat error | After 1.1.4, `answer_finished` follows each message sent |
+| Crashes, hangs, memory kills | None: a load that runs out of memory takes the process with it | After 1.1.4, iOS's own reports through MetricKit: `app_crashed`, `app_hang`, `app_exits` |
 
 `external_client_connected` and `on_device_client_connected` are **request-action
 counts**, not unique clients or socket connections: one successfully answered API
@@ -86,6 +94,38 @@ server start/stop; external/on-device request; generation refused; ability
 enabled/disabled/offer shown/accepted; scheduled task ran/lapsed; onboarding step;
 brief generated/read aloud; voice ask; answer feedback; routine created; today tile;
 five purchase outcomes. Their event-specific property names remain unchanged.
+
+## Replies and crash reports
+
+Added after 1.1.4. The rules are in `AnswerReport.swift` and `SystemReports.swift`,
+where the package's tests run them. `CrashReporting.swift` in the app only copies
+MetricKit's values across.
+
+| Event | Trigger | Event properties / bounded values | Latch |
+| --- | --- | --- | --- |
+| `answer_finished` | A reply in Ask ends, however it ends | `model_id`; `outcome`: succeeded, failed, stopped; `reason`: a closed set (none, length_limit, stop_button, conversation_closed, brain_changed, interrupted, no_words, too_long, no_brain, declined, unsupported_language, pictures, offline, turned_off, unavailable, limit_reached, busy, timed_out, left_app, other); `tool`: none, calendar, reminders, health, several, other; `first_word_ms` (left out when no word came); `total_ms`; `length`: none, chars_1_99, chars_100_499, chars_500_1999, chars_2000_plus | One per reply; the tracker is released as it is sent |
+| `app_crashed` | iOS hands over a crash report | `exception_type`, `exception_code`, `signal` (0 where iOS gave none); `termination_cause`: none, scene_create, scene_update, process_launch, process_exit, watchdog, file_lock, signal, library, code_signing, permission, other; `termination_code`: hexadecimal; `crash_frames`: up to ten `binary+offset`, where it stopped first; `crash_frame_top`; `crash_stack_depth`; `crash_binary_uuid`; `app_build`; `os_version`; `is_testflight`; `payload_window_start` | Once per report, by a kept list of the last 64 |
+| `app_hang` | iOS hands over a hang report | `duration_seconds`, to a tenth; `app_build`; `os_version`; `is_testflight`; `payload_window_start` | The same list |
+| `app_exits` | iOS hands over a day's metrics | A count for each reason iOS gives: `fg_` while on screen (normal, memory_limit, bad_access, abnormal, illegal_instruction, watchdog) and `bg_` while off it (the same, with cpu_limit, memory_pressure, file_lock and task_timeout); `fg_abnormal_total`, `bg_abnormal_total`; `exit_build`; `os_version`; `is_testflight`; `includes_multiple_versions`; `payload_window_start`, `payload_window_end` | Once per day reported, by a list of its own |
+
+Apple's own sentences are never sent. The one that says why a process was ended names
+the scene and the process and can name a file; it is reduced to a code and one of the
+causes above. The message of an uncaught exception isn't read at all. Four values are
+strings that iOS supplies: the build, the iOS version, a binary's name and a UUID. Each is
+checked for its shape and replaced when it doesn't fit.
+
+A frame becomes a line of code only with the symbol file of the build whose binary has
+that `crash_binary_uuid`. The offsets are decimal and `atos` reads hexadecimal, so
+`Pocketd+1905100` is
+`atos -o Pocketd.app.dSYM/Contents/Resources/DWARF/Pocketd -arch arm64 -offset 0x1d11cc`.
+
+### Adding a property
+
+1. Add it to the event and, by hand, to `AnalyticsSchema`. A name on the banned list
+   stays banned: send a closed reason or a number in its place.
+2. File it under one of Apple's data types in `StoredDataAuditRulesTests`. If the type is new,
+   declare it in `PrivacyInfo.xcprivacy`, and in the App Store privacy label in the same release.
+3. Say so in `docs/index.html`, with the version it starts in.
 
 ## Common context
 
@@ -156,6 +196,24 @@ No additional awaited daemon lookup is inserted into a permission return or save
   are scoped by area, not localized text or arbitrary error-domain strings.
 - `generation_refused` remains an unwired legacy case; the request log does not
   carry enough information to truthfully split thermal/battery/concurrency causes.
+- `answer_finished` covers replies in Ask. The brief, routines and replies to paired
+  devices keep the events they had. One follows each `chat_message_sent` unless the app
+  died in between or the switch was moved, so the difference between the two counts is
+  close to the replies lost with the app. `outcome` is what the person saw: words that
+  arrived before an error are a failure, and a saved reminder or event is a success even
+  if the sentence about it failed.
+- `model_id` is the brain that was asked. When Apple's on-device model declines and a
+  downloaded one answers in its place, the event still names Apple's.
+- `total_ms` counts time the phone spent suspended, so compare medians. `length`
+  measures what the brain wrote, before any echo of its own instructions is removed.
+- A crash report is recorded on a later launch. The event's time, app version, plan and
+  other context describe the phone then; `app_build`, `os_version` and
+  `payload_window_start` describe the crash. Nobody who never opens Pocketd again
+  is in these numbers.
+- One `app_exits` is one day of use, not one exit, and days with nothing wrong are
+  sent because a rate needs them. `memory_pressure` is iOS reclaiming a suspended app,
+  so it is left out of `bg_abnormal_total`; `fg_abnormal` and `bg_abnormal` are Apple's
+  own reason (an uncaught exception or `abort()`), not the totals.
 
 ## Incremental volume and verification
 
@@ -164,12 +222,18 @@ Typical active use adds roughly 2–5 foregrounds, 5–20 primary screen changes
 An actively serving phone adds one event per successfully logged generation request (often 5–50,
 potentially much more); first value adds only one per eligible install. A paywall
 visit adds one event; a buy adds plan selection plus existing purchase outcomes;
-restore adds two events, with an additional error event on failure. Context fields
+restore adds two events, with an additional error event on failure. After 1.1.4 each
+message sent adds one `answer_finished`, and each day of use one `app_exits`; crashes
+and hangs are rare. Context fields
 add no events. This is an estimate, not customer/revenue evidence or a cap forecast;
 high-frequency clients can dominate volume and no throttling is introduced.
 
 `ProductAnalyticsTests` runs in the existing `PocketdKitTests` target, exercising
 the actual RequestLog update path, recorder context, consent/latch boundaries and
-revision-guarded plan publication. `AnalyticsTaxonomyTests` samples all 46 cases.
+revision-guarded plan publication. `AnalyticsTaxonomyTests` samples all 50 cases.
+`AnswerReportTests` and `SystemReportTests` run the rules for replies and for iOS's
+reports, and `CrashReportingSourceTests` reads the one file that can't be run, against
+the SDK's own list of exit counts. `scripts/check-crash-reporting.sh` runs the last two
+on their own, and with `--mutate` proves that each can fail.
 Package tests require no simulator or inference SDK; the separate generic app
-build verifies SwiftUI, StoreKit, notification and Mixpanel wiring compiles.
+build verifies SwiftUI, StoreKit, notification, MetricKit and Mixpanel wiring compiles.

@@ -120,6 +120,24 @@ displayed error code. Sharing counts record the kind of action, not the copied
 address or diagnostics. Permission counts never include your appointments,
 reminder text or health values.</p>
 
+<p>Versions after 1.1.4 also send two things that earlier ones don't:</p>
+
+<ul>
+  <li><strong>How each reply in Ask went.</strong> Whether it succeeded, failed or
+    was stopped, with the reason from a fixed list; how long the first word and the
+    whole reply took; its length as a range, such as 100 to 499 characters; which
+    model wrote it; and whether it used Calendar, Reminders or Health. Never your
+    question, the reply, or what Pocketd found.</li>
+  <li><strong>Crash reports.</strong> iOS makes these itself and hands them to Pocketd
+    the next time it runs. For a crash, the report says what kind it was, a code for
+    why iOS ended the app, where in Pocketd's code and iOS's libraries it stopped,
+    the app build and iOS version, whether it was a TestFlight build, and the time.
+    If Pocketd stopped responding, it says for how long. Once for each day you use
+    it, Pocketd also sends how many times it was closed that day and why, such as iOS
+    ending it for using too much memory. A report about a time when the switch below
+    was off is never sent.</li>
+</ul>
+
 <p>An event may carry whether this is the first launch, a model's id, a file
 size in bytes, how far a download got, how long something took, a rounded
 memory class for the phone (<code>3gb</code> up to <code>16gb_plus</code>), a
@@ -148,8 +166,9 @@ and other Release builds report <code>app_store</code>. Debug builds do not
 transmit events.</p>
 
 <p>These events are on by default. You › Privacy has a switch, <strong>Share
-Usage Data</strong>, that turns them off. Turning it off also throws away
-anything queued and not yet sent, and the installation's identifier. Versions up to 1.1.4 have the same switch, named for usage counts. The
+Usage Data</strong>, that turns them off, crash reports included. Turning it off
+also throws away anything queued and not yet sent, and the installation's
+identifier. Versions up to 1.1.4 have the same switch, named for usage counts. The
 intro's first screen says the switch is there. Debug builds, including any you
 make yourself from the source, never send them at all.</p>
 
@@ -175,7 +194,9 @@ any event carries a banned name, or a name that appears on neither list.</p>
     Account. You can turn these off with the same switch as the other usage events.
     The payment and Apple Account stay with Apple; StoreKit tells Pocketd whether Pro
     is unlocked.</li>
-  <li>No crash reporting.</li>
+  <li>Crash reports go to Mixpanel with the other events, from versions after 1.1.4.
+    Pocketd uses no other crash-reporting service. A report holds positions in code,
+    and never the contents of memory, a message or the name of a file of yours.</li>
   <li>No advertising and no ad identifier. Pocketd does not link an advertising
     framework and never asks for permission to track. Usage events are not
     joined to anything you do in another app or on any website, and nothing is
@@ -188,9 +209,10 @@ any event carries a banned name, or a name that appears on neither list.</p>
 </ul>
 
 <p>Pocketd's privacy label on the App Store lists Product Interaction, Device ID,
-Purchase History, Performance Data and Other Diagnostic Data. They are used for
-analytics and listed as data linked to you, because every event carries the
-identifier for the installation. None of it is used for tracking, and the app's
+Purchase History, Performance Data and Other Diagnostic Data, and for versions
+after 1.1.4 Crash Data. They are used for analytics and listed as data linked to
+you, because every event carries the identifier for the installation. None of it is
+used for tracking, and the app's
 <code>PrivacyInfo.xcprivacy</code> lists no tracking domains.</p>
 
 <h2>What leaves your phone</h2>
@@ -211,7 +233,7 @@ handles Pocketd Pro. The optional cloud brain is a separate service provided by 
     <tr><td>You search for a model</td><td>The text you typed, as a search term, and your phone's IP address</td></tr>
     <tr><td>You open a repository to see its files</td><td>The repository's name, and your phone's IP address</td></tr>
     <tr><td>You download a model</td><td>Which repository and file you are fetching, and your phone's IP address</td></tr>
-    <tr><td>You use the app, with Share Usage Data on</td><td>A usage event, the identifier for this installation, the device and app context described above, and your phone's IP address</td></tr>
+    <tr><td>You use the app, with Share Usage Data on</td><td>A usage event, the identifier for this installation, the device and app context described above, and your phone's IP address. A crash report goes the same way the next time Pocketd runs</td></tr>
     <tr><td>Pocketd checks for Pocketd Pro, or you open, buy or restore it</td><td>What StoreKit sends Apple for any app's in-app purchase: the product, and the purchase or restore you asked for. The payment itself is between you and Apple</td></tr>
   </tbody>
 </table>
@@ -313,7 +335,8 @@ Health › Pocketd is the only place with the answer.</p>
     you chose, whether usage data is shared, and the API key other devices use to
     reach this phone.</li>
   <li><strong>Queued usage events</strong>, held by the analytics SDK until they are sent
-    and deleted once they are.</li>
+    and deleted once they are, and a short list of the crash reports already sent, so
+    that none is sent twice.</li>
   <li>Caches iOS keeps on the app's behalf, and snapshots iOS takes of the app
     when you switch away.</li>
 </ul>

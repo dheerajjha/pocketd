@@ -24,6 +24,27 @@ extension AppModel {
         } else {
             analytics.stopAndForget()
         }
+        listenForCrashReports()
+    }
+
+    /// Starts or stops listening for crash reports, so that it matches the
+    /// switch. A build that sends nothing never listens.
+    func listenForCrashReports() {
+        guard analyticsConsent.permitsSending, !(analytics is NoAnalytics) else {
+            crashReporting?.stop()
+            crashReporting = nil
+            return
+        }
+        // Made now rather than when the first report arrives: it notes whether
+        // this install is an update before `bootstrap` marks the launch.
+        let productAnalytics = productAnalytics
+        guard crashReporting == nil else { return }
+        let reporting = CrashReporting { [weak self] reports in
+            guard let self else { return }
+            productAnalytics.receive(reports, consent: analyticsConsent)
+        }
+        crashReporting = reporting
+        reporting.start()
     }
 
     private var reviewState: ReviewMoment.State {
@@ -89,6 +110,13 @@ extension AppModel {
     /// guarantee here is that the set of transmittable facts is the enum.
     func record(_ event: AnalyticsEvent) {
         productAnalytics.record(event, consent: analyticsConsent)
+    }
+
+    /// Says how the reply in flight went, once, whichever way it ended.
+    func reportAnswer(_ report: (AnswerTracker) -> AnswerReport) {
+        guard let answer = answerInFlight else { return }
+        answerInFlight = nil
+        productAnalytics.record(.answerFinished(report(answer)), since: answer.startedAt, consent: analyticsConsent)
     }
 
     func publishAnalyticsPlan(_ plan: AnalyticsPlan) {

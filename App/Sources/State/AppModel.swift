@@ -270,6 +270,10 @@ final class AppModel {
     @ObservationIgnored var inFlightTarget: GenerationTarget?
     /// Kept through a narration failure so Retry can't replay a saved change.
     @ObservationIgnored var lastChatWriteTurn: ModelWriteTurn?
+    /// Times the reply being written, for the one event that says how it went.
+    /// Nil once that event is out, so a reply is counted once however many
+    /// things end it.
+    @ObservationIgnored var answerInFlight: AnswerTracker?
 
     /// A question that arrived before a brain could answer it — from Siri, a
     /// Shortcut, the Control Center button, or the composer — sent the moment
@@ -432,6 +436,10 @@ final class AppModel {
     /// package's suite cannot reach a real project even by accident.
     private(set) var analytics: any AnalyticsSink = AnalyticsForBuild.make()
     @ObservationIgnored lazy var productAnalytics = ProductAnalytics(sink: analytics)
+
+    /// Listening for iOS's crash, hang and exit reports, while the switch is
+    /// on. See `listenForCrashReports()`.
+    @ObservationIgnored var crashReporting: CrashReporting?
 
     /// Set when the app has just done its job and has earned the question.
     ///
@@ -692,6 +700,9 @@ final class AppModel {
             self?.productAnalytics.context.notifications = status
         }
         NotificationCentre.shared.analyticsEvent = { [weak self] event in self?.record(event) }
+        // Here rather than in `bootstrap`, whose end an app that crashes on the
+        // way up never reaches.
+        listenForCrashReports()
     }
 
     func bootstrap() async {
@@ -864,6 +875,7 @@ final class AppModel {
     func handleScenePhase(_ phase: ScenePhase) async {
         switch phase {
         case .background:
+            answerInFlight?.noteLeftApp()
             await releaseForBackground()
         case .active:
             await reconcileAfterForeground()

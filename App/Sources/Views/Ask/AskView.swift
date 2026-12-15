@@ -266,7 +266,7 @@ private struct AskBarAccessory: View {
             if model.isGenerating {
                 PillButton(title: "Stop", symbol: "stop.fill") {
                     Haptics.tap()
-                    model.stopGenerating()
+                    model.stopGenerating(.stopButton)
                 }
                 .accessibilityHint("Stops the answer being written")
             } else if let refusal = model.dayRefusal, model.brainStatus == .cannotReadYourDay {

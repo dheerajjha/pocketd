@@ -99,21 +99,37 @@ public struct AnalyticsContext: Sendable, Equatable {
 }
 
 /// The runtime path shared by AppModel's actions and server-log observer.
-/// Only analytics timestamps/latches persist; request identifiers stay in memory.
+/// Only analytics timestamps/latches and the keys of reports already sent
+/// persist; request identifiers stay in memory.
 @MainActor
 public final class ProductAnalytics {
     public static let installKey = "pocketd.analytics.installDate"
     public static let firstValueKey = "pocketd.analytics.firstValueReached"
+    /// Written by the app's `FirstLaunch`, and read here as a sign that this
+    /// install was in use before the build now running.
+    public nonisolated static let launchedBeforeKey = "pocketd.analytics.hasLaunchedBefore"
+    nonisolated static let reportsSinceKey = "pocketd.analytics.reportsSince"
+    nonisolated static let sentReportsKey = "pocketd.analytics.sentReports"
+    nonisolated static let sentExitDaysKey = "pocketd.analytics.sentExitDays"
+    /// Months of crashes, or two months of days. A report that falls off the
+    /// end could be sent twice; none is lost.
+    nonisolated static let rememberedReports = 64
     private let defaults: UserDefaults
     private let sink: any AnalyticsSink
     private let installDate: Date
     public var context = AnalyticsContext()
     private var handledRequests = Set<UUID>()
-    private var requestsAfter = Date.distantPast
+    private var sendsFrom = Date.distantPast
 
     public init(sink: any AnalyticsSink, defaults: UserDefaults = .standard, now: Date = Date()) {
         self.sink = sink
         self.defaults = defaults
+        if defaults.object(forKey: Self.reportsSinceKey) == nil {
+            // Up to 1.1.4 the app said it sent no crash reports, and iOS can
+            // hand over one from before the update. Those are left alone.
+            let isUpdate = defaults.object(forKey: Self.installKey) != nil || defaults.bool(forKey: Self.launchedBeforeKey)
+            defaults.set(isUpdate ? now : .distantPast, forKey: Self.reportsSinceKey)
+        }
         if let date = defaults.object(forKey: Self.installKey) as? Date {
             installDate = date
         } else {
@@ -142,15 +158,47 @@ public final class ProductAnalytics {
         record(.firstValueReached(secondsSinceInstall: max(0, now.timeIntervalSince(installDate))), consent: consent, now: now)
     }
 
-    /// A request started while opted out may finish after opt-in. Never replay it.
-    public func consentChanged(now: Date = Date()) { requestsAfter = now }
+    /// What began while sharing was off may end after it is back on: a request,
+    /// a reply, or a crash that iOS reports on a later launch. Never replay it.
+    public func consentChanged(now: Date = Date()) {
+        sendsFrom = now
+        // Kept across launches, because a crash is.
+        defaults.set(now, forKey: Self.reportsSinceKey)
+    }
+
+    /// Records something that began earlier, such as a reply.
+    public func record(_ event: AnalyticsEvent, since start: Date, consent: AnalyticsConsent, now: Date = Date()) {
+        guard start >= sendsFrom else { return }
+        record(event, consent: consent, now: now)
+    }
+
+    /// Sends what iOS reported after the fact, each report once.
+    ///
+    /// iOS can deliver a report twice, so the keys of those sent are kept. They
+    /// are written last: dying in between sends a report again, and the other
+    /// way round would lose it.
+    public func receive(_ reports: [SystemReport], consent: AnalyticsConsent, now: Date = Date()) {
+        guard consent.permitsSending, !(sink is NoAnalytics) else { return }
+        let since = defaults.object(forKey: Self.reportsSinceKey) as? Date ?? .distantPast
+        for (isDaily, key) in [(false, Self.sentReportsKey), (true, Self.sentExitDaysKey)] {
+            let sent = defaults.stringArray(forKey: key) ?? []
+            var fresh: [String] = []
+            for report in reports where report.isDaily == isDaily && report.start >= since
+                && !sent.contains(report.key) && !fresh.contains(report.key) {
+                record(report.event, consent: consent, now: now)
+                fresh.append(report.key)
+            }
+            guard !fresh.isEmpty else { continue }
+            defaults.set(Array((sent + fresh).suffix(Self.rememberedReports)), forKey: key)
+        }
+    }
 
     public func observeRequests(_ entries: [RequestLogEntry], consent: AnalyticsConsent, now: Date = Date()) {
         let current = Set(entries.map(\.id))
         handledRequests.formIntersection(current)
         for entry in entries.reversed() where entry.statusCode != 0 && !handledRequests.contains(entry.id) {
             handledRequests.insert(entry.id)
-            guard entry.date >= requestsAfter else { continue }
+            guard entry.date >= sendsFrom else { continue }
             guard entry.generationCompleted, (200..<300).contains(entry.statusCode),
                   let dialect = AnalyticsMapping.dialect(path: entry.path) else { continue }
             if AnalyticsMapping.isExternal(clientAddress: entry.clientAddress) {

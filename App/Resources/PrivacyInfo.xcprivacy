@@ -30,7 +30,7 @@
 	<array/>
 
 	<!--
-	  Five types, produced by the analytics events in
+	  Six types, produced by the analytics events in
 	  Sources/PocketdKit/Analytics/AnalyticsEvent.swift. Apple compares this
 	  file against the privacy label in App Store Connect, so a type that is sent
 	  and missing here is caught at review rather than at build. A test
@@ -50,8 +50,13 @@
 	  (free, lifetime or early supporter) that goes with every event. No price,
 	  product identifier, transaction or Apple Account is sent.
 
-	  Performance Data covers how long things take: a download, a model's load,
-	  the daily brief.
+	  Performance Data covers how long things take and how the app holds up: a
+	  model's load time, a reply's time to its first word and to its end, a
+	  hang's length, and iOS's daily counts of why it closed the app.
+
+	  Crash Data covers iOS's own crash reports, which MetricKit hands to the
+	  app: the exception, the signal, a code for why the process was ended, and
+	  the positions in Pocketd's and iOS's code where it stopped.
 
 	  Other Diagnostic Data covers the reason something failed, drawn from a
 	  fixed list, and numeric error codes.
@@ -62,7 +67,7 @@
 	  reminder name are refused by a test. That is why there is no User Content,
 	  Health, Contacts, Location or Search History to declare.
 
-	  All five are declared linked. There is no account, no sign-in and no name,
+	  All six are declared linked. There is no account, no sign-in and no name,
 	  but every event carries the installation's identifier, so the events from
 	  one phone can be read together, and that is what linked means. None is
 	  used for tracking, which has to agree with NSPrivacyTracking above.
@@ -116,6 +121,18 @@
 		<dict>
 			<key>NSPrivacyCollectedDataType</key>
 			<string>NSPrivacyCollectedDataTypePerformanceData</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAnalytics</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeCrashData</string>
 			<key>NSPrivacyCollectedDataTypeLinked</key>
 			<true/>
 			<key>NSPrivacyCollectedDataTypeTracking</key>

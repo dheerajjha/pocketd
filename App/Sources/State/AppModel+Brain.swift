@@ -501,7 +501,7 @@ extension AppModel {
         // every button greyed and nothing on screen explaining why. The reply
         // is stopped first and says "Stopped." itself; the brief, which holds
         // the same gate, is stopped with it.
-        if isGenerating { stopGenerating() }
+        if isGenerating { stopGenerating(.brainChanged) }
         cancelBriefGeneration()
         isLoadingModel = true
         loadingModelID = model.id
@@ -600,7 +600,7 @@ extension AppModel {
         // is not running through these weights, so it is left alone.
         if !isUsingAppleManagedBrain {
             await cancelScheduleSweep()
-            if isGenerating { stopGenerating() }
+            if isGenerating { stopGenerating(.brainChanged) }
             cancelBriefGeneration()
         }
         await engine.unload()
@@ -810,7 +810,7 @@ extension AppModel {
         // thing the kernel reclaims, and the user experiences that as the app
         // having quit itself.
         let wasPhoneBrain = !isUsingAppleManagedBrain
-        if wasPhoneBrain, isGenerating { stopGenerating() }
+        if wasPhoneBrain, isGenerating { stopGenerating(.leftApp) }
         await engine.unload()
         await recalibrateAfterUnload()
         await syncResidency()
@@ -906,7 +906,7 @@ extension AppModel {
 
     private func selectAppleBrain(_ choice: BrainChoice, intent: UUID) async {
         rememberPhoneBrain(choice)
-        if isGenerating { stopGenerating() }
+        if isGenerating { stopGenerating(.brainChanged) }
         cancelBriefGeneration()
         scheduleSweep?.cancel()
         await phoneBrain.use(choice)
@@ -934,7 +934,7 @@ extension AppModel {
         brainChoiceIntent = intent
         rememberPhoneBrain(.downloaded(id: id))
         guard leavingCloud else { return }
-        if isGenerating { stopGenerating() }
+        if isGenerating { stopGenerating(.brainChanged) }
         cancelBriefGeneration()
         scheduleSweep?.cancel()
         Task {

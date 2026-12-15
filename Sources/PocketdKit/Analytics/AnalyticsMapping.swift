@@ -57,6 +57,46 @@ public enum AnalyticsMapping {
         return .other
     }
 
+    /// Why a reply in Ask failed, from the engines' shared error type.
+    ///
+    /// `InferenceError.backend` carries a sentence, and only Apple's on-device
+    /// failures are recognised from it, by exact match against the closed set
+    /// the app itself wrote. Any other sentence is `.other`: llama.cpp's own
+    /// text is not ours to forward.
+    public static func answerReason(for error: any Error) -> AnalyticsAnswerReason {
+        guard let failure = error as? InferenceError else { return .other }
+        switch failure {
+        case .noModelLoaded, .modelNotFound: return .noBrain
+        case .modelMismatch: return .brainChanged
+        case .contextExhausted: return .tooLong
+        case .cancelled: return .interrupted
+        case let .privateCloud(failure, _):
+            switch failure {
+            case .unavailable, .notReady, .serviceUnavailable: return .unavailable
+            case .network: return .offline
+            case .limitReached: return .limitReached
+            case .busy: return .busy
+            case .timedOut: return .timedOut
+            case .refused: return .declined
+            case .unsupportedLanguage: return .unsupportedLanguage
+            case .contextExceeded: return .tooLong
+            case .other: return .other
+            }
+        case let .backend(detail):
+            switch SystemModelFailure.allCases.first(where: { $0.sentence == detail }) {
+            case .contextExceeded: return .tooLong
+            case .guardrail, .refusal: return .declined
+            case .unsupportedLanguage: return .unsupportedLanguage
+            case .rateLimited, .busy: return .busy
+            case .assetsUnavailable, .gettingReady: return .unavailable
+            case .timedOut: return .timedOut
+            case .turnedOff: return .turnedOff
+            case .pictures: return .pictures
+            case .unreadableOutput, .nothingToAnswer, .other, nil: return .other
+            }
+        }
+    }
+
     /// A bucket, not a measurement.
     ///
     /// Physical RAM rounded to the nearest shipped configuration. Exact byte
