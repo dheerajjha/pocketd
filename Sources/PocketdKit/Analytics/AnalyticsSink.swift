@@ -98,12 +98,12 @@ public final class RecordingAnalytics: AnalyticsSink, @unchecked Sendable {
     }
 }
 
-/// What the app is allowed to have decided about analytics.
+/// What has been decided about analytics on this phone.
 ///
 /// Three states, not a Bool, because "has not been asked yet" is not the same
-/// as "said no" and the difference decides whether anything may be sent. A Bool
-/// defaulting to false conflates them, and a Bool defaulting to true sends
-/// before the person has seen the sentence explaining it.
+/// as "said no". The app doesn't ask: it starts at `granted`, says so on the
+/// intro's first screen, and has a switch (see `AppModel.analyticsConsent`).
+/// `undecided` is for a build that asks first, and it sends nothing.
 public enum AnalyticsConsent: String, Sendable, CaseIterable {
     case undecided
     case granted

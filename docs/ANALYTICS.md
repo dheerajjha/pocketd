@@ -3,6 +3,9 @@
 Pocketd reports bounded product interactions, not questions, answers, model output,
 conversation contents, Health/Calendar/Reminder readings, network addresses, hostnames,
 raw user agents, prices, product identifiers, transactions or Apple Account details.
+Every event carries the identifier the SDK makes for the installation, so one phone's
+events can be read together, and the privacy label and the manifest declare all of it as
+linked for that reason.
 The app adds no crash reporting. Mixpanel's existing SDK IP-geolocation default remains
 enabled; the app does not add Core Location or a custom IDFV. Debug uses `NoAnalytics`.
 
@@ -17,6 +20,8 @@ replayed, and no consent-result event is emitted on refusal. A `NoAnalytics` sin
 does not consume first value. SDK reset does not reset the product latch.
 Consent transitions also discard delayed requests started before the transition,
 so an opt-out generation finishing after opt-in is not replayed.
+
+The switch in You › Privacy is called Share Usage Data, and it governs every event.
 
 The updated 1.1.3 build has 46 catalogue events (33 existing, 13 added).
 The [public privacy policy](index.html) distinguishes its additional event

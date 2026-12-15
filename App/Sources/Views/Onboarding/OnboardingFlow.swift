@@ -7,7 +7,7 @@ import UserNotifications
 /// Five screens, each with one thing on it, and nothing technical asked:
 ///
 /// 1. **Meet Pocketd** — what it is, three promises, and the one sentence
-///    about anonymous usage counts.
+///    about usage data.
 /// 2. **Choose how Pocketd thinks** — pick an option available on this phone,
 ///    then Continue to use it.
 /// 3. **Connect your day** — Calendar, Reminders and Health, each optional,

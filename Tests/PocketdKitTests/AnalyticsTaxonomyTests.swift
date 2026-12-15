@@ -212,10 +212,9 @@ struct AnalyticsTaxonomyTests {
 struct AnalyticsConsentTests {
     @Test("only an explicit yes permits sending")
     func onlyGrantedSends() {
-        // The default has to be the safe one. If `undecided` ever starts
-        // permitting transmission, this app has sent data from a device whose
-        // owner was never shown the sentence explaining it — which for this
-        // product is worse than having no analytics at all.
+        // The app itself starts at `granted` and says so in the intro. A build
+        // that asks first starts at `undecided`, and has to send nothing until
+        // somebody answers.
         #expect(AnalyticsConsent.undecided.permitsSending == false)
         #expect(AnalyticsConsent.refused.permitsSending == false)
         #expect(AnalyticsConsent.granted.permitsSending)

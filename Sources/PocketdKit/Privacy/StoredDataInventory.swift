@@ -124,10 +124,10 @@ public enum StoredDataKind: String, Sendable, CaseIterable, Codable {
         case .preferences:
             "Your choices in Pocketd, including the key your laptop uses to connect."
         case .networkCache:
-            // Both callers, not only brain search: the usage-count library
+            // Both callers, not only brain search: the usage-data library
             // reaches the network through the same system client, so whatever
             // it leaves behind is counted here too.
-            "Cached responses and cookies from downloads, searches and usage counts. Pocketd saves conversations separately."
+            "Cached responses and cookies from downloads, searches and usage data. Pocketd saves conversations separately."
         case .shaderCache:
             "Prepared graphics code that helps a brain start faster. It describes the app, not you."
         case .systemState:

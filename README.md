@@ -97,13 +97,13 @@ always run, below), each saying its state in a line, with the detail one
 level down. About holds Pocketd Pro, Rate Pocketd, the privacy policy and
 Replay intro; Advanced holds the assistant's instructions, server settings and
 diagnostics. Privacy shows where your chosen brain processes requests, what a
-paired device can access, and how to turn off usage counts. Open Privacy
+paired device can access, and how to turn off usage data. Open Privacy
 details to see what each service receives and what Pocketd stores on the phone.
 
 ## First run
 
 First run is five screens, with no Skip. **Meet Pocketd** explains that no
-Pocketd account is needed and where to turn off anonymous usage counts.
+Pocketd account is needed and where to turn off usage data.
 **Choose how Pocketd thinks** recommends a local brain: Built into iPhone
 where Apple Intelligence is ready, or a private download sized for this phone.
 Continuing with the recommended choice doesn't turn on cloud processing. If
@@ -604,12 +604,13 @@ travel over your local network and aren't forwarded to Apple.
 opened, a model downloaded or loaded, a message sent, the brief written, a
 routine run, the server started, a client answered, an ability switched on, or
 a Pocketd Pro purchase flow started, completed, was cancelled, remained pending
-or failed. They are on by default, and "Share anonymous usage counts" in You ›
-Privacy turns them off. The full list is in `AnalyticsEvent.swift`; the
-[analytics guide](docs/ANALYTICS.md) describes screen, feature, restore and
-permission counts and their bounded context. Purchase-flow counts can identify
-the outcome and whether the flow began in Pocketd or on its App Store page —
-never the price, product identifier, transaction or Apple Account.
+or failed. Every event carries a random ID for the installation, your plan, how
+long ago Pocketd was installed, and the phone's model and iOS version. Events are
+on by default, and "Share Usage Data" in You › Privacy turns all of them off. The
+full list is in `AnalyticsEvent.swift`; the [analytics guide](docs/ANALYTICS.md)
+describes each event and its bounded values. Purchase-flow events add the outcome
+and whether the flow began in Pocketd or on its App Store page — never the price,
+product identifier, transaction or Apple Account.
 StoreKit contacts Apple's App Store for Pocketd Pro: the price when you open
 its sheet, a purchase or a restore when you ask for one, and whether
 this Apple Account owns Pro. The payment is between you and Apple.

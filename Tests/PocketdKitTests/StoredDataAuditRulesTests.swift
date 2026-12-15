@@ -488,12 +488,15 @@ struct StoredDataAuditRulesTests {
     }
 
     /// Every place this project states, as a fact, what it does and does not
-    /// send. Two are read by users who will never open the source, one is the
-    /// text rendered on the app's own Data screen, and one is filed with Apple.
+    /// send: the pages read by people who will never open the source, the
+    /// sentences in the app itself, and the manifest filed with Apple.
     private static let claimFiles = [
         "README.md",
         "docs/index.html",
+        "docs/ANALYTICS.md",
         "App/Sources/State/StoredDataAudit.swift",
+        "App/Sources/Views/You/PrivacyView.swift",
+        "Sources/PocketdKit/Onboarding/Intro.swift",
         "App/Resources/PrivacyInfo.xcprivacy",
     ]
 
@@ -511,6 +514,9 @@ struct StoredDataAuditRulesTests {
         "no usage measurement",
         "nothing leaving the network",
         "collected data types empty",
+        // Every event carries the same random ID for the installation, so one
+        // phone's events can be read together. That is not anonymous.
+        "anonymous",
     ]
 
     @Test("no public claim survives that the events in AnalyticsSchema disprove")
@@ -525,10 +531,11 @@ struct StoredDataAuditRulesTests {
         for name in Self.claimFiles {
             let path = root.appendingPathComponent(name)
             guard let text = try? String(contentsOf: path, encoding: .utf8) else {
-                Issue.record("\(name) is missing; it is one of the four places this project promises something")
+                Issue.record("\(name) is missing; it is one of the places this project promises something")
                 continue
             }
-            let lowered = text.lowercased()
+            // Whitespace folded, so a claim broken across two lines is still found.
+            let lowered = text.lowercased().split(whereSeparator: \.isWhitespace).joined(separator: " ")
             for claim in Self.disprovenClaims {
                 #expect(
                     lowered.contains(claim) == false,
@@ -626,6 +633,34 @@ struct StoredDataAuditRulesTests {
         "NSPrivacyCollectedDataTypePurposeOther",
     ]
 
+    /// Which of Apple's data types each property of an event is.
+    ///
+    /// By hand, and complete: a property missing from here fails the test
+    /// below, so whoever adds one has to say what it is, and the manifest then
+    /// has to agree. The identifier every event carries is not a property of
+    /// ours. The analytics SDK adds it, and it is counted in separately.
+    private static let propertiesByType: [String: Set<String>] = [
+        "ProductInteraction": [
+            "ability", "action", "appearance", "area", "context", "destination", "dialect", "dynamic_type",
+            "enabled", "feature", "install_age_days", "install_env", "is_first_launch", "kind",
+            "model_id", "notification_status", "notifications_authorised", "outcome", "percent_complete",
+            "permission", "placement", "positive", "screen", "seconds_since_install", "served_s", "setting",
+            "size_bytes", "source", "step", "surface", "template", "tile", "trigger", "via",
+        ],
+        "PurchaseHistory": ["is_pro", "plan", "purchase_entry", "selected_plan"],
+        "PerformanceData": ["duration_ms", "duration_s", "load_ms", "ram_class"],
+        "OtherDiagnosticData": ["error_code", "reason"],
+    ]
+
+    @Test("every property an event may carry is filed under one of Apple's data types")
+    func everyPropertyHasADataType() {
+        let sent = AnalyticsSchema.allowedProperties.values.reduce(AnalyticsSchema.contextProperties) { $0.union($1) }
+        let filed = Self.propertiesByType.values.reduce(Set<String>()) { $0.union($1) }
+        #expect(sent.subtracting(filed).isEmpty, "say which of Apple's data types these are, then declare it")
+        #expect(filed.subtracting(sent).isEmpty, "nothing sends these any more")
+        #expect(filed.count == Self.propertiesByType.values.reduce(0) { $0 + $1.count }, "a property is filed twice")
+    }
+
     @Test("the manifest filed with Apple declares the events the app actually sends")
     func privacyManifestMatchesTheTaxonomy() throws {
         guard let root = repositoryRoot() else { return }
@@ -637,7 +672,7 @@ struct StoredDataAuditRulesTests {
             "App/Resources/PrivacyInfo.xcprivacy must be readable; it is filed with Apple"
         )
         let collected = manifest["NSPrivacyCollectedDataTypes"] as? [[String: Any]] ?? []
-        // The taxonomy describes usage counts, not the context iOS can send
+        // The taxonomy describes usage data, not the context iOS can send
         // for a cloud answer. Check its entire set of types for this purpose.
         let analyticsPurpose = "NSPrivacyCollectedDataTypePurposeAnalytics"
         let analytics = collected.filter {
@@ -645,9 +680,8 @@ struct StoredDataAuditRulesTests {
         }
         if AnalyticsSchema.allowedProperties.isEmpty == false {
             let types = Set(analytics.compactMap { $0["NSPrivacyCollectedDataType"] as? String })
-            #expect(types == ["NSPrivacyCollectedDataTypeProductInteraction", "NSPrivacyCollectedDataTypeDeviceID",
-                              "NSPrivacyCollectedDataTypePurchaseHistory"],
-                    "Usage counts cover interactions, installation ID and purchase outcomes, not prompts or connected data")
+            let needed = Set(Self.propertiesByType.keys).union(["DeviceID"]).map { "NSPrivacyCollectedDataType" + $0 }
+            #expect(types == Set(needed), "the events need \(needed.sorted()) and the manifest declares \(types.sorted())")
         }
 
         for entry in collected {
@@ -675,7 +709,8 @@ struct StoredDataAuditRulesTests {
                         "Pocketd doesn't collect data for advertising")
             }
             if purposes.contains(analyticsPurpose) {
-                #expect(!linked && !tracking, "Usage counts aren't linked to identity or used for tracking")
+                #expect(linked, "\(type): every event carries the installation's identifier, which links them")
+                #expect(!tracking, "\(type): usage data isn't used for tracking")
             }
         }
 

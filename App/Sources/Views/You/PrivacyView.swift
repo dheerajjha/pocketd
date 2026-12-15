@@ -102,8 +102,8 @@ struct PrivacyView: View {
             }
             promiseRow(StoredDataAudit.brainDownloads)
             RowDivider()
-            usageCountsSwitch
-            TextLink("What a count holds") {
+            usageDataSwitch
+            TextLink("What this shares") {
                 details = DetailsRequest(focus: .usage)
             }
             .padding(.leading, PDMetric.iconTileSmall + PDSpacing.s)
@@ -120,24 +120,24 @@ struct PrivacyView: View {
     /// at the default size. A switch is narrow enough to stay beside the words
     /// while they wrap; at the accessibility sizes it goes under them like
     /// every other row's does.
-    private var usageCountsSwitch: some View {
+    private var usageDataSwitch: some View {
         let isOn = Binding(
             get: { model.analyticsConsent.permitsSending },
             set: { model.setAnalyticsConsent($0 ? .granted : .refused) }
         )
         return RowShell(
             symbol: "chart.bar",
-            title: "Share anonymous usage counts",
-            detail: StoredDataAudit.usageCountsDetail,
+            title: "Share Usage Data",
+            detail: StoredDataAudit.usageDataDetail,
             trailingPlacement: typeSize.isAccessibilitySize ? .adaptive : .pinned
         ) {
-            Toggle("Share anonymous usage counts", isOn: isOn)
+            Toggle("Share Usage Data", isOn: isOn)
                 .labelsHidden()
                 .tint(Color.pd.accent)
         }
         .accessibilityRepresentation {
-            Toggle("Share anonymous usage counts", isOn: isOn)
-                .accessibilityHint(StoredDataAudit.usageCountsDetail)
+            Toggle("Share Usage Data", isOn: isOn)
+                .accessibilityHint(StoredDataAudit.usageDataDetail)
         }
     }
 

@@ -379,7 +379,7 @@ struct AboutSheet: View {
         ("llama.cpp", "MIT · runs private downloads", "https://github.com/ggml-org/llama.cpp"),
         ("LocalLLMClient", "MIT · the Swift wrapper around it", "https://github.com/tattn/LocalLLMClient"),
         ("FlyingFox", "MIT · answers other devices", "https://github.com/swhitty/FlyingFox"),
-        ("Mixpanel", "Apache 2.0 · sends the usage counts", "https://github.com/mixpanel/mixpanel-swift"),
+        ("Mixpanel", "Apache 2.0 · sends the usage data", "https://github.com/mixpanel/mixpanel-swift"),
     ]
 
     var body: some View {

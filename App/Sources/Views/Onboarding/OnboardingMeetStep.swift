@@ -7,8 +7,8 @@ import SwiftUI
 /// what is being introduced is the thing itself.
 ///
 /// The promises qualify what stays local before the person has chosen a
-/// brain. The usage-counts sentence says what is never counted and where
-/// the switch is.
+/// brain. The usage-data sentence says what is never shared and where the
+/// switch is.
 struct OnboardingMeetStep: View {
     var onContinue: () -> Void
 
@@ -37,7 +37,7 @@ struct OnboardingMeetStep: View {
                     }
                 }
 
-                Text(Intro.Copy.usageCounts)
+                Text(Intro.Copy.usageData)
                     .font(Font.pd.footnote)
                     .foregroundStyle(Color.pd.inkSecondaryWarm)
                     .modifier(PDLineSpacing(2, relativeTo: .footnote))

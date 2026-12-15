@@ -72,3 +72,8 @@ Use `AppModel.record` / `ProductAnalytics` for events, not the raw sink: this pr
 consent, current context and the persisted external-success first-value latch. See
 `docs/ANALYTICS.md`. Analytics-only plan publication must never change `ProAccess` or
 use `hasChecked`/cached entitlement as verified ownership.
+
+Every event carries an ID for the installation, so never call the data anonymous. A new
+property goes in `AnalyticsSchema` by hand, is filed under one of Apple's data types in
+`StoredDataAuditRulesTests`, and is declared in the same release: the manifest, the App Store
+privacy label and `docs/index.html`.

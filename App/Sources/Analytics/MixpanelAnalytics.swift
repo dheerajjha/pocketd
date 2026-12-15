@@ -72,11 +72,10 @@ struct MixpanelAnalytics: AnalyticsSink {
             // leaves it charging with the screen off — which is the case the
             // whole app is for. `serverStopped` carries the real one.
             trackAutomaticEvents: false,
-            // Usage counts are part of this app rather than a setting inside
-            // it, so there is no stored refusal to start from. `stopAndForget`
-            // below is still implemented properly: the protocol requires it,
-            // and a sink that accepted that call and quietly did nothing would
-            // be precisely the lie this taxonomy was built to make impossible.
+            // On by default, which is what Pocketd tells people. Someone who
+            // has switched sharing off is not switched back on by this: the
+            // SDK keeps that choice across launches (see `stopAndForget`), and
+            // `ProductAnalytics` drops the event before it gets this far.
             optOutTrackingByDefault: false
         )
         // One argument above is missing on purpose, and it is worth naming
@@ -86,7 +85,9 @@ struct MixpanelAnalytics: AnalyticsSink {
         // from the same vendor. The private option is already the default, so
         // the safe edit to this call is no edit.
 
-        // Keep IP-based location estimates on (SDK default), per Ranju's 23 Nov 2026 decision.
+        // Mixpanel estimates a rough location from the IP address a request
+        // comes from. That is the SDK's default and it is left on; the privacy
+        // policy says so.
     }()
 
     init() {
@@ -107,10 +108,10 @@ struct MixpanelAnalytics: AnalyticsSink {
 
     /// Stop, and forget.
     ///
-    /// Nothing in this build calls it — there is no opt-out — and it is
-    /// implemented anyway, because the gap between "stopped sending" and
-    /// "forgot what it had" is where this kind of promise is usually broken.
-    /// Closes the tap first, then discards. The order is the whole function.
+    /// Called when the Share Usage Data switch goes off. The gap between
+    /// "stopped sending" and "forgot what it had" is where this kind of promise
+    /// is usually broken. Closes the tap first, then discards. The order is the
+    /// whole function.
     ///
     /// It used to be the other way round, on defensive reasoning that sounded
     /// right and was checkable: "if `reset` is guarded on the opt-out flag,

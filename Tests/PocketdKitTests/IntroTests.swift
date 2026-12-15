@@ -406,7 +406,7 @@ struct IntroTests {
     private var everyBlock: [String] {
         typealias C = Intro.Copy
         return [
-            C.meetTitle, C.meetLine, C.usageCounts, C.getStarted,
+            C.meetTitle, C.meetLine, C.usageData, C.getStarted,
             C.brainTitle, C.brainLine, C.brainLineWithCloud, C.pausedCloudLine, C.localProcessing,
             C.recommended, C.downloadTitle, C.downloadWorksAnywhere,
             C.gettingBrainTitle, C.gettingBrainLine, C.hasBrainTitle, C.hasBrainLine, C.onPhoneDetail,

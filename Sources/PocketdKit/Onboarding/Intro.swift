@@ -18,7 +18,7 @@ public extension Intro {
 
     /// The screens, in the order they are shown.
     enum Screen: Int, Sendable, CaseIterable, Comparable {
-        /// "Meet Pocketd." The promises and the usage-counts sentence.
+        /// "Meet Pocketd." The promises and the usage-data sentence.
         case meet
         /// "Choose how Pocketd thinks." The processing choices this phone can offer.
         case brain
@@ -542,8 +542,8 @@ public extension Intro {
             ("lock", "Local answers keep your questions on this iPhone"),
             ("wifi.slash", "Local brains work with no signal"),
         ]
-        public static let usageCounts =
-            "Pocketd counts anonymous app usage — never what you ask or read. You can turn it off in You › Privacy."
+        public static let usageData =
+            "Pocketd shares usage data — never what you ask or read. You can turn this off in You › Privacy."
         public static let getStarted = "Get started"
 
         // 2 · Choose how Pocketd thinks

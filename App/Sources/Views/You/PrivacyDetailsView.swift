@@ -108,9 +108,9 @@ struct PrivacyDetailsView: View {
             }
             ForEach(audit.destinations) { destination in
                 RowDivider(inset: 0)
-                let isUsage = destination.carriesUsageCounts
+                let isUsage = destination.carriesUsageData
                 if isUsage {
-                    // Where "What a count holds" lands.
+                    // Where "What this shares" lands.
                     Color.clear.frame(height: 0).id(StoredDataAudit.Proof.usage)
                 }
                 VStack(alignment: .leading, spacing: PDSpacing.xxs) {
@@ -132,7 +132,7 @@ struct PrivacyDetailsView: View {
                         .foregroundStyle(Color.pd.inkSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                     if isUsage {
-                        Text(audit.usageCountFields)
+                        Text(audit.usageDataFields)
                             .font(Font.pd.footnote)
                             .foregroundStyle(Color.pd.inkSecondary)
                             .fixedSize(horizontal: false, vertical: true)

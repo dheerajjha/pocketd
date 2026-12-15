@@ -1,7 +1,7 @@
 import Foundation
 import PocketdKit
 
-/// Usage counts and the review prompt.
+/// Usage data and the review prompt.
 ///
 /// The consent switch, the one door every event goes through, and the gate
 /// that decides when the app has earned the App Store question.

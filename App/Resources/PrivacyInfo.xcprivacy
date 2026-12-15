@@ -30,45 +30,47 @@
 	<array/>
 
 	<!--
-	  Three types, produced by the analytics events in
-	  Sources/PocketdKit/Analytics/AnalyticsEvent.swift. This array was empty
-	  and true until those shipped, and it is the most expensive thing in the
-	  file to leave stale: Apple compares the manifest against the answers given
-	  in App Store Connect, so an app transmitting usage events while this array
-	  sits empty is caught at review rather than at build.
+	  Five types, produced by the analytics events in
+	  Sources/PocketdKit/Analytics/AnalyticsEvent.swift. Apple compares this
+	  file against the privacy label in App Store Connect, so a type that is sent
+	  and missing here is caught at review rather than at build. A test
+	  (privacyManifestMatchesTheTaxonomy) works out from AnalyticsSchema which
+	  types the events need and fails if this list says anything else.
 
-	  Product Interaction covers the non-purchase taxonomy. Every event is something
-	  the app did — opened, downloaded a model, loaded one, started the
-	  server, answered a client on the Wi-Fi — and every property one may
-	  carry is named in AnalyticsSchema.allowedProperties: a model id, a byte
-	  count, a duration, a bucketed RAM class, a closed-set failure reason, an
-	  API dialect. AnalyticsSchema.forbiddenProperties is why this is the only
-	  row of its kind: prompt, message, filename, address, and every health,
-	  calendar and reminder name are refused by a test, so there is no
-	  User Content, Health, Contacts, Location or Search History to declare.
+	  Product Interaction covers the events themselves: opened, downloaded a
+	  model, loaded one, sent a message, started the server, answered a client
+	  on the Wi-Fi.
 
-	  Device ID is the identifier the analytics SDK assigns so events can be
-	  counted per install instead of per event — the one AnalyticsSink's
-	  stopAndForget is required to discard rather than merely stop adding to.
-	  It is not the advertising identifier; the app links no ATT framework.
+	  Device ID is the identifier the analytics SDK makes for the installation,
+	  the one AnalyticsSink's stopAndForget is required to discard rather than
+	  merely stop adding to. It is not the advertising identifier; the app links
+	  no ATT framework.
 
-	  Purchase History covers the five Pro purchase-flow events. Their event name
-	  gives the outcome (started, completed, cancelled, pending or failed); the only
-	  property is purchase_entry (in_app or app_store). No price, product identifier,
-	  transaction or Apple Account is sent. The event is joined only to the random
-	  installation identifier described below.
+	  Purchase History covers the five Pro purchase-flow events and the plan
+	  (free, lifetime or early supporter) that goes with every event. No price,
+	  product identifier, transaction or Apple Account is sent.
 
-	  All three are declared not linked to identity, which is a fact about this app
-	  rather than a preference: there is no account, no sign-in and no user id,
-	  so there is nothing for an event to be linked to. All three are declared not
-	  used for tracking, which has to agree with NSPrivacyTracking above — a
-	  true here against a false there is itself a rejection.
+	  Performance Data covers how long things take: a download, a model's load,
+	  the daily brief.
 
-	  What is still not collected, and the reason the policy can say so
-	  plainly: conversations, model output, and anything read from Health,
-	  Calendar or Reminders never leave the device at all. The origin gate in
-	  RequestOrigin.swift refuses personal data even to the chat page this
-	  phone serves. The published policy is docs/index.html.
+	  Other Diagnostic Data covers the reason something failed, drawn from a
+	  fixed list, and numeric error codes.
+
+	  AnalyticsSchema.allowedProperties names every property an event may carry
+	  and AnalyticsSchema.forbiddenProperties names the ones none ever may:
+	  prompt, message, filename, address, and every health, calendar and
+	  reminder name are refused by a test. That is why there is no User Content,
+	  Health, Contacts, Location or Search History to declare.
+
+	  All five are declared linked. There is no account, no sign-in and no name,
+	  but every event carries the installation's identifier, so the events from
+	  one phone can be read together, and that is what linked means. None is
+	  used for tracking, which has to agree with NSPrivacyTracking above.
+
+	  Conversations, replies and anything read from Health, Calendar or
+	  Reminders are in no event. iOS sends them to Apple's Private Cloud Compute
+	  only for someone who has chosen that brain, and the published policy,
+	  docs/index.html, says what goes and when.
 
 	  The requests to huggingface.co carry a repository and file name and
 	  nothing about the person, so they remain collection of no declarable type.
@@ -79,7 +81,7 @@
 			<key>NSPrivacyCollectedDataType</key>
 			<string>NSPrivacyCollectedDataTypeProductInteraction</string>
 			<key>NSPrivacyCollectedDataTypeLinked</key>
-			<false/>
+			<true/>
 			<key>NSPrivacyCollectedDataTypeTracking</key>
 			<false/>
 			<key>NSPrivacyCollectedDataTypePurposes</key>
@@ -91,7 +93,7 @@
 			<key>NSPrivacyCollectedDataType</key>
 			<string>NSPrivacyCollectedDataTypeDeviceID</string>
 			<key>NSPrivacyCollectedDataTypeLinked</key>
-			<false/>
+			<true/>
 			<key>NSPrivacyCollectedDataTypeTracking</key>
 			<false/>
 			<key>NSPrivacyCollectedDataTypePurposes</key>
@@ -103,7 +105,31 @@
 			<key>NSPrivacyCollectedDataType</key>
 			<string>NSPrivacyCollectedDataTypePurchaseHistory</string>
 			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
 			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAnalytics</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypePerformanceData</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAnalytics</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeOtherDiagnosticData</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
 			<key>NSPrivacyCollectedDataTypeTracking</key>
 			<false/>
 			<key>NSPrivacyCollectedDataTypePurposes</key>

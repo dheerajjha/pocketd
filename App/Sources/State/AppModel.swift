@@ -408,34 +408,28 @@ final class AppModel {
     /// so there is never a second loop nobody is holding a handle to.
     var deskSweep: Task<Void, Never>?
 
-    // MARK: - Usage counts and the review prompt
+    // MARK: - Usage data and the review prompt
 
-    /// Whether anonymous usage counts may be sent, as decided by the person
-    /// holding the phone.
+    /// Whether usage data may be sent: the Share Usage Data switch.
     ///
-    /// Starts `.undecided` and stays there until someone is actually shown the
-    /// sentence explaining it, which happens on the third onboarding screen.
-    /// Nothing is sent while undecided — so a user who taps Skip before
-    /// reaching that screen produces no analytics at all, which is the correct
-    /// outcome even though it costs us the data.
+    /// On from the first launch, before anybody has answered anything. The
+    /// intro's first screen says so and says where the switch is, and the
+    /// first events can go out while that screen is still showing. Switching
+    /// it off stops everything from that moment and discards what is queued;
+    /// see `setAnalyticsConsent(_:)`.
     var analyticsConsent: AnalyticsConsent = {
         let stored = UserDefaults.standard.string(forKey: Keys.analyticsConsent)
-        // Absent means on. Usage events are on by default and stay on unless
-        // someone goes and turns them off, so "never answered" has to resolve
-        // to the default rather than to silence — an absent key used to mean
-        // .undecided, which sent nothing, and would now mean a fresh install
-        // reports nothing at all.
+        // Absent means on: nothing is stored until the switch is used.
         return stored.flatMap(AnalyticsConsent.init(rawValue:)) ?? .granted
     }()
 
     /// Where events go.
     ///
-    /// Constructed here rather than injected because there is nothing left to
-    /// choose between: this is the app, and usage counts are part of it rather
-    /// than a setting inside it. `NoAnalytics` is still what every test sees,
-    /// and it is still a type with no code capable of transmitting rather than
-    /// a flag that says not to — which is why the package's suite cannot reach
-    /// a real project even by accident.
+    /// Constructed here rather than injected because the build decides, not
+    /// the caller: see `AnalyticsForBuild`. `NoAnalytics` is what every test
+    /// and every Debug build gets, and it is a type with no code capable of
+    /// transmitting rather than a flag that says not to — which is why the
+    /// package's suite cannot reach a real project even by accident.
     private(set) var analytics: any AnalyticsSink = AnalyticsForBuild.make()
     @ObservationIgnored lazy var productAnalytics = ProductAnalytics(sink: analytics)
 

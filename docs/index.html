@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy · Pocketd</title>
-<meta name="description" content="Pocketd answers on your iPhone by default. Learn what iOS sends to Apple if you choose Private Cloud Compute, what a paired laptop can access, and how to turn off usage counts.">
+<meta name="description" content="Pocketd answers on your iPhone by default. Learn what iOS sends to Apple if you choose Private Cloud Compute, what a paired laptop can access, and how to turn off usage data.">
 <style>
   :root {
     color-scheme: light dark;
@@ -96,7 +96,7 @@ the phone. The cloud brain receives dictated text, not the audio.</p>
 and replies travel over your local network. The phone doesn't forward them to
 Apple or give the laptop access to your conversations or connected sources.</p>
 
-<h2>Usage counts</h2>
+<h2>Usage data</h2>
 
 <p>Pocketd sends usage events to Mixpanel unless you turn them off. The complete
 list for the app's current source is in
@@ -132,23 +132,24 @@ or on its App Store page. Purchase events carry no price, product identifier,
 transaction or Apple Account; their event name gives the outcome. The model id
 identifies the brain, not the prompt; for example, Apple's on-device model is
 <code>system:apple-intelligence</code>. Alongside those, the analytics SDK
-attaches the same facts to every event: an identifier for this installation of
-the app, the app's version and build number, the iOS version, the device model
-and screen size, whether the phone is on Wi-Fi or which kind of mobile network,
-a mobile-carrier field that current iOS answers only with a placeholder, and the
-SDK's own version. Mixpanel may estimate an approximate location from the IP
-address it receives. The app does not request location permission for these counts.
-In the updated 1.1.3 build, counts can also include the install-age range,
+attaches the same facts to every event, purchases included: a random identifier
+for this installation of the app, the app's version and build number, the iOS
+version, the device model and screen size, whether the phone is on Wi-Fi or which
+kind of mobile network, a mobile-carrier field that current iOS answers only with
+a placeholder, and the SDK's own version. Mixpanel may estimate an approximate
+location from the IP address it receives. The app does not request location
+permission for these events.
+From the updated 1.1.3 build, every event also carries the install-age range,
 light or dark appearance, text-size category, notification permission status,
-and whether StoreKit has verified Pro access. They never include an Apple Account.
+and your plan where StoreKit has confirmed it. None of them includes an Apple Account.
 Events also carry a build-environment label: Release builds with a
 sandbox receipt report <code>sandbox</code> (including TestFlight and App Review),
 and other Release builds report <code>app_store</code>. Debug builds do not
 transmit events.</p>
 
 <p>These events are on by default. You › Privacy has a switch, <strong>Share
-anonymous usage counts</strong>, that turns them off; turning it off also throws
-away anything queued and not yet sent, and the installation's identifier. The
+Usage Data</strong>, that turns them off. Turning it off also throws away
+anything queued and not yet sent, and the installation's identifier. Versions up to 1.1.4 have the same switch, named for usage counts. The
 intro's first screen says the switch is there. Debug builds, including any you
 make yourself from the source, never send them at all.</p>
 
@@ -161,17 +162,19 @@ property names an event is permitted to use are written out by hand in
 <code>reminder</code> and the rest — and a test in the repository fails the build if
 any event carries a banned name, or a name that appears on neither list.</p>
 
-<p>About those counts and Pocketd Pro:</p>
+<p>About those events and Pocketd Pro:</p>
 
 <ul>
   <li>No Pocketd account, sign-in or email address. Usage events do not include
     your greeting name, prompts, replies or connected day data. Switching off
-    usage counts doesn't change which brain answers your questions.</li>
-  <li>Optional usage counts include Pocketd Pro purchase-flow outcomes and
-    whether a flow began in Pocketd or on its App Store page. They contain no
-    price, product identifier, transaction or Apple Account. You can turn these
-    counts off with the same switch as the other usage events. The payment and
-    Apple Account stay with Apple; StoreKit tells Pocketd whether Pro is unlocked.</li>
+    usage data doesn't change which brain answers your questions.</li>
+  <li>Usage events include Pocketd Pro purchase-flow outcomes and whether a flow
+    began in Pocketd or on its App Store page. Like every event, they also carry the
+    installation's identifier, your plan, the install-age range and the device
+    details above. They contain no price, product identifier, transaction or Apple
+    Account. You can turn these off with the same switch as the other usage events.
+    The payment and Apple Account stay with Apple; StoreKit tells Pocketd whether Pro
+    is unlocked.</li>
   <li>No crash reporting.</li>
   <li>No advertising and no ad identifier. Pocketd does not link an advertising
     framework and never asks for permission to track. Usage events are not
@@ -185,16 +188,16 @@ any event carries a banned name, or a name that appears on neither list.</p>
 </ul>
 
 <p>Pocketd's privacy label on the App Store lists Product Interaction, Device ID,
-Purchase History, Performance Data and Other Diagnostic Data, used for analytics,
-as data linked to you, because every event carries the identifier for the
-installation. None of it is used for tracking, and the app's
+Purchase History, Performance Data and Other Diagnostic Data. They are used for
+analytics and listed as data linked to you, because every event carries the
+identifier for the installation. None of it is used for tracking, and the app's
 <code>PrivacyInfo.xcprivacy</code> lists no tracking domains.</p>
 
 <h2>What leaves your phone</h2>
 
 <p>These requests go to different services. Hugging Face
 (<code>huggingface.co</code> and its download CDN) handles model files, Mixpanel
-(<code>api.mixpanel.com</code>) handles usage counts, and Apple's App Store
+(<code>api.mixpanel.com</code>) handles usage data, and Apple's App Store
 handles Pocketd Pro. The optional cloud brain is a separate service provided by Apple.</p>
 
 <div class="table-wrap">
@@ -208,7 +211,7 @@ handles Pocketd Pro. The optional cloud brain is a separate service provided by 
     <tr><td>You search for a model</td><td>The text you typed, as a search term, and your phone's IP address</td></tr>
     <tr><td>You open a repository to see its files</td><td>The repository's name, and your phone's IP address</td></tr>
     <tr><td>You download a model</td><td>Which repository and file you are fetching, and your phone's IP address</td></tr>
-    <tr><td>You use the app, with usage counts on</td><td>A usage event, the identifier for this installation, the device and app context described above, and your phone's IP address</td></tr>
+    <tr><td>You use the app, with Share Usage Data on</td><td>A usage event, the identifier for this installation, the device and app context described above, and your phone's IP address</td></tr>
     <tr><td>Pocketd checks for Pocketd Pro, or you open, buy or restore it</td><td>What StoreKit sends Apple for any app's in-app purchase: the product, and the purchase or restore you asked for. The payment itself is between you and Apple</td></tr>
   </tbody>
 </table>
@@ -307,7 +310,7 @@ Health › Pocketd is the only place with the answer.</p>
   <li><strong>Routines</strong>, and what each one last found.</li>
   <li><strong>Today's brief</strong>, and the facts it was written from.</li>
   <li><strong>Settings</strong>, including the name you gave Pocketd, which model
-    you chose, whether usage counts are on, and the API key other devices use to
+    you chose, whether usage data is shared, and the API key other devices use to
     reach this phone.</li>
   <li><strong>Queued usage events</strong>, held by the analytics SDK until they are sent
     and deleted once they are.</li>

@@ -15,6 +15,16 @@ adheres to [semantic versioning](https://semver.org/spec/v2.0.0.html).
   the default. The mic still turns speech into text on the phone, and paired
   laptops use downloaded models only.
 
+### Changed
+
+- The switch in You › Privacy is called Share Usage Data. It used to call the
+  counts anonymous, and they aren't: every event carries a random ID for the
+  installation, so one phone's events can be read together. The intro, the
+  Privacy pages and the published policy now say that, and say what a purchase
+  event carries besides its outcome.
+- The privacy manifest declares all of it as linked, and adds Performance Data
+  and Other Diagnostic Data.
+
 ### Fixed
 
 - A question from a Today tile or routine opens its own discussion instead of

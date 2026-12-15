@@ -160,9 +160,9 @@ final class StoredDataAudit {
         var host: String
         var sends: String
         var when: String
-        /// The one connection the usage-count switch governs, so the details
-        /// page can anchor that promise's proof on it.
-        var carriesUsageCounts = false
+        /// The one connection the Share Usage Data switch governs, so the
+        /// details page can anchor that promise's proof on it.
+        var carriesUsageData = false
         var id: String { host + when }
     }
 
@@ -188,10 +188,10 @@ final class StoredDataAudit {
             when: "Only while a brain downloads, including downloads requested by a paired device."
         ),
         Destination(
-            host: "Mixpanel, for usage counts",
-            sends: "Counts of \(StoredDataAudit.analyticsEventCount) kinds of event, including whether a Pocketd Pro purchase started, completed, was cancelled, is pending or failed, and whether it began in Pocketd or on its App Store page. No price, product identifier, transaction, Apple Account, question, answer, or data from Health, Calendar or Reminders.",
-            when: "While you use Pocketd, unless you turn off Share anonymous usage counts. It is on at first.",
-            carriesUsageCounts: true
+            host: "Mixpanel, for usage data",
+            sends: "\(StoredDataAudit.analyticsEventCount) kinds of event, including whether a Pocketd Pro purchase started, completed, was cancelled, is pending or failed. Also this iPhone's network address, which Mixpanel can use to estimate a rough location. No price, product identifier, transaction, Apple Account, question, answer, or data from Health, Calendar or Reminders.",
+            when: "While you use Pocketd, unless you turn off Share Usage Data. It is on at first.",
+            carriesUsageData: true
         ),
         Destination(
             host: "App Store, for Pocketd Pro",
@@ -200,12 +200,14 @@ final class StoredDataAudit {
         ),
     ]
 
-    /// What one usage count can carry, said once, for the row above.
+    /// What one usage event can carry, said once, for the row above.
     ///
-    /// Narrow on purpose: Pocketd's code lists every field a count may carry,
-    /// and a test fails the build if one is ever named after a prompt, a
-    /// message or an answer (`AnalyticsSchema`). This is that list in words.
-    let usageCountFields = "Each count can carry a brain's name, a size or a time, a reason something failed, and a random number for this install. Pro purchase counts carry only the outcome and whether it began in Pocketd or on its App Store page, never the price, product, transaction or Apple Account. Never your name or anything you typed."
+    /// Pocketd's code lists every field an event may carry, and a test fails
+    /// the build if one is ever named after a prompt, a message or an answer
+    /// (`AnalyticsSchema`). This is that list in words. What every event
+    /// carries comes first: a purchase is an event like the rest, so saying only
+    /// what it adds would leave most of it out.
+    let usageDataFields = "Every event carries a random ID for this install, how long ago Pocketd was installed, your plan, the iPhone model, the iOS and Pocketd versions, the kind of network, and whether you use dark mode, larger text and notifications. An event can add a brain's name, a size, a time, or a reason something failed. Purchase events add the outcome and whether the purchase began in Pocketd or on its App Store page, never the price, product, transaction or Apple Account. Never your name or anything you typed."
 
     /// The awkward corners, which belong on a page like this more than the
     /// reassurances do. Trimmed to the ones a person can act on or would
@@ -239,7 +241,7 @@ final class StoredDataAudit {
             case .asking: "Where Pocketd answers"
             case .otherDevices: "Other devices"
             case .downloads: "What leaves this iPhone"
-            case .usage: "Usage counts"
+            case .usage: "Usage data"
             case .storage: "On this iPhone"
             case .permissions: "Permissions"
             case .deleting: "Delete everything"
@@ -257,9 +259,9 @@ final class StoredDataAudit {
             case .otherDevices:
                 "Paired devices get answers to their own prompts from a downloaded brain on this iPhone. They can't use either Apple brain, open your saved conversations or read your calendar, reminders or health."
             case .downloads:
-                "These services receive different information. The usage-counts switch controls only what goes to Mixpanel."
+                "These services receive different information. The Share Usage Data switch controls only what goes to Mixpanel."
             case .usage:
-                "Usage counts are shared with Mixpanel, who process them for us. Nothing is sold."
+                "Usage data is shared with Mixpanel, who process it for us. Nothing is sold."
             case .storage, .permissions, .deleting:
                 nil
             }
@@ -295,8 +297,8 @@ final class StoredDataAudit {
         proof: .downloads
     )
 
-    /// Under the usage-count switch: what it shares, in one line.
-    static let usageCountsDetail = "Which features get used. Never what you ask or what Pocketd reads."
+    /// Under the Share Usage Data switch: what it shares, in one line.
+    static let usageDataDetail = "Which features get used. Never what you ask or what Pocketd reads."
 
     // MARK: - Measuring
 
