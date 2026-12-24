@@ -36,8 +36,8 @@ struct PrivacyDetailsView: View {
     var body: some View {
         ScrollViewReader { proxy in
             YouDetailScreen(
-                title: "Privacy details",
-                subtitle: "Files are counted on this iPhone. Pull down to count them again."
+                title: String(localized: "Privacy details", comment: "Screen title · PrivacyDetailsView"),
+                subtitle: String(localized: "Files are counted on this iPhone. Pull down to count them again.", comment: "Screen subtitle · PrivacyDetailsView")
             ) {
                 statementSection(.account)
                 statementSection(.asking)
@@ -226,10 +226,10 @@ struct PrivacyDetailsView: View {
             id: "brains",
             title: StoredDataKind.models.title,
             subtitle: audit.models.isEmpty
-                ? "None downloaded."
-                : StoredDataKind.models.detail + " Remove them on the Brain page.",
+                ? String(localized: "None downloaded.", comment: "Row description · PrivacyDetailsView")
+                : StoredDataKind.models.detail + String(localized: " Remove them on the Brain page.", comment: "Row description · PrivacyDetailsView · FRAGMENT: joined with other words at runtime"),
             value: pdBytes(brains),
-            links: audit.models.isEmpty ? [] : [.init("Brain page", symbol: "arrow.right") { navigator.push(.brain) }]
+            links: audit.models.isEmpty ? [] : [.init(String(localized: "Brain page", comment: "PrivacyDetailsView"), symbol: "arrow.right") { navigator.push(.brain) }]
         ))
 
         let conversations = audit.conversations
@@ -238,7 +238,7 @@ struct PrivacyDetailsView: View {
             conversationLine += " \(Format.counted(conversations.readableCount, "conversation")), \(Format.counted(conversations.messageCount, "message"))."
         }
         if conversations.unreadableCount > 0 {
-            conversationLine += " \(Format.counted(conversations.unreadableCount, "file")) this version can't open; Delete removes them too."
+            conversationLine += String(localized: " \(Format.counted(conversations.unreadableCount, "file")) this version can't open; Delete removes them too.", comment: "PrivacyDetailsView · FRAGMENT: joined with other words at runtime")
         }
         rows.append(AreaRow(
             id: "conversations",
@@ -246,7 +246,7 @@ struct PrivacyDetailsView: View {
             subtitle: conversationLine,
             value: pdBytes(conversations.byteCount),
             links: conversations.fileCount + conversations.remnantCount > 0
-                ? [.init("Delete", symbol: "trash") { pending = .conversations }]
+                ? [.init(String(localized: "Delete", comment: "PrivacyDetailsView"), symbol: "trash") { pending = .conversations }]
                 : []
         ))
 
@@ -261,9 +261,9 @@ struct PrivacyDetailsView: View {
                 id: StoredDataKind.partialDownloads.rawValue,
                 title: StoredDataKind.partialDownloads.title,
                 subtitle: StoredDataKind.partialDownloads.detail
-                    + (downloading.isEmpty ? " Deleting them means a paused download starts again." : " A download is running, so they stay for now."),
+                    + (downloading.isEmpty ? String(localized: " Deleting them means a paused download starts again.", comment: "PrivacyDetailsView · FRAGMENT: joined with other words at runtime") : String(localized: " A download is running, so they stay for now.", comment: "PrivacyDetailsView · FRAGMENT: joined with other words at runtime")),
                 value: pdBytes(partial.tally.byteCount),
-                links: downloading.isEmpty ? [.init("Delete", symbol: "trash") { pending = .partialDownloads }] : []
+                links: downloading.isEmpty ? [.init(String(localized: "Delete", comment: "PrivacyDetailsView"), symbol: "trash") { pending = .partialDownloads }] : []
             ))
         }
 
@@ -274,7 +274,7 @@ struct PrivacyDetailsView: View {
                 title: StoredDataKind.networkCache.title,
                 subtitle: StoredDataKind.networkCache.detail,
                 value: pdBytes(cache.tally.byteCount),
-                links: [.init("Clear", symbol: "trash") { pending = .networkCache }]
+                links: [.init(String(localized: "Clear", comment: "PrivacyDetailsView"), symbol: "trash") { pending = .networkCache }]
             ))
         }
 
@@ -301,13 +301,13 @@ struct PrivacyDetailsView: View {
         // this row offers to delete is then the finished half of it.
         let abandoned = orphan.isStillAbandoned(downloadingIDs: audit.downloadingIDs(model))
         return DataRow(
-            title: "Leftover brain file",
+            title: String(localized: "Leftover brain file", comment: "Settings row label · PrivacyDetailsView"),
             subtitle: abandoned
                 ? orphan.explanation
-                : "A download for it is running, so it stays until that finishes.",
+                : String(localized: "A download for it is running, so it stays until that finishes.", comment: "Row description · PrivacyDetailsView"),
             value: pdBytes(orphan.file.byteCount),
             valueTint: .pd.caution,
-            links: abandoned ? [.init("Delete", symbol: "trash") { pending = .orphan(orphan) }] : []
+            links: abandoned ? [.init(String(localized: "Delete", comment: "PrivacyDetailsView"), symbol: "trash") { pending = .orphan(orphan) }] : []
         )
         .padding(.vertical, PDSpacing.s)
     }
@@ -343,7 +343,7 @@ struct PrivacyDetailsView: View {
                 .accessibilityLabel(permissionAnnouncement(title: row.title, state: row.state.label, note: row.note))
             }
             RowDivider(inset: 0)
-            LinkRow(symbol: "gear", title: "Open iOS Settings", detail: nil) {
+            LinkRow(symbol: "gear", title: String(localized: "Open iOS Settings", comment: "Button label · PrivacyDetailsView"), detail: nil) {
                 if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
             }
         }
@@ -353,7 +353,7 @@ struct PrivacyDetailsView: View {
     // MARK: - Fine print
 
     private var finePrint: some View {
-        YouSection("The fine print") {
+        YouSection(String(localized: "The fine print", comment: "Section heading in settings · PrivacyDetailsView")) {
             ForEach(Array(audit.caveats.dropFirst().enumerated()), id: \.offset) { index, line in
                 if index > 0 { RowDivider(inset: 0) }
                 paragraph(line, tint: .pd.inkSecondary, font: Font.pd.footnote)
@@ -367,7 +367,7 @@ struct PrivacyDetailsView: View {
         let plan = audit.deletionPlan(model)
         return YouSection(StoredDataAudit.Proof.deleting.heading, footnote: everythingFooter(plan)) {
             DangerButton(
-                title: "Delete everything Pocketd stores",
+                title: String(localized: "Delete everything Pocketd stores", comment: "Destructive button · PrivacyDetailsView"),
                 symbol: "trash",
                 isEnabled: !isMeasuring && !plan.isEmpty
             ) {
@@ -435,16 +435,16 @@ struct PrivacyDetailsView: View {
 
         var title: String {
             switch self {
-            case .conversations: "Delete every conversation?"
-            case .partialDownloads: "Delete unfinished downloads?"
-            case .networkCache: "Clear the network cache?"
-            case .orphan: "Delete this file?"
-            case .everything: "Delete everything Pocketd stores?"
+            case .conversations: String(localized: "Delete every conversation?", comment: "Title · PrivacyDetailsView")
+            case .partialDownloads: String(localized: "Delete unfinished downloads?", comment: "PrivacyDetailsView")
+            case .networkCache: String(localized: "Clear the network cache?", comment: "PrivacyDetailsView")
+            case .orphan: String(localized: "Delete this file?", comment: "PrivacyDetailsView")
+            case .everything: String(localized: "Delete everything Pocketd stores?", comment: "PrivacyDetailsView")
             }
         }
 
         var confirmTitle: String {
-            self == .networkCache ? "Clear" : "Delete"
+            self == .networkCache ? String(localized: "Clear", comment: "Title · PrivacyDetailsView") : String(localized: "Delete", comment: "Title · PrivacyDetailsView")
         }
     }
 
@@ -454,12 +454,12 @@ struct PrivacyDetailsView: View {
             return audit.conversations.deletionMessage
         case .partialDownloads:
             let area = audit.survey?.area(.partialDownloads) ?? StoredDataArea(kind: .partialDownloads)
-            return "Frees \(pdBytes(area.tally.byteCount)). A paused download starts again from the beginning."
+            return String(localized: "Frees \(pdBytes(area.tally.byteCount)). A paused download starts again from the beginning.", comment: "Button label · PrivacyDetailsView")
         case .networkCache:
             let area = audit.survey?.area(.networkCache) ?? StoredDataArea(kind: .networkCache)
-            return "Frees about \(pdBytes(area.tally.byteCount)). iOS frees the last of it in its own time."
+            return String(localized: "Frees about \(pdBytes(area.tally.byteCount)). iOS frees the last of it in its own time.", comment: "PrivacyDetailsView")
         case let .orphan(row):
-            return "Frees \(pdBytes(row.file.byteCount)). \(row.explanation)"
+            return String(localized: "Frees \(pdBytes(row.file.byteCount)). \(row.explanation)", comment: "PrivacyDetailsView")
         case .everything:
             return audit.deletionConfirmation(model)
         }
@@ -474,7 +474,7 @@ struct PrivacyDetailsView: View {
         case .everything: await audit.deleteEverythingDeletable(model)
         }
         if let freed = audit.lastFreed {
-            toasts.show("\(freed) freed", symbol: "trash")
+            toasts.show(String(localized: "\(freed) freed", comment: "Short toast message · PrivacyDetailsView"), symbol: "trash")
         }
     }
 }

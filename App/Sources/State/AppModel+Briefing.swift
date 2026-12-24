@@ -640,7 +640,7 @@ extension AppModel {
             return
         }
         briefing.phase = .failed(
-            (error as? LocalizedError)?.errorDescription ?? "The brief could not be written."
+            (error as? LocalizedError)?.errorDescription ?? String(localized: "The brief could not be written.", comment: "Error or status message · AppModel+Briefing")
         )
     }
 

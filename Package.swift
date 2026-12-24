@@ -8,6 +8,7 @@ import PackageDescription
 // real engine lives in the app target, where the heavy dependency belongs.
 let package = Package(
     name: "pocketd",
+    defaultLocalization: "en",
     platforms: [.iOS(.v17), .macOS(.v14)],
     products: [
         .library(name: "PocketdKit", targets: ["PocketdKit"])
@@ -21,7 +22,8 @@ let package = Package(
             dependencies: [
                 .product(name: "FlyingFox", package: "FlyingFox"),
                 .product(name: "FlyingSocks", package: "FlyingFox")
-            ]
+            ],
+            resources: [.process("Resources")]
         ),
         .testTarget(
             name: "PocketdKitTests",

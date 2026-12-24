@@ -20,7 +20,7 @@ struct SourceRow: View {
     enum Accessory {
         /// A small pill. "Continue" unless told otherwise: it raises an iOS
         /// permission sheet, so guideline 5.1.1(iv) wants Continue or Next.
-        case connect(title: String = "Continue", action: () -> Void)
+        case connect(title: String = String(localized: "Continue", comment: "SourceRow"), action: () -> Void)
         /// A switch.
         case toggle(Binding<Bool>)
         /// A word. `isOn` puts a ✓ before it in green; otherwise it is grey.

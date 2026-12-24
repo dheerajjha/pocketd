@@ -107,15 +107,15 @@ public enum ConnectOutcome: Sendable, Equatable {
         case .connected, .openedSettings:
             return nil
         case .notAllowed:
-            return "\(ability.title) is off in iOS Settings."
+            return String(localized: "\(ability.title) is off in iOS Settings.", bundle: .module, comment: "ConnectDoor")
         case .blocked:
-            return "\(ability.title) is blocked on this iPhone by Screen Time or a profile."
+            return String(localized: "\(ability.title) is blocked on this iPhone by Screen Time or a profile.", bundle: .module, comment: "ConnectDoor")
         case .unavailable:
-            return "\(ability.title) isn't available on this iPhone."
+            return String(localized: "\(ability.title) isn't available on this iPhone.", bundle: .module, comment: "ConnectDoor")
         case .couldNotAsk:
             // Health has one sentence for this, wherever it is said.
             if ability == .health { return HealthRequestFailure.couldNotReach }
-            return "Pocketd couldn't ask iOS for \(ability.title). Try again."
+            return String(localized: "Pocketd couldn't ask iOS for \(ability.title). Try again.", bundle: .module, comment: "ConnectDoor")
         }
     }
 }

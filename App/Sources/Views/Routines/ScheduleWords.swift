@@ -101,15 +101,15 @@ enum ScheduleWords {
         case .once(let when):
             return Format.day(when, relativeTo: now, calendar: calendar)
         case .daily:
-            return "Every day"
+            return String(localized: "Every day", comment: "ScheduleWords")
         case .weekly(let days, _):
             return weekdayPhrase(days, calendar: calendar)
         case .monthly(let day, _, let whenShort):
-            let base = "Monthly on the \(ordinal(day))"
+            let base = String(localized: "Monthly on the \(ordinal(day))", comment: "ScheduleWords")
             // Only said when it can actually happen. "Or the last day" on a
             // rule for the 3rd is noise about a month that does not exist.
             guard day > 28 else { return base }
-            return whenShort == .lastDay ? "\(base), or the last day" : "\(base), when there is one"
+            return whenShort == .lastDay ? String(localized: "\(base), or the last day", comment: "ScheduleWords") : String(localized: "\(base), when there is one", comment: "ScheduleWords")
         }
     }
 
@@ -117,7 +117,7 @@ enum ScheduleWords {
     /// is nothing yet. One line, and the colour that is not grey is reserved
     /// for something the person can do something about.
     static func cardResult(_ task: ScheduledTask, isWriting: Bool) -> Summary? {
-        if isWriting { return Summary(text: "Writing…", isTrouble: false) }
+        if isWriting { return Summary(text: String(localized: "Writing…", comment: "Explanatory text · ScheduleWords"), isTrouble: false) }
         guard let run = task.lastCompletedRun else { return nil }
         let summary = summary(of: run, in: task)
         return Summary(text: preview(of: summary.text), isTrouble: summary.isTrouble)
@@ -133,33 +133,33 @@ enum ScheduleWords {
     static func purpose(of draft: RoutineDraft) -> String {
         switch draft.kind {
         case .brief:
-            return "Pocketd tells you your brief is ready, and writes it on Today."
+            return String(localized: "Pocketd tells you your brief is ready, and writes it on Today.", comment: "ScheduleWords")
         case .rule:
             let what = draft.source == .events ? phrase(draft.calendarRange) : phrase(draft.reminderFilter)
             return draft.notifyWhenEmpty
-                ? "Pocketd checks \(what) and tells you, even when there is nothing."
-                : "Pocketd checks \(what) and tells you when there is something."
+                ? String(localized: "Pocketd checks \(what) and tells you, even when there is nothing.", comment: "ScheduleWords")
+                : String(localized: "Pocketd checks \(what) and tells you when there is something.", comment: "ScheduleWords")
         case .ask:
-            return "Pocketd lets you know, and writes the answer when you open the app."
+            return String(localized: "Pocketd lets you know, and writes the answer when you open the app.", comment: "ScheduleWords")
         }
     }
 
     private static func phrase(_ range: CalendarRange) -> String {
         switch range {
-        case .today: "what is on your calendar today"
-        case .tomorrow: "what is on your calendar tomorrow"
-        case .this_week: "what is on your calendar this week"
-        case .next_week: "what is on your calendar next week"
+        case .today: String(localized: "what is on your calendar today", comment: "ScheduleWords · FRAGMENT: joined with other words at runtime")
+        case .tomorrow: String(localized: "what is on your calendar tomorrow", comment: "ScheduleWords · FRAGMENT: joined with other words at runtime")
+        case .this_week: String(localized: "what is on your calendar this week", comment: "ScheduleWords · FRAGMENT: joined with other words at runtime")
+        case .next_week: String(localized: "what is on your calendar next week", comment: "ScheduleWords · FRAGMENT: joined with other words at runtime")
         }
     }
 
     private static func phrase(_ filter: ReminderFilter) -> String {
         switch filter {
-        case .overdue: "for overdue reminders"
-        case .today: "for reminders due today"
-        case .tomorrow: "for reminders due tomorrow"
-        case .this_week: "for reminders due this week"
-        case .all_open: "your open reminders"
+        case .overdue: String(localized: "for overdue reminders", comment: "ScheduleWords · FRAGMENT: joined with other words at runtime")
+        case .today: String(localized: "for reminders due today", comment: "ScheduleWords · FRAGMENT: joined with other words at runtime")
+        case .tomorrow: String(localized: "for reminders due tomorrow", comment: "ScheduleWords · FRAGMENT: joined with other words at runtime")
+        case .this_week: String(localized: "for reminders due this week", comment: "ScheduleWords · FRAGMENT: joined with other words at runtime")
+        case .all_open: String(localized: "your open reminders", comment: "ScheduleWords · FRAGMENT: joined with other words at runtime")
         }
     }
 
@@ -173,7 +173,7 @@ enum ScheduleWords {
     /// the only question they had, which is whether it has happened yet.
     static func when(_ date: Date, now: Date = DemoClock.now, calendar: Calendar = .current) -> String {
         let time = Format.time(date, calendar: calendar)
-        return "\(Format.dayPhrase(date, relativeTo: now, calendar: calendar)) at \(time)"
+        return String(localized: "\(Format.dayPhrase(date, relativeTo: now, calendar: calendar)) at \(time)", comment: "ScheduleWords")
     }
 
     /// "Every day at 7:00 AM", "Mon, Wed and Fri at 9:30 AM", "Monthly on the
@@ -182,19 +182,19 @@ enum ScheduleWords {
     static func recurrence(_ recurrence: Recurrence, now: Date = DemoClock.now, calendar: Calendar = .current) -> String {
         switch recurrence {
         case .once(let when):
-            return "Once, \(Self.when(when, now: now, calendar: calendar))"
+            return String(localized: "Once, \(Self.when(when, now: now, calendar: calendar))", comment: "ScheduleWords")
         default:
             let hero = hero(recurrence, calendar: calendar)
             let time = hero.period.map { "\(hero.time) \($0)" } ?? hero.time
-            return "\(pattern(recurrence, now: now, calendar: calendar)) at \(time)"
+            return String(localized: "\(pattern(recurrence, now: now, calendar: calendar)) at \(time)", comment: "ScheduleWords")
         }
     }
 
     static func weekdayPhrase(_ days: Set<Weekday>, calendar: Calendar = .current) -> String {
-        guard !days.isEmpty else { return "No days chosen" }
-        if days == Weekday.workdays { return "Weekdays" }
-        if days == Weekday.weekend { return "Weekends" }
-        if days.count == Weekday.allCases.count { return "Every day" }
+        guard !days.isEmpty else { return String(localized: "No days chosen", comment: "ScheduleWords") }
+        if days == Weekday.workdays { return String(localized: "Weekdays", comment: "ScheduleWords") }
+        if days == Weekday.weekend { return String(localized: "Weekends", comment: "ScheduleWords") }
+        if days.count == Weekday.allCases.count { return String(localized: "Every day", comment: "ScheduleWords") }
         let chosen = ordered(days, calendar: calendar)
         // Three or more days in a row, in this phone's week, are a range:
         // "Mon–Sat" rather than six names and an "and".
@@ -265,17 +265,17 @@ enum ScheduleWords {
     /// in the history.
     static func context(_ context: ExecutionContext) -> String {
         switch context {
-        case .backgroundRefresh: "While Pocketd was closed"
-        case .foreground: "While Pocketd was open"
-        case .deskMode: "While Pocketd stayed open on a charger"
-        case .notificationResponse: "When you opened the notification"
+        case .backgroundRefresh: String(localized: "While Pocketd was closed", comment: "Explanatory text · ScheduleWords")
+        case .foreground: String(localized: "While Pocketd was open", comment: "Explanatory text · ScheduleWords")
+        case .deskMode: String(localized: "While Pocketd stayed open on a charger", comment: "Explanatory text · ScheduleWords")
+        case .notificationResponse: String(localized: "When you opened the notification", comment: "Explanatory text · ScheduleWords")
         }
     }
 
     /// The grey sentence under a result page's title: when it last ran.
     static func ran(_ run: TaskRun, of task: ScheduledTask, now: Date = DemoClock.now) -> String {
         let moment = when(run.ranAt, now: now)
-        return task.body == .brief ? "Ready \(moment)." : "Ran \(moment)."
+        return task.body == .brief ? String(localized: "Ready \(moment).", comment: "ScheduleWords") : String(localized: "Ran \(moment).", comment: "ScheduleWords")
     }
 
     // MARK: What a run said
@@ -302,7 +302,7 @@ enum ScheduleWords {
             // and the bidi overrides `PromptSanitiser` removes are precisely
             // what makes a row show something other than what it holds.
             let text = run.output?.sanitisedForPrompt() ?? ""
-            return Summary(text: text.isEmpty ? "It had nothing to say." : text, isTrouble: false)
+            return Summary(text: text.isEmpty ? String(localized: "It had nothing to say.", comment: "Explanatory text · ScheduleWords") : text, isTrouble: false)
 
         case .nothingToReport:
             switch task.body {
@@ -315,9 +315,9 @@ enum ScheduleWords {
                 // The banner had no day to add — nothing connected, or nothing
                 // readable from a locked phone — and the brief itself is on
                 // Today either way.
-                return Summary(text: "Ready on Today.", isTrouble: false)
+                return Summary(text: String(localized: "Ready on Today.", comment: "Explanatory text · ScheduleWords"), isTrouble: false)
             case .prompt:
-                return Summary(text: "Nothing to report.", isTrouble: false)
+                return Summary(text: String(localized: "Nothing to report.", comment: "Explanatory text · ScheduleWords"), isTrouble: false)
             }
 
         case .unauthorized(let authorization):
@@ -327,21 +327,21 @@ enum ScheduleWords {
             // A question does not record which source was refused — the run
             // record deliberately holds a closed set of reasons rather than an
             // error's text — so the sentence names the screen that can say.
-            return Summary(text: "It couldn't read what it needed. Check what Pocketd can see in You.", isTrouble: true)
+            return Summary(text: String(localized: "It couldn't read what it needed. Check what Pocketd can see in You.", comment: "Explanatory text · ScheduleWords"), isTrouble: true)
 
         case .awaitingForeground:
-            return Summary(text: "Not written yet.", isTrouble: false)
+            return Summary(text: String(localized: "Not written yet.", comment: "Explanatory text · ScheduleWords"), isTrouble: false)
 
         case .failed(let failure):
             switch failure {
             case .noModelLoaded:
-                return Summary(text: "Pocketd wasn't ready to write this.", isTrouble: true)
+                return Summary(text: String(localized: "Pocketd wasn't ready to write this.", comment: "Explanatory text · ScheduleWords"), isTrouble: true)
             case .interrupted:
-                return Summary(text: "It stopped before it finished.", isTrouble: true)
+                return Summary(text: String(localized: "It stopped before it finished.", comment: "Explanatory text · ScheduleWords"), isTrouble: true)
             case .lapsed:
-                return Summary(text: "Missed — Pocketd wasn't open before the next one.", isTrouble: true)
+                return Summary(text: String(localized: "Missed — Pocketd wasn't open before the next one.", comment: "Explanatory text · ScheduleWords"), isTrouble: true)
             case .other:
-                return Summary(text: "It didn't finish.", isTrouble: true)
+                return Summary(text: String(localized: "It didn't finish.", comment: "Explanatory text · ScheduleWords"), isTrouble: true)
             }
         }
     }

@@ -167,7 +167,7 @@ public struct HuggingFaceSearch: Sendable {
             quantization: file.quantization,
             sizeBytes: file.sizeBytes,
             contextLength: contextLength,
-            license: "See the model card on Hugging Face",
+            license: String(localized: "See the model card on Hugging Face", bundle: .module, comment: "HuggingFaceSearch"),
             projectorFilename: projector?.path,
             projectorSizeBytes: projector?.sizeBytes ?? 0,
             // Unknown rather than no: nobody has checked this template, and
@@ -337,7 +337,7 @@ public struct HuggingFaceSearch: Sendable {
         public var isOffered: Bool { fit == .comfortable }
         /// What the row says instead of offering a file this phone should not
         /// run.
-        public var tooBigNote: String? { isOffered ? nil : "Too big for this iPhone" }
+        public var tooBigNote: String? { isOffered ? nil : String(localized: "Too big for this iPhone", bundle: .module, comment: "Explanatory text · HuggingFaceSearch") }
     }
 
     /// The weights files of a repository with this phone's verdict on each,

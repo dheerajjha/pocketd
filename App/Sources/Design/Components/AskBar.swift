@@ -13,7 +13,7 @@ import UIKit
 /// Send arrow over provisional words.
 struct AskBar: View {
     @Binding var text: String
-    var placeholder: String = "Ask anything"
+    var placeholder: String = String(localized: "Ask anything", comment: "Placeholder · AskBar")
     var micPhase: DictationHandoff.Phase = .idle
     var canSend: Bool = false
     /// Hidden entirely when the device cannot recognise speech on-device. A mic
@@ -36,19 +36,19 @@ struct AskBar: View {
     private var fieldPlaceholder: String {
         switch micPhase {
         case .idle: placeholder
-        case .starting: "Starting microphone…"
-        case .listening: "Listening…"
-        case .awaitingFinish: "Tap to finish"
-        case .finishing: "Finishing dictation…"
+        case .starting: String(localized: "Starting microphone…", comment: "AskBar")
+        case .listening: String(localized: "Listening…", comment: "AskBar")
+        case .awaitingFinish: String(localized: "Tap to finish", comment: "AskBar")
+        case .finishing: String(localized: "Finishing dictation…", comment: "AskBar")
         }
     }
 
     private var micLabel: String {
         switch micPhase {
-        case .idle: canSend ? "Add dictation" : "Speak"
-        case .starting: "Cancel dictation"
-        case .listening, .awaitingFinish: "Finish dictation"
-        case .finishing: "Finishing dictation"
+        case .idle: canSend ? String(localized: "Add dictation", comment: "Label · AskBar") : String(localized: "Speak", comment: "Label · AskBar")
+        case .starting: String(localized: "Cancel dictation", comment: "AskBar")
+        case .listening, .awaitingFinish: String(localized: "Finish dictation", comment: "AskBar")
+        case .finishing: String(localized: "Finishing dictation", comment: "AskBar")
         }
     }
 

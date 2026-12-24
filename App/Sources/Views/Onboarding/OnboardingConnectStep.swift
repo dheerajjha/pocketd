@@ -44,7 +44,7 @@ struct OnboardingConnectStep: View {
             ornament: .icon("calendar"),
             headline: Intro.Copy.connectTitle,
             secondary: model.isUsingPrivateCloudCompute ? Intro.Copy.connectCloudLine : Intro.Copy.connectLine,
-            primary: .init("Next", identifier: "intro.connect.continue", run: onContinue)
+            primary: .init(String(localized: "Next", comment: "OnboardingConnectStep"), identifier: "intro.connect.continue", run: onContinue)
         ) {
             PDCard(warm: true) {
                 VStack(alignment: .leading, spacing: PDSpacing.m) {

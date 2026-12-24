@@ -37,7 +37,7 @@ extension AppModel {
     /// capability switches. Falls back to the id: a model added through search
     /// has no curated name, and naming it badly is better than not naming it.
     var loadedModelName: String {
-        guard let id = loadedModelID else { return "No model" }
+        guard let id = loadedModelID else { return String(localized: "No model", comment: "Title · AppModel+Brain") }
         if id == ModelRecord.builtInID { return BuiltInBrainOffer.title }
         if id == ModelRecord.privateCloudComputeID { return AppleCloudStatus.title }
         return catalog.first { $0.id == id }?.displayName ?? id
@@ -76,7 +76,7 @@ extension AppModel {
         for record in await store.interruptedDownloads() where transfers[record.id] == nil {
             transfers[record.id] = ModelTransfer(
                 record: record,
-                state: .paused("An earlier download stopped. Resume tries to continue it.")
+                state: .paused(String(localized: "An earlier download stopped. Resume tries to continue it.", comment: "Error or status message · AppModel+Brain"))
             )
         }
     }
@@ -294,7 +294,7 @@ extension AppModel {
                         self.transfers[model.id]?.advance(to: .paused(paused.message))
                     } else {
                         self.transfers[model.id]?.advance(to: .failed(
-                            (error as? LocalizedError)?.errorDescription ?? "The download failed."
+                            (error as? LocalizedError)?.errorDescription ?? String(localized: "The download failed.", comment: "Error or status message · AppModel+Brain")
                         ))
                     }
                     self.downloadTasks[model.id] = nil
@@ -369,8 +369,8 @@ extension AppModel {
                 guard case .stopping = self.transfers[model.id]?.state else { return }
                 self.transfers[model.id]?.advance(to: .paused(
                     resumable
-                    ? "Paused — \(ByteCountFormatter.string(fromByteCount: kept, countStyle: .file)) kept. Resume picks up where it stopped."
-                    : "Stopped. This one cannot be continued, so Resume starts it again."
+                    ? String(localized: "Paused — \(ByteCountFormatter.string(fromByteCount: kept, countStyle: .file)) kept. Resume picks up where it stopped.", comment: "Error or status message · AppModel+Brain")
+                    : String(localized: "Stopped. This one cannot be continued, so Resume starts it again.", comment: "Error or status message · AppModel+Brain")
                 ))
             }
         }
@@ -562,7 +562,7 @@ extension AppModel {
             ))
             await syncResidency()
             loadErrors[model.id] = (error as? LocalizedError)?.errorDescription
-                ?? "Could not load \(model.displayName)."
+                ?? String(localized: "Could not load \(model.displayName).", comment: "AppModel+Brain")
             // The engine's text stays on the Brain page; the status everyone
             // else reads gets a sentence a person can act on.
             lastLoadFailure = (model.id, BrainStatus.loadFailureSentence(for: AnalyticsMapping.loadReason(for: error)))
@@ -607,8 +607,8 @@ extension AppModel {
         await recalibrateAfterUnload()
         await syncResidency()
         offloadNotice = serverShouldRun
-            ? "Memory freed. The next request from a connected device loads it again."
-            : "Memory freed. The brain is still on this phone."
+            ? String(localized: "Memory freed. The next request from a connected device loads it again.", comment: "AppModel+Brain")
+            : String(localized: "Memory freed. The brain is still on this phone.", comment: "AppModel+Brain")
     }
 
     func dismissOffloadNotice() { offloadNotice = nil }
@@ -1071,7 +1071,7 @@ extension AppModel {
             if lastLoadFailure?.id == record.id { lastLoadFailure = nil }
         } catch {
             let reason = record.isBuiltInBrain ? BuiltInBrainOffer.unavailableFootnote
-                : (error as? LocalizedError)?.errorDescription ?? "Apple Private Cloud Compute couldn't start. Choose a local brain or try again."
+                : (error as? LocalizedError)?.errorDescription ?? String(localized: "Apple Private Cloud Compute couldn't start. Choose a local brain or try again.", comment: "Explanatory text · AppModel+Brain")
             lastLoadFailure = (record.id, reason)
         }
         guard effectiveBrain?.modelID == record.id else { return }

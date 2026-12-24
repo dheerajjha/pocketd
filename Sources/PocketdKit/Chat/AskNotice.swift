@@ -51,28 +51,28 @@ public enum AskNotice: Sendable, Equatable {
         case let .appleCloud(status):
             return status.statusLine
         case let .offer(offer):
-            return "Pocketd needs \(offer.ability.noun) to answer that."
+            return String(localized: "Pocketd needs \(offer.ability.noun) to answer that.", bundle: .module, comment: "AskNotice")
         case let .gettingReady(minutesLeft, waiting):
-            let minutes = minutesLeft.map { "about \($0) minute\($0 == 1 ? "" : "s")" }
+            let minutes = minutesLeft.map { String(localized: "about \($0) minute\($0 == 1 ? "" : "s")", bundle: .module, comment: "AskNotice · FRAGMENT: joined with other words at runtime") }
             switch (waiting, minutes) {
-            case let (false, minutes?): return "Pocketd is getting ready — \(minutes)."
-            case (false, nil): return "Pocketd is getting ready."
-            case let (true, minutes?): return "Pocketd is getting ready and will send your question in \(minutes)."
-            case (true, nil): return "Pocketd will send your question as soon as it's ready."
+            case let (false, minutes?): return String(localized: "Pocketd is getting ready — \(minutes).", bundle: .module, comment: "AskNotice")
+            case (false, nil): return String(localized: "Pocketd is getting ready.", bundle: .module, comment: "AskNotice")
+            case let (true, minutes?): return String(localized: "Pocketd is getting ready and will send your question in \(minutes).", bundle: .module, comment: "AskNotice")
+            case (true, nil): return String(localized: "Pocketd will send your question as soon as it's ready.", bundle: .module, comment: "AskNotice")
             }
         case let .chooseBrain(waiting):
             return waiting
-                ? "Choose how Pocketd thinks, and your question will be sent."
-                : "Choose how Pocketd thinks to start asking."
+                ? String(localized: "Choose how Pocketd thinks, and your question will be sent.", bundle: .module, comment: "AskNotice")
+                : String(localized: "Choose how Pocketd thinks to start asking.", bundle: .module, comment: "AskNotice")
         case let .brainFailed(waiting):
             // "Brain" stays off this screen; the button says where the fix is.
             return waiting
-                ? "Pocketd couldn't get ready, so your question is waiting."
-                : "Pocketd couldn't get ready on this iPhone."
+                ? String(localized: "Pocketd couldn't get ready, so your question is waiting.", bundle: .module, comment: "AskNotice")
+                : String(localized: "Pocketd couldn't get ready on this iPhone.", bundle: .module, comment: "AskNotice")
         case .cannotReadYourDay:
             // The spec's own wording, and the one place the conversation names
             // the brain: the fix is to switch it.
-            return "This brain can't read your calendar."
+            return String(localized: "This brain can't read your calendar.", bundle: .module, comment: "AskNotice")
         }
     }
 
@@ -88,12 +88,12 @@ public enum AskNotice: Sendable, Equatable {
     /// The button's word — a verb, per the glossary.
     public var actionTitle: String? {
         switch self {
-        case .replyFailed: "Start a new chat"
-        case .offer: "Continue"
+        case .replyFailed: String(localized: "Start a new chat", bundle: .module, comment: "Button label · AskNotice")
+        case .offer: String(localized: "Continue", bundle: .module, comment: "AskNotice")
         case .gettingReady: nil
-        case .chooseBrain, .brainFailed: "Choose"
-        case .cannotReadYourDay: "Switch"
-        case .appleCloud: "Choose a local brain"
+        case .chooseBrain, .brainFailed: String(localized: "Choose", bundle: .module, comment: "AskNotice")
+        case .cannotReadYourDay: String(localized: "Switch", bundle: .module, comment: "AskNotice")
+        case .appleCloud: String(localized: "Choose a local brain", bundle: .module, comment: "AskNotice")
         }
     }
 

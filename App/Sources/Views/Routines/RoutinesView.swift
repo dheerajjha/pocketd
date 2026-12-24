@@ -146,18 +146,18 @@ struct RoutinesView: View {
         .sheet(isPresented: $showsPromo) {
             PromoSheet(
                 symbol: "alarm",
-                title: "Start every day briefed.",
+                title: String(localized: "Start every day briefed.", comment: "Screen title · RoutinesView"),
                 benefits: [
-                    .init("sun.horizon", "Your day, waiting when you wake"),
-                    .init("exclamationmark.circle", "Overdue things, caught early"),
-                    .init("clock", "At the time you choose"),
+                    .init("sun.horizon", String(localized: "Your day, waiting when you wake", comment: "RoutinesView")),
+                    .init("exclamationmark.circle", String(localized: "Overdue things, caught early", comment: "RoutinesView")),
+                    .init("clock", String(localized: "At the time you choose", comment: "RoutinesView")),
                 ],
-                primaryTitle: "Continue",
+                primaryTitle: String(localized: "Continue", comment: "Button · RoutinesView"),
                 // Only while iOS has never been asked: Continue is what asks,
                 // and a primer for a sheet that will not appear is a promise
                 // the next screen breaks.
                 primer: notificationsUndecided
-                    ? "iOS asks about notifications next, so Pocketd can tell you when your brief is ready."
+                    ? String(localized: "iOS asks about notifications next, so Pocketd can tell you when your brief is ready.", comment: "RoutinesView · FRAGMENT: joined with other words at runtime")
                     : nil,
                 onPrimary: setUp,
                 onSecondary: {
@@ -246,7 +246,7 @@ struct RoutinesView: View {
                 .font(Font.pd.body)
                 .foregroundStyle(Color.pd.inkSecondary)
                 .fixedSize(horizontal: false, vertical: true)
-            PillButton(title: "Add a routine", symbol: "plus") {
+            PillButton(title: String(localized: "Add a routine", comment: "Small button · RoutinesView"), symbol: "plus") {
                 addingRoutine = true
             }
             .padding(.top, PDSpacing.xxs)
@@ -263,8 +263,8 @@ struct RoutinesView: View {
         NoticeCard(
             symbol: "bell.slash",
             tint: .pd.caution,
-            text: "Notifications are off, so routines can't tell you anything.",
-            linkTitle: "Open Settings",
+            text: String(localized: "Notifications are off, so routines can't tell you anything.", comment: "Notice card text · RoutinesView"),
+            linkTitle: String(localized: "Open Settings", comment: "Button label on a notice card · RoutinesView"),
             linkSymbol: "arrow.up.right"
         ) {
             if let url = URL(string: UIApplication.openNotificationSettingsURLString) {

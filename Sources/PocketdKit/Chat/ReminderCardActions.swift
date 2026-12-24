@@ -18,7 +18,7 @@ public final class ReminderCardActions {
         case ignored, failed(String), completed(ReminderCompletion)
     }
 
-    public static let needsFreshList = "Ask for a fresh list to tick off reminders from this answer."
+    public static let needsFreshList = String(localized: "Ask for a fresh list to tick off reminders from this answer.", bundle: .module, comment: "ReminderCardActions")
     private var phases: [UUID: Phase] = [:]
     private var pendingIDs: Set<String> = []
 
@@ -32,7 +32,7 @@ public final class ReminderCardActions {
     public func complete(_ item: AnswerCard.Item, enabled: Bool, origin: RequestOrigin,
                          write: @MainActor (DayReminder) async -> WriteResult) async -> Outcome {
         guard origin.mayWritePersonalData else { return .failed(ToolContext.writeRefusal(for: origin)) }
-        guard enabled else { return .failed("Reminders are switched off in Pocketd.") }
+        guard enabled else { return .failed(String(localized: "Reminders are switched off in Pocketd.", bundle: .module, comment: "Error or status message · ReminderCardActions")) }
         guard let live = item.liveReminder else { return .failed(Self.needsFreshList) }
         let reminder = live.row
         guard phase(for: item) == .open, pendingIDs.insert(reminder.id).inserted else { return .ignored }
@@ -45,7 +45,7 @@ public final class ReminderCardActions {
         case .unauthorised(let auth):
             return .failed(auth.explanation(for: .reminders))
         case .failed:
-            return .failed("Pocketd couldn’t confirm that tick. Check Reminders or try again.")
+            return .failed(String(localized: "Pocketd couldn’t confirm that tick. Check Reminders or try again.", bundle: .module, comment: "Error or status message · ReminderCardActions"))
         }
     }
 

@@ -58,7 +58,7 @@ public func storedValueSummary(_ value: Any?, forKey key: String) -> String {
     // so a future `threads: 1` would render as "On" on the one screen that
     // promises to show every key as it is stored.
     if let value, isStoredAsBoolean(value) {
-        return (value as? Bool) == true ? "On" : "Off"
+        return (value as? Bool) == true ? String(localized: "On", bundle: .module, comment: "Explanatory text · StoredDataPresentation") : String(localized: "Off", bundle: .module, comment: "Explanatory text · StoredDataPresentation")
     }
     return switch value {
     case let number as NSNumber: number.stringValue
@@ -69,11 +69,11 @@ public func storedValueSummary(_ value: Any?, forKey key: String) -> String {
         // blob would be honest and useless, and printing the JSON would put a
         // working credential on screen.
         key.hasSuffix("configuration")
-            ? "Port, binding, sampling defaults and the API key — \(formattedByteCount(Int64(data.count)))"
-            : "\(formattedByteCount(Int64(data.count))) of data"
-    case let list as [Any]: "\(list.count) items"
-    case .none: "Empty"
-    default: value.map { String(describing: type(of: $0)) } ?? "Empty"
+            ? String(localized: "Port, binding, sampling defaults and the API key — \(formattedByteCount(Int64(data.count)))", bundle: .module, comment: "StoredDataPresentation")
+            : String(localized: "\(formattedByteCount(Int64(data.count))) of data", bundle: .module, comment: "StoredDataPresentation")
+    case let list as [Any]: String(localized: "\(list.count) items", bundle: .module, comment: "StoredDataPresentation")
+    case .none: String(localized: "Empty", bundle: .module, comment: "StoredDataPresentation")
+    default: value.map { String(describing: type(of: $0)) } ?? String(localized: "Empty", bundle: .module, comment: "StoredDataPresentation")
     }
 }
 

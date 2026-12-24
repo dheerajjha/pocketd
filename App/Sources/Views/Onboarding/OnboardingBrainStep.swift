@@ -54,7 +54,7 @@ struct OnboardingBrainStep: View {
                     option(.privateCloudCompute, title: AppleCloudStatus.title, in: plan, selected: selected) {
                         detailLine(AppleCloudStatus.detail)
                         detailLine(plan.inUse == .privateCloudCompute
-                                   ? "Current choice · \(plan.cloud.statusLine)" : plan.cloud.statusLine)
+                                   ? String(localized: "Current choice · \(plan.cloud.statusLine)", comment: "Explanatory text · OnboardingBrainStep") : plan.cloud.statusLine)
                     }
                 } else if plan.inUse == .privateCloudCompute {
                     // Not an offer: a previously chosen cloud brain is still
@@ -67,7 +67,7 @@ struct OnboardingBrainStep: View {
                             detailLine(plan.cloud.statusLine)
                                 .accessibilityIdentifier("intro.brain.savedCloud.status")
                             if selected != .privateCloudCompute {
-                                TextLink("Keep current choice") {
+                                TextLink(String(localized: "Keep current choice", comment: "Link button · OnboardingBrainStep")) {
                                     selection = nil
                                     confirmationNotice = nil
                                 }
@@ -128,7 +128,7 @@ struct OnboardingBrainStep: View {
                       case let .failed(reason) = model.brainStatus {
                 confirmationNotice = reason
             } else {
-                confirmationNotice = "That choice isn’t available right now. Review your options before continuing."
+                confirmationNotice = String(localized: "That choice isn’t available right now. Review your options before continuing.", comment: "OnboardingBrainStep")
             }
         }
     }

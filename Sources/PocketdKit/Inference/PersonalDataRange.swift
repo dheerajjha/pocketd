@@ -28,10 +28,10 @@ public enum CalendarRange: String, Sendable, Codable, CaseIterable {
     /// model handed "No events today." says so.
     public var emptyText: String {
         switch self {
-        case .today: "No events today."
-        case .tomorrow: "No events tomorrow."
-        case .this_week: "No events this week."
-        case .next_week: "No events next week."
+        case .today: String(localized: "No events today.", bundle: .module, comment: "Explanatory text · PersonalDataRange")
+        case .tomorrow: String(localized: "No events tomorrow.", bundle: .module, comment: "PersonalDataRange")
+        case .this_week: String(localized: "No events this week.", bundle: .module, comment: "PersonalDataRange")
+        case .next_week: String(localized: "No events next week.", bundle: .module, comment: "PersonalDataRange")
         }
     }
 }
@@ -46,11 +46,11 @@ public enum ReminderFilter: String, Sendable, Codable, CaseIterable {
 
     public var emptyText: String {
         switch self {
-        case .overdue: "Nothing is overdue."
-        case .today: "No reminders are due today."
-        case .tomorrow: "No reminders are due tomorrow."
-        case .this_week: "No reminders are due this week."
-        case .all_open: "No open reminders."
+        case .overdue: String(localized: "Nothing is overdue.", bundle: .module, comment: "Explanatory text · PersonalDataRange")
+        case .today: String(localized: "No reminders are due today.", bundle: .module, comment: "PersonalDataRange")
+        case .tomorrow: String(localized: "No reminders are due tomorrow.", bundle: .module, comment: "PersonalDataRange")
+        case .this_week: String(localized: "No reminders are due this week.", bundle: .module, comment: "PersonalDataRange")
+        case .all_open: String(localized: "No open reminders.", bundle: .module, comment: "PersonalDataRange")
         }
     }
 }

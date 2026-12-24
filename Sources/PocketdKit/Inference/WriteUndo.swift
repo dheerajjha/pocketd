@@ -107,8 +107,8 @@ public enum WriteUndo {
     /// list to find out what just happened.
     public static func undoneSentence(for write: PersonalDataWrite) -> String {
         switch write.kind {
-        case .reminder: "Removed the reminder \"\(write.title)\"."
-        case .event: "Removed \"\(write.title)\" from your calendar."
+        case .reminder: String(localized: "Removed the reminder \"\(write.title)\".", bundle: .module, comment: "Explanatory text · WriteUndo")
+        case .event: String(localized: "Removed \"\(write.title)\" from your calendar.", bundle: .module, comment: "WriteUndo")
         }
     }
 }

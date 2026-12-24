@@ -139,15 +139,15 @@ extension InferenceError: LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .noModelLoaded:
-            "Pocketd isn't ready to answer yet. Try again in a moment."
+            String(localized: "Pocketd isn't ready to answer yet. Try again in a moment.", bundle: .module, comment: "Explanatory text · InferenceEngine")
         case .modelNotFound:
-            "This brain isn't on this iPhone any more. Download it again to use it."
+            String(localized: "This brain isn't on this iPhone any more. Download it again to use it.", bundle: .module, comment: "InferenceEngine")
         case .modelMismatch:
-            "Pocketd was switching over while you asked. Ask again."
+            String(localized: "Pocketd was switching over while you asked. Ask again.", bundle: .module, comment: "InferenceEngine")
         case .contextExhausted:
-            "This conversation got too long. Start a new chat to keep going."
+            String(localized: "This conversation got too long. Start a new chat to keep going.", bundle: .module, comment: "InferenceEngine")
         case .cancelled:
-            "Stopped."
+            String(localized: "Stopped.", bundle: .module, comment: "InferenceEngine")
         case let .privateCloud(failure, afterWrite):
             failure.sentence(afterWrite: afterWrite)
         case let .backend(detail):
@@ -156,7 +156,7 @@ extension InferenceError: LocalizedError {
             // engine talking to itself, and only the plain sentence goes out.
             // An exact match on that set is what keeps a llama.cpp detail from
             // ever passing for one of them.
-            SystemModelFailure.sentences.contains(detail) ? detail : "That one didn't work. Try again."
+            SystemModelFailure.sentences.contains(detail) ? detail : String(localized: "That one didn't work. Try again.", bundle: .module, comment: "InferenceEngine")
         }
     }
 

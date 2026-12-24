@@ -133,7 +133,7 @@ struct ScheduleEditorView: View {
                     // Bounded below by now: a one-shot in the past has no
                     // firing at all, so it would save and then sit in the list
                     // forever doing nothing.
-                    row("Time") {
+                    row(String(localized: "Time", comment: "Row label · ScheduleEditorView")) {
                         DatePicker(
                             "Time",
                             selection: $draft.onceAt,
@@ -143,7 +143,7 @@ struct ScheduleEditorView: View {
                         .labelsHidden()
                     }
                 case .weekly, .monthly:
-                    row("Time") {
+                    row(String(localized: "Time", comment: "Row label · ScheduleEditorView")) {
                         DatePicker("Time", selection: $draft.time, displayedComponents: .hourAndMinute)
                             .labelsHidden()
                     }
@@ -218,7 +218,7 @@ struct ScheduleEditorView: View {
 
     @ViewBuilder
     private var repeatRows: some View {
-        row("Repeat") {
+        row(String(localized: "Repeat", comment: "Row label · ScheduleEditorView")) {
             Picker("Repeat", selection: $draft.repeats) {
                 ForEach(RoutineDraft.Repeats.allCases) { option in
                     Text(option.label).tag(option)
@@ -228,7 +228,7 @@ struct ScheduleEditorView: View {
         }
         if draft.repeats == .monthly {
             divider
-            row("Day of the month") {
+            row(String(localized: "Day of the month", comment: "Row label · ScheduleEditorView")) {
                 Picker("Day of the month", selection: $draft.monthDay) {
                     ForEach(1...31, id: \.self) { day in
                         Text(ScheduleWords.ordinal(day)).tag(day)
@@ -241,7 +241,7 @@ struct ScheduleEditorView: View {
                 // Only asked when it can happen. There is no default answer to
                 // "what does the 31st mean in February" that does not surprise
                 // somebody, which is why `ShortMonth` makes the caller say.
-                row("In shorter months") {
+                row(String(localized: "In shorter months", comment: "Row label · ScheduleEditorView")) {
                     Picker("In shorter months", selection: $draft.whenShort) {
                         Text("Use the last day").tag(ShortMonth.lastDay)
                         Text("Skip that month").tag(ShortMonth.skip)
@@ -254,7 +254,7 @@ struct ScheduleEditorView: View {
 
     @ViewBuilder
     private var kindRows: some View {
-        row("What it does") {
+        row(String(localized: "What it does", comment: "Row label · ScheduleEditorView")) {
             Picker("What it does", selection: $draft.kind) {
                 ForEach(RoutineDraft.Kind.allCases) { kind in
                     Text(kind.label).tag(kind)
@@ -267,7 +267,7 @@ struct ScheduleEditorView: View {
             EmptyView()
         case .rule:
             divider
-            row("Look at") {
+            row(String(localized: "Look at", comment: "Row label · ScheduleEditorView")) {
                 Picker("Look at", selection: $draft.source) {
                     ForEach(RoutineDraft.Source.allCases) { source in
                         Text(source.label).tag(source)
@@ -278,7 +278,7 @@ struct ScheduleEditorView: View {
             divider
             switch draft.source {
             case .events:
-                row("Which") {
+                row(String(localized: "Which", comment: "Row label · ScheduleEditorView")) {
                     Picker("Which", selection: $draft.calendarRange) {
                         ForEach(CalendarRange.allCases, id: \.self) { range in
                             Text(ScheduleWords.title(range)).tag(range)
@@ -287,7 +287,7 @@ struct ScheduleEditorView: View {
                     .labelsHidden()
                 }
             case .reminders:
-                row("Which") {
+                row(String(localized: "Which", comment: "Row label · ScheduleEditorView")) {
                     Picker("Which", selection: $draft.reminderFilter) {
                         ForEach(ReminderFilter.allCases, id: \.self) { filter in
                             Text(ScheduleWords.title(filter)).tag(filter)
@@ -383,10 +383,10 @@ struct ScheduleEditorView: View {
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             } else if notificationsUndecided {
-                Primer("Saving makes iOS ask about notifications, so Pocketd can tell you when it's ready.", symbol: "bell")
+                Primer(String(localized: "Saving makes iOS ask about notifications, so Pocketd can tell you when it's ready.", comment: "Note shown before an iOS permission prompt · ScheduleEditorView"), symbol: "bell")
             }
             ProGateReader { proGate in
-                PrimaryButton(title: "Save", arrow: false, isLoading: saving, isEnabled: problem == nil && !saving) {
+                PrimaryButton(title: String(localized: "Save", comment: "Button · ScheduleEditorView"), arrow: false, isLoading: saving, isEnabled: problem == nil && !saving) {
                     if saveNeedsPro {
                         proGate(.routines) { save() }
                     } else {
@@ -452,17 +452,17 @@ struct ScheduleEditorView: View {
         case .granted, .neverReported, .inProgress, .unavailable:
             return nil
         case .notAsked, .failed:
-            return AccessWarning(ability: ability, sentence: "Pocketd can't read your \(name.lowercased()) yet.", action: "Continue")
+            return AccessWarning(ability: ability, sentence: String(localized: "Pocketd can't read your \(name.lowercased()) yet.", comment: "ScheduleEditorView"), action: String(localized: "Continue", comment: "ScheduleEditorView"))
         case .addOnly:
             return AccessWarning(
                 ability: ability,
-                sentence: "Pocketd can add to your \(name.lowercased()) but not read it.",
-                action: "Continue"
+                sentence: String(localized: "Pocketd can add to your \(name.lowercased()) but not read it.", comment: "ScheduleEditorView"),
+                action: String(localized: "Continue", comment: "ScheduleEditorView")
             )
         case .refused:
-            return AccessWarning(ability: ability, sentence: "\(name) is off in iOS Settings.", action: "Open Settings")
+            return AccessWarning(ability: ability, sentence: String(localized: "\(name) is off in iOS Settings.", comment: "ScheduleEditorView"), action: String(localized: "Open Settings", comment: "ScheduleEditorView"))
         case .restricted:
-            return AccessWarning(ability: ability, sentence: "\(name) is blocked on this iPhone.", action: nil)
+            return AccessWarning(ability: ability, sentence: String(localized: "\(name) is blocked on this iPhone.", comment: "ScheduleEditorView"), action: nil)
         }
     }
 
@@ -523,20 +523,20 @@ extension ScheduleWords {
     /// detail that makes an app feel like a database front end.
     static func title(_ range: CalendarRange) -> String {
         switch range {
-        case .today: "What is on today"
-        case .tomorrow: "What is on tomorrow"
-        case .this_week: "What is on this week"
-        case .next_week: "What is on next week"
+        case .today: String(localized: "What is on today", comment: "Title · ScheduleEditorView")
+        case .tomorrow: String(localized: "What is on tomorrow", comment: "ScheduleEditorView")
+        case .this_week: String(localized: "What is on this week", comment: "ScheduleEditorView")
+        case .next_week: String(localized: "What is on next week", comment: "ScheduleEditorView")
         }
     }
 
     static func title(_ filter: ReminderFilter) -> String {
         switch filter {
-        case .overdue: "Overdue"
-        case .today: "Due today"
-        case .tomorrow: "Due tomorrow"
-        case .this_week: "Due this week"
-        case .all_open: "Everything still open"
+        case .overdue: String(localized: "Overdue", comment: "Title · ScheduleEditorView")
+        case .today: String(localized: "Due today", comment: "ScheduleEditorView")
+        case .tomorrow: String(localized: "Due tomorrow", comment: "ScheduleEditorView")
+        case .this_week: String(localized: "Due this week", comment: "ScheduleEditorView")
+        case .all_open: String(localized: "Everything still open", comment: "ScheduleEditorView")
         }
     }
 }

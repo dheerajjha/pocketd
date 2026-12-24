@@ -125,7 +125,7 @@ struct YouView: View {
             layout {
                 AvatarCircle(initial: model.profile.initial, size: 56)
                 HStack(alignment: .firstTextBaseline, spacing: PDSpacing.xs) {
-                    Text(model.profile.greetingName ?? "Add your name")
+                    Text(model.profile.greetingName ?? String(localized: "Add your name", comment: "Explanatory text · YouView"))
                         .font(Font.pd.titleDetail)
                         .tracking(-0.3)
                         .foregroundStyle(Color.pd.ink)
@@ -143,7 +143,7 @@ struct YouView: View {
         }
         .buttonStyle(PDPressStyle())
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(model.profile.greetingName ?? "Add your name")
+        .accessibilityLabel(model.profile.greetingName ?? String(localized: "Add your name", comment: "Label · YouView"))
         .accessibilityHint(model.profile.greetingName == nil ? "Tells Pocketd what to call you" : "Changes your name")
         .accessibilityAddTraits([.isButton, .isHeader])
     }
@@ -152,7 +152,7 @@ struct YouView: View {
 
     private var brainSection: some View {
         let row = brainRow
-        return YouSection("Brain") {
+        return YouSection(String(localized: "Brain", comment: "Section heading in settings · YouView")) {
             NavRow(symbol: "brain", title: row.title, detail: row.detail) {
                 navigator.push(.brain)
             }
@@ -204,8 +204,8 @@ struct YouView: View {
     // MARK: - Privacy
 
     private var privacySection: some View {
-        YouSection("Privacy") {
-            NavRow(symbol: "lock", title: "Privacy", detail: "What Pocketd keeps and shares") {
+        YouSection(String(localized: "Privacy", comment: "Section heading in settings · YouView")) {
+            NavRow(symbol: "lock", title: String(localized: "Privacy", comment: "Settings row label · YouView"), detail: String(localized: "What Pocketd keeps and shares", comment: "Row description · YouView")) {
                 navigator.push(.privacy)
             }
         }
@@ -214,12 +214,12 @@ struct YouView: View {
     // MARK: - Use from your laptop
 
     private var laptopSection: some View {
-        YouSection("Use from your laptop") {
+        YouSection(String(localized: "Use from your laptop", comment: "Section heading in settings · YouView")) {
             // The "Pro" capsule before the tap, not after it: the page opens
             // for anyone, the switch on it is Pocketd Pro.
             NavRow(
                 symbol: "laptopcomputer",
-                title: "Other devices",
+                title: String(localized: "Other devices", comment: "Settings row label · YouView"),
                 detail: model.laptopAccessSummary,
                 status: ProBadge.status(for: pro)
             ) {
@@ -231,26 +231,26 @@ struct YouView: View {
     // MARK: - About
 
     private var aboutSection: some View {
-        YouSection("About") {
+        YouSection(String(localized: "About", comment: "Section heading in settings · YouView")) {
             // Pocketd Pro (Unlock / On) and, while it is off, Restore
             // purchase; ends with its own divider. See `ProAboutRows`.
             ProAboutRows()
-            LinkRow(symbol: "star", title: "Rate Pocketd") {
+            LinkRow(symbol: "star", title: String(localized: "Rate Pocketd", comment: "Button label · YouView")) {
                 openURL(Self.reviewURL)
             }
             RowDivider()
-            LinkRow(symbol: "doc.text", title: "Privacy policy") {
+            LinkRow(symbol: "doc.text", title: String(localized: "Privacy policy", comment: "Button label · YouView")) {
                 openURL(Self.policyURL)
             }
             RowDivider()
-            ActionRow(symbol: "sparkles", title: "Replay intro") {
+            ActionRow(symbol: "sparkles", title: String(localized: "Replay intro", comment: "Button label · YouView")) {
                 // Back to Today first, so the intro ends where a first run
                 // does rather than two screens deep in You.
                 navigator.go(.today)
                 model.replayOnboarding()
             }
             RowDivider()
-            NavRow(symbol: "info.circle", title: "About Pocketd", detail: "Version \(AboutSheet.version)") {
+            NavRow(symbol: "info.circle", title: String(localized: "About Pocketd", comment: "Settings row label · YouView"), detail: String(localized: "Version \(AboutSheet.version)", comment: "Row description · YouView")) {
                 showingAbout = true
             }
         }
@@ -259,16 +259,16 @@ struct YouView: View {
     // MARK: - Advanced
 
     private var advancedSection: some View {
-        YouSection("Advanced") {
-            NavRow(symbol: "text.quote", title: "Assistant instructions", detail: instructionsPreview) {
+        YouSection(String(localized: "Advanced", comment: "Section heading in settings · YouView")) {
+            NavRow(symbol: "text.quote", title: String(localized: "Assistant instructions", comment: "Settings row label · YouView"), detail: instructionsPreview) {
                 navigator.push(.instructions)
             }
             RowDivider()
-            NavRow(symbol: "slider.horizontal.3", title: "Server settings", detail: "How other devices are answered") {
+            NavRow(symbol: "slider.horizontal.3", title: String(localized: "Server settings", comment: "Settings row label · YouView"), detail: String(localized: "How other devices are answered", comment: "Row description · YouView")) {
                 navigator.push(.settings)
             }
             RowDivider()
-            NavRow(symbol: "waveform.path.ecg", title: "Diagnostics", detail: "What Pocketd has been doing") {
+            NavRow(symbol: "waveform.path.ecg", title: String(localized: "Diagnostics", comment: "Settings row label · YouView"), detail: String(localized: "What Pocketd has been doing", comment: "Row description · YouView")) {
                 navigator.push(.diagnostics)
             }
         }
@@ -278,7 +278,7 @@ struct YouView: View {
     /// not where a paragraph of instructions gets read.
     private var instructionsPreview: String {
         let trimmed = model.systemPrompt.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty, trimmed != InstructionsView.standard else { return "Standard" }
+        guard !trimmed.isEmpty, trimmed != InstructionsView.standard else { return String(localized: "Standard", comment: "YouView") }
         let firstLine = trimmed.split(separator: "\n").first.map(String.init) ?? trimmed
         return firstLine.count > 42 ? String(firstLine.prefix(40)) + "…" : firstLine
     }
@@ -300,7 +300,7 @@ private struct NameSheet: View {
                     .pdHero()
                     .foregroundStyle(Color.pd.ink)
                     .fixedSize(horizontal: false, vertical: true)
-                Text(model.isUsingPrivateCloudCompute ? Intro.Copy.nameUseWithCloud : "Optional. Pocketd uses this name to greet you in your brief.")
+                Text(model.isUsingPrivateCloudCompute ? Intro.Copy.nameUseWithCloud : String(localized: "Optional. Pocketd uses this name to greet you in your brief.", comment: "Explanatory text · YouView"))
                     .pdSubtitle()
                     .fixedSize(horizontal: false, vertical: true)
 
@@ -330,8 +330,8 @@ private struct NameSheet: View {
         // a scroll away from the keyboard.
         .safeAreaInset(edge: .bottom, spacing: 0) {
             VStack(spacing: PDSpacing.xxs) {
-                PrimaryButton(title: "Save", arrow: false, action: save)
-                SecondaryLink("Not now") { dismiss() }
+                PrimaryButton(title: String(localized: "Save", comment: "Button · YouView"), arrow: false, action: save)
+                SecondaryLink(String(localized: "Not now", comment: "Link button · YouView")) { dismiss() }
             }
             .padding(.horizontal, PDSpacing.heroGutter)
             .padding(.bottom, PDSpacing.s)
@@ -376,10 +376,10 @@ struct AboutSheet: View {
     /// The outside components, named because the privacy page names them and
     /// a licences link that lists nothing is theatre.
     private let components: [(name: String, detail: String, url: String)] = [
-        ("llama.cpp", "MIT · runs private downloads", "https://github.com/ggml-org/llama.cpp"),
-        ("LocalLLMClient", "MIT · the Swift wrapper around it", "https://github.com/tattn/LocalLLMClient"),
-        ("FlyingFox", "MIT · answers other devices", "https://github.com/swhitty/FlyingFox"),
-        ("Mixpanel", "Apache 2.0 · sends the usage data", "https://github.com/mixpanel/mixpanel-swift"),
+        ("llama.cpp", String(localized: "MIT · runs private downloads", comment: "YouView"), "https://github.com/ggml-org/llama.cpp"),
+        (String(localized: "LocalLLMClient", comment: "YouView"), String(localized: "MIT · the Swift wrapper around it", comment: "YouView"), "https://github.com/tattn/LocalLLMClient"),
+        (String(localized: "FlyingFox", comment: "YouView"), String(localized: "MIT · answers other devices", comment: "YouView"), "https://github.com/swhitty/FlyingFox"),
+        (String(localized: "Mixpanel", comment: "YouView"), String(localized: "Apache 2.0 · sends the usage data", comment: "YouView"), "https://github.com/mixpanel/mixpanel-swift"),
     ]
 
     var body: some View {
@@ -396,16 +396,16 @@ struct AboutSheet: View {
                 }
                 .padding(.top, PDSpacing.l)
 
-                YouSection("This build") {
-                    ValueRow(title: "Version", value: Self.version)
+                YouSection(String(localized: "This build", comment: "Section heading in settings · YouView")) {
+                    ValueRow(title: String(localized: "Version", comment: "Settings row label · YouView"), value: Self.version)
                     RowDivider(inset: 0)
-                    ValueRow(title: "Build", value: Self.build)
+                    ValueRow(title: String(localized: "Build", comment: "Settings row label · YouView"), value: Self.build)
                 }
 
-                YouSection("Open source", footnote: "Every claim Pocketd makes about itself can be checked in its source.") {
+                YouSection(String(localized: "Open source", comment: "Section heading in settings · YouView"), footnote: String(localized: "Every claim Pocketd makes about itself can be checked in its source.", comment: "Footnote under a settings section · YouView")) {
                     LinkRow(
                         symbol: "chevron.left.forwardslash.chevron.right",
-                        title: "Source",
+                        title: String(localized: "Source", comment: "Button label · YouView"),
                         detail: "github.com/dheerajjha/pocketd"
                     ) {
                         openURL(Self.repository)

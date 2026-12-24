@@ -18,12 +18,12 @@ public enum DayAccess: String, Sendable, Equatable, Codable {
     /// The words for a list row.
     public var label: String {
         switch self {
-        case .readsYourDay: "Reads your day"
-        case .chatOnly: "Chat only"
+        case .readsYourDay: String(localized: "Reads your day", bundle: .module, comment: "Label · BrainRecommendation")
+        case .chatOnly: String(localized: "Chat only", bundle: .module, comment: "BrainRecommendation")
         }
     }
 
-    public static let connectedAppsHint = "To use apps you connect, choose a brain marked “\(DayAccess.readsYourDay.label)”."
+    public static let connectedAppsHint = String(localized: "To use apps you connect, choose a brain marked “\(DayAccess.readsYourDay.label)”.", bundle: .module, comment: "Explanatory text · BrainRecommendation")
 
     public var readsYourDay: Bool { self == .readsYourDay }
 }

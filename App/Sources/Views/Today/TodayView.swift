@@ -146,10 +146,10 @@ struct TodayView: View {
     /// rewrites the paragraph; "Getting ready" while one is arriving or
     /// loading. Never a brain's name, a size or a percentage.
     private var statusLine: String? {
-        if briefing.phase == .streaming { return "Writing…" }
+        if briefing.phase == .streaming { return String(localized: "Writing…", comment: "Status, keep short · TodayView") }
         switch model.brainStatus {
-        case let .arriving(_, minutesLeft?): return "Getting ready · about \(minutesLeft) min"
-        case .arriving, .loading: return "Getting ready"
+        case let .arriving(_, minutesLeft?): return String(localized: "Getting ready · about \(minutesLeft) min", comment: "Status, keep short · TodayView")
+        case .arriving, .loading: return String(localized: "Getting ready", comment: "Status, keep short · TodayView")
         case .none, .ready, .cannotReadYourDay, .failed: return nil
         }
     }
@@ -172,7 +172,7 @@ struct TodayView: View {
                         tone: waiting ? .neutral : Self.tone(of: verdict),
                         sentence: verdict.sentence,
                         accessibilityHint: Self.hint(for: verdict),
-                        spokenLabel: waiting ? "\(verdict.tile.label): reading" : verdict.accessibilityLabel,
+                        spokenLabel: waiting ? String(localized: "\(verdict.tile.label): reading", comment: "TodayView") : verdict.accessibilityLabel,
                         action: waiting ? nil : action(for: verdict)
                     )
                     .redacted(reason: waiting ? .placeholder : [])
@@ -264,13 +264,13 @@ struct TodayView: View {
         switch verdict.action {
         case .openDetail:
             switch verdict.tile {
-            case .upNext: "Shows your day"
-            case .due: "Shows your reminders"
-            case .sleep: "Shows your sleep"
-            case .activity: "Shows your steps"
+            case .upNext: String(localized: "Shows your day", comment: "TodayView")
+            case .due: String(localized: "Shows your reminders", comment: "TodayView")
+            case .sleep: String(localized: "Shows your sleep", comment: "TodayView")
+            case .activity: String(localized: "Shows your steps", comment: "TodayView")
             }
-        case .connect: "Sets up \(ability(for: verdict.tile).title)"
-        case .openSettings: "Opens Settings"
+        case .connect: String(localized: "Sets up \(ability(for: verdict.tile).title)", comment: "Button label · TodayView")
+        case .openSettings: String(localized: "Opens Settings", comment: "Button label · TodayView")
         case .none: nil
         }
     }
@@ -341,8 +341,8 @@ struct TodayView: View {
         case .chooseBrain:
             NoticeCard(
                 symbol: "sparkles",
-                text: "Choose how Pocketd thinks, and ask anything about your day.",
-                linkTitle: "Choose"
+                text: String(localized: "Choose how Pocketd thinks, and ask anything about your day.", comment: "Notice card text · TodayView"),
+                linkTitle: String(localized: "Choose", comment: "Button label on a notice card · TodayView")
             ) {
                 navigator.openYou(.brain)
             }
@@ -350,8 +350,8 @@ struct TodayView: View {
             NoticeCard(
                 symbol: "sparkles",
                 tint: .pd.caution,
-                text: "Pocketd couldn't get ready to answer questions.",
-                linkTitle: "See why"
+                text: String(localized: "Pocketd couldn't get ready to answer questions.", comment: "Notice card text · TodayView"),
+                linkTitle: String(localized: "See why", comment: "Button label on a notice card · TodayView")
             ) {
                 navigator.openYou(.brain)
             }
@@ -361,7 +361,7 @@ struct TodayView: View {
                 tint: isTrouble ? .pd.caution : .pd.ink,
                 title: title,
                 text: text,
-                linkTitle: "Open",
+                linkTitle: String(localized: "Open", comment: "Button label on a notice card · TodayView"),
                 action: { navigator.open(.routineResult(taskID)) },
                 onDismiss: { model.markRoutineResultsSeen() }
             )
@@ -370,7 +370,7 @@ struct TodayView: View {
                 symbol: Self.symbol(for: sources.first ?? .calendar),
                 tint: .pd.caution,
                 text: TodayFeed.refusedSentence(sources),
-                linkTitle: "Open Settings",
+                linkTitle: String(localized: "Open Settings", comment: "Button label on a notice card · TodayView"),
                 linkSymbol: "arrow.up.right",
                 action: { openSettings(for: sources) },
                 onDismiss: { dismissRefusals(sources) }
@@ -378,10 +378,10 @@ struct TodayView: View {
         case .morningBrief:
             NoticeCard(
                 symbol: "sun.horizon",
-                text: "Get your day every morning, before you pick up the phone.",
+                text: String(localized: "Get your day every morning, before you pick up the phone.", comment: "Notice card text · TodayView"),
                 // Continue: this link asks iOS for notifications straight
                 // away, and guideline 5.1.1(iv) wants Continue or Next there.
-                linkTitle: "Continue",
+                linkTitle: String(localized: "Continue", comment: "Button label on a notice card · TodayView"),
                 action: { setUpMorningBrief() },
                 onDismiss: { morningBriefOfferDismissed = true }
             )
@@ -436,7 +436,7 @@ struct TodayView: View {
                 )
             } else {
                 toasts.show(
-                    "Pocketd couldn't set that up. Try again in Routines.",
+                    String(localized: "Pocketd couldn't set that up. Try again in Routines.", comment: "Short toast message · TodayView"),
                     symbol: "exclamationmark.circle",
                     tint: .pd.caution
                 )
@@ -450,11 +450,11 @@ struct TodayView: View {
         let time = hero.period.map { "\(hero.time) \($0)" } ?? hero.time
         let days = ScheduleWords.pattern(recurrence)
         let when = switch days {
-        case "Weekdays": "on weekdays"
-        case "Every day": "every day"
-        default: "on \(days)"
+        case String(localized: "Weekdays", comment: "TodayView"): String(localized: "on weekdays", comment: "TodayView · FRAGMENT: joined with other words at runtime")
+        case String(localized: "Every day", comment: "TodayView"): String(localized: "every day", comment: "TodayView · FRAGMENT: joined with other words at runtime")
+        default: String(localized: "on \(days)", comment: "TodayView · FRAGMENT: joined with other words at runtime")
         }
-        return "Morning brief set for \(time) \(when)."
+        return String(localized: "Morning brief set for \(time) \(when).", comment: "TodayView")
     }
 
     // MARK: - Composer
@@ -463,7 +463,7 @@ struct TodayView: View {
         PageQuestion.composer(
             TodayQuestion.pick(briefing.snapshot, now: DemoClock.now),
             topic: nil,
-            placeholder: "Ask about your day…",
+            placeholder: String(localized: "Ask about your day…", comment: "Placeholder in the question field · TodayView"),
             navigator: navigator,
             model: model
         )

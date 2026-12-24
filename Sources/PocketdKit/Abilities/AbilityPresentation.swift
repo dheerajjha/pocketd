@@ -79,7 +79,7 @@ public struct AbilityPresentation: Sendable, Equatable, Identifiable {
         // Every ability on this screen has one. The fallback is the front door
         // rather than a crash, because a missing corridor should cost a vaguer
         // sentence and not the screen.
-        ability.systemSettingsPath ?? "iOS Settings"
+        ability.systemSettingsPath ?? String(localized: "iOS Settings", bundle: .module, comment: "AbilityPresentation · FRAGMENT: joined with other words at runtime")
     }
 
     /// The sentence for a state that describes where an iOS grant stands.
@@ -124,14 +124,14 @@ public struct AbilityPresentation: Sendable, Equatable, Identifiable {
     /// genuinely known, which is nothing, and say why.
     private static func unreportableSentence(_ ability: Ability) -> String {
         ability == .health
-            ? "iOS never tells an app whether a Health read was allowed, so nothing here can show you a state — a refused read and a day with nothing recorded look identical from inside Pocketd. Check what you have shared in \(path(ability))."
-            : "iOS does not report this one, so Pocketd cannot confirm it is working. Check it in \(path(ability))."
+            ? String(localized: "iOS never tells an app whether a Health read was allowed, so nothing here can show you a state — a refused read and a day with nothing recorded look identical from inside Pocketd. Check what you have shared in \(path(ability)).", bundle: .module, comment: "Explanatory text · AbilityPresentation · FRAGMENT: joined with other words at runtime")
+            : String(localized: "iOS does not report this one, so Pocketd cannot confirm it is working. Check it in \(path(ability)).", bundle: .module, comment: "Explanatory text · AbilityPresentation · FRAGMENT: joined with other words at runtime")
     }
 
     private static func offSentence(_ ability: Ability) -> String {
         ability == .localServer
-            ? "Off. Nothing else on your network can reach this phone."
-            : "Off. The assistant cannot read \(ability.noun)."
+            ? String(localized: "Off. Nothing else on your network can reach this phone.", bundle: .module, comment: "Explanatory text · AbilityPresentation")
+            : String(localized: "Off. The assistant cannot read \(ability.noun).", bundle: .module, comment: "Explanatory text · AbilityPresentation")
     }
 
     // MARK: - The sentences
@@ -142,9 +142,9 @@ public struct AbilityPresentation: Sendable, Equatable, Identifiable {
             switch ability {
             // Word for word what the health switch already says, so a device
             // with no Health store does not describe itself twice.
-            case .health: return "Health data is not available on this device, so there is nothing here to read."
-            case .localServer: return "This device cannot serve on a network."
-            case .calendar, .reminders: return "\(ability.title) is not available on this device."
+            case .health: return String(localized: "Health data is not available on this device, so there is nothing here to read.", bundle: .module, comment: "AbilityPresentation")
+            case .localServer: return String(localized: "This device cannot serve on a network.", bundle: .module, comment: "AbilityPresentation")
+            case .calendar, .reminders: return String(localized: "\(ability.title) is not available on this device.", bundle: .module, comment: "AbilityPresentation")
             }
 
         case .off:
@@ -152,7 +152,7 @@ public struct AbilityPresentation: Sendable, Equatable, Identifiable {
 
         case .offWithGrantStanding:
             guard ability.readsPersonalData else { return offSentence(ability) }
-            return "Off. The assistant cannot read \(ability.noun) — but the iOS permission is still granted."
+            return String(localized: "Off. The assistant cannot read \(ability.noun) — but the iOS permission is still granted.", bundle: .module, comment: "AbilityPresentation")
 
         // The three off-and-blocked sentences below are deliberately not the
         // tool's. A tool says "Pocketd cannot read your calendar: permission is
@@ -166,61 +166,61 @@ public struct AbilityPresentation: Sendable, Equatable, Identifiable {
         // makes an off row's status readable without it reading as a grievance.
         case .offAndRefused:
             return ability.readsPersonalData
-                ? "Off. iOS is refusing access to \(ability.noun), so turning this on would read nothing until you allow it in \(path(ability))."
-                : "Off. iOS is refusing Pocketd access to the local network, so starting the server would reach nobody until you allow it in \(path(ability))."
+                ? String(localized: "Off. iOS is refusing access to \(ability.noun), so turning this on would read nothing until you allow it in \(path(ability)).", bundle: .module, comment: "AbilityPresentation")
+                : String(localized: "Off. iOS is refusing Pocketd access to the local network, so starting the server would reach nobody until you allow it in \(path(ability)).", bundle: .module, comment: "AbilityPresentation")
 
         case .offAndAddOnly:
             return ability.readsPersonalData
-                ? "Off. iOS has granted add-only access to \(ability.noun), which cannot read at all — change it to Full Access in \(path(ability)) before turning this on."
-                : "Off. iOS has granted only partial network access, which is not enough to serve — change it in \(path(ability)) before starting the server."
+                ? String(localized: "Off. iOS has granted add-only access to \(ability.noun), which cannot read at all — change it to Full Access in \(path(ability)) before turning this on.", bundle: .module, comment: "AbilityPresentation")
+                : String(localized: "Off. iOS has granted only partial network access, which is not enough to serve — change it in \(path(ability)) before starting the server.", bundle: .module, comment: "AbilityPresentation")
 
         case .offAndRestricted:
             return ability.readsPersonalData
-                ? "Off. Access to \(ability.noun) is restricted on this device, by Screen Time or a management profile. That is not something Pocketd can change."
-                : "Off. Network access is restricted on this device, by Screen Time or a management profile. That is not something Pocketd can change."
+                ? String(localized: "Off. Access to \(ability.noun) is restricted on this device, by Screen Time or a management profile. That is not something Pocketd can change.", bundle: .module, comment: "AbilityPresentation")
+                : String(localized: "Off. Network access is restricted on this device, by Screen Time or a management profile. That is not something Pocketd can change.", bundle: .module, comment: "AbilityPresentation")
 
         case .pending:
-            return ability == .localServer ? "Starting." : "Waiting for iOS to answer."
+            return ability == .localServer ? String(localized: "Starting.", bundle: .module, comment: "AbilityPresentation") : String(localized: "Waiting for iOS to answer.", bundle: .module, comment: "AbilityPresentation")
 
         case .on:
             return ability == .localServer
-                ? "On. Other devices on your network can use this phone's model."
+                ? String(localized: "On. Other devices on your network can use this phone's model.", bundle: .module, comment: "AbilityPresentation")
                 // The network exclusion is stated on the row rather than only
                 // in the footer because this is the sentence someone reads
                 // before deciding, and "my calendar, on a thing I am about to
                 // put on the network" is the objection it answers.
-                : "On. The assistant can read \(ability.noun) when a question needs it — on this phone, and never for a request that arrived over the network."
+                : String(localized: "On. The assistant can read \(ability.noun) when a question needs it — on this phone, and never for a request that arrived over the network.", bundle: .module, comment: "AbilityPresentation")
 
         case .onAwaitingGrant:
             return grantSentence(
                 ability,
                 eventKit: .notDetermined,
-                server: "On here, but iOS has given no decision about the local network yet. You can ask again."
+                server: String(localized: "On here, but iOS has given no decision about the local network yet. You can ask again.", bundle: .module, comment: "Explanatory text · AbilityPresentation")
             )
 
         case .onAndRefused:
             return grantSentence(
                 ability,
                 eventKit: .denied,
-                server: "On here, and iOS is refusing Pocketd access to the local network. Allow it in \(path(ability))."
+                server: String(localized: "On here, and iOS is refusing Pocketd access to the local network. Allow it in \(path(ability)).", bundle: .module, comment: "Explanatory text · AbilityPresentation")
             )
 
         case .onAndAddOnly:
             return grantSentence(
                 ability,
                 eventKit: .writeOnly,
-                server: "On here, and iOS has granted only partial network access, which is not enough to serve. Change it in \(path(ability))."
+                server: String(localized: "On here, and iOS has granted only partial network access, which is not enough to serve. Change it in \(path(ability)).", bundle: .module, comment: "Explanatory text · AbilityPresentation")
             )
 
         case .onAndRestricted:
             return grantSentence(
                 ability,
                 eventKit: .restricted,
-                server: "On here, and network access is restricted on this device, by Screen Time or a management profile. This cannot be changed from inside Pocketd."
+                server: String(localized: "On here, and network access is restricted on this device, by Screen Time or a management profile. This cannot be changed from inside Pocketd.", bundle: .module, comment: "Explanatory text · AbilityPresentation")
             )
 
         case .onButUnconfirmed:
-            return "On. " + unreportableSentence(ability)
+            return String(localized: "On. ", bundle: .module, comment: "AbilityPresentation · FRAGMENT: joined with other words at runtime") + unreportableSentence(ability)
 
         case let .onButWithheld(reason):
             // The reason is a finished sentence from `CapabilityNotice`, which
@@ -228,16 +228,16 @@ public struct AbilityPresentation: Sendable, Equatable, Identifiable {
             // that actually decided. Printing both is what this screen's
             // predecessor did, on the one screen someone opens to find out why
             // their reminders are never read.
-            return "On here, and the model in memory is not carrying it. \(reason)"
+            return String(localized: "On here, and the model in memory is not carrying it. \(reason)", bundle: .module, comment: "AbilityPresentation")
 
         case let .onButFailed(reason):
             switch ability {
-            case .localServer: return "On, but the server could not start: \(reason)"
+            case .localServer: return String(localized: "On, but the server could not start: \(reason)", bundle: .module, comment: "AbilityPresentation")
             // The reason alone: it is already one plain sentence ("Health is
             // restricted on this iPhone…"), and a prefix in front of it made
             // two sentences out of one problem.
             case .health: return reason
-            case .calendar, .reminders: return "On, but Pocketd could not ask iOS for access: \(reason)"
+            case .calendar, .reminders: return String(localized: "On, but Pocketd could not ask iOS for access: \(reason)", bundle: .module, comment: "AbilityPresentation")
             }
         }
     }
@@ -253,7 +253,7 @@ public struct AbilityPresentation: Sendable, Equatable, Identifiable {
         guard ability.readsPersonalData, let path = ability.systemSettingsPath else { return nil }
         switch state {
         case .on, .offWithGrantStanding:
-            return "This switch registers and deregisters the tool, and does nothing else. No app can hand a system permission back — only you can, in \(path)."
+            return String(localized: "This switch registers and deregisters the tool, and does nothing else. No app can hand a system permission back — only you can, in \(path).", bundle: .module, comment: "Status, keep short · AbilityPresentation")
         default:
             return nil
         }

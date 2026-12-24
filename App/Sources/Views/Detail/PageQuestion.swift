@@ -50,7 +50,7 @@ enum PageQuestion {
     static func composer(
         _ question: String?,
         topic: ConversationTopic?,
-        placeholder: String = "Ask anything else",
+        placeholder: String = String(localized: "Ask anything else", comment: "Placeholder in the question field · PageQuestion"),
         navigator: Navigator,
         model: AppModel
     ) -> ContextComposer {

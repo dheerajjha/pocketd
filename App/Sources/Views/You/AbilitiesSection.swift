@@ -33,7 +33,7 @@ struct AbilitiesSection: View {
     private let sources: [Ability] = [.calendar, .reminders, .health]
 
     var body: some View {
-        YouSection("What Pocketd can see") {
+        YouSection(String(localized: "What Pocketd can see", comment: "Section heading in settings · AbilitiesSection")) {
             ForEach(Array(sources.enumerated()), id: \.element) { index, ability in
                 if index > 0 { RowDivider() }
                 row(ability)

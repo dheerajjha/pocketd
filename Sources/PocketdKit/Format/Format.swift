@@ -112,12 +112,12 @@ public enum Format {
     /// "2 min ago".
     public static func relative(_ date: Date, from now: Date) -> String {
         let seconds = date.timeIntervalSince(now)
-        guard seconds.isFinite else { return "now" }
+        guard seconds.isFinite else { return String(localized: "now", bundle: .pocketdKit, comment: "Format · FRAGMENT: joined with other words at runtime") }
         if seconds > 0 {
             return "in " + minutesText(Int((seconds / 60).rounded(.up)), padded: false)
         }
         let minutes = Int((-seconds / 60).rounded(.down))
-        guard minutes > 0 else { return "now" }
+        guard minutes > 0 else { return String(localized: "now", bundle: .pocketdKit, comment: "Format · FRAGMENT: joined with other words at runtime") }
         return minutesText(minutes, padded: false) + " ago"
     }
 
@@ -176,9 +176,9 @@ public enum Format {
     ) -> String {
         let gap = dayGap(from: now, to: date, calendar: calendar)
         switch gap {
-        case 0: return "Today"
-        case -1: return "Yesterday"
-        case 1: return "Tomorrow"
+        case 0: return String(localized: "Today", bundle: .pocketdKit, comment: "Format")
+        case -1: return String(localized: "Yesterday", bundle: .pocketdKit, comment: "Format")
+        case 1: return String(localized: "Tomorrow", bundle: .pocketdKit, comment: "Format")
         case -6 ... -2, 2...6:
             return date.formatted(
                 Date.FormatStyle(locale: locale, calendar: calendar, timeZone: calendar.timeZone).weekday(.wide)
@@ -232,10 +232,10 @@ public enum Format {
     ) -> String {
         let gap = dayGap(from: now, to: date, calendar: calendar)
         switch gap {
-        case 0: return "today"
-        case -1: return "yesterday"
-        case 1: return "tomorrow"
-        default: return "on " + day(date, relativeTo: now, calendar: calendar, locale: locale)
+        case 0: return String(localized: "today", bundle: .pocketdKit, comment: "Format · FRAGMENT: joined with other words at runtime")
+        case -1: return String(localized: "yesterday", bundle: .pocketdKit, comment: "Format · FRAGMENT: joined with other words at runtime")
+        case 1: return String(localized: "tomorrow", bundle: .pocketdKit, comment: "Format · FRAGMENT: joined with other words at runtime")
+        default: return String(localized: "on ", bundle: .pocketdKit, comment: "Format · FRAGMENT: joined with other words at runtime") + day(date, relativeTo: now, calendar: calendar, locale: locale)
         }
     }
 }

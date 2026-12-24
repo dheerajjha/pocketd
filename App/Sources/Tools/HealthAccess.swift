@@ -601,28 +601,28 @@ actor HealthAccess {
     /// build a sentence around whatever it is given.
     private nonisolated static func name(of activity: HKWorkoutActivityType) -> String {
         switch activity {
-        case .running: "Run"
-        case .walking: "Walk"
-        case .cycling: "Cycle"
-        case .swimming: "Swim"
-        case .hiking: "Hike"
-        case .yoga: "Yoga"
-        case .functionalStrengthTraining, .traditionalStrengthTraining: "Strength training"
+        case .running: String(localized: "Run", comment: "Title · HealthAccess")
+        case .walking: String(localized: "Walk", comment: "HealthAccess")
+        case .cycling: String(localized: "Cycle", comment: "HealthAccess")
+        case .swimming: String(localized: "Swim", comment: "HealthAccess")
+        case .hiking: String(localized: "Hike", comment: "HealthAccess")
+        case .yoga: String(localized: "Yoga", comment: "HealthAccess")
+        case .functionalStrengthTraining, .traditionalStrengthTraining: String(localized: "Strength training", comment: "HealthAccess")
         case .highIntensityIntervalTraining: "HIIT"
-        case .elliptical: "Elliptical"
-        case .rowing: "Rowing"
-        case .stairClimbing, .stairs: "Stairs"
-        case .coreTraining: "Core training"
-        case .pilates: "Pilates"
-        case .dance, .cardioDance, .socialDance: "Dance"
-        case .tennis: "Tennis"
-        case .soccer: "Football"
-        case .basketball: "Basketball"
-        case .golf: "Golf"
-        case .climbing: "Climbing"
-        case .mindAndBody: "Mind and body"
-        case .cooldown: "Cooldown"
-        default: "Workout"
+        case .elliptical: String(localized: "Elliptical", comment: "HealthAccess")
+        case .rowing: String(localized: "Rowing", comment: "HealthAccess")
+        case .stairClimbing, .stairs: String(localized: "Stairs", comment: "HealthAccess")
+        case .coreTraining: String(localized: "Core training", comment: "HealthAccess")
+        case .pilates: String(localized: "Pilates", comment: "HealthAccess")
+        case .dance, .cardioDance, .socialDance: String(localized: "Dance", comment: "HealthAccess")
+        case .tennis: String(localized: "Tennis", comment: "HealthAccess")
+        case .soccer: String(localized: "Football", comment: "HealthAccess")
+        case .basketball: String(localized: "Basketball", comment: "HealthAccess")
+        case .golf: String(localized: "Golf", comment: "HealthAccess")
+        case .climbing: String(localized: "Climbing", comment: "HealthAccess")
+        case .mindAndBody: String(localized: "Mind and body", comment: "HealthAccess")
+        case .cooldown: String(localized: "Cooldown", comment: "HealthAccess")
+        default: String(localized: "Workout", comment: "HealthAccess")
         }
     }
 }

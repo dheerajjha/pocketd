@@ -117,7 +117,7 @@ struct OnboardingAllSetStep: View {
                     // SF Symbols calls `minus` "Remove", which is not what a
                     // tally line is saying.
                     .accessibilityElement(children: .ignore)
-                    .accessibilityLabel([item.title, item.detail, item.isDone ? "set up" : "not set up"]
+                    .accessibilityLabel([item.title, item.detail, item.isDone ? String(localized: "set up", comment: "OnboardingAllSetStep · FRAGMENT: joined with other words at runtime") : String(localized: "not set up", comment: "OnboardingAllSetStep · FRAGMENT: joined with other words at runtime")]
                         .compactMap { $0 }
                         .joined(separator: ", "))
                 }

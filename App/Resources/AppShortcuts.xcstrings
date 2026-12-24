@@ -1,0 +1,453 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Ask ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "اسأل ${applicationName}",
+              "اسأل ${applicationName} ماذا لدي اليوم",
+              "اسأل ${applicationName} ماذا لدي غدًا",
+              "اسأل ${applicationName} ما المستحق",
+              "اطلب من ${applicationName} ضبط تذكير",
+              "اسأل ${applicationName} كيف نمت"
+            ]
+          }
+        },
+        "ca" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Pregunta a ${applicationName}",
+              "Pregunta a ${applicationName} què tinc avui",
+              "Pregunta a ${applicationName} què tinc demà",
+              "Pregunta a ${applicationName} què tinc per fer",
+              "Demana a ${applicationName} que creï un recordatori",
+              "Pregunta a ${applicationName} com he dormit"
+            ]
+          }
+        },
+        "cs" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Zeptej se ${applicationName}",
+              "Zeptej se ${applicationName}, co je dnes na programu",
+              "Zeptej se ${applicationName}, co je zítra na programu",
+              "Zeptej se ${applicationName}, co má termín",
+              "Požádej ${applicationName} o nastavení připomínky",
+              "Zeptej se ${applicationName} na můj spánek"
+            ]
+          }
+        },
+        "da" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Spørg ${applicationName}",
+              "Spørg ${applicationName} hvad der sker i dag",
+              "Spørg ${applicationName} hvad der sker i morgen",
+              "Spørg ${applicationName} hvad der forfalder",
+              "Bed ${applicationName} om at oprette en påmindelse",
+              "Spørg ${applicationName} hvordan jeg sov"
+            ]
+          }
+        },
+        "de" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Frag ${applicationName}",
+              "Frag ${applicationName}, was heute ansteht",
+              "Frag ${applicationName}, was morgen ansteht",
+              "Frag ${applicationName}, was fällig ist",
+              "Bitte ${applicationName}, eine Erinnerung zu setzen",
+              "Frag ${applicationName}, wie ich geschlafen habe"
+            ]
+          }
+        },
+        "el" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Ρώτα το ${applicationName}",
+              "Ρώτα το ${applicationName} τι έχω σήμερα",
+              "Ρώτα το ${applicationName} τι έχω αύριο",
+              "Ρώτα το ${applicationName} τι λήγει",
+              "Ζήτα από το ${applicationName} να ορίσει υπόμνηση",
+              "Ρώτα το ${applicationName} πώς κοιμήθηκα"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Ask ${applicationName}",
+              "Ask ${applicationName} what's on today",
+              "Ask ${applicationName} what's on tomorrow",
+              "Ask ${applicationName} what's due",
+              "Ask ${applicationName} to set a reminder",
+              "Ask ${applicationName} how I slept"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Pregunta a ${applicationName}",
+              "Pregunta a ${applicationName} qué hay hoy",
+              "Pregunta a ${applicationName} qué hay mañana",
+              "Pregunta a ${applicationName} qué vence",
+              "Pídele a ${applicationName} que ponga un recordatorio",
+              "Pregunta a ${applicationName} cómo dormí"
+            ]
+          }
+        },
+        "fi" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Kysy sovellukselta ${applicationName}",
+              "Kysy sovellukselta ${applicationName} mitä tänään on ohjelmassa",
+              "Kysy sovellukselta ${applicationName} mitä huomenna on ohjelmassa",
+              "Kysy sovellukselta ${applicationName} mikä erääntyy",
+              "Pyydä sovellusta ${applicationName} asettamaan muistutus",
+              "Kysy sovellukselta ${applicationName} miten nukuin"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Demande à ${applicationName}",
+              "Demande à ${applicationName} ce qu’il y a aujourd’hui",
+              "Demande à ${applicationName} ce qu’il y a demain",
+              "Demande à ${applicationName} ce qui est à faire",
+              "Demande à ${applicationName} de créer un rappel",
+              "Demande à ${applicationName} comment j’ai dormi"
+            ]
+          }
+        },
+        "he" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "שאל את ${applicationName}",
+              "שאל את ${applicationName} מה מתוכנן להיום",
+              "שאל את ${applicationName} מה מתוכנן למחר",
+              "שאל את ${applicationName} מה לביצוע",
+              "הגדר תזכורת עם ${applicationName}",
+              "שאל את ${applicationName} איך ישנתי"
+            ]
+          }
+        },
+        "hi" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} से पूछें",
+              "${applicationName} से पूछें आज क्या तय है",
+              "${applicationName} से पूछें कल क्या तय है",
+              "${applicationName} से पूछें क्या देय है",
+              "${applicationName} से रिमाइंडर सेट करने को कहें",
+              "${applicationName} से पूछें मेरी नींद कैसी रही"
+            ]
+          }
+        },
+        "hr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Pitaj ${applicationName}",
+              "Pitaj ${applicationName} što je na rasporedu danas",
+              "Pitaj ${applicationName} što je na rasporedu sutra",
+              "Pitaj ${applicationName} što treba obaviti",
+              "Pitaj ${applicationName} da postavi podsjetnik",
+              "Pitaj ${applicationName} kakvo je bilo moje spavanje"
+            ]
+          }
+        },
+        "hu" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Kérdezd a ${applicationName} alkalmazást",
+              "Kérdezd a ${applicationName} alkalmazást, mi van ma",
+              "Kérdezd a ${applicationName} alkalmazást, mi van holnap",
+              "Kérdezd a ${applicationName} alkalmazást, mi esedékes",
+              "Kérd meg a ${applicationName} alkalmazást, hogy állítson be emlékeztetőt",
+              "Kérdezd a ${applicationName} alkalmazást, hogyan aludtam"
+            ]
+          }
+        },
+        "id" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Tanya ${applicationName}",
+              "Tanya ${applicationName} apa jadwal hari ini",
+              "Tanya ${applicationName} apa jadwal besok",
+              "Tanya ${applicationName} apa yang jatuh tempo",
+              "Tanya ${applicationName} untuk membuat pengingat",
+              "Tanya ${applicationName} bagaimana tidur saya"
+            ]
+          }
+        },
+        "it" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Chiedi a ${applicationName}",
+              "Chiedi a ${applicationName} cosa c’è in agenda oggi",
+              "Chiedi a ${applicationName} cosa c’è in agenda domani",
+              "Chiedi a ${applicationName} cosa scade",
+              "Chiedi a ${applicationName} di impostare un promemoria",
+              "Chiedi a ${applicationName} come ho dormito"
+            ]
+          }
+        },
+        "ja" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}に質問",
+              "${applicationName}で今日の予定を確認",
+              "${applicationName}で明日の予定を確認",
+              "${applicationName}で期限のものを確認",
+              "${applicationName}でリマインダーを設定",
+              "${applicationName}で昨夜の睡眠を確認"
+            ]
+          }
+        },
+        "ko" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName}에게 질문",
+              "${applicationName}에게 오늘 일정 물어봐",
+              "${applicationName}에게 내일 일정 물어봐",
+              "${applicationName}에게 마감 항목 물어봐",
+              "${applicationName}에게 미리 알림 설정 부탁해",
+              "${applicationName}에게 어젯밤 수면 물어봐"
+            ]
+          }
+        },
+        "ms" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Tanya ${applicationName}",
+              "Tanya ${applicationName} apa yang ada hari ini",
+              "Tanya ${applicationName} apa yang ada esok",
+              "Tanya ${applicationName} apa yang perlu siap",
+              "Tanya ${applicationName} untuk menetapkan peringatan",
+              "Tanya ${applicationName} bagaimana saya tidur"
+            ]
+          }
+        },
+        "nb" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Spør ${applicationName}",
+              "Spør ${applicationName} hva som skjer i dag",
+              "Spør ${applicationName} hva som skjer i morgen",
+              "Spør ${applicationName} hva som forfaller",
+              "Be ${applicationName} sette en påminnelse",
+              "Spør ${applicationName} hvordan jeg sov"
+            ]
+          }
+        },
+        "nl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Vraag ${applicationName}",
+              "Vraag ${applicationName} wat er vandaag op de agenda staat",
+              "Vraag ${applicationName} wat er morgen op de agenda staat",
+              "Vraag ${applicationName} wat er te doen is",
+              "Vraag ${applicationName} een herinnering in te stellen",
+              "Vraag ${applicationName} hoe ik heb geslapen"
+            ]
+          }
+        },
+        "pl" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Zapytaj ${applicationName}",
+              "Zapytaj ${applicationName}, co mam dzisiaj",
+              "Zapytaj ${applicationName}, co mam jutro",
+              "Zapytaj ${applicationName}, co ma termin",
+              "Zapytaj ${applicationName}, aby ustawić przypomnienie",
+              "Zapytaj ${applicationName}, jak mi się spało"
+            ]
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Pergunte ao ${applicationName}",
+              "Pergunte ao ${applicationName} o que tenho hoje",
+              "Pergunte ao ${applicationName} o que tenho amanhã",
+              "Pergunte ao ${applicationName} o que vence",
+              "Peça ao ${applicationName} para criar um lembrete",
+              "Pergunte ao ${applicationName} como eu dormi"
+            ]
+          }
+        },
+        "pt-PT" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Pergunta ao ${applicationName}",
+              "Pergunta ao ${applicationName} o que tenho hoje",
+              "Pergunta ao ${applicationName} o que tenho amanhã",
+              "Pergunta ao ${applicationName} o que é para hoje",
+              "Pergunta ao ${applicationName} para criar um lembrete",
+              "Pergunta ao ${applicationName} como dormi"
+            ]
+          }
+        },
+        "ro" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Întreabă ${applicationName}",
+              "Întreabă ${applicationName} ce am programat azi",
+              "Întreabă ${applicationName} ce am programat mâine",
+              "Întreabă ${applicationName} ce este scadent",
+              "Întreabă ${applicationName} să seteze un memento",
+              "Întreabă ${applicationName} cum am dormit"
+            ]
+          }
+        },
+        "ru" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Спроси ${applicationName}",
+              "Спроси ${applicationName}, что у меня сегодня",
+              "Спроси ${applicationName}, что у меня завтра",
+              "Спроси ${applicationName}, что нужно сделать",
+              "Попроси ${applicationName} создать напоминание",
+              "Спроси ${applicationName}, как прошёл мой сон"
+            ]
+          }
+        },
+        "sk" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Spýtaj sa ${applicationName}",
+              "Spýtaj sa ${applicationName}, čo mám dnes v pláne",
+              "Spýtaj sa ${applicationName}, čo mám zajtra v pláne",
+              "Spýtaj sa ${applicationName}, čo má termín",
+              "Požiadaj ${applicationName} o nastavenie pripomienky",
+              "Spýtaj sa ${applicationName}, ako sa mi spalo"
+            ]
+          }
+        },
+        "sv" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Fråga ${applicationName}",
+              "Fråga ${applicationName} vad jag har på schemat idag",
+              "Fråga ${applicationName} vad jag har på schemat imorgon",
+              "Fråga ${applicationName} vad som förfaller",
+              "Be ${applicationName} skapa en påminnelse",
+              "Fråga ${applicationName} hur jag sov"
+            ]
+          }
+        },
+        "th" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "ถาม ${applicationName}",
+              "ถาม ${applicationName} ว่าวันนี้มีอะไร",
+              "ถาม ${applicationName} ว่าพรุ่งนี้มีอะไร",
+              "ถาม ${applicationName} ว่ามีอะไรถึงกำหนด",
+              "ขอให้ ${applicationName} ตั้งเตือนความจำ",
+              "ถาม ${applicationName} ว่าเมื่อคืนนอนหลับเป็นอย่างไร"
+            ]
+          }
+        },
+        "tr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${applicationName} uygulamasına sor",
+              "${applicationName} uygulamasına bugün neler var diye sor",
+              "${applicationName} uygulamasına yarın neler var diye sor",
+              "${applicationName} uygulamasına ne yapılacak diye sor",
+              "${applicationName} uygulamasından anımsatıcı kurmasını iste",
+              "${applicationName} uygulamasına nasıl uyuduğumu sor"
+            ]
+          }
+        },
+        "uk" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Запитай ${applicationName}",
+              "Запитай ${applicationName} про плани на сьогодні",
+              "Запитай ${applicationName} про плани на завтра",
+              "Запитай ${applicationName} про нагадування до виконання",
+              "Попроси ${applicationName} створити нагадування",
+              "Запитай ${applicationName} про мій сон"
+            ]
+          }
+        },
+        "vi" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Hỏi ${applicationName}",
+              "Hỏi ${applicationName} hôm nay có lịch gì",
+              "Hỏi ${applicationName} ngày mai có lịch gì",
+              "Hỏi ${applicationName} có gì đến hạn",
+              "Nhờ ${applicationName} đặt lời nhắc",
+              "Hỏi ${applicationName} tôi đã ngủ thế nào"
+            ]
+          }
+        },
+        "zh-Hans" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "向 ${applicationName} 提问",
+              "问问 ${applicationName} 今天有什么安排",
+              "问问 ${applicationName} 明天有什么安排",
+              "问问 ${applicationName} 有什么到期",
+              "让 ${applicationName} 设置提醒",
+              "问问 ${applicationName} 我睡得怎么样"
+            ]
+          }
+        },
+        "zh-Hant" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "詢問 ${applicationName}",
+              "詢問 ${applicationName} 今天有什麼行程",
+              "詢問 ${applicationName} 明天有什麼行程",
+              "詢問 ${applicationName} 有什麼事項到期",
+              "請 ${applicationName} 設定提醒事項",
+              "詢問 ${applicationName} 我睡得如何"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

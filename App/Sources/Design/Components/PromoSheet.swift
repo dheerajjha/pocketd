@@ -56,7 +56,7 @@ struct PromoSheet: View {
     /// Pocketd can tell you when your brief is ready." It says what comes
     /// next, never which answer to give.
     var primer: String?
-    var secondaryTitle: String = "Not now"
+    var secondaryTitle: String = String(localized: "Not now", comment: "Title · PromoSheet")
     let onPrimary: () -> Void
     let onSecondary: () -> Void
 

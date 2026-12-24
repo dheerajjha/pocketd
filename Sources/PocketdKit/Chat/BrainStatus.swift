@@ -154,10 +154,10 @@ public extension BrainStatus {
     /// formats — none of it anything a person can act on.
     static func loadFailureSentence(for reason: LoadFailureReason) -> String {
         switch reason {
-        case .outOfMemory: "It needs more memory than this iPhone has free."
-        case .missingProjector, .fileMissing: "Part of it is missing. Download it again."
-        case .unsupportedFormat: "This iPhone can't run it."
-        case .other: "It couldn't start on this iPhone."
+        case .outOfMemory: String(localized: "It needs more memory than this iPhone has free.", bundle: .module, comment: "Explanatory text · BrainStatus")
+        case .missingProjector, .fileMissing: String(localized: "Part of it is missing. Download it again.", bundle: .module, comment: "Explanatory text · BrainStatus")
+        case .unsupportedFormat: String(localized: "This iPhone can't run it.", bundle: .module, comment: "Explanatory text · BrainStatus")
+        case .other: String(localized: "It couldn't start on this iPhone.", bundle: .module, comment: "Explanatory text · BrainStatus")
         }
     }
 }

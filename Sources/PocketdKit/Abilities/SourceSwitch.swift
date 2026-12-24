@@ -50,9 +50,9 @@ public enum SourceSwitch: Sendable, Equatable {
     public var statusText: String? {
         switch self {
         case .on, .off: nil
-        case .offInSettings: "Off in iOS Settings"
-        case .blocked: "Blocked on this iPhone"
-        case .unavailable: "Not on this iPhone"
+        case .offInSettings: String(localized: "Off in iOS Settings", bundle: .module, comment: "SourceSwitch")
+        case .blocked: String(localized: "Blocked on this iPhone", bundle: .module, comment: "SourceSwitch")
+        case .unavailable: String(localized: "Not on this iPhone", bundle: .module, comment: "SourceSwitch")
         }
     }
 
@@ -65,9 +65,9 @@ public enum SourceSwitch: Sendable, Equatable {
     /// it is wired.
     public static func detail(for ability: Ability) -> String {
         switch ability {
-        case .calendar: "Reads and adds events"
-        case .reminders: "Reads, adds and ticks off reminders"
-        case .health: "Reads sleep and steps"
+        case .calendar: String(localized: "Reads and adds events", bundle: .module, comment: "Explanatory text · SourceSwitch")
+        case .reminders: String(localized: "Reads, adds and ticks off reminders", bundle: .module, comment: "SourceSwitch")
+        case .health: String(localized: "Reads sleep and steps", bundle: .module, comment: "SourceSwitch")
         case .localServer: ""
         }
     }

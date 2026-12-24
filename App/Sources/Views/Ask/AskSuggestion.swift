@@ -29,9 +29,9 @@ struct AskSuggestion: Identifiable, Equatable {
     /// files a reminder the moment it is tapped would put "call Mom" in
     /// somebody's real Reminders because they wanted to see what the row did.
     static let examples: [AskSuggestion] = [
-        AskSuggestion(text: "What's on today?", symbol: "calendar", ability: .calendar),
-        AskSuggestion(text: "Anything overdue?", symbol: "checklist", ability: .reminders),
-        AskSuggestion(text: "Remind me to…", symbol: "bell", ability: .reminders, stem: "Remind me to "),
+        AskSuggestion(text: String(localized: "What's on today?", comment: "Suggested question; tapping it sends this text to the assistant · AskSuggestion"), symbol: "calendar", ability: .calendar),
+        AskSuggestion(text: String(localized: "Anything overdue?", comment: "Suggested question; tapping it sends this text to the assistant · AskSuggestion"), symbol: "checklist", ability: .reminders),
+        AskSuggestion(text: String(localized: "Remind me to…", comment: "Suggested question; tapping it sends this text to the assistant · AskSuggestion"), symbol: "bell", ability: .reminders, stem: String(localized: "Remind me to ", comment: "Start of a question placed in the text field for the user to finish · AskSuggestion · FRAGMENT: joined with other words at runtime")),
     ]
 
     /// The one question worth asking next, chosen from what the last answer
@@ -64,34 +64,34 @@ struct AskSuggestion: Identifiable, Equatable {
             symbol = "calendar"
             ability = .calendar
             candidates = switch (card.title, written) {
-            case ("Today", _): ["What's on tomorrow?", "What's on this week?"]
-            case ("Tomorrow", _): ["What's on this week?", "What's on today?"]
-            case ("This week", _): ["What's on next week?", "What's on tomorrow?"]
-            case ("Next week", _): ["What's on this week?", "What's on tomorrow?"]
-            case (_, .today?): ["What else is on today?", "What's on tomorrow?"]
-            case (_, .tomorrow?): ["What else is on tomorrow?", "What's on today?"]
-            case (_, nil): ["What's on this week?", "What's on today?"]
+            case ("Today", _): [String(localized: "What's on tomorrow?", comment: "Title · AskSuggestion"), String(localized: "What's on this week?", comment: "Title · AskSuggestion")]
+            case ("Tomorrow", _): [String(localized: "What's on this week?", comment: "AskSuggestion"), String(localized: "What's on today?", comment: "AskSuggestion")]
+            case ("This week", _): [String(localized: "What's on next week?", comment: "AskSuggestion"), String(localized: "What's on tomorrow?", comment: "AskSuggestion")]
+            case ("Next week", _): [String(localized: "What's on this week?", comment: "AskSuggestion"), String(localized: "What's on tomorrow?", comment: "AskSuggestion")]
+            case (_, .today?): [String(localized: "What else is on today?", comment: "AskSuggestion"), String(localized: "What's on tomorrow?", comment: "AskSuggestion")]
+            case (_, .tomorrow?): [String(localized: "What else is on tomorrow?", comment: "AskSuggestion"), String(localized: "What's on today?", comment: "AskSuggestion")]
+            case (_, nil): [String(localized: "What's on this week?", comment: "AskSuggestion"), String(localized: "What's on today?", comment: "AskSuggestion")]
             }
         case PersonalDataToolNames.reminders:
             symbol = "checklist"
             ability = .reminders
             candidates = switch (card.title, written) {
-            case ("Overdue", _): ["What's due today?", "What's due tomorrow?"]
-            case ("Due today", _): ["What's due tomorrow?", "Anything overdue?"]
-            case ("Due tomorrow", _): ["What's due this week?", "Anything overdue?"]
-            case ("Due this week", _), ("Open reminders", _): ["Anything overdue?", "What's due today?"]
-            case (_, .today?): ["What else is due today?", "Anything overdue?"]
-            case (_, .tomorrow?): ["What else is due tomorrow?", "What's due today?"]
-            case (_, nil): ["What's due this week?", "Anything overdue?"]
+            case ("Overdue", _): [String(localized: "What's due today?", comment: "Title · AskSuggestion"), String(localized: "What's due tomorrow?", comment: "Title · AskSuggestion")]
+            case ("Due today", _): [String(localized: "What's due tomorrow?", comment: "AskSuggestion"), String(localized: "Anything overdue?", comment: "AskSuggestion")]
+            case ("Due tomorrow", _): [String(localized: "What's due this week?", comment: "AskSuggestion"), String(localized: "Anything overdue?", comment: "AskSuggestion")]
+            case ("Due this week", _), (String(localized: "Open reminders", comment: "AskSuggestion"), _): [String(localized: "Anything overdue?", comment: "AskSuggestion"), String(localized: "What's due today?", comment: "AskSuggestion")]
+            case (_, .today?): [String(localized: "What else is due today?", comment: "AskSuggestion"), String(localized: "Anything overdue?", comment: "AskSuggestion")]
+            case (_, .tomorrow?): [String(localized: "What else is due tomorrow?", comment: "AskSuggestion"), String(localized: "What's due today?", comment: "AskSuggestion")]
+            case (_, nil): [String(localized: "What's due this week?", comment: "AskSuggestion"), String(localized: "Anything overdue?", comment: "AskSuggestion")]
             }
         case PersonalDataToolNames.health:
             ability = .health
-            if card.title == "Sleep" {
+            if card.title == String(localized: "Sleep", comment: "Title · AskSuggestion") {
                 symbol = "figure.walk"
-                candidates = ["How active was I today?", "How did I sleep this week?"]
+                candidates = [String(localized: "How active was I today?", comment: "Title · AskSuggestion"), String(localized: "How did I sleep this week?", comment: "Title · AskSuggestion")]
             } else {
                 symbol = "bed.double"
-                candidates = ["How did I sleep last night?", "How active was I today?"]
+                candidates = [String(localized: "How did I sleep last night?", comment: "Title · AskSuggestion"), String(localized: "How active was I today?", comment: "Title · AskSuggestion")]
             }
         default:
             return nil
@@ -122,10 +122,10 @@ struct AskSuggestion: Identifiable, Equatable {
     /// is the sentence this whole app exists not to show anybody.
     static func checkingSentence(forTool name: String) -> String {
         switch name {
-        case PersonalDataToolNames.calendar: "Checking your calendar…"
-        case PersonalDataToolNames.reminders: "Checking your reminders…"
-        case PersonalDataToolNames.health: "Reading your health data…"
-        default: "Looking that up…"
+        case PersonalDataToolNames.calendar: String(localized: "Checking your calendar…", comment: "Title · AskSuggestion")
+        case PersonalDataToolNames.reminders: String(localized: "Checking your reminders…", comment: "Title · AskSuggestion")
+        case PersonalDataToolNames.health: String(localized: "Reading your health data…", comment: "Title · AskSuggestion")
+        default: String(localized: "Looking that up…", comment: "Title · AskSuggestion")
         }
     }
 

@@ -19,9 +19,9 @@ struct BrainAdvancedView: View {
 
     var body: some View {
         YouDetailScreen(
-            title: "Technical details",
+            title: String(localized: "Technical details", comment: "Screen title · BrainAdvancedView"),
             subtitle: model.cloudStatus.isListed || model.isUsingPrivateCloudCompute
-                ? "Where Pocketd answers and what this iPhone can run." : "What runs Pocketd on this iPhone, and how fast."
+                ? String(localized: "Where Pocketd answers and what this iPhone can run.", comment: "Screen subtitle · BrainAdvancedView") : String(localized: "What runs Pocketd on this iPhone, and how fast.", comment: "Screen subtitle · BrainAdvancedView")
         ) {
             inUse
             speed
@@ -35,55 +35,55 @@ struct BrainAdvancedView: View {
     @ViewBuilder
     private var inUse: some View {
         if model.isUsingPrivateCloudCompute {
-            YouSection("Selected brain") {
-                ValueRow(title: "Brain", value: AppleCloudStatus.title)
+            YouSection(String(localized: "Selected brain", comment: "Section heading in settings · BrainAdvancedView")) {
+                ValueRow(title: String(localized: "Brain", comment: "Settings row label · BrainAdvancedView"), value: AppleCloudStatus.title)
                 RowDivider(inset: 0)
-                ValueRow(title: "Processing", value: "Apple’s private cloud")
+                ValueRow(title: String(localized: "Processing", comment: "Settings row label · BrainAdvancedView"), value: String(localized: "Apple’s private cloud", comment: "Value in a row or tile, keep short · BrainAdvancedView"))
                 RowDivider(inset: 0)
-                ValueRow(title: "Availability", value: model.cloudStatus.statusLine)
+                ValueRow(title: String(localized: "Availability", comment: "Settings row label · BrainAdvancedView"), value: model.cloudStatus.statusLine)
                 RowDivider(inset: 0)
-                ValueRow(title: "Other devices use", value: servedName ?? "A download, when one asks")
+                ValueRow(title: String(localized: "Other devices use", comment: "Settings row label · BrainAdvancedView"), value: servedName ?? String(localized: "A download, when one asks", comment: "Value in a row or tile, keep short · BrainAdvancedView"))
             }
         } else if model.isUsingBuiltInBrain {
-            YouSection("In use") {
-                ValueRow(title: "Brain", value: BuiltInBrainOffer.title)
+            YouSection(String(localized: "In use", comment: "Section heading in settings · BrainAdvancedView")) {
+                ValueRow(title: String(localized: "Brain", comment: "Settings row label · BrainAdvancedView"), value: BuiltInBrainOffer.title)
                 RowDivider(inset: 0)
-                ValueRow(title: "Made by", value: BuiltInBrainOffer.provider)
+                ValueRow(title: String(localized: "Made by", comment: "Settings row label · BrainAdvancedView"), value: BuiltInBrainOffer.provider)
                 RowDivider(inset: 0)
-                ValueRow(title: "Context window", value: "\(Format.count(ModelRecord.builtIn.contextLength)) tokens")
+                ValueRow(title: String(localized: "Context window", comment: "Settings row label · BrainAdvancedView"), value: String(localized: "\(Format.count(ModelRecord.builtIn.contextLength)) tokens", comment: "Value in a row or tile, keep short · BrainAdvancedView"))
                 RowDivider(inset: 0)
-                ValueRow(title: "Other devices use", value: servedName ?? "A download, when one asks")
+                ValueRow(title: String(localized: "Other devices use", comment: "Settings row label · BrainAdvancedView"), value: servedName ?? String(localized: "A download, when one asks", comment: "Value in a row or tile, keep short · BrainAdvancedView"))
             }
         } else if let record = residentDownload {
             let window = min(record.contextLength, model.configuration.maxContextTokens)
-            YouSection("In use", footnote: "Other devices ask for this brain by its identifier.") {
-                ValueRow(title: "Brain", value: record.displayName)
+            YouSection(String(localized: "In use", comment: "Section heading in settings · BrainAdvancedView"), footnote: String(localized: "Other devices ask for this brain by its identifier.", comment: "Footnote under a settings section · BrainAdvancedView")) {
+                ValueRow(title: String(localized: "Brain", comment: "Settings row label · BrainAdvancedView"), value: record.displayName)
                 RowDivider(inset: 0)
-                ValueRow(title: "Identifier", value: record.id)
+                ValueRow(title: String(localized: "Identifier", comment: "Settings row label · BrainAdvancedView"), value: record.id)
                 if record.parameters != "—", !record.parameters.isEmpty {
                     RowDivider(inset: 0)
-                    ValueRow(title: "Parameters", value: record.parameters)
+                    ValueRow(title: String(localized: "Parameters", comment: "Settings row label · BrainAdvancedView"), value: record.parameters)
                 }
                 RowDivider(inset: 0)
-                ValueRow(title: "Quantisation", value: record.quantization)
+                ValueRow(title: String(localized: "Quantisation", comment: "Settings row label · BrainAdvancedView"), value: record.quantization)
                 RowDivider(inset: 0)
-                ValueRow(title: "File size", value: pdBytes(record.sizeBytes))
+                ValueRow(title: String(localized: "File size", comment: "Settings row label · BrainAdvancedView"), value: pdBytes(record.sizeBytes))
                 if record.projectorSizeBytes > 0 {
                     RowDivider(inset: 0)
-                    ValueRow(title: "Picture part", value: pdBytes(record.projectorSizeBytes))
+                    ValueRow(title: String(localized: "Picture part", comment: "Settings row label · BrainAdvancedView"), value: pdBytes(record.projectorSizeBytes))
                 }
                 RowDivider(inset: 0)
-                ValueRow(title: "Estimated model memory", value: pdBytes(record.memoryEstimate(atContext: window).totalBytes))
+                ValueRow(title: String(localized: "Estimated model memory", comment: "Settings row label · BrainAdvancedView"), value: pdBytes(record.memoryEstimate(atContext: window).totalBytes))
                 RowDivider(inset: 0)
-                ValueRow(title: "Context window", value: "\(Format.count(window)) tokens")
+                ValueRow(title: String(localized: "Context window", comment: "Settings row label · BrainAdvancedView"), value: String(localized: "\(Format.count(window)) tokens", comment: "Value in a row or tile, keep short · BrainAdvancedView"))
                 RowDivider(inset: 0)
                 ValueRow(
-                    title: "Reads your day",
-                    value: record.dayAccess(resident: model.personalDataToolGate).readsYourDay ? "Yes" : "No"
+                    title: String(localized: "Reads your day", comment: "Settings row label · BrainAdvancedView"),
+                    value: record.dayAccess(resident: model.personalDataToolGate).readsYourDay ? String(localized: "Yes", comment: "Value in a row or tile, keep short · BrainAdvancedView") : String(localized: "No", comment: "Value in a row or tile, keep short · BrainAdvancedView")
                 )
             }
         } else {
-            YouSection("In use") {
+            YouSection(String(localized: "In use", comment: "Section heading in settings · BrainAdvancedView")) {
                 Text("Nothing is in memory right now. Pocketd loads its brain when something needs it.")
                     .font(Font.pd.secondary)
                     .foregroundStyle(Color.pd.inkSecondary)
@@ -118,8 +118,8 @@ struct BrainAdvancedView: View {
     private var speed: some View {
         let rates = model.log.compactMap(\.tokensPerSecond)
 
-        let title = model.isUsingPrivateCloudCompute ? "Speed for other devices" : "Speed"
-        YouSection(title, footnote: rates.isEmpty ? nil : "Measured on real answers. It drops as the phone warms up.") {
+        let title = model.isUsingPrivateCloudCompute ? String(localized: "Speed for other devices", comment: "Title · BrainAdvancedView") : String(localized: "Speed", comment: "Title · BrainAdvancedView")
+        YouSection(title, footnote: rates.isEmpty ? nil : String(localized: "Measured on real answers. It drops as the phone warms up.", comment: "Footnote under a settings section · BrainAdvancedView")) {
             if rates.isEmpty {
                 Text("Nothing measured yet this session.")
                     .font(Font.pd.secondary)
@@ -127,35 +127,35 @@ struct BrainAdvancedView: View {
                     .padding(.vertical, PDSpacing.s)
                     .frame(maxWidth: .infinity, alignment: .leading)
             } else {
-                ValueRow(title: "Most recent", value: tokensPerSecond(rates[0]))
+                ValueRow(title: String(localized: "Most recent", comment: "Settings row label · BrainAdvancedView"), value: tokensPerSecond(rates[0]))
                 RowDivider(inset: 0)
-                ValueRow(title: "Best this session", value: tokensPerSecond(rates.max() ?? 0))
+                ValueRow(title: String(localized: "Best this session", comment: "Settings row label · BrainAdvancedView"), value: tokensPerSecond(rates.max() ?? 0))
                 RowDivider(inset: 0)
-                ValueRow(title: "Answers measured", value: Format.count(rates.count))
+                ValueRow(title: String(localized: "Answers measured", comment: "Settings row label · BrainAdvancedView"), value: Format.count(rates.count))
             }
         }
     }
 
     private func tokensPerSecond(_ rate: Double) -> String {
-        "\(rate.formatted(.number.precision(.fractionLength(1)))) tokens/s"
+        String(localized: "\(rate.formatted(.number.precision(.fractionLength(1)))) tokens/s", comment: "BrainAdvancedView")
     }
 
     // MARK: - Memory
 
     private var memory: some View {
-        YouSection("Memory", footnote: model.budget.environmentNote) {
-            ValueRow(title: "Pocketd may use", value: pdBytes(model.budget.usableBytes))
+        YouSection(String(localized: "Memory", comment: "Section heading in settings · BrainAdvancedView"), footnote: model.budget.environmentNote) {
+            ValueRow(title: String(localized: "Pocketd may use", comment: "Settings row label · BrainAdvancedView"), value: pdBytes(model.budget.usableBytes))
             RowDivider(inset: 0)
             // The phone the verdicts are judged as: this one, or on the
             // simulator the 8 GB iPhone it stands in for (the footnote says so).
-            ValueRow(title: "This iPhone has", value: pdBytes(model.budget.verdictMemoryBytes))
+            ValueRow(title: String(localized: "This iPhone has", comment: "Settings row label · BrainAdvancedView"), value: pdBytes(model.budget.verdictMemoryBytes))
             RowDivider(inset: 0)
             ValueRow(
-                title: "Ceiling",
+                title: String(localized: "Ceiling", comment: "Settings row label · BrainAdvancedView"),
                 // "Proven" is not a synonym for "estimated": it means a brain
                 // of that size has actually loaded here, which is the only
                 // measurement this app ever gets.
-                value: model.budget.isProven ? "Proven by a real load" : "Estimated"
+                value: model.budget.isProven ? String(localized: "Proven by a real load", comment: "Value in a row or tile, keep short · BrainAdvancedView") : String(localized: "Estimated", comment: "Value in a row or tile, keep short · BrainAdvancedView")
             )
         }
     }
@@ -165,20 +165,20 @@ struct BrainAdvancedView: View {
     private var defaults: some View {
         let parameters = model.configuration.sampling
 
-        return YouSection("Answer settings for other devices") {
-            ValueRow(title: "Temperature", value: parameters.temperature.formatted(.number.precision(.fractionLength(2))))
+        return YouSection(String(localized: "Answer settings for other devices", comment: "Section heading in settings · BrainAdvancedView")) {
+            ValueRow(title: String(localized: "Temperature", comment: "Settings row label · BrainAdvancedView"), value: parameters.temperature.formatted(.number.precision(.fractionLength(2))))
             RowDivider(inset: 0)
-            ValueRow(title: "Top-p", value: parameters.topP.formatted(.number.precision(.fractionLength(2))))
+            ValueRow(title: String(localized: "Top-p", comment: "Settings row label · BrainAdvancedView"), value: parameters.topP.formatted(.number.precision(.fractionLength(2))))
             RowDivider(inset: 0)
-            ValueRow(title: "Top-k", value: "\(parameters.topK)")
+            ValueRow(title: String(localized: "Top-k", comment: "Settings row label · BrainAdvancedView"), value: "\(parameters.topK)")
             RowDivider(inset: 0)
-            ValueRow(title: "Repeat penalty", value: parameters.repeatPenalty.formatted(.number.precision(.fractionLength(2))))
+            ValueRow(title: String(localized: "Repeat penalty", comment: "Settings row label · BrainAdvancedView"), value: parameters.repeatPenalty.formatted(.number.precision(.fractionLength(2))))
             RowDivider(inset: 0)
-            ValueRow(title: "Seed", value: parameters.seed.map(String.init) ?? "Random")
+            ValueRow(title: String(localized: "Seed", comment: "Settings row label · BrainAdvancedView"), value: parameters.seed.map(String.init) ?? String(localized: "Random", comment: "Value in a row or tile, keep short · BrainAdvancedView"))
             RowDivider(inset: 0)
-            ValueRow(title: "Thinks first", value: model.configuration.reasoningEnabled ? "Yes" : "No")
+            ValueRow(title: String(localized: "Thinks first", comment: "Settings row label · BrainAdvancedView"), value: model.configuration.reasoningEnabled ? String(localized: "Yes", comment: "Value in a row or tile, keep short · BrainAdvancedView") : String(localized: "No", comment: "Value in a row or tile, keep short · BrainAdvancedView"))
             RowDivider(inset: 0)
-            NavRow(symbol: "slider.horizontal.3", title: "Change these", detail: "In Server settings") {
+            NavRow(symbol: "slider.horizontal.3", title: String(localized: "Change these", comment: "Settings row label · BrainAdvancedView"), detail: String(localized: "In Server settings", comment: "Row description · BrainAdvancedView")) {
                 navigator.push(.settings)
             }
         }

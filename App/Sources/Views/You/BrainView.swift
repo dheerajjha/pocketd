@@ -20,14 +20,14 @@ struct BrainView: View {
 
     var body: some View {
         YouDetailScreen(
-            title: "Brain",
+            title: String(localized: "Brain", comment: "Screen title · BrainView"),
             subtitle: model.cloudStatus.isListed ? Intro.Copy.brainLineWithCloud
                 : (model.isUsingPrivateCloudCompute ? Intro.Copy.pausedCloudLine : Intro.Copy.brainLine)
         ) {
             if model.isUsingPrivateCloudCompute, model.cloudStatus == .notReady {
                 // A saved preference, not an offer to use an unlisted service.
-                BrainCard(identifier: "brain.savedCloud", symbol: "icloud", title: "Current choice",
-                          detail: model.cloudStatus.statusLine, accessory: .selected("Selected"))
+                BrainCard(identifier: "brain.savedCloud", symbol: "icloud", title: String(localized: "Current choice", comment: "Brain (AI model) card title · BrainView"),
+                          detail: model.cloudStatus.statusLine, accessory: .selected(String(localized: "Selected", comment: "BrainView")))
             }
             if let current = otherDownloadInUse {
                 inUseCard(current)
@@ -39,7 +39,7 @@ struct BrainView: View {
             if model.cloudStatus.isListed { cloudCard }
             builtInNote
             PDCard(padding: PDSpacing.m) {
-                NavRow(symbol: "square.stack", title: "More brains") {
+                NavRow(symbol: "square.stack", title: String(localized: "More brains", comment: "Settings row label · BrainView")) {
                     navigator.push(.addBrain)
                 }
             }
@@ -59,10 +59,10 @@ struct BrainView: View {
             symbol: "sparkles",
             title: BuiltInBrainOffer.title,
             detail: offer.detail ?? BuiltInBrainOffer.readyDetail,
-            note: use == .temporary ? "Answering locally for now." : (model.cloudStatus.isListed ? Intro.Copy.localProcessing : nil),
+            note: use == .temporary ? String(localized: "Answering locally for now.", comment: "Brain (AI model) card note · BrainView") : (model.cloudStatus.isListed ? Intro.Copy.localProcessing : nil),
             accessory: inUse
-                ? .selected("In use")
-                : .action(use == .temporary ? "Keep on device" : "Use this", symbol: BrainCardAccessory.useSymbol) {
+                ? .selected(String(localized: "In use", comment: "BrainView"))
+                : .action(use == .temporary ? String(localized: "Keep on device", comment: "Button label · BrainView") : String(localized: "Use this", comment: "Button label · BrainView"), symbol: BrainCardAccessory.useSymbol) {
                     Task { await model.useBuiltInBrain() }
                 }
         )
@@ -82,20 +82,20 @@ struct BrainView: View {
         ) {
             if choosingCloud == nil, model.isUsingPrivateCloudCompute, model.cloudStatus.canChoose,
                case .failed = model.brainStatus {
-                PillButton(title: "Try again", symbol: "arrow.clockwise", action: chooseCloud)
+                PillButton(title: String(localized: "Try again", comment: "Small button · BrainView"), symbol: "arrow.clockwise", action: chooseCloud)
                     .accessibilityIdentifier("brain.cloud.use")
             }
         }
     }
 
     private var cloudAccessory: BrainCardAccessory {
-        if choosingCloud != nil { return .status("Checking availability…") }
+        if choosingCloud != nil { return .status(String(localized: "Checking availability…", comment: "Status, keep short · BrainView")) }
         if model.brainChoice == .privateCloudCompute {
             let answering = model.cloudStatus.canChoose && model.loadedModelID == ModelRecord.privateCloudComputeID
-            return .selected(answering ? "In use" : "Selected")
+            return .selected(answering ? String(localized: "In use", comment: "BrainView") : String(localized: "Selected", comment: "BrainView"))
         }
         guard model.cloudStatus.canChoose else { return .none }
-        return .action("Use this", symbol: BrainCardAccessory.useSymbol, chooseCloud)
+        return .action(String(localized: "Use this", comment: "Button label · BrainView"), symbol: BrainCardAccessory.useSymbol, chooseCloud)
     }
 
     private func chooseCloud() {
@@ -151,7 +151,7 @@ struct BrainView: View {
             BrainCard(
                 identifier: "brain.download",
                 symbol: "arrow.down.circle",
-                title: "Private download",
+                title: String(localized: "Private download", comment: "Brain (AI model) card title · BrainView"),
                 detail: "\(downloadPromise) · \(pdBytes(record.totalDownloadBytes))",
                 note: downloadNote(record),
                 accessory: accessory(for: record)
@@ -164,9 +164,9 @@ struct BrainView: View {
             BrainCard(
                 identifier: "brain.download",
                 symbol: "arrow.down.circle",
-                title: "Private download",
+                title: String(localized: "Private download", comment: "Brain (AI model) card title · BrainView"),
                 detail: model.cloudStatus.isListed
-                    ? "None of the private downloads fit on this iPhone yet." : "None of Pocketd's brains fit on this iPhone yet.",
+                    ? String(localized: "None of the private downloads fit on this iPhone yet.", comment: "Row description · BrainView") : String(localized: "None of Pocketd's brains fit on this iPhone yet.", comment: "Row description · BrainView"),
                 accessory: .none
             )
         }
@@ -185,37 +185,37 @@ struct BrainView: View {
     /// "Works on any iPhone, even with Apple Intelligence off" only where
     /// Apple Intelligence is the other card; otherwise the plain promise.
     private var downloadPromise: String {
-        if model.cloudStatus.isListed { return "Runs on this iPhone, even without internet" }
+        if model.cloudStatus.isListed { return String(localized: "Runs on this iPhone, even without internet", comment: "Status, keep short · BrainView") }
         return model.builtInOffer.isListed
-            ? "Works on any iPhone, even with Apple Intelligence off"
-            : "Downloads once, then works with no signal"
+            ? String(localized: "Works on any iPhone, even with Apple Intelligence off", comment: "BrainView")
+            : String(localized: "Downloads once, then works with no signal", comment: "BrainView")
     }
 
     private func accessory(for record: ModelRecord) -> BrainCardAccessory {
         let inUse = model.isUsingDownload(record.id) && choosingCloud == nil
-        if model.loadingModelID == record.id { return .status("Getting ready") }
+        if model.loadingModelID == record.id { return .status(String(localized: "Getting ready", comment: "Status, keep short · BrainView")) }
         if let transfer = model.transfer(for: record.id), transfer.isActive || transfer.state == .stopping {
             if transfer.isActive, model.brainChoice == .privateCloudCompute || choosingCloud != nil {
-                return .action("Use this download", symbol: BrainCardAccessory.useSymbol) {
+                return .action(String(localized: "Use this download", comment: "Button label · BrainView"), symbol: BrainCardAccessory.useSymbol) {
                     model.selectPendingDownload(record.id)
                 }
             }
             return .none
         }
         if model.isUnavailable(record) {
-            return .action("Check again", symbol: "arrow.clockwise") {
+            return .action(String(localized: "Check again", comment: "Button label · BrainView"), symbol: "arrow.clockwise") {
                 Task { await model.checkModelAvailability() }
             }
         }
         if model.isInstalled(record), model.lastLoadFailure?.id == record.id {
-            return .action("Try again", symbol: "arrow.clockwise") {
+            return .action(String(localized: "Try again", comment: "Button label · BrainView"), symbol: "arrow.clockwise") {
                 Task { await model.useDownloadedBrain(id: record.id) }
             }
         }
-        if inUse { return .selected("In use") }
+        if inUse { return .selected(String(localized: "In use", comment: "BrainView")) }
         if model.isInstalled(record) {
             let temporary = model.localUse(of: .downloaded(id: record.id)) == .temporary
-            return .action(temporary ? "Keep on device" : "Use this", symbol: BrainCardAccessory.useSymbol) {
+            return .action(temporary ? String(localized: "Keep on device", comment: "Button label · BrainView") : String(localized: "Use this", comment: "Button label · BrainView"), symbol: BrainCardAccessory.useSymbol) {
                 Task { await model.useDownloadedBrain(id: record.id) }
             }
         }
@@ -223,11 +223,11 @@ struct BrainView: View {
         case .waiting?, .running?, .stopping?:
             return .none
         case .paused?:
-            return downloadAction("Resume", symbol: "arrow.down", record: record)
+            return downloadAction(String(localized: "Resume", comment: "Button label · BrainView"), symbol: "arrow.down", record: record)
         case .failed?:
-            return downloadAction("Try again", symbol: "arrow.clockwise", record: record)
+            return downloadAction(String(localized: "Try again", comment: "Button label · BrainView"), symbol: "arrow.clockwise", record: record)
         case .finished?, nil:
-            return downloadAction("Download", symbol: "arrow.down", record: record)
+            return downloadAction(String(localized: "Download", comment: "Button label · BrainView"), symbol: "arrow.down", record: record)
         }
     }
 
@@ -235,7 +235,7 @@ struct BrainView: View {
         guard model.brainChoice == .privateCloudCompute || choosingCloud != nil else {
             return .action(title, symbol: symbol) { model.download(record) }
         }
-        return .action("\(title) and use", symbol: symbol) {
+        return .action(String(localized: "\(title) and use", comment: "Button label · BrainView"), symbol: symbol) {
             model.selectPendingDownload(record.id)
             model.download(record)
         }
@@ -422,11 +422,11 @@ struct BrainTransferStatus: View {
         if let transfer = model.transfer(for: record.id) {
             switch transfer.state {
             case .waiting:
-                running(fraction: nil, line: "Starting…")
+                running(fraction: nil, line: String(localized: "Starting…", comment: "BrainView"))
             case .running:
                 running(fraction: transfer.fraction, line: progressLine(transfer))
             case .stopping:
-                sentence("Stopping…")
+                sentence(String(localized: "Stopping…", comment: "Explanatory text · BrainView"))
             case let .paused(reason):
                 // An unavailable entry offers a clean Download again, not
                 // Resume; do not promise continuation from rejected bytes.
@@ -443,7 +443,7 @@ struct BrainTransferStatus: View {
         }
         if model.isUnavailable(record), model.transfer(for: record.id)?.isActive != true,
            model.transfer(for: record.id)?.state != .stopping {
-            sentence("The saved file is unavailable. Your download record is kept.")
+            sentence(String(localized: "The saved file is unavailable. Your download record is kept.", comment: "Explanatory text · BrainView"))
             UnavailableBrainRecovery(record: record)
         }
     }
@@ -458,7 +458,7 @@ struct BrainTransferStatus: View {
                     .foregroundStyle(Color.pd.inkSecondary)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
-                InlineLink("Cancel", tint: .pd.inkSecondary) { model.cancelDownload(record) }
+                InlineLink(String(localized: "Cancel", comment: "Link button · BrainView"), tint: .pd.inkSecondary) { model.cancelDownload(record) }
                     .fixedSize()
                     .accessibilityLabel("Cancel the download")
             }
@@ -479,7 +479,7 @@ struct BrainTransferStatus: View {
         var line = percent(transfer.fraction)
         if let seconds = model.pace(for: transfer.id)?.secondsRemaining,
            let minutes = BrainStatus.minutes(for: seconds) {
-            line += minutes == 1 ? " · about a minute left" : " · about \(minutes) min left"
+            line += minutes == 1 ? String(localized: " · about a minute left", comment: "Status, keep short · BrainView · FRAGMENT: joined with other words at runtime") : String(localized: " · about \(minutes) min left", comment: "Status, keep short · BrainView · FRAGMENT: joined with other words at runtime")
         }
         return line
     }
@@ -510,9 +510,9 @@ private struct UnavailableBrainRecovery: View {
     }
 
     @ViewBuilder private var actions: some View {
-        PillButton(title: "Download again", symbol: "arrow.down") { model.downloadAgain(record) }
+        PillButton(title: String(localized: "Download again", comment: "Small button · BrainView"), symbol: "arrow.down") { model.downloadAgain(record) }
             .accessibilityLabel("Download \(record.displayName) again")
-        InlineLink("Remove", tint: .pd.danger) { removing = true }
+        InlineLink(String(localized: "Remove", comment: "Link button · BrainView"), tint: .pd.danger) { removing = true }
             .accessibilityLabel("Remove \(record.displayName)")
     }
 }
@@ -536,11 +536,11 @@ struct MoreBrainsView: View {
 
     var body: some View {
         YouDetailScreen(
-            title: "More brains",
-            subtitle: "Every download runs on this iPhone. \(DayAccess.connectedAppsHint)"
+            title: String(localized: "More brains", comment: "Screen title · BrainView"),
+            subtitle: String(localized: "Every download runs on this iPhone. \(DayAccess.connectedAppsHint)", comment: "Screen subtitle · BrainView")
         ) {
             if !installed.isEmpty {
-                YouSection("On this iPhone") {
+                YouSection(String(localized: "On this iPhone", comment: "Section heading in settings · BrainView")) {
                     ForEach(Array(installed.enumerated()), id: \.element.id) { index, record in
                         if index > 0 { RowDivider(inset: 0) }
                         BrainRow(record: record) { removing = record }
@@ -548,28 +548,28 @@ struct MoreBrainsView: View {
                 }
             }
             if !toDownload.isEmpty {
-                YouSection("To download") {
+                YouSection(String(localized: "To download", comment: "Section heading in settings · BrainView")) {
                     ForEach(Array(toDownload.enumerated()), id: \.element.id) { index, record in
                         if index > 0 { RowDivider(inset: 0) }
                         BrainRow(record: record)
                     }
                 }
             }
-            YouSection("Anything else") {
+            YouSection(String(localized: "Anything else", comment: "Section heading in settings · BrainView")) {
                 // Searching is "Any brain", Pocketd Pro; the capsule says so
                 // before the tap.
                 ProGateReader { proGate in
                     NavRow(
                         symbol: "magnifyingglass",
-                        title: "Search Hugging Face",
-                        detail: "Brains other people have published",
+                        title: String(localized: "Search Hugging Face", comment: "Settings row label · BrainView"),
+                        detail: String(localized: "Brains other people have published", comment: "Row description · BrainView"),
                         status: ProBadge.status(for: pro)
                     ) {
                         proGate(.brains) { searching = true }
                     }
                 }
                 RowDivider()
-                NavRow(symbol: "gearshape.2", title: "Technical details", detail: "Size, memory and speed") {
+                NavRow(symbol: "gearshape.2", title: String(localized: "Technical details", comment: "Settings row label · BrainView"), detail: String(localized: "Size, memory and speed", comment: "Row description · BrainView")) {
                     navigator.push(.brainAdvanced)
                 }
             }
@@ -578,7 +578,7 @@ struct MoreBrainsView: View {
             ModelSearchView()
         }
         .confirmationDialog(
-            removing.map { "Remove \($0.displayName)?" } ?? "Remove this brain?",
+            removing.map { String(localized: "Remove \($0.displayName)?", comment: "BrainView") } ?? String(localized: "Remove this brain?", comment: "BrainView"),
             isPresented: Binding(get: { removing != nil }, set: { if !$0 { removing = nil } }),
             titleVisibility: .visible,
             presenting: removing
@@ -648,7 +648,7 @@ private struct BrainRow: View {
             }
             BrainTransferStatus(record: record)
             if let onRemove {
-                InlineLink("Remove", tint: .pd.danger, action: onRemove)
+                InlineLink(String(localized: "Remove", comment: "Link button · BrainView"), tint: .pd.danger, action: onRemove)
                     // The 44pt target overhangs the row's own padding rather
                     // than adding a band of nothing under the word.
                     .padding(.vertical, -PDSpacing.xs)
@@ -682,16 +682,16 @@ private struct BrainRow: View {
     private var control: some View {
         let transfer = model.transfer(for: record.id)
         if model.loadingModelID == record.id {
-            quiet("Getting ready")
+            quiet(String(localized: "Getting ready", comment: "BrainView"))
         } else if transfer?.isActive == true || transfer?.state == .stopping {
             EmptyView()
         } else if model.isUnavailable(record) {
-            PillButton(title: "Check again", symbol: "arrow.clockwise") {
+            PillButton(title: String(localized: "Check again", comment: "Small button · BrainView"), symbol: "arrow.clockwise") {
                 Task { await model.checkModelAvailability() }
             }
             .accessibilityLabel("Check \(record.displayName) availability")
         } else if model.isInstalled(record), model.lastLoadFailure?.id == record.id {
-            PillButton(title: "Try again", symbol: "arrow.clockwise") {
+            PillButton(title: String(localized: "Try again", comment: "Small button · BrainView"), symbol: "arrow.clockwise") {
                 Task { await model.useDownloadedBrain(id: record.id) }
             }
             .accessibilityLabel("Try loading \(record.displayName) again")
@@ -704,14 +704,14 @@ private struct BrainRow: View {
             .frame(minHeight: PDMetric.minHitTarget)
             .accessibilityElement(children: .combine)
         } else if model.isInstalled(record) {
-            PillButton(title: "Use", symbol: BrainCardAccessory.useSymbol) {
+            PillButton(title: String(localized: "Use", comment: "Small button · BrainView"), symbol: BrainCardAccessory.useSymbol) {
                 Task { await model.useDownloadedBrain(id: record.id) }
             }
             .accessibilityLabel("Use \(record.displayName)")
         } else if !fit.allowsDownload {
             quiet(pdFitWords(fit))
         } else if case .paused? = transfer?.state {
-            PillButton(title: "Resume", symbol: "arrow.down") { model.download(record) }
+            PillButton(title: String(localized: "Resume", comment: "Small button · BrainView"), symbol: "arrow.down") { model.download(record) }
                 .accessibilityLabel("Resume \(record.displayName)")
         } else {
             // The recommended download is free; any other is "Any brain",
@@ -720,7 +720,7 @@ private struct BrainRow: View {
             ProGateReader { proGate in
                 HStack(spacing: PDSpacing.xs) {
                     if gated { ProBadge() }
-                    PillButton(title: "Get", symbol: "arrow.down") {
+                    PillButton(title: String(localized: "Get", comment: "Small button · BrainView"), symbol: "arrow.down") {
                         if gated {
                             proGate(.brains) { model.download(record) }
                         } else {

@@ -73,7 +73,7 @@ struct VerdictTile: View {
         VerdictTile(
             label: label,
             symbol: symbol,
-            status: "Off",
+            status: String(localized: "Off", comment: "Today tile verdict, one or two words · VerdictTile"),
             tone: .off,
             sentence: sentence,
             accessibilityHint: accessibilityHint,

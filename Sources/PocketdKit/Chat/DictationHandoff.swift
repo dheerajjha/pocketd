@@ -234,6 +234,6 @@ public struct DictationHandoff: Sendable {
 
     private mutating func unfinished() -> Action {
         cancel()
-        return .review("Dictation didn't finish. Check your question before sending.")
+        return .review(String(localized: "Dictation didn't finish. Check your question before sending.", bundle: .module, comment: "DictationHandoff"))
     }
 }

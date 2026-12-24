@@ -29,11 +29,11 @@ public enum CapabilityGroup: String, Sendable, Equatable, CaseIterable {
     /// sensitive: on a Turkish phone that call turns `timers` into `Tımers`.
     public var displayName: String {
         switch self {
-        case .calendar: "Calendar"
-        case .reminders: "Reminders"
-        case .health: "Health"
-        case .alarms: "Alarms"
-        case .timers: "Timers"
+        case .calendar: String(localized: "Calendar", bundle: .module, comment: "Title · CapabilityBudget")
+        case .reminders: String(localized: "Reminders", bundle: .module, comment: "CapabilityBudget")
+        case .health: String(localized: "Health", bundle: .module, comment: "CapabilityBudget")
+        case .alarms: String(localized: "Alarms", bundle: .module, comment: "CapabilityBudget")
+        case .timers: String(localized: "Timers", bundle: .module, comment: "CapabilityBudget")
         }
     }
 
@@ -567,7 +567,7 @@ public extension CapabilityBudget {
             let short = dropped.filter { $0.reason == .overBudget }
             guard !short.isEmpty else { return nil }
             let names = short.map(\.group.displayName).joined(separator: ", ")
-            return "\(names) could not be registered. A \(contextTokens)-token context allows \(ceilingTokens) tokens of tool schemas and \(tokens) of those are already spent."
+            return String(localized: "\(names) could not be registered. A \(contextTokens)-token context allows \(ceilingTokens) tokens of tool schemas and \(tokens) of those are already spent.", bundle: .module, comment: "Title · CapabilityBudget")
         }
     }
 }
@@ -582,11 +582,11 @@ public extension CapabilityBudget.Plan.Dropped {
     /// refused them — while the row was already holding the honest answer.
     var explanation: String {
         guard needsABiggerContext else {
-            return "\(group.displayName) was not registered for this question. Asking for it would cost \(additionalTokens) tokens of context."
+            return String(localized: "\(group.displayName) was not registered for this question. Asking for it would cost \(additionalTokens) tokens of context.", bundle: .module, comment: "Title · CapabilityBudget")
         }
         guard let contextTokens else {
-            return "\(group.displayName) needs \(additionalTokens) more tokens than any context this app offers can spare."
+            return String(localized: "\(group.displayName) needs \(additionalTokens) more tokens than any context this app offers can spare.", bundle: .module, comment: "Explanatory text · CapabilityBudget")
         }
-        return "\(group.displayName) needs \(additionalTokens) more tokens of context than this window can spare. A \(contextTokens)-token context fits it."
+        return String(localized: "\(group.displayName) needs \(additionalTokens) more tokens of context than this window can spare. A \(contextTokens)-token context fits it.", bundle: .module, comment: "Explanatory text · CapabilityBudget")
     }
 }

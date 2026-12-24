@@ -75,8 +75,8 @@ struct ModelWriteReply {
             ["is ", "was ", "has been ", "set", "created", "added", "scheduled", "booked", "saved", "completed", "marked"].map { prefix + $0 }
         } + ["added", "created", "scheduled", "booked", "saved", "marked", "ticked", "completed", "i'll remind you", "i will remind you", "<|tool_call_start|>", "<tool_call>"]
     private static let acknowledgments = ["sure", "okay", "ok", "yes", "done", "all set", "of course", "certainly"]
-    static let noChange = "Pocketd didn't change your calendar or reminders."
-    static let noLookup = "Pocketd didn't run that lookup."
+    static let noChange = String(localized: "Pocketd didn't change your calendar or reminders.", bundle: .module, comment: "ModelWriteReply")
+    static let noLookup = String(localized: "Pocketd didn't run that lookup.", bundle: .module, comment: "ModelWriteReply")
 
     mutating func feed(_ text: String) -> String {
         var safe = ""

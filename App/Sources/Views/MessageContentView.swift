@@ -74,8 +74,8 @@ struct MessageContentView: View {
     }
 
     private func disclosureLabel(isComplete: Bool) -> String {
-        if !isComplete { return "Working…" }
-        return isReasoningExpanded ? "Hide working" : "Show working"
+        if !isComplete { return String(localized: "Working…", comment: "Label · MessageContentView") }
+        return isReasoningExpanded ? String(localized: "Hide working", comment: "Label · MessageContentView") : String(localized: "Show working", comment: "Label · MessageContentView")
     }
 
     @ViewBuilder
@@ -236,7 +236,7 @@ struct CodeBlockView: View {
 
     private var header: some View {
         HStack(spacing: PDSpacing.xs) {
-            MiniLabel(copied ? "Copied" : (language ?? ""), tint: copied ? .pd.positive : .pd.inkSecondary)
+            MiniLabel(copied ? String(localized: "Copied", comment: "Small label, shown in capitals · MessageContentView") : (language ?? ""), tint: copied ? .pd.positive : .pd.inkSecondary)
                 .lineLimit(1)
                 .truncationMode(.tail)
 
@@ -249,7 +249,7 @@ struct CodeBlockView: View {
             }
             .buttonStyle(.plain)
             .foregroundStyle(copied ? Color.pd.positive : Color.pd.inkSecondary)
-            .accessibilityLabel(copied ? "Code copied" : language.map { "Copy \($0) code" } ?? "Copy code")
+            .accessibilityLabel(copied ? String(localized: "Code copied", comment: "Label · MessageContentView") : language.map { String(localized: "Copy \($0) code", comment: "Label · MessageContentView") } ?? String(localized: "Copy code", comment: "Label · MessageContentView"))
         }
         // The block's own text is left to scale as far as the reader needs it
         // to; capping the chrome around it is what keeps a label and a button

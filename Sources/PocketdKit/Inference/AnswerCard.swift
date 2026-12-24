@@ -521,7 +521,7 @@ public enum AnswerCardBuilders {
 
     public static let calendar: AnswerCardBuilder = { arguments, data in
         let range = argument(CalendarRange.self, named: "range", in: arguments)
-        let title = range.map(name(for:)) ?? "Calendar"
+        let title = range.map(name(for:)) ?? String(localized: "Calendar", bundle: .module, comment: "Title · AnswerCard")
         let symbol = "calendar"
         let source = PersonalDataToolNames.calendar
 
@@ -544,9 +544,9 @@ public enum AnswerCardBuilders {
             )
             let location = event["location"] as? String
             return AnswerCard.Item(
-                text: event["title"] as? String ?? "Untitled event",
+                text: event["title"] as? String ?? String(localized: "Untitled event", bundle: .module, comment: "AnswerCard"),
                 detail: [when, location].compactMap { $0 }.joined(separator: " · "),
-                accent: event["all_day"] as? Bool == true ? "All day" : nil,
+                accent: event["all_day"] as? Bool == true ? String(localized: "All day", bundle: .module, comment: "AnswerCard") : nil,
                 symbol: "circle.fill"
             )
         }
@@ -564,7 +564,7 @@ public enum AnswerCardBuilders {
 
     static func reminderCard(_ arguments: String, _ data: [String: any Sendable], nativeItems: [AnswerCard.Item]?) -> AnswerCard? {
         let filter = argument(ReminderFilter.self, named: "filter", in: arguments)
-        let title = filter.map(name(for:)) ?? "Reminders"
+        let title = filter.map(name(for:)) ?? String(localized: "Reminders", bundle: .module, comment: "Title · AnswerCard")
         let symbol = "checklist"
         let source = PersonalDataToolNames.reminders
 
@@ -595,7 +595,7 @@ public enum AnswerCardBuilders {
         // The model gets EventKit's numbered scale; a glance deserves just its urgent mark.
         let priority = row["priority"] as? Int
         var item = AnswerCard.Item(
-            text: row["title"] as? String ?? "Untitled reminder",
+            text: row["title"] as? String ?? String(localized: "Untitled reminder", bundle: .module, comment: "AnswerCard"),
             detail: row["due"] as? String,
             accent: priority.flatMap { (1...4).contains($0) ? "!" : nil },
             symbol: "circle"
@@ -614,7 +614,7 @@ public enum AnswerCardBuilders {
     /// prose buries in its middle.
     public static let health: AnswerCardBuilder = { arguments, data in
         let focus = argument(HealthFocus.self, named: "focus", in: arguments)
-        let title = focus.map(name(for:)) ?? "Health"
+        let title = focus.map(name(for:)) ?? String(localized: "Health", bundle: .module, comment: "Title · AnswerCard")
         let symbol = focus.map(symbol(for:)) ?? "heart.text.square"
         let source = PersonalDataToolNames.health
 
@@ -650,11 +650,11 @@ public enum AnswerCardBuilders {
         }
         let hasStrip = tiles.count == lines.count && tiles.count >= 2
         if hasStrip {
-            sections.append(.metrics(AnswerCard.Metrics(eyebrow: "Latest whole day", tiles: tiles)))
+            sections.append(.metrics(AnswerCard.Metrics(eyebrow: String(localized: "Latest whole day", bundle: .module, comment: "Small heading above an answer card · AnswerCard"), tiles: tiles)))
         }
 
         sections.append(.facts(AnswerCard.Facts(
-            eyebrow: "Against your own baseline",
+            eyebrow: String(localized: "Against your own baseline", bundle: .module, comment: "Small heading above an answer card · AnswerCard"),
             rows: lines.map { line in
                 AnswerCard.Fact(label: line.label, value: hasStrip ? line.rest : line.clause)
             }
@@ -662,7 +662,7 @@ public enum AnswerCardBuilders {
 
         if let notable = data["notable"] as? [String], !notable.isEmpty {
             sections.append(.list(AnswerCard.Items(
-                eyebrow: "Worth noting",
+                eyebrow: String(localized: "Worth noting", bundle: .module, comment: "Small heading above an answer card · AnswerCard"),
                 items: notable.map { AnswerCard.Item(text: $0, symbol: "sparkles") }
             )))
         }
@@ -673,7 +673,7 @@ public enum AnswerCardBuilders {
             // say whether that is because nothing was recorded or because the
             // read was not allowed. Splitting them reads as two problems, and
             // the second half is the half that keeps the first one honest.
-            let text = ["Nothing came back for \(missing).", data["note"] as? String]
+            let text = [String(localized: "Nothing came back for \(missing).", bundle: .module, comment: "Explanatory text · AnswerCard"), data["note"] as? String]
                 .compactMap { $0 }
                 .joined(separator: " ")
             sections.append(.note(AnswerCard.Note(text: text, symbol: "questionmark.circle", tone: .info)))
@@ -844,30 +844,30 @@ public enum AnswerCardBuilders {
 
     static func name(for range: CalendarRange) -> String {
         switch range {
-        case .today: "Today"
-        case .tomorrow: "Tomorrow"
-        case .this_week: "This week"
-        case .next_week: "Next week"
+        case .today: String(localized: "Today", bundle: .module, comment: "Title · AnswerCard")
+        case .tomorrow: String(localized: "Tomorrow", bundle: .module, comment: "AnswerCard")
+        case .this_week: String(localized: "This week", bundle: .module, comment: "AnswerCard")
+        case .next_week: String(localized: "Next week", bundle: .module, comment: "AnswerCard")
         }
     }
 
     static func name(for filter: ReminderFilter) -> String {
         switch filter {
-        case .overdue: "Overdue"
-        case .today: "Due today"
-        case .tomorrow: "Due tomorrow"
-        case .this_week: "Due this week"
-        case .all_open: "Open reminders"
+        case .overdue: String(localized: "Overdue", bundle: .module, comment: "Title · AnswerCard")
+        case .today: String(localized: "Due today", bundle: .module, comment: "AnswerCard")
+        case .tomorrow: String(localized: "Due tomorrow", bundle: .module, comment: "AnswerCard")
+        case .this_week: String(localized: "Due this week", bundle: .module, comment: "AnswerCard")
+        case .all_open: String(localized: "Open reminders", bundle: .module, comment: "AnswerCard")
         }
     }
 
     static func name(for focus: HealthFocus) -> String {
         switch focus {
-        case .activity: "Activity"
-        case .heart: "Heart"
-        case .sleep: "Sleep"
-        case .body: "Body"
-        case .workouts: "Workouts"
+        case .activity: String(localized: "Activity", bundle: .module, comment: "Title · AnswerCard")
+        case .heart: String(localized: "Heart", bundle: .module, comment: "AnswerCard")
+        case .sleep: String(localized: "Sleep", bundle: .module, comment: "AnswerCard")
+        case .body: String(localized: "Body", bundle: .module, comment: "AnswerCard")
+        case .workouts: String(localized: "Workouts", bundle: .module, comment: "AnswerCard")
         }
     }
 

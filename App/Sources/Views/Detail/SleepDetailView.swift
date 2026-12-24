@@ -31,7 +31,7 @@ struct SleepDetailView: View {
 
     var body: some View {
         DetailPage(
-            title: "Sleep",
+            title: String(localized: "Sleep", comment: "Screen title · SleepDetailView"),
             summary: detail?.summary,
             composer: PageQuestion.composer(detail?.suggestion, topic: .sleep, navigator: navigator, model: model)
         ) {
@@ -58,13 +58,13 @@ struct SleepDetailView: View {
         } else {
             PDCard {
                 ComparisonTiles(
-                    usual: .init("Usual", value: detail.usualText),
-                    current: .init("Last night", value: detail.lastNightText),
+                    usual: .init(String(localized: "Usual", comment: "SleepDetailView"), value: detail.usualText),
+                    current: .init(String(localized: "Last night", comment: "SleepDetailView"), value: detail.lastNightText),
                     delta: detail.lastNight == nil ? nil : detail.deltaSentence
                 )
             }
             if !detail.nights.isEmpty {
-                PageSection("Last 7 nights") {
+                PageSection(String(localized: "Last 7 nights", comment: "Section heading, shown in capitals · SleepDetailView")) {
                     RowCard(detail.nights) { night in
                         DataRow(
                             title: night.label(relativeTo: DemoClock.now),

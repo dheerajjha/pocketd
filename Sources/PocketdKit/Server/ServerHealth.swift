@@ -20,9 +20,9 @@ public enum ServeCondition: String, Sendable, Codable, Equatable {
     /// What a client is told. Written for someone reading a 503 in a terminal.
     public var message: String {
         switch self {
-        case .ok: "Serving."
-        case .thermal: "The phone is too hot to generate right now. It will resume when it cools."
-        case .battery: "The phone's battery is below the level set for serving. Charge it, or lower the floor in Pocketd's Server settings."
+        case .ok: String(localized: "Serving.", bundle: .module, comment: "Explanatory text · ServerHealth")
+        case .thermal: String(localized: "The phone is too hot to generate right now. It will resume when it cools.", bundle: .module, comment: "ServerHealth")
+        case .battery: String(localized: "The phone's battery is below the level set for serving. Charge it, or lower the floor in Pocketd's Server settings.", bundle: .module, comment: "ServerHealth")
         }
     }
 
@@ -32,8 +32,8 @@ public enum ServeCondition: String, Sendable, Codable, Equatable {
     public var phoneSentence: String? {
         switch self {
         case .ok: nil
-        case .thermal: "Paused while your iPhone cools down."
-        case .battery: "Paused because the battery is low. Plugging in resumes it."
+        case .thermal: String(localized: "Paused while your iPhone cools down.", bundle: .module, comment: "ServerHealth")
+        case .battery: String(localized: "Paused because the battery is low. Plugging in resumes it.", bundle: .module, comment: "ServerHealth")
         }
     }
 
@@ -41,9 +41,9 @@ public enum ServeCondition: String, Sendable, Codable, Equatable {
     /// value: "THERMAL" is an enum case, not a status.
     public var statusWord: String {
         switch self {
-        case .ok: "Serving"
-        case .thermal: "Cooling down"
-        case .battery: "Battery low"
+        case .ok: String(localized: "Serving", bundle: .module, comment: "Status, keep short · ServerHealth")
+        case .thermal: String(localized: "Cooling down", bundle: .module, comment: "ServerHealth")
+        case .battery: String(localized: "Battery low", bundle: .module, comment: "ServerHealth")
         }
     }
 
@@ -100,9 +100,9 @@ public enum ThermalTolerance: String, Sendable, Codable, CaseIterable, Identifia
 
     public var title: String {
         switch self {
-        case .pausesWhenHot: "When the phone is hot"
-        case .pausesOnlyWhenCritical: "Only when it is very hot"
-        case .never: "Never"
+        case .pausesWhenHot: String(localized: "When the phone is hot", bundle: .module, comment: "Title · ServerHealth")
+        case .pausesOnlyWhenCritical: String(localized: "Only when it is very hot", bundle: .module, comment: "ServerHealth")
+        case .never: String(localized: "Never", bundle: .module, comment: "ServerHealth")
         }
     }
 }

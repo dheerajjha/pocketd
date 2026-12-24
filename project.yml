@@ -57,6 +57,9 @@ packages:
 settings:
   base:
     POCKETD_BUNDLE_ID: dev.pocketd.app
+    # Let the compiler extract every localizable string into the catalogues on build.
+    SWIFT_EMIT_LOC_STRINGS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
 
 targets:
   Pocketd:
@@ -90,6 +93,14 @@ targets:
       # product from App Store Connect.
       - path: App/Resources/Pocketd.storekit
         buildPhase: none
+      # String Catalogs. Named one by one like the files above, because App/Resources
+      # also holds Info.plist and the entitlements, which must not be copied in.
+      - path: App/Resources/Localizable.xcstrings
+        buildPhase: resources
+      - path: App/Resources/InfoPlist.xcstrings
+        buildPhase: resources
+      - path: App/Resources/AppShortcuts.xcstrings
+        buildPhase: resources
     postBuildScripts:
       - name: Record Apple cloud signing capability
         basedOnDependencyAnalysis: false

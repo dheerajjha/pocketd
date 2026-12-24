@@ -31,7 +31,7 @@ struct RoutineResultDetail: View {
         switch template {
         case .morningBrief: return TodayQuestion.today
         case .eveningWrapUp: return TodayQuestion.tomorrow
-        case .weeklyReview: return "What's on next week?"
+        case .weeklyReview: return String(localized: "What's on next week?", comment: "RoutineResultDetail")
         case .overdueWatcher: return TodayQuestion.overdue
         case .sleepWatcher: return TodayQuestion.sleep
         }

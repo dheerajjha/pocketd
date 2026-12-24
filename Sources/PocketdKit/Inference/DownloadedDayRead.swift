@@ -68,8 +68,8 @@ public enum DownloadedDayRead {
         guard let read = plan(request, gate: gate) else { return false }
         let subject: String = switch read {
         case .calendar: "calendar"
-        case .reminders: "reminders"
-        case .health: "health data"
+        case .reminders: String(localized: "reminders", bundle: .module, comment: "DownloadedDayRead · FRAGMENT: joined with other words at runtime")
+        case .health: String(localized: "health data", bundle: .module, comment: "DownloadedDayRead · FRAGMENT: joined with other words at runtime")
         case .switchedOff(let group): group.displayName.lowercased()
         }
         func finish(_ text: String, card: AnswerCard? = nil) throws -> Bool {
@@ -81,7 +81,7 @@ public enum DownloadedDayRead {
         }
 
         try Task.checkCancellation()
-        let unavailable = "Pocketd can't check your \(subject) in this chat right now."
+        let unavailable = String(localized: "Pocketd can't check your \(subject) in this chat right now.", bundle: .module, comment: "DownloadedDayRead")
         guard let call = callFor(read), await isAdmitted(call.name) else { return try finish(unavailable) }
         try Task.checkCancellation()
         emit(.toolCallStarted(name: call.name))
@@ -95,7 +95,7 @@ public enum DownloadedDayRead {
         let ms = Int(Date().timeIntervalSince(started) * 1000)
         guard let output, let card = output.card, let text = sentence(for: read, data: output.data) else {
             DiagnosticLog.record(.toolCall(name: call.name, outcome: .failed, milliseconds: ms))
-            return try finish("Pocketd couldn't check your \(subject) this time.")
+            return try finish(String(localized: "Pocketd couldn't check your \(subject) this time.", bundle: .module, comment: "Explanatory text · DownloadedDayRead"))
         }
         DiagnosticLog.record(.toolCall(name: call.name, outcome: ToolResult.outcome(of: output.data), milliseconds: ms))
         return try finish(text, card: card)
@@ -105,7 +105,7 @@ public enum DownloadedDayRead {
         // Includes the store's exact empty, denied and not-connected outcomes.
         if let text = data["text"] as? String, !text.isEmpty { return text }
         func counted(_ count: Int, _ noun: String, _ when: String = "") -> String {
-            let head = data["note"] == nil ? "You have" : "Showing the first"
+            let head = data["note"] == nil ? String(localized: "You have", bundle: .module, comment: "DownloadedDayRead") : String(localized: "Showing the first", bundle: .module, comment: "DownloadedDayRead")
             return "\(head) \(AnswerCardBuilders.count(count, of: noun))\(when)."
         }
         switch read {
@@ -126,7 +126,7 @@ public enum DownloadedDayRead {
             // Health dates each reading. Don't call an older sample "last
             // night", or substitute a secondary metric for a missing one.
             if let note = data["note"] as? String { return note }
-            return (data["readings"] as? [String])?.first.map { "Latest available: \($0)" }
+            return (data["readings"] as? [String])?.first.map { String(localized: "Latest available: \($0)", bundle: .module, comment: "Explanatory text · DownloadedDayRead") }
         case .switchedOff: return nil
         }
     }

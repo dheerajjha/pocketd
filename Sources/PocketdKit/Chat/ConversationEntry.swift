@@ -15,12 +15,12 @@ public struct ConversationTopic: RawRepresentable, Codable, Hashable, Sendable {
 
     public var label: String {
         switch self {
-        case .day: "Your day"
-        case .reminders: "Reminders"
-        case .sleep: "Sleep"
-        case .activity: "Activity"
-        case .shortcut: "Shortcut"
-        default: rawValue.hasPrefix("routine:") ? "Routine" : "Conversation"
+        case .day: String(localized: "Your day", bundle: .module, comment: "Label · ConversationEntry")
+        case .reminders: String(localized: "Reminders", bundle: .module, comment: "ConversationEntry")
+        case .sleep: String(localized: "Sleep", bundle: .module, comment: "ConversationEntry")
+        case .activity: String(localized: "Activity", bundle: .module, comment: "ConversationEntry")
+        case .shortcut: String(localized: "Shortcut", bundle: .module, comment: "ConversationEntry")
+        default: rawValue.hasPrefix("routine:") ? String(localized: "Routine", bundle: .module, comment: "ConversationEntry") : String(localized: "Conversation", bundle: .module, comment: "ConversationEntry")
         }
     }
 }
@@ -80,7 +80,7 @@ public enum ConversationEntry: Equatable, Sendable {
 /// The editor contents that a supplied question must not replace, and that
 /// must still match the saved copy before navigation may displace them.
 public struct ConversationDraft: Equatable, Sendable {
-    public static let occupiedMessage = "Your draft was kept. Send it or clear its text and photos before asking."
+    public static let occupiedMessage = String(localized: "Your draft was kept. Send it or clear its text and photos before asking.", bundle: .module, comment: "Explanatory text · ConversationEntry")
     public let thread: UUID
     public let text: String
     public let photos: [Data]
@@ -100,7 +100,7 @@ public struct ConversationDraft: Equatable, Sendable {
 public enum ConversationChange: Equatable, Sendable {
     case opened(UUID), superseded, saveFailed
 
-    public static let saveFailureMessage = "Couldn't save this conversation. Your draft is still here. Check available storage, then try again."
+    public static let saveFailureMessage = String(localized: "Couldn't save this conversation. Your draft is still here. Check available storage, then try again.", bundle: .module, comment: "Explanatory text · ConversationEntry")
 
     /// The only place a destructive switch can commit. A write failure is
     /// terminal for this tap; a successful write does not authorize switching

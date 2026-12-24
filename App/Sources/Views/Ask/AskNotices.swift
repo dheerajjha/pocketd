@@ -41,10 +41,10 @@ struct AskNoticeView: View {
     private var link: (title: String, symbol: String)? {
         if case .replyFailed = notice {
             switch model.replyFailureRemedy {
-            case .startNewChat?: return ("Start a new chat", "arrow.right")
-            case .tryAgain?: return ("Try again", "arrow.clockwise")
-            case .openSettings?: return ("Open Settings", "arrow.up.right")
-            case .chooseLocalBrain?: return ("Choose a local brain", "arrow.left.arrow.right")
+            case .startNewChat?: return (String(localized: "Start a new chat", comment: "AskNotices"), "arrow.right")
+            case .tryAgain?: return (String(localized: "Try again", comment: "AskNotices"), "arrow.clockwise")
+            case .openSettings?: return (String(localized: "Open Settings", comment: "AskNotices"), "arrow.up.right")
+            case .chooseLocalBrain?: return (String(localized: "Choose a local brain", comment: "AskNotices"), "arrow.left.arrow.right")
             case nil: return nil
             }
         }
@@ -127,7 +127,7 @@ struct AskNoticeView: View {
         Task {
             let outcome = await model.connect(ability, from: .chatOffer)
             if outcome.isConnected {
-                toasts?.show("\(ability.title) connected", symbol: "checkmark.circle", tint: .pd.positive)
+                toasts?.show(String(localized: "\(ability.title) connected", comment: "Short toast message · AskNotices"), symbol: "checkmark.circle", tint: .pd.positive)
                 // Permission can return after a different conversation, draft
                 // or provider has taken over. Only retry the original turn.
                 if let question, !question.isEmpty, !model.isGenerating, model.currentConversationID == thread,

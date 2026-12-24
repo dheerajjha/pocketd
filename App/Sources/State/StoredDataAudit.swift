@@ -103,7 +103,7 @@ final class StoredDataAudit {
             let size = formattedByteCount(byteCount)
             let what = readableCount > 0
                 ? "\(Format.counted(readableCount, "conversation")), \(size)"
-                : "\(size) of conversation files"
+                : String(localized: "\(size) of conversation files", comment: "Explanatory text · StoredDataAudit")
             return "\(what). \(DeletionNarrative.localDeletionNotice)"
         }
     }
@@ -133,13 +133,13 @@ final class StoredDataAudit {
 
         var label: String {
             switch self {
-            case .granted: "Allowed"
-            case .denied: "Not allowed"
-            case .restricted: "Restricted"
-            case .notAsked: "Never asked"
-            case .addOnly: "Add only"
-            case .neverReported: "Not reported by iOS"
-            case .unavailable: "Unavailable on this device"
+            case .granted: String(localized: "Allowed", comment: "Label · StoredDataAudit")
+            case .denied: String(localized: "Not allowed", comment: "StoredDataAudit")
+            case .restricted: String(localized: "Restricted", comment: "StoredDataAudit")
+            case .notAsked: String(localized: "Never asked", comment: "StoredDataAudit")
+            case .addOnly: String(localized: "Add only", comment: "StoredDataAudit")
+            case .neverReported: String(localized: "Not reported by iOS", comment: "StoredDataAudit")
+            case .unavailable: String(localized: "Unavailable on this device", comment: "StoredDataAudit")
             }
         }
 
@@ -174,29 +174,29 @@ final class StoredDataAudit {
     let destinations: [Destination] = [
         Destination(
             host: AppleCloudStatus.title,
-            sends: "With this brain selected, iOS sends the prompt and relevant context to Apple's private servers when Pocketd asks for a reply, brief or routine. A brief can include your greeting name, your next event or last night's sleep.",
-            when: "Before you choose, iOS may check availability with Apple. This check doesn't include your prompts, conversation history or connected day data."
+            sends: String(localized: "With this brain selected, iOS sends the prompt and relevant context to Apple's private servers when Pocketd asks for a reply, brief or routine. A brief can include your greeting name, your next event or last night's sleep.", comment: "Privacy details: what is sent · StoredDataAudit"),
+            when: String(localized: "Before you choose, iOS may check availability with Apple. This check doesn't include your prompts, conversation history or connected day data.", comment: "Privacy details: when it is sent · StoredDataAudit")
         ),
         Destination(
-            host: "Hugging Face, for brain search",
-            sends: "The name you searched for, and this iPhone's network address.",
-            when: "Only while you search for a brain, or a device on your Wi-Fi asks this iPhone to."
+            host: String(localized: "Hugging Face, for brain search", comment: "Privacy details: who receives data · StoredDataAudit"),
+            sends: String(localized: "The name you searched for, and this iPhone's network address.", comment: "Privacy details: what is sent · StoredDataAudit"),
+            when: String(localized: "Only while you search for a brain, or a device on your Wi-Fi asks this iPhone to.", comment: "Privacy details: when it is sent · StoredDataAudit")
         ),
         Destination(
-            host: "Hugging Face, for brain downloads",
-            sends: "The repository and file to fetch, and this iPhone's network address. No Pocketd account is attached.",
-            when: "Only while a brain downloads, including downloads requested by a paired device."
+            host: String(localized: "Hugging Face, for brain downloads", comment: "Privacy details: who receives data · StoredDataAudit"),
+            sends: String(localized: "The repository and file to fetch, and this iPhone's network address. No Pocketd account is attached.", comment: "Privacy details: what is sent · StoredDataAudit"),
+            when: String(localized: "Only while a brain downloads, including downloads requested by a paired device.", comment: "Privacy details: when it is sent · StoredDataAudit")
         ),
         Destination(
-            host: "Mixpanel, for usage data",
-            sends: "\(StoredDataAudit.analyticsEventCount) kinds of event, including how each reply in Ask went, crash reports, and whether a Pocketd Pro purchase started, completed, was cancelled, is pending or failed. Also this iPhone's network address, which Mixpanel can use to estimate a rough location. No price, product identifier, transaction, Apple Account, question, answer, or data from Health, Calendar or Reminders.",
-            when: "While you use Pocketd, unless you turn off Share Usage Data. It is on at first.",
+            host: String(localized: "Mixpanel, for usage data", comment: "Privacy details: who receives data · StoredDataAudit"),
+            sends: String(localized: "\(StoredDataAudit.analyticsEventCount) kinds of event, including how each reply in Ask went, crash reports, and whether a Pocketd Pro purchase started, completed, was cancelled, is pending or failed. Also this iPhone's network address, which Mixpanel can use to estimate a rough location. No price, product identifier, transaction, Apple Account, question, answer, or data from Health, Calendar or Reminders.", comment: "Privacy details: what is sent · StoredDataAudit"),
+            when: String(localized: "While you use Pocketd, unless you turn off Share Usage Data. It is on at first.", comment: "Privacy details: when it is sent · StoredDataAudit"),
             carriesUsageData: true
         ),
         Destination(
-            host: "App Store, for Pocketd Pro",
-            sends: "StoreKit asks Apple about Pocketd Pro and handles your purchase or restore. Payment is between you and Apple.",
-            when: "When Pocketd checks whether you own Pro, shows its price, or you buy or restore it."
+            host: String(localized: "App Store, for Pocketd Pro", comment: "Privacy details: who receives data · StoredDataAudit"),
+            sends: String(localized: "StoreKit asks Apple about Pocketd Pro and handles your purchase or restore. Payment is between you and Apple.", comment: "Privacy details: what is sent · StoredDataAudit"),
+            when: String(localized: "When Pocketd checks whether you own Pro, shows its price, or you buy or restore it.", comment: "Privacy details: when it is sent · StoredDataAudit")
         ),
     ]
 
@@ -207,15 +207,15 @@ final class StoredDataAudit {
     /// (`AnalyticsSchema`). This is that list in words. What every event
     /// carries comes first: a purchase or a crash is an event like the rest, so
     /// saying only what it adds would leave most of it out.
-    let usageDataFields = "Every event carries a random ID for this install, how long ago Pocketd was installed, your plan, the iPhone model, the iOS and Pocketd versions, the kind of network, and whether you use dark mode, larger text and notifications. An event can add a brain's name, a size, a time, a rough length, or a reason something failed. Purchase events add the outcome and whether the purchase began in Pocketd or on its App Store page, never the price, product, transaction or Apple Account. A crash report adds where in Pocketd's or iOS's code it stopped, and why. Never your name or anything you typed."
+    let usageDataFields = String(localized: "Every event carries a random ID for this install, how long ago Pocketd was installed, your plan, the iPhone model, the iOS and Pocketd versions, the kind of network, and whether you use dark mode, larger text and notifications. An event can add a brain's name, a size, a time, a rough length, or a reason something failed. Purchase events add the outcome and whether the purchase began in Pocketd or on its App Store page, never the price, product, transaction or Apple Account. A crash report adds where in Pocketd's or iOS's code it stopped, and why. Never your name or anything you typed.", comment: "StoredDataAudit")
 
     /// The awkward corners, which belong on a page like this more than the
     /// reassurances do. Trimmed to the ones a person can act on or would
     /// want to know; the source has the rest.
     let caveats: [String] = [
-        "While Use from your laptop is on, this iPhone announces its name, Pocketd's version and the downloaded brain it serves to devices on the same Wi-Fi.",
-        "Opening a brain's web page hands the address to Safari, which then works as Safari always does.",
-        "Copying the address or the key puts it on the clipboard. If Handoff is on, iOS shares the clipboard with your other Apple devices.",
+        String(localized: "While Use from your laptop is on, this iPhone announces its name, Pocketd's version and the downloaded brain it serves to devices on the same Wi-Fi.", comment: "StoredDataAudit"),
+        String(localized: "Opening a brain's web page hands the address to Safari, which then works as Safari always does.", comment: "StoredDataAudit"),
+        String(localized: "Copying the address or the key puts it on the clipboard. If Handoff is on, iOS shares the clipboard with your other Apple devices.", comment: "StoredDataAudit"),
     ]
 
     // MARK: - Promises
@@ -237,14 +237,14 @@ final class StoredDataAudit {
         /// The details page's label for the section.
         var heading: String {
             switch self {
-            case .account: "No account"
-            case .asking: "Where Pocketd answers"
-            case .otherDevices: "Other devices"
-            case .downloads: "What leaves this iPhone"
-            case .usage: "Usage data"
-            case .storage: "On this iPhone"
-            case .permissions: "Permissions"
-            case .deleting: "Delete everything"
+            case .account: String(localized: "No account", comment: "Title · StoredDataAudit")
+            case .asking: String(localized: "Where Pocketd answers", comment: "StoredDataAudit")
+            case .otherDevices: String(localized: "Other devices", comment: "StoredDataAudit")
+            case .downloads: String(localized: "What leaves this iPhone", comment: "StoredDataAudit")
+            case .usage: String(localized: "Usage data", comment: "StoredDataAudit")
+            case .storage: String(localized: "On this iPhone", comment: "StoredDataAudit")
+            case .permissions: String(localized: "Permissions", comment: "StoredDataAudit")
+            case .deleting: String(localized: "Delete everything", comment: "StoredDataAudit")
             }
         }
 
@@ -253,15 +253,15 @@ final class StoredDataAudit {
         var statement: String? {
             switch self {
             case .account:
-                "There's no Pocketd account or sign-in, and Pocketd doesn't run its own cloud service. If Pocketd crashes, a report is sent with the usage data, unless you've turned that off."
+                String(localized: "There's no Pocketd account or sign-in, and Pocketd doesn't run its own cloud service. If Pocketd crashes, a report is sent with the usage data, unless you've turned that off.", comment: "Status, keep short · StoredDataAudit")
             case .asking:
-                "Built into iPhone and downloaded brains process prompts here. Apple processes prompts on its private servers only if you choose Apple Private Cloud Compute. For replies, briefs and routines that use it, iOS can include relevant conversation history or details from Calendar, Reminders and Health that you've connected. With any brain, Pocketd's mic turns speech into text on this iPhone. The audio stays here."
+                String(localized: "Built into iPhone and downloaded brains process prompts here. Apple processes prompts on its private servers only if you choose Apple Private Cloud Compute. For replies, briefs and routines that use it, iOS can include relevant conversation history or details from Calendar, Reminders and Health that you've connected. With any brain, Pocketd's mic turns speech into text on this iPhone. The audio stays here.", comment: "StoredDataAudit")
             case .otherDevices:
-                "Paired devices get answers to their own prompts from a downloaded brain on this iPhone. They can't use either Apple brain, open your saved conversations or read your calendar, reminders or health."
+                String(localized: "Paired devices get answers to their own prompts from a downloaded brain on this iPhone. They can't use either Apple brain, open your saved conversations or read your calendar, reminders or health.", comment: "StoredDataAudit")
             case .downloads:
-                "These services receive different information. The Share Usage Data switch controls only what goes to Mixpanel."
+                String(localized: "These services receive different information. The Share Usage Data switch controls only what goes to Mixpanel.", comment: "StoredDataAudit")
             case .usage:
-                "Usage data is shared with Mixpanel, who process it for us. Nothing is sold."
+                String(localized: "Usage data is shared with Mixpanel, who process it for us. Nothing is sold.", comment: "StoredDataAudit")
             case .storage, .permissions, .deleting:
                 nil
             }
@@ -279,26 +279,26 @@ final class StoredDataAudit {
 
     /// WHO CAN SEE IT.
     static let whoCanSeeIt: [Promise] = [
-        Promise(symbol: "person.crop.circle", title: "No Pocketd account or sign-in", proof: .account),
-        Promise(symbol: "laptopcomputer", title: "Paired devices use downloaded brains only", detail: "They can't read your conversations, calendar, reminders or health.", proof: .otherDevices),
+        Promise(symbol: "person.crop.circle", title: String(localized: "No Pocketd account or sign-in", comment: "Benefit line · StoredDataAudit"), proof: .account),
+        Promise(symbol: "laptopcomputer", title: String(localized: "Paired devices use downloaded brains only", comment: "Benefit line · StoredDataAudit"), detail: String(localized: "They can't read your conversations, calendar, reminders or health.", comment: "Row description · StoredDataAudit"), proof: .otherDevices),
     ]
 
     static let cloudRequests = Promise(
         symbol: "cloud",
         title: AppleCloudStatus.title,
-        detail: "Only if you choose it: prompts, relevant conversation history and details from sources you connect.",
+        detail: String(localized: "Only if you choose it: prompts, relevant conversation history and details from sources you connect.", comment: "Row description · StoredDataAudit"),
         proof: .asking
     )
 
     static let brainDownloads = Promise(
         symbol: "arrow.down.circle",
-        title: "Brain searches and downloads",
-        detail: "Hugging Face sees your search term or the file you request and your network address.",
+        title: String(localized: "Brain searches and downloads", comment: "Benefit line · StoredDataAudit"),
+        detail: String(localized: "Hugging Face sees your search term or the file you request and your network address.", comment: "Row description · StoredDataAudit"),
         proof: .downloads
     )
 
     /// Under the Share Usage Data switch: what it shares, in one line.
-    static let usageDataDetail = "Which features get used, how replies went, and crash reports. Never what you ask or what Pocketd reads."
+    static let usageDataDetail = String(localized: "Which features get used, how replies went, and crash reports. Never what you ask or what Pocketd reads.", comment: "Explanatory text · StoredDataAudit")
 
     // MARK: - Measuring
 
@@ -474,7 +474,7 @@ final class StoredDataAudit {
             switch key {
             case "NSCalendarsFullAccessUsageDescription":
                 rows.append(PermissionRow(
-                    title: "Calendar",
+                    title: String(localized: "Calendar", comment: "StoredDataAudit"),
                     infoKey: key,
                     state: state(for: EventAccess.authorization(for: .calendar)),
                     // "Read only" was true of all three permissions until the
@@ -482,18 +482,18 @@ final class StoredDataAudit {
                     // leave standing on the one screen whose whole purpose is
                     // being believed, so this one says what changed and who is
                     // allowed to change it.
-                    note: "Reads events, and adds one when you ask on this iPhone. Routines only read; paired devices can't access Calendar."
+                    note: String(localized: "Reads events, and adds one when you ask on this iPhone. Routines only read; paired devices can't access Calendar.", comment: "StoredDataAudit")
                 ))
             case "NSRemindersFullAccessUsageDescription":
                 rows.append(PermissionRow(
-                    title: "Reminders",
+                    title: String(localized: "Reminders", comment: "StoredDataAudit"),
                     infoKey: key,
                     state: state(for: EventAccess.authorization(for: .reminders)),
-                    note: "Reads reminders, and adds or ticks one off when you ask on this iPhone. Routines only read; paired devices can't access Reminders. Nothing is deleted."
+                    note: String(localized: "Reads reminders, and adds or ticks one off when you ask on this iPhone. Routines only read; paired devices can't access Reminders. Nothing is deleted.", comment: "StoredDataAudit")
                 ))
             case "NSHealthShareUsageDescription":
                 rows.append(PermissionRow(
-                    title: "Health",
+                    title: String(localized: "Health", comment: "StoredDataAudit"),
                     infoKey: key,
                     state: HKHealthStore.isHealthDataAvailable() ? .neverReported : .unavailable,
                     // Not a limitation of this screen. HealthKit reports write
@@ -501,7 +501,7 @@ final class StoredDataAudit {
                     // deliberately, so that an app cannot tell "you denied me"
                     // apart from "you have no data of that type". No app can
                     // show you this, and one that claims to is guessing.
-                    note: "iOS never tells an app whether it may read Health, so this page can't show it. Settings › Privacy & Security › Health › Pocketd has the answer."
+                    note: String(localized: "iOS never tells an app whether it may read Health, so this page can't show it. Settings › Privacy & Security › Health › Pocketd has the answer.", comment: "StoredDataAudit · FRAGMENT: joined with other words at runtime")
                 ))
             default:
                 rows.append(PermissionRow(
@@ -514,7 +514,7 @@ final class StoredDataAudit {
                     // follows it, because it is what the user was shown.
                     note: [
                         info[key] as? String,
-                        "This page doesn't ask iOS whether it was allowed, so it won't claim either.",
+                        String(localized: "This page doesn't ask iOS whether it was allowed, so it won't claim either.", comment: "StoredDataAudit"),
                     ]
                     .compactMap(\.self)
                     .joined(separator: " ")
@@ -527,10 +527,10 @@ final class StoredDataAudit {
         // depends on most.
         if let services = info["NSBonjourServices"] as? [String], !services.isEmpty {
             rows.append(PermissionRow(
-                title: "Local network",
+                title: String(localized: "Local network", comment: "StoredDataAudit"),
                 infoKey: "NSBonjourServices",
                 state: .neverReported,
-                note: "Lets a laptop on your Wi-Fi find this iPhone while Use from your laptop is on. iOS never tells an app whether it was allowed."
+                note: String(localized: "Lets a laptop on your Wi-Fi find this iPhone while Use from your laptop is on. iOS never tells an app whether it was allowed.", comment: "StoredDataAudit")
             ))
         }
         return rows
@@ -553,7 +553,7 @@ final class StoredDataAudit {
         var sentences = DeletionNarrative.confirmation(plan: plan)
         if case .downloaded = model.effectiveBrain,
            plan.included.contains(where: { $0.name == DeletionPlan.EntryName.models }) {
-            sentences.insert("This includes the downloaded brain you use for answers.", at: 1)
+            sentences.insert(String(localized: "This includes the downloaded brain you use for answers.", comment: "Explanatory text · StoredDataAudit"), at: 1)
         }
         return sentences.joined(separator: " ")
     }

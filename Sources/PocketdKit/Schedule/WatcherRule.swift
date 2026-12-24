@@ -112,7 +112,7 @@ public struct WatcherReport: Sendable, Equatable {
         var parts = [headline]
         parts.append(contentsOf: lines)
         if overflow > 0 {
-            parts.append("…and \(overflow) more.")
+            parts.append(String(localized: "…and \(overflow) more.", bundle: .module, comment: "Part of a sentence built at runtime · WatcherRule"))
         }
         return parts.joined(separator: "\n")
     }
@@ -245,20 +245,20 @@ public enum WatcherEvaluation {
             ? PersonalDataFormat.day(row.start, timeZone: calendar.timeZone, calendar: calendar)
             : PersonalDataFormat.moment(row.start, timeZone: calendar.timeZone, calendar: calendar)
         let what = row.title.sanitisedForPrompt()
-        return row.isAllDay ? "\(when) — all day — \(what)" : "\(when) — \(what)"
+        return row.isAllDay ? String(localized: "\(when) — all day — \(what)", bundle: .module, comment: "WatcherRule") : "\(when) — \(what)"
     }
 
     /// One reminder. `"no due date"` spelled out rather than left off, because
     /// a line with nothing after the dash reads like a rendering bug.
     static func line(for row: ReminderRow, calendar: Calendar) -> String {
         let what = row.title.sanitisedForPrompt()
-        guard let due = row.due else { return "\(what) — no due date" }
+        guard let due = row.due else { return String(localized: "\(what) — no due date", bundle: .module, comment: "WatcherRule") }
         // A reminder can be due on a date with no time of day; printing 00:00
         // for those tells the user something they never set.
         let when = row.dueHasTime
             ? PersonalDataFormat.moment(due, timeZone: calendar.timeZone, calendar: calendar)
             : PersonalDataFormat.day(due, timeZone: calendar.timeZone, calendar: calendar)
-        return "\(what) — due \(when)"
+        return String(localized: "\(what) — due \(when)", bundle: .module, comment: "WatcherRule")
     }
 
     /// The phrase that finishes a headline.
@@ -271,20 +271,20 @@ public enum WatcherEvaluation {
     /// empty phrase.
     static func phrase(_ range: CalendarRange) -> String {
         switch range {
-        case .today: "today"
-        case .tomorrow: "tomorrow"
-        case .this_week: "this week"
-        case .next_week: "next week"
+        case .today: String(localized: "today", bundle: .module, comment: "WatcherRule · FRAGMENT: joined with other words at runtime")
+        case .tomorrow: String(localized: "tomorrow", bundle: .module, comment: "WatcherRule · FRAGMENT: joined with other words at runtime")
+        case .this_week: String(localized: "this week", bundle: .module, comment: "WatcherRule · FRAGMENT: joined with other words at runtime")
+        case .next_week: String(localized: "next week", bundle: .module, comment: "WatcherRule · FRAGMENT: joined with other words at runtime")
         }
     }
 
     static func phrase(_ filter: ReminderFilter) -> String {
         switch filter {
-        case .overdue: "overdue"
-        case .today: "due today"
-        case .tomorrow: "due tomorrow"
-        case .this_week: "due this week"
-        case .all_open: "still open"
+        case .overdue: String(localized: "overdue", bundle: .module, comment: "WatcherRule · FRAGMENT: joined with other words at runtime")
+        case .today: String(localized: "due today", bundle: .module, comment: "WatcherRule · FRAGMENT: joined with other words at runtime")
+        case .tomorrow: String(localized: "due tomorrow", bundle: .module, comment: "WatcherRule · FRAGMENT: joined with other words at runtime")
+        case .this_week: String(localized: "due this week", bundle: .module, comment: "WatcherRule · FRAGMENT: joined with other words at runtime")
+        case .all_open: String(localized: "still open", bundle: .module, comment: "WatcherRule · FRAGMENT: joined with other words at runtime")
         }
     }
 }

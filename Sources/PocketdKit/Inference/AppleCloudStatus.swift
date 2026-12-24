@@ -9,8 +9,8 @@ public enum AppleCloudStatus: Sendable, Equatable {
     case approachingLimit
     case limitReached(reset: Date?)
 
-    public static let title = "Apple Private Cloud Compute"
-    public static let detail = "Apple processes your questions, relevant chat history, and connected day information on its private servers. Requires internet; daily limits apply."
+    public static let title = String(localized: "Apple Private Cloud Compute", bundle: .module, comment: "Title · AppleCloudStatus")
+    public static let detail = String(localized: "Apple processes your questions, relevant chat history, and connected day information on its private servers. Requires internet; daily limits apply.", bundle: .module, comment: "Title · AppleCloudStatus")
 
     /// Never offer a server choice based on last launch's reading or a device name.
     public var isListed: Bool {
@@ -29,15 +29,15 @@ public enum AppleCloudStatus: Sendable, Equatable {
 
     public var statusLine: String {
         switch self {
-        case .unavailable: "Apple Private Cloud Compute isn't available on this device."
-        case .notReady: "Apple Private Cloud Compute isn't ready. Try again later or choose a local brain."
-        case .available: "Ready · Internet required"
-        case .approachingLimit: "Approaching your daily Apple cloud limit."
+        case .unavailable: String(localized: "Apple Private Cloud Compute isn't available on this device.", bundle: .module, comment: "Status, keep short · AppleCloudStatus")
+        case .notReady: String(localized: "Apple Private Cloud Compute isn't ready. Try again later or choose a local brain.", bundle: .module, comment: "AppleCloudStatus")
+        case .available: String(localized: "Ready · Internet required", bundle: .module, comment: "AppleCloudStatus")
+        case .approachingLimit: String(localized: "Approaching your daily Apple cloud limit.", bundle: .module, comment: "AppleCloudStatus")
         case .limitReached(let reset):
             if let reset {
-                "Daily Apple cloud limit reached. Resets \(reset.formatted(date: .abbreviated, time: .shortened))."
+                String(localized: "Daily Apple cloud limit reached. Resets \(reset.formatted(date: .abbreviated, time: .shortened)).", bundle: .module, comment: "AppleCloudStatus")
             } else {
-                "Daily Apple cloud limit reached. Try again later or choose a local brain."
+                String(localized: "Daily Apple cloud limit reached. Try again later or choose a local brain.", bundle: .module, comment: "AppleCloudStatus")
             }
         }
     }

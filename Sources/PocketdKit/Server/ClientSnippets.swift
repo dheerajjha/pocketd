@@ -79,7 +79,7 @@ public enum ClientSnippets {
                     result = json.load(response)
                 print(result["choices"][0]["message"]["content"])
                 """,
-                note: "Uses Python's standard library; no package to install."
+                note: String(localized: "Uses Python's standard library; no package to install.", bundle: .module, comment: "ClientSnippets")
             ),
             ClientSnippet(
                 id: "javascript",
@@ -102,7 +102,7 @@ public enum ClientSnippets {
                 }
                 console.log(result.choices[0].message.content);
                 """,
-                note: "Uses built-in fetch; no SDK to install."
+                note: String(localized: "Uses built-in fetch; no SDK to install.", bundle: .module, comment: "ClientSnippets")
             ),
             ClientSnippet(
                 id: "open-webui",
@@ -114,7 +114,7 @@ public enum ClientSnippets {
                   URL:     \(base)
                   API key: \(apiKey ?? "(leave blank)")
                 """,
-                note: "Open WebUI in Docker cannot reach your phone on the host network. Run it with --network host, or add --add-host and use your phone's address."
+                note: String(localized: "Open WebUI in Docker cannot reach your phone on the host network. Run it with --network host, or add --add-host and use your phone's address.", bundle: .module, comment: "ClientSnippets")
             ),
         ]
     }

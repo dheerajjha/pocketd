@@ -121,22 +121,22 @@ public enum HealthMetric: String, Sendable, Codable, CaseIterable {
 
     public var label: String {
         switch self {
-        case .steps: "Steps"
-        case .active_energy: "Active energy"
-        case .exercise_minutes: "Exercise"
-        case .distance: "Distance"
-        case .stand_hours: "Stand hours"
-        case .resting_heart_rate: "Resting heart rate"
-        case .heart_rate_variability: "Heart rate variability"
-        case .walking_heart_rate: "Walking heart rate"
-        case .heart_rate: "Heart rate"
-        case .blood_oxygen: "Blood oxygen"
-        case .respiratory_rate: "Respiratory rate"
-        case .sleep: "Sleep"
-        case .mindful_minutes: "Mindful minutes"
+        case .steps: String(localized: "Steps", bundle: .module, comment: "Label · HealthMetric")
+        case .active_energy: String(localized: "Active energy", bundle: .module, comment: "HealthMetric")
+        case .exercise_minutes: String(localized: "Exercise", bundle: .module, comment: "HealthMetric")
+        case .distance: String(localized: "Distance", bundle: .module, comment: "HealthMetric")
+        case .stand_hours: String(localized: "Stand hours", bundle: .module, comment: "HealthMetric")
+        case .resting_heart_rate: String(localized: "Resting heart rate", bundle: .module, comment: "HealthMetric")
+        case .heart_rate_variability: String(localized: "Heart rate variability", bundle: .module, comment: "HealthMetric")
+        case .walking_heart_rate: String(localized: "Walking heart rate", bundle: .module, comment: "HealthMetric")
+        case .heart_rate: String(localized: "Heart rate", bundle: .module, comment: "HealthMetric")
+        case .blood_oxygen: String(localized: "Blood oxygen", bundle: .module, comment: "HealthMetric")
+        case .respiratory_rate: String(localized: "Respiratory rate", bundle: .module, comment: "HealthMetric")
+        case .sleep: String(localized: "Sleep", bundle: .module, comment: "HealthMetric")
+        case .mindful_minutes: String(localized: "Mindful minutes", bundle: .module, comment: "HealthMetric")
         // Health's own word for `bodyMass`, and the one anybody says out loud.
-        case .body_mass: "Weight"
-        case .vo2_max: "VO2 max"
+        case .body_mass: String(localized: "Weight", bundle: .module, comment: "HealthMetric")
+        case .vo2_max: String(localized: "VO2 max", bundle: .module, comment: "HealthMetric")
         }
     }
 

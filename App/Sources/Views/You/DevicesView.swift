@@ -41,8 +41,8 @@ struct OtherDevicesView: View {
 
     var body: some View {
         YouDetailScreen(
-            title: "Use from your laptop",
-            subtitle: "Ask Pocketd from a browser on your laptop. This iPhone does the answering, over your Wi-Fi."
+            title: String(localized: "Use from your laptop", comment: "Screen title · DevicesView"),
+            subtitle: String(localized: "Ask Pocketd from a browser on your laptop. This iPhone does the answering, over your Wi-Fi.", comment: "Screen subtitle · DevicesView")
         ) {
             statusCard
             if needsDownloadedBrain {
@@ -89,17 +89,17 @@ struct OtherDevicesView: View {
     private var promo: some View {
         PromoSheet(
             symbol: "laptopcomputer",
-            title: "Use Pocketd from your laptop.",
+            title: String(localized: "Use Pocketd from your laptop.", comment: "Screen title · DevicesView"),
             benefits: [
-                .init("bubble.left.and.bubble.right", "Private chat in your browser"),
-                .init("square.grid.2x2", "Works with apps you already have"),
-                .init("wifi", "Stays on your Wi-Fi"),
+                .init("bubble.left.and.bubble.right", String(localized: "Private chat in your browser", comment: "DevicesView")),
+                .init("square.grid.2x2", String(localized: "Works with apps you already have", comment: "DevicesView")),
+                .init("wifi", String(localized: "Stays on your Wi-Fi", comment: "DevicesView")),
             ],
-            primaryTitle: "Continue",
+            primaryTitle: String(localized: "Continue", comment: "Button · DevicesView"),
             // iOS asks once, the first time the phone shows itself on the
             // network; on later visits nothing appears and the line is merely
             // early.
-            primer: "iOS may ask about your local network next, so your laptop can find this iPhone.",
+            primer: String(localized: "iOS may ask about your local network next, so your laptop can find this iPhone.", comment: "Note shown before an iOS permission prompt · DevicesView · FRAGMENT: joined with other words at runtime"),
             onPrimary: {
                 promoSeen = true
                 showsPromo = false
@@ -125,7 +125,7 @@ struct OtherDevicesView: View {
                 ProToggleRow(
                     feature: .laptop,
                     symbol: "laptopcomputer",
-                    title: "Allow other devices",
+                    title: String(localized: "Allow other devices", comment: "Settings row label · DevicesView"),
                     detail: switchDetail,
                     isOn: Binding(
                         get: { isOn },
@@ -162,15 +162,15 @@ struct OtherDevicesView: View {
     private var switchDetail: String {
         switch model.serverState {
         case .starting:
-            return "Starting…"
+            return String(localized: "Starting…", comment: "Status, keep short · DevicesView")
         case .running:
             return model.configuration.requiresAuth
-                ? "On. A new device needs the code below."
-                : "On. Anything on this Wi-Fi can ask, with no code."
+                ? String(localized: "On. A new device needs the code below.", comment: "Status, keep short · DevicesView")
+                : String(localized: "On. Anything on this Wi-Fi can ask, with no code.", comment: "Status, keep short · DevicesView")
         case .failed:
-            return "It couldn't start."
+            return String(localized: "It couldn't start.", comment: "Status, keep short · DevicesView")
         case .stopped:
-            return model.serverShouldRun ? "Starting…" : "Off. Nothing else can reach this iPhone."
+            return model.serverShouldRun ? String(localized: "Starting…", comment: "Status, keep short · DevicesView") : String(localized: "Off. Nothing else can reach this iPhone.", comment: "Status, keep short · DevicesView")
         }
     }
 
@@ -179,13 +179,13 @@ struct OtherDevicesView: View {
     /// Universal Clipboard carries it across.
     private func addressBlock(_ address: String) -> some View {
         VStack(alignment: .leading, spacing: PDSpacing.xs) {
-            MiniLabel("Open this address on your laptop")
+            MiniLabel(String(localized: "Open this address on your laptop", comment: "Small label, shown in capitals · DevicesView"))
             Button {
                 guard let url = model.serverURL else { return }
                 UIPasteboard.general.string = url.absoluteString
                 model.record(.shareUsed(kind: .address))
                 Haptics.success()
-                toasts.show("Address copied", symbol: "doc.on.doc")
+                toasts.show(String(localized: "Address copied", comment: "Short toast message · DevicesView"), symbol: "doc.on.doc")
             } label: {
                 HStack(alignment: .firstTextBaseline, spacing: PDSpacing.s) {
                     Text(address)
@@ -260,7 +260,7 @@ struct OtherDevicesView: View {
                             .font(Font.pd.secondary)
                             .foregroundStyle(Color.pd.inkSecondary)
                             .fixedSize(horizontal: false, vertical: true)
-                        PillButton(title: "Download", symbol: "arrow.down") {
+                        PillButton(title: String(localized: "Download", comment: "Small button · DevicesView"), symbol: "arrow.down") {
                             model.download(record)
                         }
                         .accessibilityLabel("Download \(record.displayName)")
@@ -280,8 +280,8 @@ struct OtherDevicesView: View {
         PDCard(padding: PDSpacing.m) {
             ActionRow(
                 symbol: "moon.stars",
-                title: "Desk mode",
-                detail: "A dim screen for an iPhone left answering on a charger"
+                title: String(localized: "Desk mode", comment: "Button label · DevicesView"),
+                detail: String(localized: "A dim screen for an iPhone left answering on a charger", comment: "Row description · DevicesView")
             ) {
                 model.deskMode = true
             }
@@ -293,18 +293,18 @@ struct OtherDevicesView: View {
             VStack(spacing: 0) {
                 NavRow(
                     symbol: "list.bullet.rectangle",
-                    title: "Recent requests",
+                    title: String(localized: "Recent requests", comment: "Settings row label · DevicesView"),
                     detail: model.log.isEmpty
-                        ? "None yet"
-                        : Format.counted(model.log.count, "request") + " since Pocketd opened"
+                        ? String(localized: "None yet", comment: "Row description · DevicesView")
+                        : Format.counted(model.log.count, "request") + String(localized: " since Pocketd opened", comment: "Row description · DevicesView · FRAGMENT: joined with other words at runtime")
                 ) {
                     showsRequests = true
                 }
                 RowDivider()
                 NavRow(
                     symbol: "slider.horizontal.3",
-                    title: "Server settings",
-                    detail: "Port, key and limits"
+                    title: String(localized: "Server settings", comment: "Settings row label · DevicesView"),
+                    detail: String(localized: "Port, key and limits", comment: "Row description · DevicesView")
                 ) {
                     navigator.push(.settings)
                 }
@@ -344,7 +344,7 @@ private struct PairingBlock: View {
             let snapshot = model.pairing
             let live = snapshot.isLive(at: now)
             VStack(alignment: .leading, spacing: PDSpacing.xs) {
-                MiniLabel("Pairing code")
+                MiniLabel(String(localized: "Pairing code", comment: "Small label, shown in capitals · DevicesView"))
                 let layout = typeSize.isAccessibilitySize
                     ? AnyLayout(VStackLayout(alignment: .leading, spacing: PDSpacing.xs))
                     : AnyLayout(HStackLayout(alignment: .center, spacing: PDSpacing.s))
@@ -358,7 +358,7 @@ private struct PairingBlock: View {
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
-                    PillButton(title: "New code", symbol: "arrow.clockwise") {
+                    PillButton(title: String(localized: "New code", comment: "Small button · DevicesView"), symbol: "arrow.clockwise") {
                         Task { await model.newPairingCode() }
                     }
                     .accessibilityHint("Shows a fresh six-digit code for another device")
@@ -386,7 +386,7 @@ private struct PairingBlock: View {
 
     private func liveSentence(expires: Date, now: Date) -> String {
         let minutes = max(1, Int((expires.timeIntervalSince(now) / 60).rounded(.up)))
-        return "Type it on your laptop when it asks. It works for \(Format.counted(minutes, "more minute"))."
+        return String(localized: "Type it on your laptop when it asks. It works for \(Format.counted(minutes, "more minute")).", comment: "Explanatory text · DevicesView")
     }
 
     /// Why there is no code to show, from what ended the last one.
@@ -394,16 +394,16 @@ private struct PairingBlock: View {
         if snapshot.isOpen {
             // Open but past its time: the actor only notices when someone
             // tries it, so the clock here says it first.
-            return "That code ran out of time."
+            return String(localized: "That code ran out of time.", comment: "Explanatory text · DevicesView")
         }
         switch snapshot.ending {
-        case .paired: return "Paired. Another device needs a new code."
-        case .tooManyTries: return "Too many wrong tries, so that code stopped working."
-        case .expired: return "That code ran out of time."
+        case .paired: return String(localized: "Paired. Another device needs a new code.", comment: "Explanatory text · DevicesView")
+        case .tooManyTries: return String(localized: "Too many wrong tries, so that code stopped working.", comment: "DevicesView")
+        case .expired: return String(localized: "That code ran out of time.", comment: "DevicesView")
         case nil:
             return snapshot.hasPaired
-                ? "Paired devices reconnect by themselves."
-                : "Get a code to pair your laptop."
+                ? String(localized: "Paired devices reconnect by themselves.", comment: "DevicesView")
+                : String(localized: "Get a code to pair your laptop.", comment: "DevicesView")
         }
     }
 }
@@ -426,8 +426,8 @@ struct RecentRequestsView: View {
 
     var body: some View {
         YouDetailScreen(
-            title: "Recent requests",
-            subtitle: "What other devices asked this iPhone since Pocketd opened. Kept in memory only."
+            title: String(localized: "Recent requests", comment: "Screen title · DevicesView"),
+            subtitle: String(localized: "What other devices asked this iPhone since Pocketd opened. Kept in memory only.", comment: "Screen subtitle · DevicesView")
         ) {
             if model.log.isEmpty {
                 PDCard(padding: PDSpacing.m) {
@@ -460,10 +460,10 @@ struct RecentRequestsView: View {
                     }
                 }
                 PDCard(padding: PDSpacing.m) {
-                    ActionRow(symbol: "trash", title: "Clear the list", isDestructive: true) {
+                    ActionRow(symbol: "trash", title: String(localized: "Clear the list", comment: "Button label · DevicesView"), isDestructive: true) {
                         Task {
                             await model.clearLog()
-                            toasts.show("Cleared")
+                            toasts.show(String(localized: "Cleared", comment: "Short toast message · DevicesView"))
                         }
                     }
                 }
@@ -475,7 +475,7 @@ struct RecentRequestsView: View {
     /// all — an id is what the client typed, not what the phone calls it.
     private func subtitle(for entry: RequestLogEntry) -> String {
         let brain = entry.model.flatMap { id in (model.installed + model.catalog).first { $0.id == id }?.displayName }
-        return [entry.outcome ?? "Answering…", entry.clientAddress ?? "this iPhone", brain]
+        return [entry.outcome ?? String(localized: "Answering…", comment: "Title · DevicesView"), entry.clientAddress ?? String(localized: "this iPhone", comment: "Title · DevicesView · FRAGMENT: joined with other words at runtime"), brain]
             .compactMap { $0 }
             .joined(separator: " · ")
     }

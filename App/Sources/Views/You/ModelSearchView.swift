@@ -35,8 +35,8 @@ struct ModelSearchView: View {
 
     var body: some View {
         YouDetailScreen(
-            title: "Search Hugging Face",
-            subtitle: "Pocketd hasn't checked these, so they count as chat only."
+            title: String(localized: "Search Hugging Face", comment: "Screen title · ModelSearchView"),
+            subtitle: String(localized: "Pocketd hasn't checked these, so they count as chat only.", comment: "Screen subtitle · ModelSearchView")
         ) {
             searchField
             results
@@ -104,21 +104,21 @@ struct ModelSearchView: View {
     private var results: some View {
         switch finder.phase {
         case .prompt:
-            EmptyCard(symbol: "magnifyingglass", title: "Type a family name.", detail: "qwen3, llama, gemma or phi work best.")
+            EmptyCard(symbol: "magnifyingglass", title: String(localized: "Type a family name.", comment: "Empty state title · ModelSearchView"), detail: String(localized: "qwen3, llama, gemma or phi work best.", comment: "Row description · ModelSearchView · FRAGMENT: joined with other words at runtime"))
         case .searching:
-            EmptyCard(symbol: "ellipsis", title: "Looking.", detail: "Searching what has been published.")
+            EmptyCard(symbol: "ellipsis", title: String(localized: "Looking.", comment: "Empty state title · ModelSearchView"), detail: String(localized: "Searching what has been published.", comment: "Row description · ModelSearchView"))
         case let .noMatches(term):
             EmptyCard(
                 symbol: "questionmark.circle",
-                title: "Nothing for “\(term)”.",
-                detail: "Only phone-sized files show up here. Try the family name on its own."
+                title: String(localized: "Nothing for “\(term)”.", comment: "Empty state title · ModelSearchView"),
+                detail: String(localized: "Only phone-sized files show up here. Try the family name on its own.", comment: "Row description · ModelSearchView")
             )
         case let .failed(message):
-            EmptyCard(symbol: "wifi.exclamationmark", title: "That didn't work.", detail: message) {
-                PillButton(title: "Try again", symbol: "arrow.clockwise") { attempt += 1 }
+            EmptyCard(symbol: "wifi.exclamationmark", title: String(localized: "That didn't work.", comment: "Empty state title · ModelSearchView"), detail: message) {
+                PillButton(title: String(localized: "Try again", comment: "Small button · ModelSearchView"), symbol: "arrow.clockwise") { attempt += 1 }
             }
         case let .results(repositories):
-            YouSection("Best for this iPhone first") {
+            YouSection(String(localized: "Best for this iPhone first", comment: "Section heading in settings · ModelSearchView")) {
                 ForEach(Array(repositories.enumerated()), id: \.element.id) { index, repository in
                     if index > 0 { RowDivider(inset: 0) }
                     repositoryRow(repository)
@@ -133,7 +133,7 @@ struct ModelSearchView: View {
             // Listed and inert. Hiding it makes somebody searching for a
             // well-known name conclude the search is broken; linking it means
             // a refusal after the tap.
-            RowShell(title: repository.name, detail: "Needs an account Pocketd doesn't have") {
+            RowShell(title: repository.name, detail: String(localized: "Needs an account Pocketd doesn't have", comment: "Row description · ModelSearchView")) {
                 EmptyView()
             }
             .opacity(0.75)
@@ -142,7 +142,7 @@ struct ModelSearchView: View {
         } else {
             NavRow(
                 title: repository.name,
-                detail: "\(repository.owner) · \(repository.downloadsText) downloads"
+                detail: String(localized: "\(repository.owner) · \(repository.downloadsText) downloads", comment: "Row description · ModelSearchView")
             ) {
                 searching = false
                 chosen = repository
@@ -201,24 +201,24 @@ private struct RepositoryFilesView: View {
     private var content: some View {
         switch loader.phase {
         case .loading:
-            EmptyCard(symbol: "ellipsis", title: "Reading it.", detail: "Listing the sizes it comes in.")
+            EmptyCard(symbol: "ellipsis", title: String(localized: "Reading it.", comment: "Empty state title · ModelSearchView"), detail: String(localized: "Listing the sizes it comes in.", comment: "Row description · ModelSearchView"))
         case .empty:
             EmptyCard(
                 symbol: "shippingbox",
-                title: "Nothing to download here.",
-                detail: "Look for the same name ending in GGUF, published by someone else."
+                title: String(localized: "Nothing to download here.", comment: "Empty state title · ModelSearchView"),
+                detail: String(localized: "Look for the same name ending in GGUF, published by someone else.", comment: "Row description · ModelSearchView")
             )
         case let .failed(message):
-            EmptyCard(symbol: "wifi.exclamationmark", title: "Couldn't read it.", detail: message) {
-                PillButton(title: "Try again", symbol: "arrow.clockwise") { attempt += 1 }
+            EmptyCard(symbol: "wifi.exclamationmark", title: String(localized: "Couldn't read it.", comment: "Empty state title · ModelSearchView"), detail: message) {
+                PillButton(title: String(localized: "Try again", comment: "Small button · ModelSearchView"), symbol: "arrow.clockwise") { attempt += 1 }
             }
         case let .ready(weights, projector):
             let titles = HuggingFaceSearch.fileChoiceTitles(in: repository.id, files: weights)
             YouSection(
-                "Download options",
+                String(localized: "Download options", comment: "Section heading in settings · ModelSearchView"),
                 footnote: projector == nil
-                    ? "Smallest downloads first."
-                    : "Smallest downloads first. Each size includes the extra file for pictures."
+                    ? String(localized: "Smallest downloads first.", comment: "Footnote under a settings section · ModelSearchView")
+                    : String(localized: "Smallest downloads first. Each size includes the extra file for pictures.", comment: "Footnote under a settings section · ModelSearchView")
             ) {
                 let offers = HuggingFaceSearch.offers(weights, for: model.budget, includingTooBig: true)
                 ForEach(Array(offers.enumerated()), id: \.element.id) { index, offer in
@@ -228,7 +228,7 @@ private struct RepositoryFilesView: View {
             }
             if let url = URL(string: "https://huggingface.co/\(repository.id)") {
                 PDCard(padding: PDSpacing.m) {
-                    LinkRow(symbol: "safari", title: "See it on Hugging Face") { openURL(url) }
+                    LinkRow(symbol: "safari", title: String(localized: "See it on Hugging Face", comment: "Button label · ModelSearchView")) { openURL(url) }
                 }
             }
         }
@@ -245,15 +245,15 @@ private struct RepositoryFilesView: View {
         let installed = model.isInstalled(record)
         let downloading = model.transfer(for: record.id)?.isActive == true
 
-        RowShell(title: title, detail: title == "Q4_K_M" ? pdSeparated("\(size) · Usual choice") : size) {
+        RowShell(title: title, detail: title == "Q4_K_M" ? pdSeparated(String(localized: "\(size) · Usual choice", comment: "ModelSearchView")) : size) {
             if installed {
-                quiet("On this iPhone")
+                quiet(String(localized: "On this iPhone", comment: "ModelSearchView"))
             } else if downloading {
-                quiet("Getting it")
+                quiet(String(localized: "Getting it", comment: "ModelSearchView"))
             } else if !isOffered {
-                quiet(offer.tooBigNote ?? "Too big for this iPhone")
+                quiet(offer.tooBigNote ?? String(localized: "Too big for this iPhone", comment: "ModelSearchView"))
             } else {
-                PillButton(title: "Get", symbol: "arrow.down") { onAdd(record) }
+                PillButton(title: String(localized: "Get", comment: "Small button · ModelSearchView"), symbol: "arrow.down") { onAdd(record) }
                     .accessibilityLabel(file.downloadLabel(size: size))
                     .accessibilityIdentifier(file.downloadIdentifier(repository: repository.id, totalBytes: record.totalDownloadBytes))
             }
@@ -437,24 +437,24 @@ private func searchMessage(for error: any Error) -> String {
     if let error = error as? HuggingFaceSearch.SearchError {
         switch error {
         case .httpStatus(429):
-            return "Hugging Face is busy. Wait a minute and try again."
+            return String(localized: "Hugging Face is busy. Wait a minute and try again.", comment: "ModelSearchView")
         case let .httpStatus(code) where code == 401 || code == 403:
-            return "That one needs an account Pocketd doesn't have."
+            return String(localized: "That one needs an account Pocketd doesn't have.", comment: "ModelSearchView")
         case .httpStatus, .malformed:
-            return "Hugging Face didn't answer properly. Try again in a moment."
+            return String(localized: "Hugging Face didn't answer properly. Try again in a moment.", comment: "ModelSearchView")
         }
     }
     if let error = error as? URLError {
         switch error.code {
         case .notConnectedToInternet, .networkConnectionLost:
-            return "This iPhone is offline. Searching needs the internet; your downloaded brains still work."
+            return String(localized: "This iPhone is offline. Searching needs the internet; your downloaded brains still work.", comment: "ModelSearchView")
         case .timedOut:
-            return "Hugging Face took too long to answer. Try again."
+            return String(localized: "Hugging Face took too long to answer. Try again.", comment: "ModelSearchView")
         default:
-            return "Hugging Face can't be reached from this network."
+            return String(localized: "Hugging Face can't be reached from this network.", comment: "ModelSearchView")
         }
     }
-    return "Hugging Face can't be reached from this network."
+    return String(localized: "Hugging Face can't be reached from this network.", comment: "ModelSearchView")
 }
 
 // MARK: - Previews

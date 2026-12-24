@@ -33,7 +33,7 @@ struct ContextComposer: View {
     var suggestion: Suggestion?
     /// "Ask about your day…" on Today; "Ask anything else" on a detail page,
     /// where the page above is already one answer.
-    var placeholder: String = "Ask about your day…"
+    var placeholder: String = String(localized: "Ask about your day…", comment: "Placeholder · ContextComposer")
     /// The field was tapped: present the conversation, focused.
     let onAsk: () -> Void
     /// The mic was tapped: present the conversation, listening. Nil hides the

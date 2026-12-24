@@ -107,10 +107,10 @@ enum TodayFeed {
         let names = sources.map(\.title)
         switch names.count {
         case 0: return ""
-        case 1: return "\(names[0]) is off in iOS Settings."
+        case 1: return String(localized: "\(names[0]) is off in iOS Settings.", comment: "Title · TodayFeed")
         default:
             let list = names.dropLast().joined(separator: ", ") + " and " + (names.last ?? "")
-            return "\(list) are off in iOS Settings."
+            return String(localized: "\(list) are off in iOS Settings.", comment: "Title · TodayFeed")
         }
     }
 }
@@ -133,11 +133,11 @@ enum TodayFeed {
 /// Morning and evening are the brief's own (`TimeOfDayKind`), so the chip and
 /// the greeting above it never disagree about what time of day it is.
 enum TodayQuestion {
-    static let today = "What's on today?"
-    static let tomorrow = "What's on tomorrow?"
-    static let overdue = "Anything overdue?"
-    static let remind = "Remind me to…"
-    static let sleep = "How did I sleep?"
+    static let today = String(localized: "What's on today?", comment: "TodayFeed")
+    static let tomorrow = String(localized: "What's on tomorrow?", comment: "TodayFeed")
+    static let overdue = String(localized: "Anything overdue?", comment: "TodayFeed")
+    static let remind = String(localized: "Remind me to…", comment: "TodayFeed")
+    static let sleep = String(localized: "How did I sleep?", comment: "TodayFeed")
 
     static func topic(for question: String) -> ConversationTopic {
         switch question {

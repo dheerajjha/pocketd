@@ -11,8 +11,8 @@ public struct ServerConfiguration: Sendable, Equatable, Codable {
 
         public var title: String {
             switch self {
-            case .loopback: "This device only"
-            case .localNetwork: "Local network"
+            case .loopback: String(localized: "This device only", bundle: .module, comment: "Title · ServerConfiguration")
+            case .localNetwork: String(localized: "Local network", bundle: .module, comment: "ServerConfiguration")
             }
         }
     }

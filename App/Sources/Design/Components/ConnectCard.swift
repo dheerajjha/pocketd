@@ -36,9 +36,9 @@ struct ConnectCard: View {
     private var resolvedActionTitle: String {
         if let actionTitle { return actionTitle }
         switch state {
-        case .connect: return "Continue"
-        case .connected: return "Connected"
-        case .needsAttention: return "Open Settings"
+        case .connect: return String(localized: "Continue", comment: "Button label · ConnectCard")
+        case .connected: return String(localized: "Connected", comment: "Status, keep short · ConnectCard")
+        case .needsAttention: return String(localized: "Open Settings", comment: "Status, keep short · ConnectCard")
         }
     }
 
@@ -56,7 +56,7 @@ struct ConnectCard: View {
                                 titleText
                                 StatusPill(
                                     state == .connected ? .positive : .caution,
-                                    state == .connected ? "Connected" : "Needs attention"
+                                    state == .connected ? String(localized: "Connected", comment: "Status pill, one or two words · ConnectCard") : String(localized: "Needs attention", comment: "Status pill, one or two words · ConnectCard")
                                 )
                             }
                         } else {

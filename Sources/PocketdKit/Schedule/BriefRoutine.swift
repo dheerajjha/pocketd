@@ -22,11 +22,11 @@ public enum BriefRoutine {
     /// is the one piece of text on the banner that is theirs.
     public static func headline(for task: ScheduledTask) -> String {
         switch RoutineTemplate.matching(task) {
-        case .morningBrief: return "Your morning brief is ready."
-        case .eveningWrapUp: return "Your evening wrap-up is ready."
+        case .morningBrief: return String(localized: "Your morning brief is ready.", bundle: .module, comment: "Title · BriefRoutine")
+        case .eveningWrapUp: return String(localized: "Your evening wrap-up is ready.", bundle: .module, comment: "BriefRoutine")
         default:
             let title = task.title.trimmingCharacters(in: .whitespacesAndNewlines)
-            return title.isEmpty ? "Your brief is ready." : "\(title) is ready."
+            return title.isEmpty ? String(localized: "Your brief is ready.", bundle: .module, comment: "Title · BriefRoutine") : String(localized: "\(title) is ready.", bundle: .module, comment: "Title · BriefRoutine")
         }
     }
 }

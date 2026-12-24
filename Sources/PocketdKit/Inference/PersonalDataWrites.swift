@@ -137,7 +137,7 @@ public enum PersonalDataWrites {
             return ["text": ToolContext.writeRefusal(for: origin)]
         }
         guard let title = usableTitle(rawTitle) else {
-            return ["text": "I need to know what the reminder should say."]
+            return ["text": String(localized: "I need to know what the reminder should say.", bundle: .module, comment: "Title · PersonalDataWrites")]
         }
 
         var due: Date?
@@ -157,12 +157,12 @@ public enum PersonalDataWrites {
                 // pattern with no hour ("every day"). Still refused, because
                 // filing one reminder for something asked for daily is the
                 // failure the user finds out about on the second morning.
-                return ["text": "I can set a reminder that repeats, but I need to know how often and at what time — like \"every day at 7am\"."]
+                return ["text": String(localized: "I can set a reminder that repeats, but I need to know how often and at what time — like \"every day at 7am\".", bundle: .module, comment: "PersonalDataWrites")]
             case .unresolved:
                 // No guessed hour, ever. A reminder at a time nobody asked for
                 // is worse than none, because the user stops holding it in
                 // their head.
-                return ["text": "I could not work out when \"\(phrase)\" is. Tell me a time like \"2am today\" or \"tomorrow at 3pm\"."]
+                return ["text": String(localized: "I could not work out when \"\(phrase)\" is. Tell me a time like \"2am today\" or \"tomorrow at 3pm\".", bundle: .module, comment: "PersonalDataWrites")]
             }
         }
 
@@ -202,7 +202,7 @@ public enum PersonalDataWrites {
             // their list. Reported as done because from where the user is
             // standing it is.
             return [
-                "text": "That reminder is already on the list\(clash.due.map { " for \(describe($0, hasTime: clash.dueHasTime, calendar: calendar))" } ?? "").",
+                "text": String(localized: "That reminder is already on the list\(clash.due.map { " for \(describe($0, hasTime: clash.dueHasTime, calendar: calendar))" } ?? "").", bundle: .module, comment: "PersonalDataWrites"),
                 "already_existed": true
             ]
         }
@@ -221,7 +221,7 @@ public enum PersonalDataWrites {
         case let .unauthorised(authorization):
             return ["text": authorization.explanation(for: .reminders)]
         case .failed:
-            return ["text": "I could not save that reminder."]
+            return ["text": String(localized: "I could not save that reminder.", bundle: .module, comment: "PersonalDataWrites")]
         }
     }
 
@@ -242,7 +242,7 @@ public enum PersonalDataWrites {
             return ["text": ToolContext.writeRefusal(for: origin)]
         }
         guard let title = usableTitle(rawTitle) else {
-            return ["text": "I need to know which reminder to tick off."]
+            return ["text": String(localized: "I need to know which reminder to tick off.", bundle: .module, comment: "Title · PersonalDataWrites")]
         }
 
         let rows: [ReminderRow]
@@ -254,23 +254,23 @@ public enum PersonalDataWrites {
 
         let candidates = rows.filter { matches(title, $0.title.attackerControlledValue()) }
         guard !candidates.isEmpty else {
-            return ["text": "I could not find an open reminder matching \"\(title)\"."]
+            return ["text": String(localized: "I could not find an open reminder matching \"\(title)\".", bundle: .module, comment: "PersonalDataWrites")]
         }
         guard candidates.count == 1, let target = candidates.first else {
             // Never a guess. Picking one of three reminders that all match is
             // the kind of wrong that is only discovered later, by which time
             // the user has thrown away the thing they still needed.
-            return ["text": "\(candidates.count) open reminders match \"\(title)\". Which one?"]
+            return ["text": String(localized: "\(candidates.count) open reminders match \"\(title)\". Which one?", bundle: .module, comment: "PersonalDataWrites")]
         }
 
         guard ModelWriteTurn.beginMutation() else { return ["text": SystemToolPolicy.stoppedRefusal] }
         switch await complete(target) {
         case .written:
-            return ["text": "Ticked off \"\(target.title.sanitisedForPrompt())\".", "completed": true]
+            return ["text": String(localized: "Ticked off \"\(target.title.sanitisedForPrompt())\".", bundle: .module, comment: "PersonalDataWrites"), "completed": true]
         case let .unauthorised(authorization):
             return ["text": authorization.explanation(for: .reminders)]
         case .failed:
-            return ["text": "I could not tick that off."]
+            return ["text": String(localized: "I could not tick that off.", bundle: .module, comment: "PersonalDataWrites")]
         }
     }
 
@@ -294,13 +294,13 @@ public enum PersonalDataWrites {
             return ["text": ToolContext.writeRefusal(for: origin)]
         }
         guard let title = usableTitle(rawTitle) else {
-            return ["text": "I need to know what the event is called."]
+            return ["text": String(localized: "I need to know what the event is called.", bundle: .module, comment: "Title · PersonalDataWrites")]
         }
         guard let phrase = when, !phrase.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             // Unlike a reminder, an event with no time is not a thing. A
             // reminder with no due date is perfectly ordinary; an event has to
             // happen somewhen.
-            return ["text": "I need to know when \"\(title)\" starts."]
+            return ["text": String(localized: "I need to know when \"\(title)\" starts.", bundle: .module, comment: "Title · PersonalDataWrites")]
         }
 
         let start: Date
@@ -308,7 +308,7 @@ public enum PersonalDataWrites {
         switch MomentPhrase.resolve(phrase, now: now, calendar: calendar) {
         case let .repeating(pattern, first, hasTime):
             guard hasTime else {
-                return ["text": "What time does \"\(title)\" start?"]
+                return ["text": String(localized: "What time does \"\(title)\" start?", bundle: .module, comment: "PersonalDataWrites")]
             }
             start = first
             repeats = pattern
@@ -317,18 +317,18 @@ public enum PersonalDataWrites {
                 // A day with no clock time would become an all-day event, which
                 // is a different thing from what someone asking for "Friday"
                 // usually means. Asked rather than assumed.
-                return ["text": "What time on \(describe(date, hasTime: false, calendar: calendar)) does \"\(title)\" start?"]
+                return ["text": String(localized: "What time on \(describe(date, hasTime: false, calendar: calendar)) does \"\(title)\" start?", bundle: .module, comment: "PersonalDataWrites")]
             }
             start = date
         case .recurring:
-            return ["text": "I can add an event that repeats, but I need to know how often and at what time — like \"every Tuesday at 6pm\"."]
+            return ["text": String(localized: "I can add an event that repeats, but I need to know how often and at what time — like \"every Tuesday at 6pm\".", bundle: .module, comment: "PersonalDataWrites")]
         case .unresolved:
-            return ["text": "I could not work out when \"\(phrase)\" is. Tell me a time like \"tomorrow at 3pm\"."]
+            return ["text": String(localized: "I could not work out when \"\(phrase)\" is. Tell me a time like \"tomorrow at 3pm\".", bundle: .module, comment: "PersonalDataWrites")]
         }
 
         let minutes = EventLength.decide(stated: userText, modelMinutes: durationMinutes)
         guard let end = calendar.date(byAdding: .minute, value: minutes, to: start) else {
-            return ["text": "I could not work out when that event ends."]
+            return ["text": String(localized: "I could not work out when that event ends.", bundle: .module, comment: "PersonalDataWrites")]
         }
 
         guard ModelWriteTurn.beginMutation() else { return ["text": SystemToolPolicy.stoppedRefusal] }
@@ -339,19 +339,19 @@ public enum PersonalDataWrites {
             // about how long dinner was — and the card, not the model's
             // sentence beside it, is what the person checks.
             return [
-                "text": "Added \"\(title)\" to your calendar for \(describe(start, hasTime: true, calendar: calendar)), for \(EventLength.spoken(minutes))\(repeats.map { ", repeating \($0.sentence)" } ?? "").",
+                "text": String(localized: "Added \"\(title)\" to your calendar for \(describe(start, hasTime: true, calendar: calendar)), for \(EventLength.spoken(minutes))\(repeats.map { ", repeating \($0.sentence)" } ?? "").", bundle: .module, comment: "PersonalDataWrites"),
                 "created": true
             ]
         case let .unauthorised(authorization):
             return ["text": authorization.explanation(for: .calendar)]
         case .failed:
-            return ["text": "I could not add that to your calendar."]
+            return ["text": String(localized: "I could not add that to your calendar.", bundle: .module, comment: "PersonalDataWrites")]
         }
     }
 
     // MARK: - Shared judgement
 
-    private static let incompleteReminderLookup = "I could not check every open reminder, so I made no change."
+    private static let incompleteReminderLookup = String(localized: "I could not check every open reminder, so I made no change.", bundle: .module, comment: "PersonalDataWrites")
 
     /// Moves a due time that has already gone today to the next day.
     ///
@@ -461,18 +461,18 @@ public enum PersonalDataWrites {
         movedForward: Bool = false
     ) -> String {
         guard let due = reminder.due else {
-            return "Reminder added: \"\(reminder.title)\", with no due date."
+            return String(localized: "Reminder added: \"\(reminder.title)\", with no due date.", bundle: .module, comment: "PersonalDataWrites")
         }
         let when = describe(due, hasTime: reminder.dueHasTime, calendar: calendar)
         if movedForward, reminder.repeats == nil {
-            return "That time has already passed today, so I have set \"\(reminder.title)\" for \(when)."
+            return String(localized: "That time has already passed today, so I have set \"\(reminder.title)\" for \(when).", bundle: .module, comment: "PersonalDataWrites")
         }
         guard let repeats = reminder.repeats else {
-            return "Reminder set: \"\(reminder.title)\" for \(when)."
+            return String(localized: "Reminder set: \"\(reminder.title)\" for \(when).", bundle: .module, comment: "PersonalDataWrites")
         }
         // The pattern is read back in words for the same reason the time is:
         // "every weekday" and "every week" are one misparse apart, and the user
         // is the only one who can tell which they meant.
-        return "Reminder set: \"\(reminder.title)\", starting \(when) and repeating \(repeats.sentence)."
+        return String(localized: "Reminder set: \"\(reminder.title)\", starting \(when) and repeating \(repeats.sentence).", bundle: .module, comment: "PersonalDataWrites")
     }
 }

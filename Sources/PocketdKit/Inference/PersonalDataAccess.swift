@@ -21,8 +21,8 @@ public enum PersonalDataEntity: Sendable, Equatable, CaseIterable {
     /// user to them.
     public var settingsPath: String {
         switch self {
-        case .calendar: "Settings › Privacy & Security › Calendars › Pocketd"
-        case .reminders: "Settings › Privacy & Security › Reminders › Pocketd"
+        case .calendar: String(localized: "Settings › Privacy & Security › Calendars › Pocketd", bundle: .module, comment: "PersonalDataAccess")
+        case .reminders: String(localized: "Settings › Privacy & Security › Reminders › Pocketd", bundle: .module, comment: "PersonalDataAccess")
         }
     }
 
@@ -74,20 +74,20 @@ public enum PersonalDataAuthorization: Sendable, Equatable, CaseIterable {
     public func explanation(for entity: PersonalDataEntity) -> String {
         switch self {
         case .granted:
-            "Pocketd can read your \(entity.noun)."
+            String(localized: "Pocketd can read your \(entity.noun).", bundle: .module, comment: "Explanatory text · PersonalDataAccess")
         case .notDetermined:
             // A tool no longer raises the iOS sheet mid-answer (it reads the
             // standing status), so "ask again and allow the prompt" would send
             // somebody round in a circle. Connecting is done in Pocketd, once.
             entity.isPlural
-                ? "Your \(entity.noun) aren't connected yet. Connect them in Pocketd, then ask again."
-                : "Your \(entity.noun) isn't connected yet. Connect it in Pocketd, then ask again."
+                ? String(localized: "Your \(entity.noun) aren't connected yet. Connect them in Pocketd, then ask again.", bundle: .module, comment: "PersonalDataAccess")
+                : String(localized: "Your \(entity.noun) isn't connected yet. Connect it in Pocketd, then ask again.", bundle: .module, comment: "PersonalDataAccess")
         case .denied:
-            "Pocketd cannot read your \(entity.noun): permission is switched off. Turn it on in \(entity.settingsPath)."
+            String(localized: "Pocketd cannot read your \(entity.noun): permission is switched off. Turn it on in \(entity.settingsPath).", bundle: .module, comment: "PersonalDataAccess")
         case .restricted:
-            "Pocketd cannot read your \(entity.noun): access is restricted on this device, by Screen Time or a management profile. This cannot be changed from inside Pocketd."
+            String(localized: "Pocketd cannot read your \(entity.noun): access is restricted on this device, by Screen Time or a management profile. This cannot be changed from inside Pocketd.", bundle: .module, comment: "PersonalDataAccess")
         case .writeOnly:
-            "Pocketd can only add to your \(entity.noun), not read it. Change the permission to Full Access in \(entity.settingsPath)."
+            String(localized: "Pocketd can only add to your \(entity.noun), not read it. Change the permission to Full Access in \(entity.settingsPath).", bundle: .module, comment: "PersonalDataAccess")
         }
     }
 }

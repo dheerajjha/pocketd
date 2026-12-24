@@ -19,13 +19,13 @@ public struct BrainRowSummary: Sendable, Equatable {
 
     /// The line for a brain that answers and cannot read the day — a question,
     /// because the row is the way to the fix.
-    public static let cannotReadYourDay = "Can't read your day — switch?"
+    public static let cannotReadYourDay = String(localized: "Can't read your day — switch?", bundle: .module, comment: "Explanatory text · BrainRowSummary")
 
     /// A live allowance is about Apple’s service. If the chosen brain did
     /// not actually start, don't use "Ready" as the phone's status.
     public static func cloudDetail(_ cloud: AppleCloudStatus, brain: BrainStatus) -> String {
         if cloud.canChoose, case let .failed(reason) = brain { return reason }
-        if cloud == .available, brain == .loading { return "Getting ready" }
+        if cloud == .available, brain == .loading { return String(localized: "Getting ready", bundle: .module, comment: "Explanatory text · BrainRowSummary") }
         return cloud.statusLine
     }
 
@@ -58,25 +58,25 @@ public struct BrainRowSummary: Sendable, Equatable {
         }
         switch status {
         case .ready:
-            return BrainRowSummary(title: downloadName ?? "Ready", detail: "Ready")
+            return BrainRowSummary(title: downloadName ?? String(localized: "Ready", bundle: .module, comment: "Brain (AI model) card title · BrainRowSummary"), detail: String(localized: "Ready", bundle: .module, comment: "Explanatory text · BrainRowSummary"))
         case .cannotReadYourDay:
-            return BrainRowSummary(title: downloadName ?? "Chat only", detail: cannotReadYourDay)
+            return BrainRowSummary(title: downloadName ?? String(localized: "Chat only", bundle: .module, comment: "Brain (AI model) card title · BrainRowSummary"), detail: cannotReadYourDay)
         case .loading:
-            return BrainRowSummary(title: downloadName ?? "Getting ready", detail: "Getting ready")
+            return BrainRowSummary(title: downloadName ?? String(localized: "Getting ready", bundle: .module, comment: "Brain (AI model) card title · BrainRowSummary"), detail: String(localized: "Getting ready", bundle: .module, comment: "Explanatory text · BrainRowSummary"))
         case let .arriving(fraction, _):
             let percent = fraction.map { " · \(Int((min(max($0, 0), 1) * 100).rounded(.down)))%" } ?? ""
-            return BrainRowSummary(title: downloadName ?? "Getting ready", detail: "Getting ready\(percent)")
+            return BrainRowSummary(title: downloadName ?? String(localized: "Getting ready", bundle: .module, comment: "Brain (AI model) card title · BrainRowSummary"), detail: String(localized: "Getting ready\(percent)", bundle: .module, comment: "Explanatory text · BrainRowSummary"))
         case let .failed(reason):
-            return BrainRowSummary(title: downloadName ?? "Not set up", detail: reason)
+            return BrainRowSummary(title: downloadName ?? String(localized: "Not set up", bundle: .module, comment: "Brain (AI model) card title · BrainRowSummary"), detail: reason)
         case .none(hasDownloaded: true):
             // On this phone and not in memory: it loads by itself the moment
             // something needs it, so it is as ready as anyone can tell.
             return BrainRowSummary(
-                title: downloadName ?? "Ready",
-                detail: waitingReadsYourDay ? "Ready" : cannotReadYourDay
+                title: downloadName ?? String(localized: "Ready", bundle: .module, comment: "Brain (AI model) card title · BrainRowSummary"),
+                detail: waitingReadsYourDay ? String(localized: "Ready", bundle: .module, comment: "Explanatory text · BrainRowSummary") : cannotReadYourDay
             )
         case .none(hasDownloaded: false):
-            return BrainRowSummary(title: "Not set up", detail: "Choose how Pocketd thinks")
+            return BrainRowSummary(title: String(localized: "Not set up", bundle: .module, comment: "Brain (AI model) card title · BrainRowSummary"), detail: String(localized: "Choose how Pocketd thinks", bundle: .module, comment: "Explanatory text · BrainRowSummary"))
         }
     }
 }

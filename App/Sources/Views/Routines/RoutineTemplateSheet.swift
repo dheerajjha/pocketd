@@ -44,7 +44,7 @@ struct RoutineTemplateSheet: View {
                     if notificationsUndecided {
                         // The first routine is what asks iOS for
                         // notifications; this is the warning that it will.
-                        Primer("Your first routine makes iOS ask about notifications, so Pocketd can tell you when it's ready.", symbol: "bell")
+                        Primer(String(localized: "Your first routine makes iOS ask about notifications, so Pocketd can tell you when it's ready.", comment: "Note shown before an iOS permission prompt · RoutineTemplateSheet"), symbol: "bell")
                             .padding(.horizontal, PDSpacing.xxs)
                     }
                 }
@@ -89,7 +89,7 @@ struct RoutineTemplateSheet: View {
                             .font(Font.pd.rowTitle)
                             .foregroundStyle(Color.pd.ink)
                     }
-                    Text(current.map { "Set · \(ScheduleWords.recurrence($0.recurrence))" } ?? template.blurb)
+                    Text(current.map { String(localized: "Set · \(ScheduleWords.recurrence($0.recurrence))", comment: "Explanatory text · RoutineTemplateSheet") } ?? template.blurb)
                         .font(Font.pd.secondary)
                         .foregroundStyle(Color.pd.inkSecondary)
                         .multilineTextAlignment(.leading)
@@ -105,8 +105,8 @@ struct RoutineTemplateSheet: View {
         }
         .buttonStyle(PDPressStyle())
         .accessibilityLabel(
-            (current.map { "\(template.title), already set. \(ScheduleWords.recurrence($0.recurrence))" }
-                ?? "Add \(template.title). \(template.blurb)") + (locked ? " \(ProCopy.badgeSpoken)." : "")
+            (current.map { String(localized: "\(template.title), already set. \(ScheduleWords.recurrence($0.recurrence))", comment: "RoutineTemplateSheet") }
+                ?? String(localized: "Add \(template.title). \(template.blurb)", comment: "RoutineTemplateSheet")) + (locked ? " \(ProCopy.badgeSpoken)." : "")
         )
         .accessibilityHint(current == nil ? "Adds it with the usual time" : "Opens it")
     }

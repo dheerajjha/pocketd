@@ -152,7 +152,7 @@ public enum HealthRequestFailure: String, Sendable, Equatable, CaseIterable {
 
     public var reason: String {
         switch self {
-        case .restricted: "Screen Time or a profile has turned Health off on this iPhone."
+        case .restricted: String(localized: "Screen Time or a profile has turned Health off on this iPhone.", bundle: .module, comment: "Explanatory text · HealthSummary")
         case .noAnswer, .other: Self.couldNotReach
         }
     }
@@ -165,7 +165,7 @@ public enum HealthRequestFailure: String, Sendable, Equatable, CaseIterable {
     /// couldn't ask iOS for Health. Try again.", and a chat card stacking two
     /// of them. A daemon that did not answer and a sheet iOS declined to show
     /// have one remedy, so they have one sentence.
-    public static let couldNotReach = "Pocketd couldn't reach Health. Try again."
+    public static let couldNotReach = String(localized: "Pocketd couldn't reach Health. Try again.", bundle: .module, comment: "HealthSummary")
 }
 
 /// Everything one read of the store produced. Never an error.

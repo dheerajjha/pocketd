@@ -64,18 +64,18 @@ public enum ModelDirectoryAudit {
                 guard isAbandoned(id) else { return nil }
                 return OrphanedModelFile(
                     file: file,
-                    explanation: "Weights for a brain that is no longer installed and is not downloading. Nothing else in Pocketd can use or remove them."
+                    explanation: String(localized: "Weights for a brain that is no longer installed and is not downloading. Nothing else in Pocketd can use or remove them.", bundle: .module, comment: "StoredDataDeletion")
                 )
             case let .projector(id):
                 guard isAbandoned(id) else { return nil }
                 return OrphanedModelFile(
                     file: file,
-                    explanation: "The image part of a brain that is no longer installed and is not downloading. Nothing else in Pocketd can use or remove it."
+                    explanation: String(localized: "The image part of a brain that is no longer installed and is not downloading. Nothing else in Pocketd can use or remove it.", bundle: .module, comment: "StoredDataDeletion")
                 )
             case .unrecognised:
                 return OrphanedModelFile(
                     file: file,
-                    explanation: "A file Pocketd doesn't recognise in its brains folder."
+                    explanation: String(localized: "A file Pocketd doesn't recognise in its brains folder.", bundle: .module, comment: "StoredDataDeletion")
                 )
             }
         }
@@ -129,13 +129,13 @@ public struct DeletionPlan: Sendable, Equatable {
     /// against a copy of the wording would stop matching, silently, the day
     /// the wording changed.
     public enum EntryName {
-        public static let models = "every downloaded brain"
-        public static let orphans = "brain files nothing can load"
-        public static let conversations = "every conversation"
-        public static let scheduledTasks = "every routine and its results"
-        public static let dailyBrief = "today's brief"
-        public static let partialDownloads = "every unfinished download"
-        public static let networkCache = "the network cache"
+        public static let models = String(localized: "every downloaded brain", bundle: .module, comment: "Title · StoredDataDeletion · FRAGMENT: joined with other words at runtime")
+        public static let orphans = String(localized: "brain files nothing can load", bundle: .module, comment: "Title · StoredDataDeletion · FRAGMENT: joined with other words at runtime")
+        public static let conversations = String(localized: "every conversation", bundle: .module, comment: "Title · StoredDataDeletion · FRAGMENT: joined with other words at runtime")
+        public static let scheduledTasks = String(localized: "every routine and its results", bundle: .module, comment: "Title · StoredDataDeletion · FRAGMENT: joined with other words at runtime")
+        public static let dailyBrief = String(localized: "today's brief", bundle: .module, comment: "Title · StoredDataDeletion · FRAGMENT: joined with other words at runtime")
+        public static let partialDownloads = String(localized: "every unfinished download", bundle: .module, comment: "Title · StoredDataDeletion · FRAGMENT: joined with other words at runtime")
+        public static let networkCache = String(localized: "the network cache", bundle: .module, comment: "Title · StoredDataDeletion · FRAGMENT: joined with other words at runtime")
     }
 
     public var entries: [Entry]
@@ -207,7 +207,7 @@ public struct DeletionPlan: Sendable, Equatable {
                 // Same refusal as the dedicated button, for the same reason: a
                 // live transfer owns one of those files.
                 skippedBecause: downloadInFlight
-                    ? "a download is running and one of those files belongs to it"
+                    ? String(localized: "a download is running and one of those files belongs to it", bundle: .module, comment: "StoredDataDeletion · FRAGMENT: joined with other words at runtime")
                     : nil
             ),
             Entry(name: EntryName.networkCache, byteCount: networkCacheBytes),
@@ -253,7 +253,7 @@ public enum DirectorySweep {
 /// `Disposal.isSystemOwned` is for.
 public enum DeletionNarrative {
     /// Deletion applies to the saved files, regardless of which brain answered.
-    public static let localDeletionNotice = "This removes the saved files from this iPhone. Pocketd can't undo it."
+    public static let localDeletionNotice = String(localized: "This removes the saved files from this iPhone. Pocketd can't undo it.", bundle: .module, comment: "StoredDataDeletion")
 
     public static func sentences(
         plan: DeletionPlan,
@@ -269,41 +269,41 @@ public enum DeletionNarrative {
             // "There is nothing here left to delete" is what an unmeasured
             // screen would otherwise assert, in a destructive footer, before it
             // has looked at the disk.
-            sentences.append("Still counting what is here.")
+            sentences.append(String(localized: "Still counting what is here.", bundle: .module, comment: "Part of a sentence built at runtime · StoredDataDeletion"))
         } else if plan.included.isEmpty {
-            sentences.append("There is nothing here left for this screen to delete.")
+            sentences.append(String(localized: "There is nothing here left for this screen to delete.", bundle: .module, comment: "Part of a sentence built at runtime · StoredDataDeletion"))
         } else {
-            sentences.append("Removes \(formattedByteCount(plan.byteCount)): \(joined(plan.included.map(\.name))).")
+            sentences.append(String(localized: "Removes \(formattedByteCount(plan.byteCount)): \(joined(plan.included.map(\.name))).", bundle: .module, comment: "Part of a sentence built at runtime · StoredDataDeletion"))
         }
         for entry in plan.skipped {
             guard let reason = entry.skippedBecause else { continue }
-            sentences.append("It leaves \(entry.name) — \(formattedByteCount(entry.byteCount)) — because \(reason).")
+            sentences.append(String(localized: "It leaves \(entry.name) — \(formattedByteCount(entry.byteCount)) — because \(reason).", bundle: .module, comment: "Part of a sentence built at runtime · StoredDataDeletion"))
         }
         if plan.included.contains(where: { $0.name == DeletionPlan.EntryName.networkCache }) {
             // The "freed" line afterwards is measured from the container, so it
             // will fall short of the number above by whatever iOS has not
             // released yet. Better said here than left as an unexplained gap.
-            sentences.append("iOS frees the last of the cache in its own time.")
+            sentences.append(String(localized: "iOS frees the last of the cache in its own time.", bundle: .module, comment: "Part of a sentence built at runtime · StoredDataDeletion · FRAGMENT: joined with other words at runtime"))
         }
         // The key is a setting, not something Pocketd holds about anyone, and
         // a laptop that loses it has to pair again from the phone.
-        sentences.append("Your laptop stays connected; replacing the key in Server settings ends that.")
+        sentences.append(String(localized: "Your laptop stays connected; replacing the key in Server settings ends that.", bundle: .module, comment: "Part of a sentence built at runtime · StoredDataDeletion"))
 
         if !systemOwnedTitles.isEmpty {
-            sentences.append("It can't touch \(joined(systemOwnedTitles)) — nothing inside this app can; deleting the app removes them.")
+            sentences.append(String(localized: "It can't touch \(joined(systemOwnedTitles)) — nothing inside this app can; deleting the app removes them.", bundle: .module, comment: "Part of a sentence built at runtime · StoredDataDeletion"))
         }
         if preferencesBytes > 0, let limitation = StoredDataKind.preferences.disposal.limitation {
             // Its own sentence, from its own disposal. Appending it to the one
             // above put a file this app writes on every launch into a claim
             // reserved for bytes iOS owns.
-            sentences.append("It leaves \(StoredDataKind.preferences.title) — \(formattedByteCount(preferencesBytes)). \(limitation)")
+            sentences.append(String(localized: "It leaves \(StoredDataKind.preferences.title) — \(formattedByteCount(preferencesBytes)). \(limitation)", bundle: .module, comment: "Part of a sentence built at runtime · StoredDataDeletion"))
         }
         if !unnamedTitles.isEmpty {
             // Deliberately not folded into the system-owned sentence. These
             // bytes are in this app's own folder and it could remove them; it
             // will not, because it cannot say what they are, and that is a
             // different claim from "nothing inside this app can".
-            sentences.append("It also leaves \(joined(unnamedTitles)) — \(formattedByteCount(unnamedBytes)) this page has no name for and so will not delete.")
+            sentences.append(String(localized: "It also leaves \(joined(unnamedTitles)) — \(formattedByteCount(unnamedBytes)) this page has no name for and so will not delete.", bundle: .module, comment: "Part of a sentence built at runtime · StoredDataDeletion"))
         }
         return sentences
     }
@@ -314,13 +314,13 @@ public enum DeletionNarrative {
     public static func confirmation(plan: DeletionPlan) -> [String] {
         var sentences: [String] = []
         if plan.included.isEmpty {
-            sentences.append("There is nothing here left for this screen to delete.")
+            sentences.append(String(localized: "There is nothing here left for this screen to delete.", bundle: .module, comment: "Part of a sentence built at runtime · StoredDataDeletion"))
         } else {
-            sentences.append("Removes \(formattedByteCount(plan.byteCount)): \(joined(plan.included.map(\.name))).")
+            sentences.append(String(localized: "Removes \(formattedByteCount(plan.byteCount)): \(joined(plan.included.map(\.name))).", bundle: .module, comment: "Part of a sentence built at runtime · StoredDataDeletion"))
         }
         for entry in plan.skipped {
             guard let reason = entry.skippedBecause else { continue }
-            sentences.append("It leaves \(entry.name) — \(formattedByteCount(entry.byteCount)) — because \(reason).")
+            sentences.append(String(localized: "It leaves \(entry.name) — \(formattedByteCount(entry.byteCount)) — because \(reason).", bundle: .module, comment: "Part of a sentence built at runtime · StoredDataDeletion"))
         }
         if !plan.isEmpty { sentences.append(localDeletionNotice) }
         return sentences

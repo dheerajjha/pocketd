@@ -27,7 +27,7 @@ struct SchedulesProvider: TimelineProvider {
     static var sample: SchedulePublication {
         SchedulePublication(
             generatedAt: Date(),
-            next: .init(title: "Morning brief",
+            next: .init(title: String(localized: "Morning brief", comment: "SchedulesWidget"),
                         firing: Date().addingTimeInterval(3_600),
                         needsModel: false),
             latest: nil,

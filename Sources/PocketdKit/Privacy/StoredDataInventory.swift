@@ -91,16 +91,16 @@ public enum StoredDataKind: String, Sendable, CaseIterable, Codable {
     /// read by the person whose data it is.
     public var title: String {
         switch self {
-        case .models: "Brains"
-        case .conversations: "Conversations"
-        case .scheduledTasks: "Routines"
-        case .dailyBrief: "Today's brief"
-        case .partialDownloads: "Unfinished downloads"
-        case .preferences: "Settings"
-        case .networkCache: "Network cache"
-        case .shaderCache: "Graphics cache"
-        case .systemState: "What iOS keeps about Pocketd"
-        case .other: "Everything else"
+        case .models: String(localized: "Brains", bundle: .module, comment: "Title · StoredDataInventory")
+        case .conversations: String(localized: "Conversations", bundle: .module, comment: "StoredDataInventory")
+        case .scheduledTasks: String(localized: "Routines", bundle: .module, comment: "StoredDataInventory")
+        case .dailyBrief: String(localized: "Today's brief", bundle: .module, comment: "StoredDataInventory")
+        case .partialDownloads: String(localized: "Unfinished downloads", bundle: .module, comment: "StoredDataInventory")
+        case .preferences: String(localized: "Settings", bundle: .module, comment: "StoredDataInventory")
+        case .networkCache: String(localized: "Network cache", bundle: .module, comment: "StoredDataInventory")
+        case .shaderCache: String(localized: "Graphics cache", bundle: .module, comment: "StoredDataInventory")
+        case .systemState: String(localized: "What iOS keeps about Pocketd", bundle: .module, comment: "StoredDataInventory")
+        case .other: String(localized: "Everything else", bundle: .module, comment: "StoredDataInventory")
         }
     }
 
@@ -109,31 +109,31 @@ public enum StoredDataKind: String, Sendable, CaseIterable, Codable {
     public var detail: String {
         switch self {
         case .models:
-            "The brains you downloaded. Nothing in them is about you."
+            String(localized: "The brains you downloaded. Nothing in them is about you.", bundle: .module, comment: "Explanatory text · StoredDataInventory")
         case .conversations:
-            "What you asked and what Pocketd answered, one file per conversation."
+            String(localized: "What you asked and what Pocketd answered, one file per conversation.", bundle: .module, comment: "StoredDataInventory")
         case .scheduledTasks:
             // Named as personal on purpose: a routine that read your calendar
             // keeps the sentence it wrote about it, with no conversation to
             // show for it.
-            "Each routine you set up and what its last runs said, which can mention your calendar, reminders or health."
+            String(localized: "Each routine you set up and what its last runs said, which can mention your calendar, reminders or health.", bundle: .module, comment: "StoredDataInventory")
         case .dailyBrief:
-            "Today's brief and the facts it was written from, plus the shorter copy the widget shows."
+            String(localized: "Today's brief and the facts it was written from, plus the shorter copy the widget shows.", bundle: .module, comment: "StoredDataInventory")
         case .partialDownloads:
-            "Parts of a brain download that stopped before it finished."
+            String(localized: "Parts of a brain download that stopped before it finished.", bundle: .module, comment: "StoredDataInventory")
         case .preferences:
-            "Your choices in Pocketd, including the key your laptop uses to connect."
+            String(localized: "Your choices in Pocketd, including the key your laptop uses to connect.", bundle: .module, comment: "StoredDataInventory")
         case .networkCache:
             // Both callers, not only brain search: the usage-data library
             // reaches the network through the same system client, so whatever
             // it leaves behind is counted here too.
-            "Cached responses and cookies from downloads, searches and usage data. Pocketd saves conversations separately."
+            String(localized: "Cached responses and cookies from downloads, searches and usage data. Pocketd saves conversations separately.", bundle: .module, comment: "StoredDataInventory")
         case .shaderCache:
-            "Prepared graphics code that helps a brain start faster. It describes the app, not you."
+            String(localized: "Prepared graphics code that helps a brain start faster. It describes the app, not you.", bundle: .module, comment: "StoredDataInventory")
         case .systemState:
-            "The picture of your last screen iOS shows when you switch back to Pocketd."
+            String(localized: "The picture of your last screen iOS shows when you switch back to Pocketd.", bundle: .module, comment: "StoredDataInventory")
         case .other:
-            "Files in Pocketd's folder this page has no name for."
+            String(localized: "Files in Pocketd's folder this page has no name for.", bundle: .module, comment: "StoredDataInventory")
         }
     }
 
@@ -144,13 +144,13 @@ public enum StoredDataKind: String, Sendable, CaseIterable, Codable {
         case .networkCache:
             .here
         case .preferences:
-            .onlyByDeletingTheApp("Every setting in it can be changed from this app. iOS removes the file when Pocketd is deleted.")
+            .onlyByDeletingTheApp(String(localized: "Every setting in it can be changed from this app. iOS removes the file when Pocketd is deleted.", bundle: .module, comment: "StoredDataInventory"))
         case .shaderCache:
-            .systemManaged("iOS rebuilds it the next time a brain starts, so deleting it would only slow that start down.")
+            .systemManaged(String(localized: "iOS rebuilds it the next time a brain starts, so deleting it would only slow that start down.", bundle: .module, comment: "StoredDataInventory · FRAGMENT: joined with other words at runtime"))
         case .systemState:
-            .systemManaged("iOS writes a fresh one every time you leave Pocketd. No app can delete its own.")
+            .systemManaged(String(localized: "iOS writes a fresh one every time you leave Pocketd. No app can delete its own.", bundle: .module, comment: "StoredDataInventory · FRAGMENT: joined with other words at runtime"))
         case .other:
-            .unclassified("This page can't say what these are, so it won't delete them. Deleting the app removes them.")
+            .unclassified(String(localized: "This page can't say what these are, so it won't delete them. Deleting the app removes them.", bundle: .module, comment: "StoredDataInventory"))
         }
     }
 

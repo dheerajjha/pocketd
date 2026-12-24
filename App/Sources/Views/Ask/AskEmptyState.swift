@@ -115,9 +115,9 @@ struct AskEmptyState: View {
 
     private static func detail(for ability: Ability) -> String {
         switch ability {
-        case .calendar: "So Pocketd can see what's on"
-        case .reminders: "So Pocketd can see what's due"
-        case .health: "So Pocketd can see sleep and steps"
+        case .calendar: String(localized: "So Pocketd can see what's on", comment: "Explanatory text · AskEmptyState")
+        case .reminders: String(localized: "So Pocketd can see what's due", comment: "AskEmptyState")
+        case .health: String(localized: "So Pocketd can see sleep and steps", comment: "AskEmptyState")
         case .localServer: ""
         }
     }

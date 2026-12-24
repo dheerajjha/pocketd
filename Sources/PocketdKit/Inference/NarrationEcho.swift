@@ -53,7 +53,7 @@ public struct NarrationEcho: Sendable, Equatable {
     /// sentence about it could. Without one, an empty bubble is
     /// indistinguishable from a crash, so the turn says the shortest true thing
     /// there is: the tool ran, and there is nothing further to report.
-    public static let acknowledgement = "Done."
+    public static let acknowledgement = String(localized: "Done.", bundle: .module, comment: "NarrationEcho")
 
     /// The normalised payloads this round handed the model, `Rendered.prompt`
     /// for each call. Empty disarms.

@@ -122,10 +122,10 @@ struct ConnectSourceLink: View {
     var body: some View {
         switch availability {
         case .off:
-            TextLink("Continue") { connect() }
+            TextLink(String(localized: "Continue", comment: "Link button · DetailParts")) { connect() }
                 .accessibilityLabel("Continue, \(ability.title)")
         case .refused:
-            TextLink("Open Settings", symbol: "arrow.up.right") { connect() }
+            TextLink(String(localized: "Open Settings", comment: "Link button · DetailParts"), symbol: "arrow.up.right") { connect() }
         case .connected, .unavailable:
             EmptyView()
         }

@@ -235,9 +235,9 @@ public struct DeviceBudget: Sendable, Equatable {
             case .unknown, .easy:
                 return nil
             case .tight:
-                return "Memory is tight right now. Closing other apps, or unloading the model, frees room."
+                return String(localized: "Memory is tight right now. Closing other apps, or unloading the model, frees room.", bundle: .module, comment: "DeviceBudget")
             case .critical:
-                return "This phone is nearly out of memory. Unload the model to make room."
+                return String(localized: "This phone is nearly out of memory. Unload the model to make room.", bundle: .module, comment: "DeviceBudget")
             }
         }
     }

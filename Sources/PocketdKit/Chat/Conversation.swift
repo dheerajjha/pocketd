@@ -59,7 +59,7 @@ public struct Conversation: Sendable, Codable, Equatable, Identifiable {
         let flattened = (first?.content ?? draft)
             .replacingOccurrences(of: "\n", with: " ")
             .trimmingCharacters(in: .whitespacesAndNewlines)
-        if flattened.isEmpty { return hasDraft && !(draftImages ?? []).isEmpty ? "Photo draft" : "New conversation" }
+        if flattened.isEmpty { return hasDraft && !(draftImages ?? []).isEmpty ? String(localized: "Photo draft", bundle: .module, comment: "Conversation") : String(localized: "New conversation", bundle: .module, comment: "Conversation") }
         return flattened.count <= 48 ? flattened : String(flattened.prefix(48)) + "…"
     }
 }

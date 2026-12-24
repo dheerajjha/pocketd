@@ -26,9 +26,9 @@ public enum TimeOfDayKind: String, Sendable, Codable, Equatable, CaseIterable {
     /// caller decides both.
     public var greeting: String {
         switch self {
-        case .morning: "Good morning"
-        case .afternoon: "Good afternoon"
-        case .evening: "Good evening"
+        case .morning: String(localized: "Good morning", bundle: .module, comment: "BriefPrompt")
+        case .afternoon: String(localized: "Good afternoon", bundle: .module, comment: "BriefPrompt")
+        case .evening: String(localized: "Good evening", bundle: .module, comment: "BriefPrompt")
         }
     }
 
@@ -360,7 +360,7 @@ public enum BriefPrompt {
         locale: Locale = .current
     ) -> String {
         let kind = TimeOfDayKind.from(now: now, calendar: calendar)
-        let greeting = displayName(name).map { "\(kind.greeting), \($0)." } ?? "\(kind.greeting)."
+        let greeting = displayName(name).map { String(localized: "\(kind.greeting), \($0).", bundle: .module, comment: "Title · BriefPrompt") } ?? String(localized: "\(kind.greeting).", bundle: .module, comment: "BriefPrompt")
         let facts = factSentences(snapshot: snapshot, now: now, calendar: calendar, locale: locale)
         return ([greeting] + facts).joined(separator: " ")
     }
@@ -404,18 +404,18 @@ public enum BriefPrompt {
         var clauses: [String] = []
         if snapshot.calendar.isReadable {
             if let next = snapshot.nextEvent(now: now), calendar.isDate(next.start, inSameDayAs: now) {
-                clauses.append("your next event is at \(clock(next.start, calendar: calendar, locale: locale))")
+                clauses.append(String(localized: "your next event is at \(clock(next.start, calendar: calendar, locale: locale))", bundle: .module, comment: "Part of a sentence built at runtime · BriefPrompt · FRAGMENT: joined with other words at runtime"))
             } else if TodayVerdicts.hasNothingToday(snapshot, now: now, calendar: calendar) {
-                clauses.append("nothing is on your calendar today")
+                clauses.append(String(localized: "nothing is on your calendar today", bundle: .module, comment: "Part of a sentence built at runtime · BriefPrompt · FRAGMENT: joined with other words at runtime"))
             } else {
-                clauses.append("nothing else is on your calendar today")
+                clauses.append(String(localized: "nothing else is on your calendar today", bundle: .module, comment: "Part of a sentence built at runtime · BriefPrompt · FRAGMENT: joined with other words at runtime"))
             }
         }
         if let reminders = reminderClause(snapshot, now: now, calendar: calendar, locale: locale) {
             clauses.append(reminders)
         }
         if snapshot.health.isReadable, let slept = snapshot.sleepLastNight, slept > 0 {
-            clauses.append("you slept \(Format.duration(slept))")
+            clauses.append(String(localized: "you slept \(Format.duration(slept))", bundle: .module, comment: "Part of a sentence built at runtime · BriefPrompt · FRAGMENT: joined with other words at runtime"))
         }
         guard !clauses.isEmpty else { return nil }
         return sentence(from: clauses)
@@ -468,28 +468,28 @@ public enum BriefPrompt {
         guard snapshot.calendar.isReadable else { return nil }
         let empty = TodayVerdicts.hasNothingToday(snapshot, now: now, calendar: calendar)
         let running = snapshot.currentEvent(now: now).map {
-            "\(clipped($0.title)) runs until \(clock($0.end, calendar: calendar, locale: locale))"
+            String(localized: "\(clipped($0.title)) runs until \(clock($0.end, calendar: calendar, locale: locale))", bundle: .module, comment: "BriefPrompt")
         }
         guard let next = snapshot.nextEvent(now: now) else {
-            if let running { return "\(running), and nothing else is on today." }
-            return empty ? "Nothing on your calendar today." : "Nothing else is on your calendar today."
+            if let running { return String(localized: "\(running), and nothing else is on today.", bundle: .module, comment: "BriefPrompt") }
+            return empty ? String(localized: "Nothing on your calendar today.", bundle: .module, comment: "BriefPrompt") : String(localized: "Nothing else is on your calendar today.", bundle: .module, comment: "BriefPrompt")
         }
         let time = clock(next.start, calendar: calendar, locale: locale)
         if calendar.isDate(next.start, inSameDayAs: now) {
-            if let running { return "\(running), then \(clipped(next.title)) at \(time)." }
-            return "\(clipped(next.title)) at \(time) is next."
+            if let running { return String(localized: "\(running), then \(clipped(next.title)) at \(time).", bundle: .module, comment: "BriefPrompt") }
+            return String(localized: "\(clipped(next.title)) at \(time) is next.", bundle: .module, comment: "BriefPrompt")
         }
         let isTomorrow = calendar.date(byAdding: .day, value: 1, to: now)
             .map { calendar.isDate(next.start, inSameDayAs: $0) } ?? false
         // One sentence either way: the brief has room for three, and the
         // greeting and the reminders have the other two.
         if let running {
-            guard isTomorrow else { return "\(running), and nothing else is on today." }
-            return "\(running), then nothing until \(clipped(next.title)) tomorrow at \(time)."
+            guard isTomorrow else { return String(localized: "\(running), and nothing else is on today.", bundle: .module, comment: "BriefPrompt") }
+            return String(localized: "\(running), then nothing until \(clipped(next.title)) tomorrow at \(time).", bundle: .module, comment: "BriefPrompt")
         }
-        let opening = empty ? "Nothing on your calendar today" : "Nothing else is on today"
-        guard isTomorrow else { return opening + "." }
-        return "\(opening), and tomorrow starts with \(clipped(next.title)) at \(time)."
+        let opening = empty ? String(localized: "Nothing on your calendar today", bundle: .module, comment: "BriefPrompt") : String(localized: "Nothing else is on today", bundle: .module, comment: "BriefPrompt")
+        guard isTomorrow else { return opening + String(localized: ".", bundle: .module, comment: "BriefPrompt") }
+        return String(localized: "\(opening), and tomorrow starts with \(clipped(next.title)) at \(time).", bundle: .module, comment: "BriefPrompt")
     }
 
     /// Counted by `DueSplit`, the rule the Due tile uses, so the paragraph and
@@ -501,13 +501,13 @@ public enum BriefPrompt {
         let overdue = split.overdue.count
         switch (due, overdue) {
         case (0, 0):
-            return "nothing is due today"
+            return String(localized: "nothing is due today", bundle: .module, comment: "BriefPrompt · FRAGMENT: joined with other words at runtime")
         case (_, 0):
-            return "you have \(Format.counted(due, "reminder", locale: locale)) due today"
+            return String(localized: "you have \(Format.counted(due, "reminder", locale: locale)) due today", bundle: .module, comment: "BriefPrompt · FRAGMENT: joined with other words at runtime")
         case (0, _):
-            return "you have \(Format.counted(overdue, "overdue reminder", locale: locale))"
+            return String(localized: "you have \(Format.counted(overdue, "overdue reminder", locale: locale))", bundle: .module, comment: "BriefPrompt · FRAGMENT: joined with other words at runtime")
         default:
-            return "you have \(Format.counted(due, "reminder", locale: locale)) due today and \(Format.count(overdue, locale: locale)) overdue"
+            return String(localized: "you have \(Format.counted(due, "reminder", locale: locale)) due today and \(Format.count(overdue, locale: locale)) overdue", bundle: .module, comment: "BriefPrompt · FRAGMENT: joined with other words at runtime")
         }
     }
 
@@ -521,31 +521,31 @@ public enum BriefPrompt {
     static func bodyClause(_ snapshot: TodaySnapshot, locale: Locale) -> String? {
         guard snapshot.health.isReadable else { return nil }
         if let slept = snapshot.sleepLastNight, slept > 0 {
-            let text = "you slept \(Format.duration(slept))"
+            let text = String(localized: "you slept \(Format.duration(slept))", bundle: .module, comment: "Explanatory text · BriefPrompt · FRAGMENT: joined with other words at runtime")
             guard let usual = snapshot.sleepUsual, usual > 0 else { return text }
-            return "\(text), \(TodayVerdicts.deltaPhrase(slept - usual)) your usual"
+            return String(localized: "\(text), \(TodayVerdicts.deltaPhrase(slept - usual)) your usual", bundle: .module, comment: "Explanatory text · BriefPrompt")
         }
         if let steps = snapshot.stepsToday {
-            return "you've walked \(Format.counted(Int(steps.rounded()), "step", locale: locale))"
+            return String(localized: "you've walked \(Format.counted(Int(steps.rounded()), "step", locale: locale))", bundle: .module, comment: "BriefPrompt · FRAGMENT: joined with other words at runtime")
         }
         return nil
     }
 
     static func connectSentence(_ snapshot: TodaySnapshot) -> String {
         var missing: [String] = []
-        if !snapshot.calendar.isReadable { missing.append("your calendar") }
-        if !snapshot.reminders.isReadable { missing.append(missing.isEmpty ? "your reminders" : "reminders") }
-        if !snapshot.health.isReadable { missing.append("Health") }
-        guard !missing.isEmpty else { return "There's nothing to report yet." }
-        return "Your day shows here once Pocketd can read \(listed(missing))."
+        if !snapshot.calendar.isReadable { missing.append(String(localized: "your calendar", bundle: .module, comment: "Part of a sentence built at runtime · BriefPrompt · FRAGMENT: joined with other words at runtime")) }
+        if !snapshot.reminders.isReadable { missing.append(missing.isEmpty ? String(localized: "your reminders", bundle: .module, comment: "Part of a sentence built at runtime · BriefPrompt · FRAGMENT: joined with other words at runtime") : String(localized: "reminders", bundle: .module, comment: "Part of a sentence built at runtime · BriefPrompt · FRAGMENT: joined with other words at runtime")) }
+        if !snapshot.health.isReadable { missing.append(String(localized: "Health", bundle: .module, comment: "Part of a sentence built at runtime · BriefPrompt")) }
+        guard !missing.isEmpty else { return String(localized: "There's nothing to report yet.", bundle: .module, comment: "Explanatory text · BriefPrompt") }
+        return String(localized: "Your day shows here once Pocketd can read \(listed(missing)).", bundle: .module, comment: "Explanatory text · BriefPrompt")
     }
 
     /// `a`, `a and b`, `a, b and c`.
     static func listed(_ items: [String]) -> String {
         switch items.count {
-        case 0: return ""
+        case 0: return String(localized: "", bundle: .module, comment: "BriefPrompt")
         case 1: return items[0]
-        default: return items.dropLast().joined(separator: ", ") + " and " + (items.last ?? "")
+        default: return items.dropLast().joined(separator: ", ") + " and " + (items.last ?? String(localized: "", bundle: .module, comment: "BriefPrompt"))
         }
     }
 
@@ -556,10 +556,10 @@ public enum BriefPrompt {
         let joined: String
         switch clauses.count {
         case 1: joined = clauses[0]
-        case 2: joined = "\(clauses[0]), and \(clauses[1])"
-        default: joined = clauses.dropLast().joined(separator: ", ") + ", and " + (clauses.last ?? "")
+        case 2: joined = String(localized: "\(clauses[0]), and \(clauses[1])", bundle: .module, comment: "BriefPrompt")
+        default: joined = clauses.dropLast().joined(separator: ", ") + ", and " + (clauses.last ?? String(localized: "", bundle: .module, comment: "BriefPrompt"))
         }
-        return capitalisingFirst(joined) + "."
+        return capitalisingFirst(joined) + String(localized: ".", bundle: .module, comment: "Explanatory text · BriefPrompt")
     }
 
     // MARK: - When a brief stops being true

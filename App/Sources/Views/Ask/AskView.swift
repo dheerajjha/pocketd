@@ -100,7 +100,7 @@ struct AskView: View {
         Task {
             let outcome = await model.connect(ability, from: .chatOffer)
             if outcome.isConnected {
-                toasts?.show("\(ability.title) connected", symbol: "checkmark.circle", tint: .pd.positive)
+                toasts?.show(String(localized: "\(ability.title) connected", comment: "Short toast message · AskView"), symbol: "checkmark.circle", tint: .pd.positive)
             } else if let sentence = outcome.sentence(for: ability) {
                 toasts?.show(sentence, symbol: "exclamationmark.circle", tint: .pd.caution)
             }
@@ -116,7 +116,7 @@ struct AskView: View {
             case .completed(let completion):
                 Haptics.success()
                 toasts?.show(completion.sentence, symbol: "checkmark.circle", tint: .pd.positive,
-                             action: ToastAction(title: "Undo") { undoTick(completion, item: item) })
+                             action: ToastAction(title: String(localized: "Undo", comment: "Button label · AskView")) { undoTick(completion, item: item) })
             }
         }
     }
@@ -130,8 +130,8 @@ struct AskView: View {
             if restored {
                 toasts?.show(completion.undoneSentence, symbol: "arrow.uturn.backward")
             } else {
-                toasts?.show("Pocketd couldn’t confirm Undo. Check Reminders.", symbol: "exclamationmark.circle", tint: .pd.caution,
-                             action: completion.canUndo() ? ToastAction(title: "Retry") { undoTick(completion, item: item) } : nil)
+                toasts?.show(String(localized: "Pocketd couldn’t confirm Undo. Check Reminders.", comment: "Short toast message · AskView"), symbol: "exclamationmark.circle", tint: .pd.caution,
+                             action: completion.canUndo() ? ToastAction(title: String(localized: "Retry", comment: "Button label · AskView")) { undoTick(completion, item: item) } : nil)
             }
         }
     }
@@ -141,7 +141,7 @@ struct AskView: View {
             let removed = await model.undoWrite(write)
             await refreshWrites()
             guard removed else {
-                toasts?.show("That has already gone.", symbol: "exclamationmark.circle", tint: .pd.caution)
+                toasts?.show(String(localized: "That has already gone.", comment: "Short toast message · AskView"), symbol: "exclamationmark.circle", tint: .pd.caution)
                 return
             }
             Haptics.success()
@@ -165,13 +165,13 @@ struct AskView: View {
             .filter { !$0.isEmpty }
             .joined(separator: "\n\n")
         Haptics.tap()
-        toasts?.show("Copied", symbol: "doc.on.doc")
+        toasts?.show(String(localized: "Copied", comment: "Short toast message · AskView"), symbol: "doc.on.doc")
     }
 
     private func feedback(_ positive: Bool) {
         model.record(.answerFeedback(positive: positive))
         Haptics.tap()
-        toasts?.show("Thanks", symbol: positive ? "hand.thumbsup" : "hand.thumbsdown")
+        toasts?.show(String(localized: "Thanks", comment: "Short toast message · AskView"), symbol: positive ? "hand.thumbsup" : "hand.thumbsdown")
     }
 
     private func refreshWrites() async {
@@ -264,7 +264,7 @@ private struct AskBarAccessory: View {
     var body: some View {
         Group {
             if model.isGenerating {
-                PillButton(title: "Stop", symbol: "stop.fill") {
+                PillButton(title: String(localized: "Stop", comment: "Small button · AskView"), symbol: "stop.fill") {
                     Haptics.tap()
                     model.stopGenerating(.stopButton)
                 }
@@ -282,7 +282,7 @@ private struct AskBarAccessory: View {
                     symbol: refusal.symbol,
                     tint: .pd.caution,
                     text: refusal.sentence,
-                    linkTitle: "Switch",
+                    linkTitle: String(localized: "Switch", comment: "Button label on a notice card · AskView"),
                     action: { navigator.openYou(.brain) }
                 )
             } else if let notice = stagedNotice ?? model.askNotice {

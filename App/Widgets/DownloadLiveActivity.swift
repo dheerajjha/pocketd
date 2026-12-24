@@ -78,7 +78,7 @@ struct DownloadLiveActivity: Widget {
     // MARK: Words
 
     private func title(_ state: DownloadActivityAttributes.ContentState) -> String {
-        state.isPaused ? "Download paused" : "Getting Pocketd ready"
+        state.isPaused ? String(localized: "Download paused", comment: "Title · DownloadLiveActivity") : String(localized: "Getting Pocketd ready", comment: "Title · DownloadLiveActivity")
     }
 
     /// Whole percent, rounded down, like every other progress figure in the
@@ -91,9 +91,9 @@ struct DownloadLiveActivity: Widget {
     /// network, and the activity cannot tell which, so it says where the way
     /// on is — Resume, in the app — rather than guessing why.
     private func subtitle(_ state: DownloadActivityAttributes.ContentState) -> String {
-        if state.isPaused { return "Open Pocketd to resume it." }
-        guard state.totalBytes > 0 else { return "Starting…" }
-        return "\(bytes(state.receivedBytes)) of \(bytes(state.totalBytes))"
+        if state.isPaused { return String(localized: "Open Pocketd to resume it.", comment: "Title · DownloadLiveActivity") }
+        guard state.totalBytes > 0 else { return String(localized: "Starting…", comment: "Title · DownloadLiveActivity") }
+        return String(localized: "\(bytes(state.receivedBytes)) of \(bytes(state.totalBytes))", comment: "Title · DownloadLiveActivity")
     }
 
     /// The app's own spelling of a size (`pdBytes`): "412 MB", "1.1 GB".

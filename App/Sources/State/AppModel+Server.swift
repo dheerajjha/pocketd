@@ -193,19 +193,19 @@ extension AppModel {
     var laptopAccessSummary: String {
         switch serverState {
         case .starting:
-            return "Starting…"
+            return String(localized: "Starting…", comment: "Status, keep short · AppModel+Server")
         case let .running(host, _):
             switch condition {
-            case .ok: return "On · \(host)"
-            case .thermal: return "Paused while your iPhone cools down"
-            case .battery: return "Paused, battery low"
+            case .ok: return String(localized: "On · \(host)", comment: "AppModel+Server")
+            case .thermal: return String(localized: "Paused while your iPhone cools down", comment: "AppModel+Server")
+            case .battery: return String(localized: "Paused, battery low", comment: "AppModel+Server")
             }
         case .failed:
-            return "Couldn't start"
+            return String(localized: "Couldn't start", comment: "Status, keep short · AppModel+Server")
         case .stopped:
             // Wanted on, socket gone: iOS closed it while Pocketd was in the
             // background, and coming back puts it back.
-            return serverShouldRun ? "Starting…" : "Off"
+            return serverShouldRun ? String(localized: "Starting…", comment: "AppModel+Server") : String(localized: "Off", comment: "AppModel+Server")
         }
     }
 
@@ -233,15 +233,15 @@ extension AppModel {
         // A busy port shows up as a listener that never came up, so both
         // spellings get the same sentence.
         if text.contains("timed out") || text.contains("timeout") || text.contains("in use") || text.contains("eaddrinuse") {
-            return "Another app is using port \(configuration.port). Pick another in Server settings."
+            return String(localized: "Another app is using port \(configuration.port). Pick another in Server settings.", comment: "Explanatory text · AppModel+Server")
         }
         if text.contains("permission") || text.contains("denied") {
-            return "iOS blocked it. Allow Local Network for Pocketd in Settings › Privacy & Security › Local Network."
+            return String(localized: "iOS blocked it. Allow Local Network for Pocketd in Settings › Privacy & Security › Local Network.", comment: "Explanatory text · AppModel+Server · FRAGMENT: joined with other words at runtime")
         }
         // Never the error itself: its description is a socket library's, and
         // it reached the screen verbatim. The log keeps the fact that it
         // happened; the person gets what to do.
         DiagnosticLog.record(.failure(area: .server, code: "start_failed"))
-        return "Pocketd couldn't start serving. Try again, or pick another port in Server settings."
+        return String(localized: "Pocketd couldn't start serving. Try again, or pick another port in Server settings.", comment: "AppModel+Server")
     }
 }

@@ -25,7 +25,7 @@ struct ActivityDetailView: View {
 
     var body: some View {
         DetailPage(
-            title: "Activity",
+            title: String(localized: "Activity", comment: "Screen title · ActivityDetailView"),
             summary: detail?.summary,
             composer: PageQuestion.composer(detail?.suggestion, topic: .activity, navigator: navigator, model: model)
         ) {
@@ -52,17 +52,17 @@ struct ActivityDetailView: View {
         } else {
             PDCard {
                 ComparisonTiles(
-                    usual: .init(detail.usualLabel, value: detail.usualText(), unit: "steps"),
-                    current: .init("Today", value: detail.todayText(), unit: "steps"),
+                    usual: .init(detail.usualLabel, value: detail.usualText(), unit: String(localized: "steps", comment: "ActivityDetailView · FRAGMENT: joined with other words at runtime")),
+                    current: .init(String(localized: "Today", comment: "ActivityDetailView"), value: detail.todayText(), unit: String(localized: "steps", comment: "ActivityDetailView · FRAGMENT: joined with other words at runtime")),
                     delta: detail.today == nil ? nil : detail.deltaSentence
                 )
             }
             if !detail.days.isEmpty {
-                PageSection("Last 7 days") {
+                PageSection(String(localized: "Last 7 days", comment: "Section heading, shown in capitals · ActivityDetailView")) {
                     RowCard(detail.days) { day in
                         DataRow(
                             title: day.label(relativeTo: DemoClock.now),
-                            subtitle: day.isToday ? "So far" : nil,
+                            subtitle: day.isToday ? String(localized: "So far", comment: "Row description · ActivityDetailView") : nil,
                             value: day.valueText(),
                             valueTint: day.steps == nil ? .pd.inkSecondary : .pd.ink
                         )

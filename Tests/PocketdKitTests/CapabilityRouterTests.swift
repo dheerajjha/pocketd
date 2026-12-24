@@ -260,6 +260,6 @@ struct RoutedCapabilityPlanTests {
         #expect(reminders?.reason == .notRouted)
         #expect(reminders?.needsABiggerContext == true)
         #expect(reminders?.explanation.contains("Asking for it") == false)
-        #expect(reminders?.explanation.contains("A 1024-token context fits it") == true)
+        #expect(reminders?.explanation.contains("A \(1024.formatted())-token context fits it") == true)
     }
 }

@@ -36,8 +36,8 @@ struct DeskModeView: View {
     /// "THERMAL" is an enum case, not something a person reads off a desk.
     private var statusWord: String {
         guard model.serverState.isRunning else {
-            if case .failed = model.serverState { return "Couldn't start" }
-            return "Stopped"
+            if case .failed = model.serverState { return String(localized: "Couldn't start", comment: "Status, keep short · DeskModeView") }
+            return String(localized: "Stopped", comment: "Status, keep short · DeskModeView")
         }
         return model.condition.statusWord
     }
@@ -138,8 +138,8 @@ struct DeskModeView: View {
     }
 
     private var spokenSummary: String {
-        var parts = ["Desk mode", statusWord]
-        if case let .running(host, port) = model.serverState { parts.append("\(host), port \(port)") }
+        var parts = [String(localized: "Desk mode", comment: "Explanatory text · DeskModeView"), statusWord]
+        if case let .running(host, port) = model.serverState { parts.append(String(localized: "\(host), port \(port)", comment: "Part of a sentence built at runtime · DeskModeView")) }
         if let name = model.servedBrainName { parts.append(name) }
         parts.append(Format.counted(model.log.count, "request"))
         return parts.joined(separator: ". ")

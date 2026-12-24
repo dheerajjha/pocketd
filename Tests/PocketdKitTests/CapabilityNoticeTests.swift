@@ -38,14 +38,14 @@ struct CapabilityNoticeTests {
 
         #expect(!notice.summary.contains(DayAccess.readsYourDay.label), "changing brains is not the fix for a budget shortfall")
         #expect(notice.summary.contains("Reminders could not be registered"))
-        #expect(notice.summary.contains("1024-token context"))
+        #expect(notice.summary.contains("\(1024.formatted())-token context"))
         #expect(notice.isWarning)
 
         // And the row that says what to change, which is the half the summary
         // does not carry.
         #expect(notice.shortfalls.count == 1)
         #expect(notice.shortfalls[0].contains("Reminders"))
-        #expect(notice.shortfalls[0].contains("2048-token context fits it"))
+        #expect(notice.shortfalls[0].contains("\(2048.formatted())-token context fits it"))
     }
 
     @Test("a window that refused everything still never claims anything is registered")

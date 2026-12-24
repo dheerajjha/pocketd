@@ -88,12 +88,12 @@ public enum TodayTiles {
         locale: Locale = .current
     ) -> Tile {
         guard snapshot.calendar.isReadable else {
-            return unavailable(snapshot.calendar, source: "your calendar")
+            return unavailable(snapshot.calendar, source: String(localized: "your calendar", bundle: .module, comment: "TodayTiles · FRAGMENT: joined with other words at runtime"))
         }
         guard let next = snapshot.nextEvent(now: now) else {
             // "Free" and not "None". The tile is answering "what is next", and
             // the true answer to that on an empty afternoon is good news.
-            return Tile(value: "Free", footnote: "Nothing more today", tone: .neutral)
+            return Tile(value: String(localized: "Free", bundle: .module, comment: "Value in a row or tile, keep short · TodayTiles"), footnote: String(localized: "Nothing more today", bundle: .module, comment: "Tile footnote, keep short · TodayTiles"), tone: .neutral)
         }
         return Tile(
             value: BriefPrompt.clipped(next.title, limit: 28),
@@ -113,7 +113,7 @@ public enum TodayTiles {
     /// 40m" is a number nobody converts in their head.
     static func countdown(to start: Date, from now: Date, calendar: Calendar, locale: Locale) -> String {
         let seconds = start.timeIntervalSince(now)
-        guard seconds > 0 else { return "now" }
+        guard seconds > 0 else { return String(localized: "now", bundle: .module, comment: "TodayTiles · FRAGMENT: joined with other words at runtime") }
         guard seconds < 24 * 3600 else {
             let day = start.formatted(
                 Date.FormatStyle(locale: locale, calendar: calendar, timeZone: calendar.timeZone)
@@ -121,22 +121,22 @@ public enum TodayTiles {
             )
             return "\(day) \(BriefPrompt.clock(start, calendar: calendar, locale: locale))"
         }
-        return "in \(BriefFormat.duration(seconds))"
+        return String(localized: "in \(BriefFormat.duration(seconds))", bundle: .module, comment: "TodayTiles · FRAGMENT: joined with other words at runtime")
     }
 
     // MARK: - Due
 
     public static func due(_ snapshot: TodaySnapshot) -> Tile {
         guard snapshot.reminders.isReadable else {
-            return unavailable(snapshot.reminders, source: "your reminders")
+            return unavailable(snapshot.reminders, source: String(localized: "your reminders", bundle: .module, comment: "TodayTiles · FRAGMENT: joined with other words at runtime"))
         }
         let overdue = snapshot.overdue.count
         return Tile(
             value: "\(snapshot.dueToday.count)",
-            unit: "due",
+            unit: String(localized: "due", bundle: .module, comment: "Unit under a big number on a tile · TodayTiles · FRAGMENT: joined with other words at runtime"),
             // Only when there is something to say. "0 overdue" under a zero is
             // two zeroes describing the same nothing.
-            footnote: overdue > 0 ? "\(overdue) overdue" : (snapshot.dueToday.isEmpty ? "All clear" : nil),
+            footnote: overdue > 0 ? String(localized: "\(overdue) overdue", bundle: .module, comment: "Tile footnote, keep short · TodayTiles") : (snapshot.dueToday.isEmpty ? String(localized: "All clear", bundle: .module, comment: "TodayTiles") : nil),
             tone: overdue > 0 ? .caution : (snapshot.dueToday.isEmpty ? .positive : .neutral)
         )
     }
@@ -145,21 +145,21 @@ public enum TodayTiles {
 
     public static func sleep(_ snapshot: TodaySnapshot) -> Tile {
         guard snapshot.health.isReadable else {
-            return unavailable(snapshot.health, source: "Health")
+            return unavailable(snapshot.health, source: String(localized: "Health", bundle: .module, comment: "TodayTiles"))
         }
         guard let slept = snapshot.sleepLastNight else {
-            return Tile(value: "—", footnote: "No sleep recorded", tone: .neutral)
+            return Tile(value: "—", footnote: String(localized: "No sleep recorded", bundle: .module, comment: "Tile footnote, keep short · TodayTiles"), tone: .neutral)
         }
         guard let usual = snapshot.sleepUsual else {
             // A first week with Health connected has a reading and no baseline,
             // and inventing one from a single night would make the second night
             // "above usual" by definition.
-            return Tile(value: BriefFormat.duration(slept), footnote: "No usual yet", tone: .neutral)
+            return Tile(value: BriefFormat.duration(slept), footnote: String(localized: "No usual yet", bundle: .module, comment: "Tile footnote, keep short · TodayTiles"), tone: .neutral)
         }
         let comparison = Comparison.compare(slept, usual: usual)
         return Tile(
             value: BriefFormat.duration(slept),
-            footnote: "usual \(BriefFormat.duration(usual))",
+            footnote: String(localized: "usual \(BriefFormat.duration(usual))", bundle: .module, comment: "Tile footnote, keep short · TodayTiles · FRAGMENT: joined with other words at runtime"),
             // Only short sleep is a caution. More than usual is a lie-in, and a
             // tile that warns somebody about a good night's sleep is a tile they
             // learn to ignore.
@@ -171,14 +171,14 @@ public enum TodayTiles {
 
     public static func steps(_ snapshot: TodaySnapshot, locale: Locale = .current) -> Tile {
         guard snapshot.health.isReadable else {
-            return unavailable(snapshot.health, source: "Health")
+            return unavailable(snapshot.health, source: String(localized: "Health", bundle: .module, comment: "TodayTiles"))
         }
         guard let today = snapshot.stepsToday else {
-            return Tile(value: "—", footnote: "No steps recorded", tone: .neutral)
+            return Tile(value: "—", footnote: String(localized: "No steps recorded", bundle: .module, comment: "Tile footnote, keep short · TodayTiles"), tone: .neutral)
         }
         return Tile(
             value: BriefFormat.count(today, locale: locale),
-            footnote: snapshot.stepsUsual.map { "usual \(BriefFormat.count($0, locale: locale))" },
+            footnote: snapshot.stepsUsual.map { String(localized: "usual \(BriefFormat.count($0, locale: locale))", bundle: .module, comment: "Explanatory text · TodayTiles · FRAGMENT: joined with other words at runtime") },
             // Always neutral, and this is the one tone decision here worth
             // arguing about. Steps-so-far is a partial day and `stepsUsual` is a
             // whole one, so tinting by `Usual.compare` would put a caution on
@@ -204,11 +204,11 @@ public enum TodayTiles {
             // worth a crash.
             return Tile(value: "—", tone: .neutral)
         case .off:
-            return Tile(value: "Off", footnote: "Not connected", tone: .neutral)
+            return Tile(value: String(localized: "Off", bundle: .module, comment: "Value in a row or tile, keep short · TodayTiles"), footnote: String(localized: "Not connected", bundle: .module, comment: "Tile footnote, keep short · TodayTiles"), tone: .neutral)
         case .refused:
-            return Tile(value: "Off", footnote: "Allow in Settings", tone: .caution)
+            return Tile(value: String(localized: "Off", bundle: .module, comment: "Value in a row or tile, keep short · TodayTiles"), footnote: String(localized: "Allow in Settings", bundle: .module, comment: "Tile footnote, keep short · TodayTiles"), tone: .caution)
         case .unavailable:
-            return Tile(value: "—", footnote: "Not on this iPhone", tone: .neutral)
+            return Tile(value: "—", footnote: String(localized: "Not on this iPhone", bundle: .module, comment: "Tile footnote, keep short · TodayTiles"), tone: .neutral)
         }
     }
 }

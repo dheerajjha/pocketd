@@ -19,16 +19,16 @@ struct DiagnosticsView: View {
 
     var body: some View {
         YouDetailScreen(
-            title: "Diagnostics",
-            subtitle: "What Pocketd has been doing, in order. Copy it if something goes wrong and you want to show someone."
+            title: String(localized: "Diagnostics", comment: "Screen title · DiagnosticsView"),
+            subtitle: String(localized: "What Pocketd has been doing, in order. Copy it if something goes wrong and you want to show someone.", comment: "Screen subtitle · DiagnosticsView")
         ) {
             YouSection(
-                "What is in it",
-                footnote: "Brain loads, permission answers, what Pocketd looked up and what failed. Never your calendar, reminders or health, or what you or Pocketd said."
+                String(localized: "What is in it", comment: "Section heading in settings · DiagnosticsView"),
+                footnote: String(localized: "Brain loads, permission answers, what Pocketd looked up and what failed. Never your calendar, reminders or health, or what you or Pocketd said.", comment: "Footnote under a settings section · DiagnosticsView")
             ) {
                 HStack(spacing: PDSpacing.xs) {
                     PillButton(
-                        title: copied ? "Copied" : "Copy the log",
+                        title: copied ? String(localized: "Copied", comment: "Small button · DiagnosticsView") : String(localized: "Copy the log", comment: "Small button · DiagnosticsView"),
                         symbol: copied ? "checkmark" : "doc.on.doc"
                     ) {
                         copy()
@@ -42,19 +42,19 @@ struct DiagnosticsView: View {
 
                 ActionRow(
                     symbol: "trash",
-                    title: "Clear the log",
-                    detail: "Starts it again, empty",
+                    title: String(localized: "Clear the log", comment: "Button label · DiagnosticsView"),
+                    detail: String(localized: "Starts it again, empty", comment: "Row description · DiagnosticsView"),
                     isDestructive: true
                 ) {
                     DiagnosticLog.clear()
                     refresh()
-                    toasts.show("Log cleared")
+                    toasts.show(String(localized: "Log cleared", comment: "Short toast message · DiagnosticsView"))
                 }
             }
 
             YouSection(
-                "Log",
-                footnote: "Keeps the last \(Format.count(DiagnosticLog.capacity)) entries, so whatever just happened is always here."
+                String(localized: "Log", comment: "Section heading in settings · DiagnosticsView"),
+                footnote: String(localized: "Keeps the last \(Format.count(DiagnosticLog.capacity)) entries, so whatever just happened is always here.", comment: "Footnote under a settings section · DiagnosticsView")
             ) {
                 if text.isEmpty {
                     Text("Nothing has been recorded yet.")
@@ -84,7 +84,7 @@ struct DiagnosticsView: View {
         model.record(.shareUsed(kind: .diagnostics))
         Haptics.success()
         copied = true
-        toasts.show("Log copied")
+        toasts.show(String(localized: "Log copied", comment: "Short toast message · DiagnosticsView"))
         Task {
             try? await Task.sleep(for: .seconds(1.6))
             copied = false

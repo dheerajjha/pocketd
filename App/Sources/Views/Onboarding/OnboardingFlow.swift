@@ -107,7 +107,7 @@ struct OnboardingFlow: View {
     private var chrome: some View {
         HStack(spacing: PDSpacing.m) {
             if index > 0 {
-                CircleIconButton(symbol: "chevron.left", label: "Back") { back() }
+                CircleIconButton(symbol: "chevron.left", label: String(localized: "Back", comment: "VoiceOver label for an icon button · OnboardingFlow")) { back() }
                     .accessibilityIdentifier("intro.back")
             }
             ProgressStripe(fraction: Double(index + 1) / Double(Self.order.count))
@@ -116,7 +116,7 @@ struct OnboardingFlow: View {
             // A replay from You can be closed from any screen, the first one
             // included. A first run cannot: it has no Skip.
             if model.introIsReplay {
-                CircleIconButton(symbol: "xmark", label: "Close") { close() }
+                CircleIconButton(symbol: "xmark", label: String(localized: "Close", comment: "VoiceOver label for an icon button · OnboardingFlow")) { close() }
             }
         }
         .frame(minHeight: PDMetric.minHitTarget)

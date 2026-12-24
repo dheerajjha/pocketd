@@ -41,9 +41,9 @@ public struct RoutineDraft: Identifiable, Equatable, Sendable {
         /// words in the code and mean nothing on a phone (spec §8).
         public var label: String {
             switch self {
-            case .brief: "Your brief"
-            case .rule: "Check calendar or reminders"
-            case .ask: "Ask Pocketd"
+            case .brief: String(localized: "Your brief", bundle: .module, comment: "Label · RoutineDraft")
+            case .rule: String(localized: "Check calendar or reminders", bundle: .module, comment: "RoutineDraft")
+            case .ask: String(localized: "Ask Pocketd", bundle: .module, comment: "RoutineDraft")
             }
         }
     }
@@ -54,8 +54,8 @@ public struct RoutineDraft: Identifiable, Equatable, Sendable {
         public var id: String { rawValue }
         public var label: String {
             switch self {
-            case .events: "Calendar"
-            case .reminders: "Reminders"
+            case .events: String(localized: "Calendar", bundle: .module, comment: "Label · RoutineDraft")
+            case .reminders: String(localized: "Reminders", bundle: .module, comment: "RoutineDraft")
             }
         }
     }
@@ -76,9 +76,9 @@ public struct RoutineDraft: Identifiable, Equatable, Sendable {
             switch self {
             // The days themselves are the chips on the first screen; this is
             // only which of the three shapes the routine has.
-            case .weekly: "Weekly"
-            case .once: "Once"
-            case .monthly: "Monthly"
+            case .weekly: String(localized: "Weekly", bundle: .module, comment: "Label · RoutineDraft")
+            case .once: String(localized: "Once", bundle: .module, comment: "RoutineDraft")
+            case .monthly: String(localized: "Monthly", bundle: .module, comment: "RoutineDraft")
             }
         }
     }
@@ -357,14 +357,14 @@ public struct RoutineDraft: Identifiable, Equatable, Sendable {
     /// next firing is simply far away — which is what `Recurrence.isFireable`
     /// and the past-moment check are for.
     public func problem(now: Date = Date(), calendar: Calendar = .current) -> String? {
-        if cleanTitle.isEmpty { return "Give it a name." }
+        if cleanTitle.isEmpty { return String(localized: "Give it a name.", bundle: .module, comment: "Title · RoutineDraft") }
         if kind == .ask, prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            return "Type a question for Pocketd."
+            return String(localized: "Type a question for Pocketd.", bundle: .module, comment: "RoutineDraft")
         }
         let recurrence = recurrence(calendar: calendar)
-        if case .weekly(let chosen, _) = recurrence, chosen.isEmpty { return "Pick at least one day." }
-        guard recurrence.isFireable else { return "This can never come round." }
-        if case .once(let when) = recurrence, when <= now { return "Pick a time that hasn't passed." }
+        if case .weekly(let chosen, _) = recurrence, chosen.isEmpty { return String(localized: "Pick at least one day.", bundle: .module, comment: "RoutineDraft") }
+        guard recurrence.isFireable else { return String(localized: "This can never come round.", bundle: .module, comment: "RoutineDraft") }
+        if case .once(let when) = recurrence, when <= now { return String(localized: "Pick a time that hasn't passed.", bundle: .module, comment: "RoutineDraft") }
         return nil
     }
 }

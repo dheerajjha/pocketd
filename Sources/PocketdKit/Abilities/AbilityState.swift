@@ -266,11 +266,11 @@ public enum AbilityAction: Sendable, Equatable {
     /// it surfaces.
     public func label(for ability: Ability) -> String? {
         switch self {
-        case .turnOn: ability == .localServer ? "Start serving" : "Continue"
-        case .turnOff: ability == .localServer ? "Stop serving" : "Turn off"
-        case .askAgain: "Ask iOS again"
-        case .openSystemSettings: "Open iOS Settings"
-        case .retry: "Try again"
+        case .turnOn: ability == .localServer ? String(localized: "Start serving", bundle: .module, comment: "Label · AbilityState") : String(localized: "Continue", bundle: .module, comment: "Label · AbilityState")
+        case .turnOff: ability == .localServer ? String(localized: "Stop serving", bundle: .module, comment: "AbilityState") : String(localized: "Turn off", bundle: .module, comment: "AbilityState")
+        case .askAgain: String(localized: "Ask iOS again", bundle: .module, comment: "AbilityState")
+        case .openSystemSettings: String(localized: "Open iOS Settings", bundle: .module, comment: "AbilityState")
+        case .retry: String(localized: "Try again", bundle: .module, comment: "AbilityState")
         case .none: nil
         }
     }

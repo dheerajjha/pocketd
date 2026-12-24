@@ -70,7 +70,7 @@ public extension HealthAvailability {
         case .available:
             return nil
         case .noHealthData:
-            return "Health data is not available on this device, so this switch has nothing to read."
+            return String(localized: "Health data is not available on this device, so this switch has nothing to read.", bundle: .module, comment: "CapabilityNotice")
         case .requestFailed(let reason):
             // Word for word what the tool would have told the model, so one
             // problem has one wording wherever it surfaces.

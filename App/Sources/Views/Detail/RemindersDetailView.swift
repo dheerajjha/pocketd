@@ -43,10 +43,10 @@ struct RemindersDetailView: View {
 
     var body: some View {
         DetailPage(
-            title: "Reminders",
+            title: String(localized: "Reminders", comment: "Screen title · RemindersDetailView"),
             summary: agenda?.summary,
             composer: PageQuestion.composer(
-                agenda?.suggestion ?? "Remind me to…",
+                agenda?.suggestion ?? String(localized: "Remind me to…", comment: "RemindersDetailView"),
                 topic: .reminders,
                 navigator: navigator,
                 model: model
@@ -129,12 +129,12 @@ struct RemindersDetailView: View {
                     completion.sentence,
                     symbol: "checkmark.circle",
                     tint: .pd.positive,
-                    action: ToastAction(title: "Undo") { undo(completion, matching: reminder) }
+                    action: ToastAction(title: String(localized: "Undo", comment: "Button label · RemindersDetailView")) { undo(completion, matching: reminder) }
                 )
             case .failed:
                 Haptics.warning()
                 toasts.show(
-                    "Pocketd couldn’t confirm that tick. Check Reminders or try again.",
+                    String(localized: "Pocketd couldn’t confirm that tick. Check Reminders or try again.", comment: "Short toast message · RemindersDetailView"),
                     symbol: "exclamationmark.circle",
                     tint: .pd.caution
                 )
@@ -149,7 +149,7 @@ struct RemindersDetailView: View {
                 toasts.show(completion.undoneSentence, symbol: "arrow.uturn.backward")
             } else {
                 toasts.show(
-                    "Pocketd couldn’t confirm Undo. Check Reminders.",
+                    String(localized: "Pocketd couldn’t confirm Undo. Check Reminders.", comment: "Short toast message · RemindersDetailView"),
                     symbol: "exclamationmark.circle",
                     tint: .pd.caution
                 )
@@ -234,7 +234,7 @@ private struct ReminderRow: View {
         .opacity(isTicked ? 0.55 : 1)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(spokenTitle)
-        .accessibilityValue(phase == .saving ? "Saving" : isTicked ? "Done" : spokenDue)
+        .accessibilityValue(phase == .saving ? String(localized: "Saving", comment: "RemindersDetailView") : isTicked ? "Done" : spokenDue)
         .accessibilityHint(phase == .open ? "Ticks it off" : "")
         .accessibilityAddTraits(.isButton)
         .accessibilityAction { if phase == .open { onTick() } }
@@ -262,15 +262,15 @@ private struct ReminderRow: View {
     }
 
     private var spokenTitle: String {
-        reminder.priorityMark == nil ? reminder.title : "\(reminder.title), high priority"
+        reminder.priorityMark == nil ? reminder.title : String(localized: "\(reminder.title), high priority", comment: "Title · RemindersDetailView")
     }
 
     private var spokenDue: String {
         let when = reminder.dueText(now: now)
         switch group {
-        case .overdue: return when.map { "Overdue, due \($0)" } ?? "Overdue"
-        case .today: return reminder.dueHasTime ? (when.map { "Due today at \($0)" } ?? "Due today") : "Due today"
-        case .later: return when.map { "Due \($0)" } ?? "No date"
+        case .overdue: return when.map { String(localized: "Overdue, due \($0)", comment: "RemindersDetailView") } ?? String(localized: "Overdue", comment: "RemindersDetailView")
+        case .today: return reminder.dueHasTime ? (when.map { String(localized: "Due today at \($0)", comment: "RemindersDetailView") } ?? String(localized: "Due today", comment: "RemindersDetailView")) : String(localized: "Due today", comment: "RemindersDetailView")
+        case .later: return when.map { String(localized: "Due \($0)", comment: "RemindersDetailView") } ?? String(localized: "No date", comment: "RemindersDetailView")
         }
     }
 }

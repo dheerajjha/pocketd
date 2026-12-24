@@ -45,7 +45,33 @@ generated from `project.yml` by XcodeGen) adds llama.cpp through LocalLLMClient 
 ## Upload-time rule
 App Intent, App Shortcut and Control strings must not name Apple products (iPhone, iPad, Apple Watch, Siri). Nothing
 fails locally; Apple rejects the build during processing (ITMS-90626). Before an upload, `grep -i` the built app's
-`Metadata.appintents/extract.actionsdata` and the widget extension's.
+`Metadata.appintents/extract.actionsdata` and the widget extension's. The rule covers every translation of those
+strings, not only the English.
+
+## Localization
+English plus 33 languages: ar ca cs da de el es fi fr he hi hr hu id it ja ko ms nb nl pl pt-BR pt-PT ro ru sk sv th
+tr uk vi zh-Hans zh-Hant. There are five String Catalogs:
+- `App/Resources/Localizable.xcstrings`, `InfoPlist.xcstrings` and `AppShortcuts.xcstrings`, named one by one in
+  project.yml like the other `App/Resources` files.
+- `App/Widgets/Localizable.xcstrings`, which the widget's source folder picks up.
+- `Sources/PocketdKit/Resources/Localizable.xcstrings`, the package's resource (`defaultLocalization: "en"`).
+
+XcodeGen derives knownRegions from the catalogues, so a new language needs no project.yml change. Never rewrite a
+catalogue with a JSON library: insert text, or let Xcode write it.
+
+The design components take a `String` and draw it with `Text(String)`, which looks nothing up. So a user-facing literal
+is localized where it is written, with `String(localized:comment:)`, and a bare literal passed to `PrimaryButton`,
+`SectionLabel` and the like stays English in every language. Kit code passes `bundle: .module`, except in the five Kit
+files the widget compiles (`Format`, `WidgetBrief`, `WidgetBriefStore`, `SchedulePublication`,
+`SchedulePublicationStore`; only `Format` has strings today). Those pass `bundle: .pocketdKit`, which is `.module` in
+the package and the widget's own bundle in the widget, so their keys belong in the widget's catalogue too.
+
+Ask understands English only. `CapabilityRouter` and `ModelWriteIntent` match English words, so a question in another
+language usually reaches no tools and a "remind me" in another language writes nothing. Translated Today questions
+and suggestion chips are sent as typed and hit the same limit. No listing may promise asking in your own language
+until routing works per language. Display text that is also matched on breaks when the language changes:
+`RoutineTemplate.matching` compares stored routine titles, `AskSuggestion` switches on answer-card titles, and
+`HealthMetric.label` goes into model-facing Health text that `AnswerCard` parses back. Match on ids instead.
 
 ## What belongs in this repository
 It is a public MIT repository that holds only the product. Listing copy, store screenshots, competitor material and the

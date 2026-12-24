@@ -46,7 +46,7 @@ public final class ModelWriteTurn: @unchecked Sendable, Equatable {
             return .admitted
         }
         switch decision {
-        case .spent: return ["text": "No additional change was made."] // keep the original operation's receipt
+        case .spent: return ["text": String(localized: "No additional change was made.", bundle: .module, comment: "ModelWriteTurn")] // keep the original operation's receipt
         case .refused:
             let text = refusal(for: change)
             turn.record(text)
@@ -103,9 +103,9 @@ public final class ModelWriteTurn: @unchecked Sendable, Equatable {
 
     static func refusal(for change: Change) -> String {
         switch change {
-        case .addEvent: "I didn't add an event. To add one, ask ‘Add [title] to my calendar at [time]’."
-        case .addReminder: "I didn't add a reminder. To add one, ask ‘Remind me to [task]’ and include a time if you want one."
-        case .tickOff: "I didn't tick off a reminder. To complete one, ask ‘Tick off [exact reminder title]’."
+        case .addEvent: String(localized: "I didn't add an event. To add one, ask ‘Add [title] to my calendar at [time]’.", bundle: .module, comment: "ModelWriteTurn")
+        case .addReminder: String(localized: "I didn't add a reminder. To add one, ask ‘Remind me to [task]’ and include a time if you want one.", bundle: .module, comment: "ModelWriteTurn")
+        case .tickOff: String(localized: "I didn't tick off a reminder. To complete one, ask ‘Tick off [exact reminder title]’.", bundle: .module, comment: "ModelWriteTurn")
         }
     }
 

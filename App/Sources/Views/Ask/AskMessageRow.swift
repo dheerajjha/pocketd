@@ -340,8 +340,8 @@ struct AskFeedbackRow: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            button(positive: true, symbol: "hand.thumbsup", label: "Good answer")
-            button(positive: false, symbol: "hand.thumbsdown", label: "Poor answer")
+            button(positive: true, symbol: "hand.thumbsup", label: String(localized: "Good answer", comment: "AskMessageRow"))
+            button(positive: false, symbol: "hand.thumbsdown", label: String(localized: "Poor answer", comment: "AskMessageRow"))
             Spacer(minLength: 0)
         }
         // The targets overhang the gap above rather than pushing the next

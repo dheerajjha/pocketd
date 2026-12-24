@@ -54,7 +54,7 @@ struct RoutineResultView: View {
             }
             let earlier = isWriting ? history : Array(history.dropFirst())
             if !earlier.isEmpty {
-                SectionLabel("Before that")
+                SectionLabel(String(localized: "Before that", comment: "Section heading, shown in capitals · RoutineResultView"))
                 PDCard {
                     VStack(alignment: .leading, spacing: 0) {
                         ForEach(Array(earlier.enumerated()), id: \.element.id) { index, run in
@@ -80,11 +80,11 @@ struct RoutineResultView: View {
     }
 
     private func summary(_ task: ScheduledTask, latest: TaskRun?, isWriting: Bool) -> String {
-        if isWriting { return "Pocketd is writing this now." }
+        if isWriting { return String(localized: "Pocketd is writing this now.", comment: "Explanatory text · RoutineResultView") }
         if let latest { return ScheduleWords.ran(latest, of: task) }
-        guard task.isEnabled else { return "It's switched off." }
-        guard let next = task.dueness().next else { return "It won't run again." }
-        return "It runs \(ScheduleWords.when(next))."
+        guard task.isEnabled else { return String(localized: "It's switched off.", comment: "Explanatory text · RoutineResultView") }
+        guard let next = task.dueness().next else { return String(localized: "It won't run again.", comment: "RoutineResultView") }
+        return String(localized: "It runs \(ScheduleWords.when(next)).", comment: "Explanatory text · RoutineResultView")
     }
 
     // MARK: - The last thing it said

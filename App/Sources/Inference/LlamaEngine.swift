@@ -591,7 +591,7 @@ actor LlamaEngine: InferenceEngine {
             var projector = projectorURL(model)
             if model.projectorFilename != nil {
                 guard let path = projector, FileManager.default.fileExists(atPath: path.path) else {
-                    throw InferenceError.backend("\(model.id) needs its projector file, which is missing. Delete and re-download the model.")
+                    throw InferenceError.backend(String(localized: "\(model.id) needs its projector file, which is missing. Delete and re-download the model.", comment: "Error or status message · LlamaEngine"))
                 }
                 projector = path
             }
@@ -945,7 +945,7 @@ actor LlamaEngine: InferenceEngine {
         let carriesImages = messages.contains { !$0.images.isEmpty }
         if carriesImages, model.projectorFilename == nil {
             continuation.finish(throwing: InferenceError.backend(
-                "\(model.id) cannot accept images. Load a model whose capabilities include vision."
+                String(localized: "\(model.id) cannot accept images. Load a model whose capabilities include vision.", comment: "Error or status message · LlamaEngine")
             ))
             return
         }

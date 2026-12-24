@@ -280,7 +280,7 @@ public extension Intro {
         public func primaryTitle(for selection: Option?) -> String {
             if case .download = action(for: selection) { return Intro.Copy.downloadAndContinue }
             if selection == nil, layout == .downloadOnly, case .offer? = download { return Intro.Copy.downloadAndContinue }
-            return "Continue"
+            return String(localized: "Continue", bundle: .module, comment: "Title · Intro")
         }
     }
 }
@@ -346,8 +346,8 @@ public extension Intro {
         /// The pill's verb, while the row still offers one.
         public var pillTitle: String? {
             switch self {
-            case .notConnected: "Continue"
-            case .couldNotAsk: "Try again"
+            case .notConnected: String(localized: "Continue", bundle: .module, comment: "Title · Intro")
+            case .couldNotAsk: String(localized: "Try again", bundle: .module, comment: "Intro")
             case .connected, .offInSettings, .blocked, .unavailable, .asking: nil
             }
         }
@@ -355,11 +355,11 @@ public extension Intro {
         /// The word on the row's end when there is no pill.
         public var statusWord: String? {
             switch self {
-            case .connected: "Connected"
-            case .offInSettings: "Off in iOS Settings"
-            case .blocked: "Blocked"
-            case .unavailable: "Not on this iPhone"
-            case .asking: "Asking…"
+            case .connected: String(localized: "Connected", bundle: .module, comment: "Status, keep short · Intro")
+            case .offInSettings: String(localized: "Off in iOS Settings", bundle: .module, comment: "Intro")
+            case .blocked: String(localized: "Blocked", bundle: .module, comment: "Intro")
+            case .unavailable: String(localized: "Not on this iPhone", bundle: .module, comment: "Intro")
+            case .asking: String(localized: "Asking…", bundle: .module, comment: "Intro")
             case .notConnected, .couldNotAsk: nil
             }
         }
@@ -389,8 +389,8 @@ public extension Intro {
     /// be a granted source switched off, where no sheet follows.
     static func primer(for ability: Ability) -> String? {
         switch ability {
-        case .calendar, .reminders: "iOS may ask next. Pocketd works either way, and you can change this in Settings."
-        case .health: "iOS may ask next, listing each kind of health data. Pocketd works either way, and you can change this in Settings."
+        case .calendar, .reminders: String(localized: "iOS may ask next. Pocketd works either way, and you can change this in Settings.", bundle: .module, comment: "Intro · FRAGMENT: joined with other words at runtime")
+        case .health: String(localized: "iOS may ask next, listing each kind of health data. Pocketd works either way, and you can change this in Settings.", bundle: .module, comment: "Intro · FRAGMENT: joined with other words at runtime")
         case .localServer: nil
         }
     }
@@ -440,11 +440,11 @@ public extension Intro {
         morningBrief: (time: String, weekdaysOnly: Bool)?
     ) -> [ChecklistItem] {
         [
-            ChecklistItem(title: "Calendar", isDone: calendar),
-            ChecklistItem(title: "Reminders", isDone: reminders),
-            ChecklistItem(title: "Health", isDone: health),
+            ChecklistItem(title: String(localized: "Calendar", bundle: .module, comment: "Onboarding checklist item · Intro"), isDone: calendar),
+            ChecklistItem(title: String(localized: "Reminders", bundle: .module, comment: "Onboarding checklist item · Intro"), isDone: reminders),
+            ChecklistItem(title: String(localized: "Health", bundle: .module, comment: "Onboarding checklist item · Intro"), isDone: health),
             ChecklistItem(
-                title: "Morning brief",
+                title: String(localized: "Morning brief", bundle: .module, comment: "Onboarding checklist item · Intro"),
                 detail: morningBrief.map { "\($0.time), \($0.weekdaysOnly ? "weekdays" : "every day")" },
                 isDone: morningBrief != nil
             ),
@@ -497,27 +497,27 @@ public extension Intro {
         public var sentence: String {
             switch self {
             case .ready:
-                return "Ready."
+                return String(localized: "Ready.", bundle: .module, comment: "Explanatory text · Intro")
             case let .privateCloudCompute(status):
                 return status == .notReady ? status.statusLine : "\(AppleCloudStatus.title) · \(status.statusLine)"
             case let .gettingReady(minutes?) where minutes > 1:
-                return "Pocketd is getting ready — about \(minutes) minutes."
+                return String(localized: "Pocketd is getting ready — about \(minutes) minutes.", bundle: .module, comment: "Intro")
             case .gettingReady(minutes: 1?):
-                return "Pocketd is getting ready — about a minute."
+                return String(localized: "Pocketd is getting ready — about a minute.", bundle: .module, comment: "Intro")
             case .gettingReady:
-                return "Pocketd is getting ready."
+                return String(localized: "Pocketd is getting ready.", bundle: .module, comment: "Intro")
             case .stopped:
-                return "The download stopped before Pocketd was ready."
+                return String(localized: "The download stopped before Pocketd was ready.", bundle: .module, comment: "Intro")
             case let .failed(reason):
-                return "The brain didn't start. \(reason)"
+                return String(localized: "The brain didn't start. \(reason)", bundle: .module, comment: "Intro")
             case .noBrain:
-                return "Choose how Pocketd thinks any time in You."
+                return String(localized: "Choose how Pocketd thinks any time in You.", bundle: .module, comment: "Intro")
             }
         }
 
         /// The one action the line carries, if any.
         public var actionTitle: String? {
-            self == .stopped ? "Try again" : nil
+            self == .stopped ? String(localized: "Try again", bundle: .module, comment: "Button label · Intro") : nil
         }
     }
 }
@@ -535,80 +535,80 @@ public extension Intro {
     /// are the point.
     enum Copy {
         // 1 · Meet Pocketd
-        public static let meetTitle = "Meet Pocketd."
-        public static let meetLine = "Your day, from your phone, in plain words."
+        public static let meetTitle = String(localized: "Meet Pocketd.", bundle: .module, comment: "Button label · Intro")
+        public static let meetLine = String(localized: "Your day, from your phone, in plain words.", bundle: .module, comment: "Title · Intro")
         public static let promises: [(symbol: String, text: String)] = [
-            ("person.crop.circle.badge.xmark", "No Pocketd account"),
-            ("lock", "Local answers keep your questions on this iPhone"),
-            ("wifi.slash", "Local brains work with no signal"),
+            ("person.crop.circle.badge.xmark", String(localized: "No Pocketd account", bundle: .module, comment: "Intro")),
+            ("lock", String(localized: "Local answers keep your questions on this iPhone", bundle: .module, comment: "Intro")),
+            ("wifi.slash", String(localized: "Local brains work with no signal", bundle: .module, comment: "Intro")),
         ]
         public static let usageData =
-            "Pocketd shares usage data and crash reports — never what you ask or read. You can turn this off in You › Privacy."
-        public static let getStarted = "Get started"
+            String(localized: "Pocketd shares usage data and crash reports — never what you ask or read. You can turn this off in You › Privacy.", bundle: .module, comment: "Intro")
+        public static let getStarted = String(localized: "Get started", bundle: .module, comment: "Intro")
 
         // 2 · Choose how Pocketd thinks
-        public static let brainTitle = "Choose how Pocketd thinks."
-        public static let brainLine = "With a local brain, what you ask stays on this iPhone."
-        public static let brainLineWithCloud = "Local brains answer on this iPhone. Chats, briefs and routines in Apple’s private cloud share a daily allowance per person."
-        public static let pausedCloudLine = "You can keep your current choice for later or switch to a local brain."
-        public static let localProcessing = "Runs on this iPhone."
-        public static let recommended = "Recommended"
-        public static let downloadTitle = "Private download"
-        public static let downloadWorksAnywhere = "Works even with Apple Intelligence off."
-        public static let gettingBrainTitle = "Pocketd is getting its brain."
-        public static let getBrainTitle = "Get Pocketd ready."
-        public static let downloadAndContinue = "Download and continue"
+        public static let brainTitle = String(localized: "Choose how Pocketd thinks.", bundle: .module, comment: "Title · Intro")
+        public static let brainLine = String(localized: "With a local brain, what you ask stays on this iPhone.", bundle: .module, comment: "Title · Intro")
+        public static let brainLineWithCloud = String(localized: "Local brains answer on this iPhone. Chats, briefs and routines in Apple’s private cloud share a daily allowance per person.", bundle: .module, comment: "Intro")
+        public static let pausedCloudLine = String(localized: "You can keep your current choice for later or switch to a local brain.", bundle: .module, comment: "Intro")
+        public static let localProcessing = String(localized: "Runs on this iPhone.", bundle: .module, comment: "Intro")
+        public static let recommended = String(localized: "Recommended", bundle: .module, comment: "Intro")
+        public static let downloadTitle = String(localized: "Private download", bundle: .module, comment: "Title · Intro")
+        public static let downloadWorksAnywhere = String(localized: "Works even with Apple Intelligence off.", bundle: .module, comment: "Title · Intro")
+        public static let gettingBrainTitle = String(localized: "Pocketd is getting its brain.", bundle: .module, comment: "Title · Intro")
+        public static let getBrainTitle = String(localized: "Get Pocketd ready.", bundle: .module, comment: "Title · Intro")
+        public static let downloadAndContinue = String(localized: "Download and continue", bundle: .module, comment: "Title · Intro")
         public static let gettingBrainLine =
-            "This brain runs on this iPhone. Download it once, and Pocketd works with no signal."
-        public static let hasBrainTitle = "Pocketd has its brain."
-        public static let hasBrainLine = "The brain is already on this iPhone, so there is nothing to download."
-        public static let onPhoneDetail = "On this iPhone, nothing to download"
-        public static let downloadInBackground = "Keeps downloading while you finish setting up."
+            String(localized: "This brain runs on this iPhone. Download it once, and Pocketd works with no signal.", bundle: .module, comment: "Intro")
+        public static let hasBrainTitle = String(localized: "Pocketd has its brain.", bundle: .module, comment: "Title · Intro")
+        public static let hasBrainLine = String(localized: "The brain is already on this iPhone, so there is nothing to download.", bundle: .module, comment: "Title · Intro")
+        public static let onPhoneDetail = String(localized: "On this iPhone, nothing to download", bundle: .module, comment: "Explanatory text · Intro")
+        public static let downloadInBackground = String(localized: "Keeps downloading while you finish setting up.", bundle: .module, comment: "Explanatory text · Intro")
         /// Said before the meter starts, beside the size it is about.
         public static func mobileData(size: String) -> String {
-            "You're on mobile data. This uses about \(size) of your plan; Wi-Fi is quicker."
+            String(localized: "You're on mobile data. This uses about \(size) of your plan; Wi-Fi is quicker.", bundle: .module, comment: "Intro")
         }
-        public static let nothingFitsTitle = "Choose a brain later."
+        public static let nothingFitsTitle = String(localized: "Choose a brain later.", bundle: .module, comment: "Title · Intro")
         public static let nothingFitsLine =
-            "None of Pocketd's brains fit this iPhone yet. You can look again any time in You › Brain."
-        public static let builtInGettingReady = "Getting ready"
-        public static let ready = "Ready"
+            String(localized: "None of Pocketd's brains fit this iPhone yet. You can look again any time in You › Brain.", bundle: .module, comment: "Title · Intro")
+        public static let builtInGettingReady = String(localized: "Getting ready", bundle: .module, comment: "Intro")
+        public static let ready = String(localized: "Ready", bundle: .module, comment: "Intro")
 
         // 3 · Connect your day
-        public static let connectTitle = "Connect your day."
+        public static let connectTitle = String(localized: "Connect your day.", bundle: .module, comment: "Title · Intro")
         public static let connectLine =
-            "Pocketd reads these on this iPhone to write your brief and answer you. Each one is optional."
+            String(localized: "Pocketd reads these on this iPhone to write your brief and answer you. Each one is optional.", bundle: .module, comment: "Title · Intro")
         public static let connectCloudLine =
-            "With Apple Private Cloud Compute selected, Apple may process details from these sources for chats, briefs and routines. Each connection is optional."
+            String(localized: "With Apple Private Cloud Compute selected, Apple may process details from these sources for chats, briefs and routines. Each connection is optional.", bundle: .module, comment: "Intro")
 
         // 4 · Get your day every morning
-        public static let morningTitle = "Get your day every morning."
-        public static let morningLine = "Pocketd lets you know when your brief is ready, at the time you choose."
-        public static let exampleLabel = "Example notification"
+        public static let morningTitle = String(localized: "Get your day every morning.", bundle: .module, comment: "Title · Intro")
+        public static let morningLine = String(localized: "Pocketd lets you know when your brief is ready, at the time you choose.", bundle: .module, comment: "Title · Intro")
+        public static let exampleLabel = String(localized: "Example notification", bundle: .module, comment: "Label · Intro")
         /// The banner's second line when nothing is connected to write it
         /// from. Says what the brief holds without inventing a figure.
-        public static let exampleFallback = "What's next, what's due and how you slept, in one short brief."
-        public static let morningPrimer = "iOS may ask about notifications next. You can change this in Settings."
+        public static let exampleFallback = String(localized: "What's next, what's due and how you slept, in one short brief.", bundle: .module, comment: "Label · Intro")
+        public static let morningPrimer = String(localized: "iOS may ask about notifications next. You can change this in Settings.", bundle: .module, comment: "Intro · FRAGMENT: joined with other words at runtime")
         /// Continue, not "Set it up": this button raises the notifications
         /// sheet, and guideline 5.1.1(iv) wants Continue or Next there.
-        public static let morningContinue = "Continue"
-        public static let notNow = "Not now"
+        public static let morningContinue = String(localized: "Continue", bundle: .module, comment: "Intro")
+        public static let notNow = String(localized: "Not now", bundle: .module, comment: "Intro")
 
         // 5 · You're all set
-        public static let allSetTitle = "You're all set."
-        public static let allSetLine = "Anything you skipped is one tap away on Today."
-        public static let nameQuestion = "What should Pocketd call you?"
-        public static let nameUseWithCloud = "If you enter a name, Apple may process it in its private cloud to write the greeting in your brief."
-        public static let namePlaceholder = "Your first name"
-        public static let openPocketd = "Open Pocketd"
+        public static let allSetTitle = String(localized: "You're all set.", bundle: .module, comment: "Title · Intro")
+        public static let allSetLine = String(localized: "Anything you skipped is one tap away on Today.", bundle: .module, comment: "Title · Intro")
+        public static let nameQuestion = String(localized: "What should Pocketd call you?", bundle: .module, comment: "Title · Intro")
+        public static let nameUseWithCloud = String(localized: "If you enter a name, Apple may process it in its private cloud to write the greeting in your brief.", bundle: .module, comment: "Title · Intro")
+        public static let namePlaceholder = String(localized: "Your first name", bundle: .module, comment: "Title · Intro")
+        public static let openPocketd = String(localized: "Open Pocketd", bundle: .module, comment: "Title · Intro")
 
         /// The grey line under each source, as You › What Pocketd can see
         /// words it.
         public static func sourceDetail(for ability: Ability) -> String {
             switch ability {
-            case .calendar: "Reads and adds events"
-            case .reminders: "Reads, adds and ticks off reminders"
-            case .health: "Reads sleep and steps"
+            case .calendar: String(localized: "Reads and adds events", bundle: .module, comment: "Explanatory text · Intro")
+            case .reminders: String(localized: "Reads, adds and ticks off reminders", bundle: .module, comment: "Intro")
+            case .health: String(localized: "Reads sleep and steps", bundle: .module, comment: "Intro")
             case .localServer: ""
             }
         }

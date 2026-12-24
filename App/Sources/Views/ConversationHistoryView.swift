@@ -33,8 +33,8 @@ struct ConversationHistoryView: View {
         let calendar = Calendar.current
         let now = Date()
         var buckets: [(String, [Conversation])] = [
-            ("Today", []), ("Yesterday", []), ("This week", []),
-            ("This month", []), ("Older", []),
+            (String(localized: "Today", comment: "ConversationHistoryView"), []), (String(localized: "Yesterday", comment: "ConversationHistoryView"), []), (String(localized: "This week", comment: "ConversationHistoryView"), []),
+            (String(localized: "This month", comment: "ConversationHistoryView"), []), (String(localized: "Older", comment: "ConversationHistoryView"), []),
         ]
         for conversation in model.history where !conversation.isEmpty {
             let index: Int
@@ -118,7 +118,7 @@ struct ConversationHistoryView: View {
         } message: {
             // Named, because "are you sure" on an unnamed row is a question
             // nobody can answer.
-            Text(deleting.map { "“\($0.displayTitle)” can't be brought back." } ?? "")
+            Text(deleting.map { String(localized: "“\($0.displayTitle)” can't be brought back.", comment: "Explanatory text · ConversationHistoryView") } ?? "")
         }
     }
 
@@ -225,8 +225,8 @@ struct ConversationHistoryView: View {
     /// When, and how much of it. Never which brain wrote it.
     private func subtitle(for conversation: Conversation, isOpen: Bool) -> String {
         let questions = conversation.messages.filter { $0.role == .user }.count
-        let count = questions == 0 && conversation.hasDraft ? "Draft" : Format.counted(questions, "question")
-        let when = isOpen ? "Open now" : conversation.updatedAt.formatted(.relative(presentation: .named))
+        let count = questions == 0 && conversation.hasDraft ? String(localized: "Draft", comment: "Title · ConversationHistoryView") : Format.counted(questions, "question")
+        let when = isOpen ? String(localized: "Open now", comment: "Title · ConversationHistoryView") : conversation.updatedAt.formatted(.relative(presentation: .named))
         return [when, count, conversation.topic?.label].compactMap { $0 }.joined(separator: " · ")
     }
 }

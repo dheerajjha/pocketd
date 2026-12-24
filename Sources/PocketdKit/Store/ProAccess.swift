@@ -153,18 +153,18 @@ public enum ProFeature: String, CaseIterable, Sendable, Identifiable {
     /// The benefit row's title on the Pro sheet.
     public var title: String {
         switch self {
-        case .laptop: "Use from your laptop"
-        case .routines: "Every routine"
-        case .brains: "Any brain"
+        case .laptop: String(localized: "Use from your laptop", bundle: .module, comment: "Title · ProAccess")
+        case .routines: String(localized: "Every routine", bundle: .module, comment: "ProAccess")
+        case .brains: String(localized: "Any brain", bundle: .module, comment: "ProAccess")
         }
     }
 
     /// The benefit row's one grey line.
     public var detail: String {
         switch self {
-        case .laptop: "Chat with Pocketd from a browser on your Wi-Fi."
-        case .routines: "Evening wrap-ups, weekly reviews and your own."
-        case .brains: "Choose from more brains, or search for one."
+        case .laptop: String(localized: "Chat with Pocketd from a browser on your Wi-Fi.", bundle: .module, comment: "Explanatory text · ProAccess")
+        case .routines: String(localized: "Evening wrap-ups, weekly reviews and your own.", bundle: .module, comment: "ProAccess")
+        case .brains: String(localized: "Choose from more brains, or search for one.", bundle: .module, comment: "ProAccess")
         }
     }
 
@@ -262,42 +262,42 @@ public extension ProAccess {
 
 /// Everything Pocketd says about Pocketd Pro, in one tested place.
 public enum ProCopy {
-    public static let name = "Pocketd Pro"
-    public static let tagline = "Pay once. Yours for good."
+    public static let name = String(localized: "Pocketd Pro", bundle: .module, comment: "Title · ProAccess")
+    public static let tagline = String(localized: "Pay once. Yours for good.", bundle: .module, comment: "Title · ProAccess")
     /// The hero glyph on the sheet.
     public static let symbolName = "sparkles"
     /// The glyph for Pro being on: the You row and the thank-you toast. Not
     /// the sheet's sparkles, which Replay intro already wears in that card.
     public static let statusSymbolName = "checkmark.seal"
-    public static let restore = "Restore purchase"
-    public static let restoring = "Restoring…"
-    public static let notNow = "Not now"
-    public static let footer = "One-time purchase. No subscription, no account."
+    public static let restore = String(localized: "Restore purchase", bundle: .module, comment: "Title · ProAccess")
+    public static let restoring = String(localized: "Restoring…", bundle: .module, comment: "ProAccess")
+    public static let notNow = String(localized: "Not now", bundle: .module, comment: "ProAccess")
+    public static let footer = String(localized: "One-time purchase. No subscription, no account.", bundle: .module, comment: "ProAccess")
     public static let privacyURL = URL(string: "https://dheerajjha.github.io/pocketd/")!
     public static let termsURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
     /// Ask to Buy: the purchase is waiting for a parent.
-    public static let waitingForApproval = "Waiting for approval."
+    public static let waitingForApproval = String(localized: "Waiting for approval.", bundle: .module, comment: "ProAccess")
     /// The toast once Pro is on — bought, restored, or approved.
-    public static let unlocked = "Pocketd Pro is on. Thank you."
-    public static let nothingToRestore = "There's no Pocketd Pro purchase on this Apple Account."
+    public static let unlocked = String(localized: "Pocketd Pro is on. Thank you.", bundle: .module, comment: "ProAccess")
+    public static let nothingToRestore = String(localized: "There's no Pocketd Pro purchase on this Apple Account.", bundle: .module, comment: "ProAccess")
     /// The capsule beside a gated control, shown while Pro is off.
-    public static let badge = "Pro"
+    public static let badge = String(localized: "Pro", bundle: .module, comment: "ProAccess")
     /// What VoiceOver says for that capsule.
-    public static let badgeSpoken = "Needs Pocketd Pro"
+    public static let badgeSpoken = String(localized: "Needs Pocketd Pro", bundle: .module, comment: "ProAccess")
 
     /// The price button: "Unlock for $9.99", the App Store's own price string,
     /// never one written here. "Unlock Pro" while there is no price to show.
     public static func unlockTitle(displayPrice: String?) -> String {
-        guard let displayPrice, !displayPrice.isEmpty else { return "Unlock Pro" }
-        return "Unlock for \(displayPrice)"
+        guard let displayPrice, !displayPrice.isEmpty else { return String(localized: "Unlock Pro", bundle: .module, comment: "Title · ProAccess") }
+        return String(localized: "Unlock for \(displayPrice)", bundle: .module, comment: "Title · ProAccess")
     }
 
     /// The You row's state.
     public static func rowState(_ entitlement: ProEntitlement) -> String {
         switch entitlement {
-        case .locked: "Unlock"
-        case .purchased: "On"
-        case .earlySupporter: "On — thanks for being early"
+        case .locked: String(localized: "Unlock", bundle: .module, comment: "Title · ProAccess")
+        case .purchased: String(localized: "On", bundle: .module, comment: "Title · ProAccess")
+        case .earlySupporter: String(localized: "On — thanks for being early", bundle: .module, comment: "Title · ProAccess")
         }
     }
 }
@@ -320,11 +320,11 @@ public enum ProFailure: String, Sendable, Equatable, CaseIterable {
 
     public var sentence: String {
         switch self {
-        case .notAllowed: "Purchases are turned off in Screen Time on this iPhone."
-        case .offline: "Pocketd couldn't reach the App Store. Try again."
-        case .unavailable: "Pocketd Pro isn't available right now. Try again later."
-        case .unverified: "The App Store couldn't confirm that purchase. Try again."
-        case .other: "The purchase didn't go through. Try again."
+        case .notAllowed: String(localized: "Purchases are turned off in Screen Time on this iPhone.", bundle: .module, comment: "Explanatory text · ProAccess")
+        case .offline: String(localized: "Pocketd couldn't reach the App Store. Try again.", bundle: .module, comment: "ProAccess")
+        case .unavailable: String(localized: "Pocketd Pro isn't available right now. Try again later.", bundle: .module, comment: "ProAccess")
+        case .unverified: String(localized: "The App Store couldn't confirm that purchase. Try again.", bundle: .module, comment: "ProAccess")
+        case .other: String(localized: "The purchase didn't go through. Try again.", bundle: .module, comment: "ProAccess")
         }
     }
 }

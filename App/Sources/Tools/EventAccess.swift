@@ -620,6 +620,6 @@ actor EventAccess {
     /// model nothing.
     private nonisolated static func displayTitle(_ raw: String?) -> String {
         let trimmed = raw?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        return trimmed.isEmpty ? "(untitled)" : trimmed
+        return trimmed.isEmpty ? String(localized: "(untitled)", comment: "Title · EventAccess") : trimmed
     }
 }

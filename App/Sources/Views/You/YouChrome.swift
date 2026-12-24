@@ -532,9 +532,9 @@ func pdBytes(_ count: Int64) -> String {
 /// happens to them rather than what happens to the heap.
 func pdFitWords(_ fit: DeviceBudget.Fit) -> String {
     switch fit {
-    case .comfortable: "Fits well"
-    case .tight: "Tight fit"
-    case .willNotFit: "Too big for this iPhone"
+    case .comfortable: String(localized: "Fits well", comment: "YouChrome")
+    case .tight: String(localized: "Tight fit", comment: "YouChrome")
+    case .willNotFit: String(localized: "Too big for this iPhone", comment: "YouChrome")
     }
 }
 
@@ -556,6 +556,6 @@ func pdSeparated(_ line: String) -> String {
 /// gets to say to somebody.
 func pdDownloadLine(_ bytes: Int64) -> String {
     let minutes = max(1, Int((Double(bytes) / 5_000_000 / 60).rounded()))
-    let time = minutes == 1 ? "about a minute" : "about \(minutes) minutes"
-    return "\(pdBytes(bytes)) · \(time) on Wi-Fi"
+    let time = minutes == 1 ? String(localized: "about a minute", comment: "YouChrome · FRAGMENT: joined with other words at runtime") : String(localized: "about \(minutes) minutes", comment: "YouChrome · FRAGMENT: joined with other words at runtime")
+    return String(localized: "\(pdBytes(bytes)) · \(time) on Wi-Fi", comment: "YouChrome")
 }

@@ -117,7 +117,7 @@ final class VoiceInput {
         // `isAvailable` can be false even when local dictation works. Check the
         // actual recognizer's local capability; the request below enforces it.
         guard let recognizer = SFSpeechRecognizer(), recognizer.supportsOnDeviceRecognition else {
-            onResult(.failed("On-device speech recognition isn't available on this device."))
+            onResult(.failed(String(localized: "On-device speech recognition isn't available on this device.", comment: "Error or status message · VoiceInput")))
             return
         }
 
@@ -130,7 +130,7 @@ final class VoiceInput {
         do {
             try microphone.start(tap: Tap(block: Self.tapBlock(appendingTo: capture, token: sessionToken, owner: self)))
         } catch {
-            onResult(.failed("Couldn't start the microphone. Try again."))
+            onResult(.failed(String(localized: "Couldn't start the microphone. Try again.", comment: "Error or status message · VoiceInput")))
             return
         }
 
@@ -365,7 +365,7 @@ final class VoiceInput {
             return refusedSentence
         }
         if text.contains("no speech") || text.contains("code=1110") {
-            return "Pocketd didn't hear anything. Try again."
+            return String(localized: "Pocketd didn't hear anything. Try again.", comment: "Explanatory text · VoiceInput")
         }
         // The on-device recogniser itself: its language files are missing or
         // being replaced, or Dictation is off. Seen on the simulator as
@@ -376,9 +376,9 @@ final class VoiceInput {
             return unavailableSentence
         }
         if text.contains("audio") || text.contains("microphone") {
-            return "Pocketd couldn't use the microphone. Try again."
+            return String(localized: "Pocketd couldn't use the microphone. Try again.", comment: "Explanatory text · VoiceInput")
         }
-        return "Pocketd couldn't turn that into words. Try again."
+        return String(localized: "Pocketd couldn't turn that into words. Try again.", comment: "VoiceInput")
     }
 
     /// Which permission is missing, by name — the Settings switch somebody has
@@ -387,15 +387,15 @@ final class VoiceInput {
     static var refusedSentence: String {
         let speech = SFSpeechRecognizer.authorizationStatus()
         if speech == .denied || speech == .restricted {
-            return "Speech Recognition is off for Pocketd in iOS Settings."
+            return String(localized: "Speech Recognition is off for Pocketd in iOS Settings.", comment: "Explanatory text · VoiceInput")
         }
         if AVAudioApplication.shared.recordPermission == .denied {
-            return "Microphone is off for Pocketd in iOS Settings."
+            return String(localized: "Microphone is off for Pocketd in iOS Settings.", comment: "Explanatory text · VoiceInput")
         }
-        return "Pocketd can't listen right now. Try again."
+        return String(localized: "Pocketd can't listen right now. Try again.", comment: "Explanatory text · VoiceInput")
     }
 
-    static let unavailableSentence = "Speech recognition isn't available on this iPhone right now."
+    static let unavailableSentence = String(localized: "Speech recognition isn't available on this iPhone right now.", comment: "Explanatory text · VoiceInput")
 }
 
 /// The audio thread appends each buffer to exactly one Apple request. Requests

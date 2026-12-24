@@ -301,9 +301,9 @@ private struct Shell: View {
         if case .voice = request.action {
             // Don't turn on a microphone minutes after the tap.
             navigator.pendingAsk = nil
-            toasts.show("Pocketd is answering. Try the microphone when it's finished.")
+            toasts.show(String(localized: "Pocketd is answering. Try the microphone when it's finished.", comment: "Short toast message · RootView"))
         } else {
-            toasts.show("Pocketd will open that conversation when this answer is finished.")
+            toasts.show(String(localized: "Pocketd will open that conversation when this answer is finished.", comment: "Short toast message · RootView"))
         }
     }
 

@@ -493,7 +493,7 @@ private struct UndoPill: View {
     var body: some View {
         Group {
             if !expired {
-                PillButton(title: "Undo", symbol: "arrow.uturn.backward") {
+                PillButton(title: String(localized: "Undo", comment: "Small button · AnswerCardView"), symbol: "arrow.uturn.backward") {
                     action()
                 }
                 .transition(.opacity)
@@ -601,7 +601,7 @@ enum EventRow {
             time: item.accent ?? start,
             // Plain words rather than a dash, because a dash on its own line
             // under a title reads as a bullet that lost its text.
-            endClause: finish.flatMap { $0 == start ? nil : "until \($0)" },
+            endClause: finish.flatMap { $0 == start ? nil : String(localized: "until \($0)", comment: "AnswerCardView · FRAGMENT: joined with other words at runtime") },
             datePrefix: String(when[when.startIndex..<first.lowerBound]),
             when: when,
             location: location

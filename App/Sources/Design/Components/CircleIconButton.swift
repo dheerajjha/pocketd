@@ -70,7 +70,7 @@ struct CircleIconButton: View {
         }
         .buttonStyle(PDPressStyle())
         .accessibilityLabel(label)
-        .accessibilityValue(badgeText.map { "\($0) waiting" } ?? "")
+        .accessibilityValue(badgeText.map { String(localized: "\($0) waiting", comment: "Explanatory text · CircleIconButton") } ?? "")
         .accessibilityShowsLargeContentViewer {
             Label(label, systemImage: symbol)
         }

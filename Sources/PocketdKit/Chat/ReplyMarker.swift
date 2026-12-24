@@ -11,7 +11,7 @@ import Foundation
 /// applied to the copy of the history that goes back to the model, so a small
 /// model is never shown "Stopped." as an example of how to answer.
 public enum ReplyMarker {
-    public static let stopped = "Stopped."
+    public static let stopped = String(localized: "Stopped.", bundle: .module, comment: "ReplyMarker")
 
     /// The reply as it should be kept once it has been stopped.
     public static func markingStopped(_ content: String) -> String {

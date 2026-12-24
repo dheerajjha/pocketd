@@ -110,7 +110,7 @@ public struct SleepDetail: Sendable, Equatable {
         /// at the top of a sleep list reads as a nap still in progress.
         public func label(relativeTo now: Date, calendar: Calendar = .current, locale: Locale = .current) -> String {
             let gap = Format.dayGap(from: now, to: morning, calendar: calendar)
-            if gap == 0 { return "Last night" }
+            if gap == 0 { return String(localized: "Last night", bundle: .module, comment: "Label · BodyDetails") }
             let evening = calendar.date(byAdding: .day, value: -1, to: morning) ?? morning
             // The seventh night began a week before tonight, on today's own
             // weekday: "Wednesday" at the foot of the list on a Wednesday
@@ -136,7 +136,7 @@ public struct SleepDetail: Sendable, Equatable {
     public var verdict: TileVerdict
     /// The grey line under the title.
     public var summary: String
-    public var suggestion: String { "How did I sleep compared with my usual?" }
+    public var suggestion: String { String(localized: "How did I sleep compared with my usual?", bundle: .module, comment: "Explanatory text · BodyDetails") }
 
     /// `6h 36m — 29 min under your usual.`
     public var deltaSentence: String { verdict.sentence }
@@ -185,7 +185,7 @@ public struct SleepDetail: Sendable, Equatable {
             return SleepDetail(
                 availability: availability, lastNight: nil, usual: nil, nights: [],
                 verdict: verdict,
-                summary: availability == .refused ? "Health is off in Settings." : "How you slept shows here once Pocketd can read Health."
+                summary: availability == .refused ? String(localized: "Health is off in Settings.", bundle: .module, comment: "Explanatory text · BodyDetails") : String(localized: "How you slept shows here once Pocketd can read Health.", bundle: .module, comment: "Explanatory text · BodyDetails")
             )
         }
 
@@ -212,10 +212,10 @@ public struct SleepDetail: Sendable, Equatable {
     /// usual is meant to capture.
     static func summary(_ nights: [Night]) -> String {
         let recorded = nights.compactMap(\.duration)
-        guard !recorded.isEmpty else { return "No sleep recorded this week." }
+        guard !recorded.isEmpty else { return String(localized: "No sleep recorded this week.", bundle: .module, comment: "Explanatory text · BodyDetails") }
         let average = Format.duration(recorded.reduce(0, +) / Double(recorded.count))
-        guard recorded.count < nights.count else { return "You averaged \(average) a night this week." }
-        return "You averaged \(average) over the \(Format.counted(recorded.count, "night")) recorded this week."
+        guard recorded.count < nights.count else { return String(localized: "You averaged \(average) a night this week.", bundle: .module, comment: "BodyDetails") }
+        return String(localized: "You averaged \(average) over the \(Format.counted(recorded.count, "night")) recorded this week.", bundle: .module, comment: "Explanatory text · BodyDetails")
     }
 }
 
@@ -259,13 +259,13 @@ public struct ActivityDetail: Sendable, Equatable {
     /// The verdict the Activity tile shows, from the same rule.
     public var verdict: TileVerdict
     public var summary: String
-    public var suggestion: String { "How active was I this week?" }
+    public var suggestion: String { String(localized: "How active was I this week?", bundle: .module, comment: "Explanatory text · BodyDetails") }
 
     public var deltaSentence: String { verdict.sentence }
 
     /// The grey comparison tile's label: by now when there is a pace to
     /// compare with, a day when there is only the daily figure.
-    public var usualLabel: String { usualByNow == nil ? "Usual a day" : "Usual by now" }
+    public var usualLabel: String { usualByNow == nil ? String(localized: "Usual a day", bundle: .module, comment: "Label · BodyDetails") : String(localized: "Usual by now", bundle: .module, comment: "Label · BodyDetails") }
     public func todayText(locale: Locale = .current) -> String { today.map { Format.count($0, locale: locale) } ?? "—" }
     public func usualText(locale: Locale = .current) -> String {
         (usualByNow ?? usualDaily).map { Format.count($0, locale: locale) } ?? "—"
@@ -316,7 +316,7 @@ public struct ActivityDetail: Sendable, Equatable {
             return ActivityDetail(
                 availability: availability, today: nil, usualByNow: nil, usualDaily: nil, days: [],
                 verdict: verdict,
-                summary: availability == .refused ? "Health is off in Settings." : "Your steps show here once Pocketd can read Health."
+                summary: availability == .refused ? String(localized: "Health is off in Settings.", bundle: .module, comment: "Explanatory text · BodyDetails") : String(localized: "Your steps show here once Pocketd can read Health.", bundle: .module, comment: "Explanatory text · BodyDetails")
             )
         }
 
@@ -342,16 +342,16 @@ public struct ActivityDetail: Sendable, Equatable {
     static func summary(verdict: TileVerdict, usualByNow: Double?, usualDaily: Double?, locale: Locale) -> String {
         if usualByNow != nil {
             switch verdict.status {
-            case "Ahead": return "You're ahead of your usual pace today."
-            case "Behind": return "You're behind your usual pace today."
-            case "On track": return "You're on your usual pace today."
+            case String(localized: "Ahead", bundle: .module, comment: "Status, keep short · BodyDetails"): return String(localized: "You're ahead of your usual pace today.", bundle: .module, comment: "Status, keep short · BodyDetails")
+            case String(localized: "Behind", bundle: .module, comment: "Status, keep short · BodyDetails"): return String(localized: "You're behind your usual pace today.", bundle: .module, comment: "Status, keep short · BodyDetails")
+            case String(localized: "On track", bundle: .module, comment: "Status, keep short · BodyDetails"): return String(localized: "You're on your usual pace today.", bundle: .module, comment: "Status, keep short · BodyDetails")
             default: break
             }
         }
-        if verdict.status == "No data" { return "No steps recorded today." }
+        if verdict.status == String(localized: "No data", bundle: .module, comment: "BodyDetails") { return String(localized: "No steps recorded today.", bundle: .module, comment: "Status, keep short · BodyDetails") }
         if let usualDaily {
-            return "You usually walk \(Format.counted(Int(usualDaily.rounded()), "step", locale: locale)) a day."
+            return String(localized: "You usually walk \(Format.counted(Int(usualDaily.rounded()), "step", locale: locale)) a day.", bundle: .module, comment: "BodyDetails")
         }
-        return "Your usual shows after a few more days."
+        return String(localized: "Your usual shows after a few more days.", bundle: .module, comment: "BodyDetails")
     }
 }

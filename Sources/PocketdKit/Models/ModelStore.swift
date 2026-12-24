@@ -49,24 +49,24 @@ extension ModelStoreError: LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .insufficientMemory(let model):
-            "\(model) is larger than this device can hold."
+            String(localized: "\(model) is larger than this device can hold.", bundle: .module, comment: "ModelStore")
         case let .insufficientDisk(needed, free):
-            "Needs \(ByteCountFormatter.string(fromByteCount: needed, countStyle: .file)) and only \(ByteCountFormatter.string(fromByteCount: free, countStyle: .file)) is free."
+            String(localized: "Needs \(ByteCountFormatter.string(fromByteCount: needed, countStyle: .file)) and only \(ByteCountFormatter.string(fromByteCount: free, countStyle: .file)) is free.", bundle: .module, comment: "ModelStore")
         case .httpStatus(401), .httpStatus(403):
-            "This model's repository requires a Hugging Face account. Pocketd cannot download it."
+            String(localized: "This model's repository requires a Hugging Face account. Pocketd cannot download it.", bundle: .module, comment: "ModelStore")
         case .httpStatus(404):
-            "This model is no longer published at that address."
+            String(localized: "This model is no longer published at that address.", bundle: .module, comment: "ModelStore")
         case .httpStatus(let code):
-            "The download server answered \(code)."
+            String(localized: "The download server answered \(code).", bundle: .module, comment: "ModelStore")
         case .notInstalled(let model):
-            "\(model) is not downloaded."
+            String(localized: "\(model) is not downloaded.", bundle: .module, comment: "ModelStore")
         case let .incompleteDownload(model, expected, actual):
-            """
+            String(localized: """
             \(model) did not download completely — \
             \(ByteCountFormatter.string(fromByteCount: actual, countStyle: .file)) of \
             \(ByteCountFormatter.string(fromByteCount: expected, countStyle: .file)) arrived. \
             The partial file has been removed; download it again.
-            """
+            """, bundle: .module, comment: "ModelStore")
         }
     }
 }
@@ -94,8 +94,8 @@ public enum DownloadInterruption: Sendable, Equatable {
 
     public var message: String {
         switch self {
-        case .connectionLost: "Paused — the connection was interrupted. Tap to resume."
-        case .offline: "Paused — no network. Tap to resume."
+        case .connectionLost: String(localized: "Paused — the connection was interrupted. Tap to resume.", bundle: .module, comment: "Explanatory text · ModelStore")
+        case .offline: String(localized: "Paused — no network. Tap to resume.", bundle: .module, comment: "ModelStore")
         }
     }
 }
@@ -636,7 +636,7 @@ public actor ModelStore {
     }
 
     private struct RecoveryUnavailable: LocalizedError {
-        var errorDescription: String? { "This model is busy or no longer unavailable. Check again." }
+        var errorDescription: String? { String(localized: "This model is busy or no longer unavailable. Check again.", bundle: .module, comment: "Explanatory text · ModelStore") }
     }
 
     private func run(
@@ -725,7 +725,7 @@ public actor ModelStore {
 
     private struct MetadataUnavailable: LocalizedError {
         var errorDescription: String? {
-            "Model information could not be read. No model files were changed. Try again."
+            String(localized: "Model information could not be read. No model files were changed. Try again.", bundle: .module, comment: "Explanatory text · ModelStore")
         }
     }
 

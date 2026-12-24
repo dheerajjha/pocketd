@@ -56,7 +56,7 @@ private struct TodayCopy {
             // one is the single fastest way to look like it is guessing.
             label = "TODAY"
             greeting = Self.punctuated(Self.greeting(at: entry.date))
-            sentence = "Open Pocketd to get your first brief."
+            sentence = String(localized: "Open Pocketd to get your first brief.", comment: "TodayWidget")
             nextTitle = nil
             nextTime = nil
             dueCount = 0
@@ -73,7 +73,7 @@ private struct TodayCopy {
 
     /// "2 due" — digits through the app's own formatter, never a spelled-out
     /// number.
-    var dueText: String { "\(Format.count(dueCount)) due" }
+    var dueText: String { String(localized: "\(Format.count(dueCount)) due", comment: "Explanatory text · TodayWidget") }
 
     /// Duplicated from `TimeOfDayKind`, and knowingly.
     ///
@@ -85,9 +85,9 @@ private struct TodayCopy {
     /// morning.
     static func greeting(at instant: Date, calendar: Calendar = .current) -> String {
         switch calendar.component(.hour, from: instant) {
-        case 5..<12: "Good morning"
-        case 12..<18: "Good afternoon"
-        default: "Good evening"
+        case 5..<12: String(localized: "Good morning", comment: "TodayWidget")
+        case 12..<18: String(localized: "Good afternoon", comment: "TodayWidget")
+        default: String(localized: "Good evening", comment: "TodayWidget")
         }
     }
 
@@ -119,9 +119,9 @@ struct TodayProvider: TimelineProvider {
         return WidgetBrief(
             // No trailing stop, exactly as the app publishes it. The views add
             // one; a sample that carried its own would hide a bug in that.
-            greetingLine: "Good morning, Sam",
-            firstSentence: "Standup at \(Format.time(standup)) is next. You have 2 reminders due today.",
-            nextEventTitle: "Standup",
+            greetingLine: String(localized: "Good morning, Sam", comment: "TodayWidget"),
+            firstSentence: String(localized: "Standup at \(Format.time(standup)) is next. You have 2 reminders due today.", comment: "TodayWidget"),
+            nextEventTitle: String(localized: "Standup", comment: "TodayWidget"),
             nextEventTime: standup,
             dueCount: 2,
             generatedAt: now

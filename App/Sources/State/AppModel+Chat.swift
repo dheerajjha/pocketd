@@ -301,7 +301,7 @@ extension AppModel {
                         answered = false
                         self.discardEmptyReply()
                         if self.generationError == nil {
-                            self.generationError = "That one didn't work."
+                            self.generationError = String(localized: "That one didn't work.", comment: "AppModel+Chat")
                             self.record(.errorShown(area: .chat, code: -1))
                             self.replyFailureRemedy = writeTurn?.preventsReplay == true ? nil : .tryAgain
                         }
@@ -367,7 +367,7 @@ extension AppModel {
         if isGenerating, let target = inFlightTarget,
            target.canWrite(to: currentConversationID, messages: conversation) {
             let wasSaving = turn?.preventsReplay == true
-            let pending = "Check your calendar or reminders to see whether the change was saved."
+            let pending = String(localized: "Check your calendar or reminders to see whether the change was saved.", comment: "Explanatory text · AppModel+Chat")
             let text = turn?.narrationReceipt ?? (wasSaving ? pending : conversation[target.slot].content)
             conversation[target.slot].content = ReplyMarker.markingStopped(text)
             if wasSaving, let turn, let stamp = conversation[target.slot].sentAt {
@@ -435,7 +435,7 @@ extension AppModel {
            !sentence.isEmpty {
             return sentence
         }
-        return "That one didn't work."
+        return String(localized: "That one didn't work.", comment: "Explanatory text · AppModel+Chat")
     }
 
     /// What the reader can do about a reply that failed: the one action next
@@ -508,11 +508,11 @@ extension AppModel {
 
         var sentence: String {
             switch self {
-            case .readCalendar: "This brain can't read your calendar."
-            case .readReminders: "This brain can't read your reminders."
-            case .readHealth: "This brain can't read your sleep or steps."
-            case .addReminder: "This brain can't add reminders."
-            case .addEvent: "This brain can't add events."
+            case .readCalendar: String(localized: "This brain can't read your calendar.", comment: "Explanatory text · AppModel+Chat")
+            case .readReminders: String(localized: "This brain can't read your reminders.", comment: "AppModel+Chat")
+            case .readHealth: String(localized: "This brain can't read your sleep or steps.", comment: "AppModel+Chat")
+            case .addReminder: String(localized: "This brain can't add reminders.", comment: "AppModel+Chat")
+            case .addEvent: String(localized: "This brain can't add events.", comment: "AppModel+Chat")
             }
         }
 

@@ -89,12 +89,12 @@ public struct DayEvent: Sendable, Equatable, Identifiable {
 
     /// The time on the right of the row: `1:00 PM`, or `All day`.
     public func timeText(calendar: Calendar = .current, locale: Locale = .current) -> String {
-        isAllDay ? "All day" : Format.time(start, calendar: calendar, locale: locale)
+        isAllDay ? String(localized: "All day", bundle: .module, comment: "Explanatory text · DayDetails") : Format.time(start, calendar: calendar, locale: locale)
     }
 
     /// The grey line under the title: `The Arches · 1h`, `45 min`, `All day`.
     public func detailText() -> String {
-        let length = isAllDay ? "All day" : Format.duration(duration)
+        let length = isAllDay ? String(localized: "All day", bundle: .module, comment: "Explanatory text · DayDetails") : Format.duration(duration)
         guard let location else { return length }
         return "\(location) · \(length)"
     }
@@ -114,9 +114,9 @@ public struct DayAgenda: Sendable, Equatable {
         /// Sentence case; the view decides whether to set it in capitals.
         public var title: String {
             switch self {
-            case .now: "Now"
-            case .laterToday: "Later today"
-            case .tomorrow: "Tomorrow"
+            case .now: String(localized: "Now", bundle: .module, comment: "Title · DayDetails")
+            case .laterToday: String(localized: "Later today", bundle: .module, comment: "DayDetails")
+            case .tomorrow: String(localized: "Tomorrow", bundle: .module, comment: "DayDetails")
             }
         }
     }
@@ -181,13 +181,13 @@ public struct DayAgenda: Sendable, Equatable {
                 availability: availability,
                 sections: [],
                 summary: availability == .refused
-                    ? "Calendar is off in Settings."
-                    : "Your day shows here once Pocketd can read your calendar.",
-                suggestion: "What's on tomorrow?"
+                    ? String(localized: "Calendar is off in Settings.", bundle: .module, comment: "DayDetails")
+                    : String(localized: "Your day shows here once Pocketd can read your calendar.", bundle: .module, comment: "DayDetails"),
+                suggestion: String(localized: "What's on tomorrow?", bundle: .module, comment: "Suggested question; tapping it sends this text to the assistant · DayDetails")
             )
         }
         guard let tomorrowStart = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: now)) else {
-            return DayAgenda(availability: availability, sections: [], summary: "", suggestion: "What's on tomorrow?")
+            return DayAgenda(availability: availability, sections: [], summary: "", suggestion: String(localized: "What's on tomorrow?", bundle: .module, comment: "Suggested question; tapping it sends this text to the assistant · DayDetails"))
         }
 
         let ordered = events.sorted(by: chronological)
@@ -214,8 +214,8 @@ public struct DayAgenda: Sendable, Equatable {
             availability: availability,
             sections: sections,
             summary: summary(today: today, tomorrow: tomorrow, now: now, calendar: calendar, locale: locale),
-            suggestion: later.first.map { "Anything due before \(BriefPrompt.clipped($0.title, limit: 32))?" }
-                ?? "What's on tomorrow?"
+            suggestion: later.first.map { String(localized: "Anything due before \(BriefPrompt.clipped($0.title, limit: 32))?", bundle: .module, comment: "DayDetails") }
+                ?? String(localized: "What's on tomorrow?", bundle: .module, comment: "Suggested question; tapping it sends this text to the assistant · DayDetails")
         )
     }
 
@@ -234,13 +234,13 @@ public struct DayAgenda: Sendable, Equatable {
         if let lastEnd = left.map(\.end).max() {
             let count = Format.counted(left.count, "event", locale: locale)
             guard calendar.isDate(lastEnd, inSameDayAs: now) else {
-                return "\(count) left today. The last one runs past midnight."
+                return String(localized: "\(count) left today. The last one runs past midnight.", bundle: .module, comment: "DayDetails")
             }
-            return "\(count) left today. You're free after \(Format.time(lastEnd, calendar: calendar, locale: locale))."
+            return String(localized: "\(count) left today. You're free after \(Format.time(lastEnd, calendar: calendar, locale: locale)).", bundle: .module, comment: "DayDetails")
         }
-        let opening = today.isEmpty ? "Nothing on your calendar today." : "Nothing else today."
+        let opening = today.isEmpty ? String(localized: "Nothing on your calendar today.", bundle: .module, comment: "DayDetails") : String(localized: "Nothing else today.", bundle: .module, comment: "DayDetails")
         guard let first = tomorrow.first(where: { !$0.isAllDay }) else { return opening }
-        return "\(opening) Tomorrow starts at \(Format.time(first.start, calendar: calendar, locale: locale))."
+        return String(localized: "\(opening) Tomorrow starts at \(Format.time(first.start, calendar: calendar, locale: locale)).", bundle: .module, comment: "DayDetails")
     }
 
     static func chronological(_ left: DayEvent, _ right: DayEvent) -> Bool {
@@ -317,9 +317,9 @@ public struct ReminderAgenda: Sendable, Equatable {
 
         public var title: String {
             switch self {
-            case .overdue: "Overdue"
-            case .today: "Today"
-            case .later: "Later"
+            case .overdue: String(localized: "Overdue", bundle: .module, comment: "Title · DayDetails")
+            case .today: String(localized: "Today", bundle: .module, comment: "DayDetails")
+            case .later: String(localized: "Later", bundle: .module, comment: "DayDetails")
             }
         }
     }
@@ -335,7 +335,7 @@ public struct ReminderAgenda: Sendable, Equatable {
     public var summary: String
     /// Always the same chip on this page: the thing people come here to do
     /// next is add one.
-    public var suggestion: String { "Remind me to…" }
+    public var suggestion: String { String(localized: "Remind me to…", bundle: .module, comment: "Explanatory text · DayDetails") }
 
     public var isEmpty: Bool { sections.isEmpty }
 
@@ -368,8 +368,8 @@ public struct ReminderAgenda: Sendable, Equatable {
                 availability: availability,
                 sections: [],
                 summary: availability == .refused
-                    ? "Reminders are off in Settings."
-                    : "What's due shows here once Pocketd can read your reminders."
+                    ? String(localized: "Reminders are off in Settings.", bundle: .module, comment: "DayDetails")
+                    : String(localized: "What's due shows here once Pocketd can read your reminders.", bundle: .module, comment: "DayDetails")
             )
         }
         let tomorrowStart = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: now)) ?? now
@@ -414,17 +414,17 @@ public struct ReminderAgenda: Sendable, Equatable {
         let due = Format.count(today.count, locale: locale)
         switch (overdue.isEmpty, today.isEmpty) {
         case (false, false):
-            return "\(late) overdue and \(due) due today."
+            return String(localized: "\(late) overdue and \(due) due today.", bundle: .module, comment: "DayDetails")
         case (false, true):
-            return "\(late) overdue. Nothing else due today."
+            return String(localized: "\(late) overdue. Nothing else due today.", bundle: .module, comment: "DayDetails")
         case (true, false):
             if let first = today.first, first.dueHasTime, let time = first.due {
-                return "\(due) due today, the first at \(Format.time(time, calendar: calendar, locale: locale))."
+                return String(localized: "\(due) due today, the first at \(Format.time(time, calendar: calendar, locale: locale)).", bundle: .module, comment: "DayDetails")
             }
-            return "\(due) due today."
+            return String(localized: "\(due) due today.", bundle: .module, comment: "DayDetails")
         case (true, true):
-            guard !later.isEmpty else { return "Your list is clear." }
-            return "Nothing due today. \(Format.count(later.count, locale: locale)) more on your list."
+            guard !later.isEmpty else { return String(localized: "Your list is clear.", bundle: .module, comment: "DayDetails") }
+            return String(localized: "Nothing due today. \(Format.count(later.count, locale: locale)) more on your list.", bundle: .module, comment: "DayDetails")
         }
     }
 }
@@ -452,10 +452,10 @@ public struct ReminderCompletion: Sendable, Equatable, Identifiable {
 
     /// The toast: `Ticked off “Submit expenses”.` Curly quotes, as every
     /// title quoted on screen.
-    public var sentence: String { "Ticked off \u{201C}\(title)\u{201D}." }
+    public var sentence: String { String(localized: "Ticked off \u{201C}\(title)\u{201D}.", bundle: .module, comment: "Explanatory text · DayDetails") }
 
     /// After Undo: `“Submit expenses” is back on your list.`
-    public var undoneSentence: String { "\u{201C}\(title)\u{201D} is back on your list." }
+    public var undoneSentence: String { String(localized: "\u{201C}\(title)\u{201D} is back on your list.", bundle: .module, comment: "Explanatory text · DayDetails") }
 
     public func canUndo(now: Date = Date()) -> Bool {
         now.timeIntervalSince(completedAt) < WriteUndo.window

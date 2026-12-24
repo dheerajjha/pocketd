@@ -29,8 +29,8 @@ struct InstructionsView: View {
 
     var body: some View {
         YouDetailScreen(
-            title: "Assistant instructions",
-            subtitle: "Pocketd reads this before every conversation on this iPhone. A sentence or two works best."
+            title: String(localized: "Assistant instructions", comment: "Screen title · InstructionsView"),
+            subtitle: String(localized: "Pocketd reads this before every conversation on this iPhone. A sentence or two works best.", comment: "Screen subtitle · InstructionsView")
         ) {
             PDCard(padding: PDSpacing.m) {
                 TextEditor(text: $draft)
@@ -49,15 +49,15 @@ struct InstructionsView: View {
                 .padding(.horizontal, PDSpacing.xxs)
 
             VStack(spacing: PDSpacing.xxs) {
-                PrimaryButton(title: "Save", arrow: false, isEnabled: !isUnchanged) {
+                PrimaryButton(title: String(localized: "Save", comment: "Button · InstructionsView"), arrow: false, isEnabled: !isUnchanged) {
                     model.systemPrompt = trimmedDraft
                     Haptics.success()
                     focused = false
-                    toasts.show("Saved")
+                    toasts.show(String(localized: "Saved", comment: "Short toast message · InstructionsView"))
                     dismiss()
                 }
                 if trimmedDraft != Self.standard {
-                    SecondaryLink("Use the standard one") {
+                    SecondaryLink(String(localized: "Use the standard one", comment: "Link button · InstructionsView")) {
                         draft = Self.standard
                     }
                 }

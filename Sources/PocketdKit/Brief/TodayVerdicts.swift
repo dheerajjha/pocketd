@@ -33,10 +33,10 @@ public struct TileVerdict: Sendable, Equatable, Identifiable {
         /// decides whether to set it in capitals.
         public var label: String {
             switch self {
-            case .upNext: "Up next"
-            case .due: "Due"
-            case .sleep: "Sleep"
-            case .activity: "Activity"
+            case .upNext: String(localized: "Up next", bundle: .module, comment: "Label · TodayVerdicts")
+            case .due: String(localized: "Due", bundle: .module, comment: "TodayVerdicts")
+            case .sleep: String(localized: "Sleep", bundle: .module, comment: "TodayVerdicts")
+            case .activity: String(localized: "Activity", bundle: .module, comment: "TodayVerdicts")
             }
         }
     }
@@ -204,17 +204,17 @@ public enum TodayVerdicts {
                 return TileVerdict(
                     tile: .upNext,
                     status: BriefPrompt.clipped(current.title, limit: 40),
-                    sentence: "On now · until \(Format.time(current.end, calendar: calendar, locale: locale))",
+                    sentence: String(localized: "On now · until \(Format.time(current.end, calendar: calendar, locale: locale))", bundle: .module, comment: "Today tile sentence · TodayVerdicts"),
                     tone: .neutral,
                     action: .openDetail
                 )
             }
             return TileVerdict(
                 tile: .upNext,
-                status: "Free",
+                status: String(localized: "Free", bundle: .module, comment: "Today tile verdict, one or two words · TodayVerdicts"),
                 sentence: hasNothingToday(snapshot, now: now, calendar: calendar)
-                    ? "Nothing on your calendar today."
-                    : "Nothing else today.",
+                    ? String(localized: "Nothing on your calendar today.", bundle: .module, comment: "Today tile sentence · TodayVerdicts")
+                    : String(localized: "Nothing else today.", bundle: .module, comment: "Today tile sentence · TodayVerdicts"),
                 tone: .neutral,
                 action: .openDetail
             )
@@ -263,8 +263,8 @@ public enum TodayVerdicts {
         if let first = split.overdue.first {
             return TileVerdict(
                 tile: .due,
-                status: "\(Format.count(split.overdue.count, locale: locale)) overdue",
-                sentence: "\(BriefPrompt.clipped(first.title, limit: 32)) was due \(dueWords(first, now: now, calendar: calendar, locale: locale)).",
+                status: String(localized: "\(Format.count(split.overdue.count, locale: locale)) overdue", bundle: .module, comment: "Today tile verdict, one or two words · TodayVerdicts"),
+                sentence: String(localized: "\(BriefPrompt.clipped(first.title, limit: 32)) was due \(dueWords(first, now: now, calendar: calendar, locale: locale)).", bundle: .module, comment: "Today tile sentence · TodayVerdicts"),
                 tone: .warning,
                 action: .openDetail
             )
@@ -272,16 +272,16 @@ public enum TodayVerdicts {
         if let first = split.today.first {
             return TileVerdict(
                 tile: .due,
-                status: "\(Format.count(split.today.count, locale: locale)) today",
-                sentence: "\(BriefPrompt.clipped(first.title, limit: 32)) is due \(dueWords(first, now: now, calendar: calendar, locale: locale)).",
+                status: String(localized: "\(Format.count(split.today.count, locale: locale)) today", bundle: .module, comment: "Today tile verdict, one or two words · TodayVerdicts"),
+                sentence: String(localized: "\(BriefPrompt.clipped(first.title, limit: 32)) is due \(dueWords(first, now: now, calendar: calendar, locale: locale)).", bundle: .module, comment: "Today tile sentence · TodayVerdicts"),
                 tone: .neutral,
                 action: .openDetail
             )
         }
         return TileVerdict(
             tile: .due,
-            status: "All clear",
-            sentence: "Nothing due today.",
+            status: String(localized: "All clear", bundle: .module, comment: "Today tile verdict, one or two words · TodayVerdicts"),
+            sentence: String(localized: "Nothing due today.", bundle: .module, comment: "Today tile sentence · TodayVerdicts"),
             tone: .good,
             action: .openDetail
         )
@@ -290,9 +290,9 @@ public enum TodayVerdicts {
     /// `at 5:00 PM` for a time today, `today` for a date today, `yesterday`,
     /// `on Monday`, `on Fri 2 Oct` for anything further away.
     static func dueWords(_ reminder: BriefReminder, now: Date, calendar: Calendar, locale: Locale) -> String {
-        guard let due = reminder.due else { return "today" }
+        guard let due = reminder.due else { return String(localized: "today", bundle: .module, comment: "TodayVerdicts · FRAGMENT: joined with other words at runtime") }
         if reminder.dueHasTime, calendar.isDate(due, inSameDayAs: now) {
-            return "at \(Format.time(due, calendar: calendar, locale: locale))"
+            return String(localized: "at \(Format.time(due, calendar: calendar, locale: locale))", bundle: .module, comment: "TodayVerdicts · FRAGMENT: joined with other words at runtime")
         }
         return Format.dayPhrase(due, relativeTo: now, calendar: calendar, locale: locale)
     }
@@ -316,7 +316,7 @@ public enum TodayVerdicts {
         }
         guard let slept = snapshot.sleepLastNight, slept > 0 else {
             return TileVerdict(
-                tile: .sleep, status: "No data", sentence: "No sleep recorded last night.",
+                tile: .sleep, status: String(localized: "No data", bundle: .module, comment: "Today tile verdict, one or two words · TodayVerdicts"), sentence: String(localized: "No sleep recorded last night.", bundle: .module, comment: "Today tile sentence · TodayVerdicts"),
                 tone: .neutral, action: .openDetail
             )
         }
@@ -349,9 +349,9 @@ public enum TodayVerdicts {
             comparison = .usual
         }
         switch comparison {
-        case .below: return ("Short night", .warning)
-        case .above: return ("Long night", .neutral)
-        case .usual: return ("Rested", .good)
+        case .below: return (String(localized: "Short night", bundle: .module, comment: "TodayVerdicts"), .warning)
+        case .above: return (String(localized: "Long night", bundle: .module, comment: "TodayVerdicts"), .neutral)
+        case .usual: return (String(localized: "Rested", bundle: .module, comment: "TodayVerdicts"), .good)
         }
     }
 
@@ -362,17 +362,17 @@ public enum TodayVerdicts {
     /// the number. Under five minutes it is noise, and says so.
     public static func sleepSentence(_ slept: TimeInterval, usual: TimeInterval?) -> String {
         let figure = Format.duration(slept)
-        guard let usual, usual > 0 else { return "\(figure) last night." }
-        return "\(figure) — \(deltaPhrase(slept - usual)) your usual."
+        guard let usual, usual > 0 else { return String(localized: "\(figure) last night.", bundle: .module, comment: "TodayVerdicts") }
+        return String(localized: "\(figure) — \(deltaPhrase(slept - usual)) your usual.", bundle: .module, comment: "Explanatory text · TodayVerdicts")
     }
 
     /// `29 min under`, `1h 5m over`, `about`. A phrase to finish with "your
     /// usual", shared by the tile, the brief and the Sleep page.
     public static func deltaPhrase(_ difference: TimeInterval) -> String {
         let minutes = Int((abs(difference) / 60).rounded())
-        guard minutes >= 5 else { return "about" }
+        guard minutes >= 5 else { return String(localized: "about", bundle: .module, comment: "TodayVerdicts · FRAGMENT: joined with other words at runtime") }
         let amount = Format.minutesText(minutes, padded: false)
-        return difference < 0 ? "\(amount) under" : "\(amount) over"
+        return difference < 0 ? String(localized: "\(amount) under", bundle: .module, comment: "TodayVerdicts") : String(localized: "\(amount) over", bundle: .module, comment: "TodayVerdicts")
     }
 
     // MARK: Activity
@@ -397,7 +397,7 @@ public enum TodayVerdicts {
         }
         guard let today = snapshot.stepsToday else {
             return TileVerdict(
-                tile: .activity, status: "No data", sentence: "No steps recorded today.",
+                tile: .activity, status: String(localized: "No data", bundle: .module, comment: "Today tile verdict, one or two words · TodayVerdicts"), sentence: String(localized: "No steps recorded today.", bundle: .module, comment: "Today tile sentence · TodayVerdicts"),
                 tone: .neutral, action: .openDetail
             )
         }
@@ -408,7 +408,7 @@ public enum TodayVerdicts {
             return TileVerdict(
                 tile: .activity,
                 status: pace.activityWord,
-                sentence: "\(steps) — you're usually at \(Format.count(byNow, locale: locale)) by now.",
+                sentence: String(localized: "\(steps) — you're usually at \(Format.count(byNow, locale: locale)) by now.", bundle: .module, comment: "Today tile sentence · TodayVerdicts"),
                 tone: pace == .above ? .good : (pace == .below ? .warning : .neutral),
                 action: .openDetail
             )
@@ -422,7 +422,7 @@ public enum TodayVerdicts {
             return TileVerdict(
                 tile: .activity,
                 status: pace.activityWord,
-                sentence: "\(steps) — usually \(Format.count(daily, locale: locale)) a day.",
+                sentence: String(localized: "\(steps) — usually \(Format.count(daily, locale: locale)) a day.", bundle: .module, comment: "Today tile sentence · TodayVerdicts"),
                 tone: pace == .above ? .good : .neutral,
                 action: .openDetail
             )
@@ -430,8 +430,8 @@ public enum TodayVerdicts {
 
         return TileVerdict(
             tile: .activity,
-            status: "So far",
-            sentence: "\(steps) today.",
+            status: String(localized: "So far", bundle: .module, comment: "Today tile verdict, one or two words · TodayVerdicts"),
+            sentence: String(localized: "\(steps) today.", bundle: .module, comment: "Today tile sentence · TodayVerdicts"),
             tone: .neutral,
             action: .openDetail
         )
@@ -474,11 +474,11 @@ public enum TodayVerdicts {
             // `isReadable` first. Stated rather than trapped.
             return TileVerdict(tile: tile, status: "—", sentence: "", tone: .neutral, action: .openDetail)
         case .off:
-            return TileVerdict(tile: tile, status: "Off", sentence: "Shows \(tile.payoff) once connected.", tone: .neutral, action: .connect)
+            return TileVerdict(tile: tile, status: String(localized: "Off", bundle: .module, comment: "Today tile verdict, one or two words · TodayVerdicts"), sentence: String(localized: "Shows \(tile.payoff) once connected.", bundle: .module, comment: "Today tile sentence · TodayVerdicts"), tone: .neutral, action: .connect)
         case .refused:
-            return TileVerdict(tile: tile, status: "Off", sentence: "Turn on in Settings to see \(tile.payoff).", tone: .warning, action: .openSettings)
+            return TileVerdict(tile: tile, status: String(localized: "Off", bundle: .module, comment: "Today tile verdict, one or two words · TodayVerdicts"), sentence: String(localized: "Turn on in Settings to see \(tile.payoff).", bundle: .module, comment: "Today tile sentence · TodayVerdicts"), tone: .warning, action: .openSettings)
         case .unavailable:
-            return TileVerdict(tile: tile, status: "Not here", sentence: "This iPhone has no \(tile.source).", tone: .neutral, action: .none)
+            return TileVerdict(tile: tile, status: String(localized: "Not here", bundle: .module, comment: "Today tile verdict, one or two words · TodayVerdicts"), sentence: String(localized: "This iPhone has no \(tile.source).", bundle: .module, comment: "Today tile sentence · TodayVerdicts"), tone: .neutral, action: .none)
         }
     }
 
@@ -492,19 +492,19 @@ extension TileVerdict.Tile {
     /// What turning the source on would show, finishing "Shows … once connected."
     var payoff: String {
         switch self {
-        case .upNext: "what's next"
-        case .due: "what's due"
-        case .sleep: "how you slept"
-        case .activity: "your steps"
+        case .upNext: String(localized: "what's next", bundle: .module, comment: "TodayVerdicts · FRAGMENT: joined with other words at runtime")
+        case .due: String(localized: "what's due", bundle: .module, comment: "TodayVerdicts · FRAGMENT: joined with other words at runtime")
+        case .sleep: String(localized: "how you slept", bundle: .module, comment: "TodayVerdicts · FRAGMENT: joined with other words at runtime")
+        case .activity: String(localized: "your steps", bundle: .module, comment: "TodayVerdicts · FRAGMENT: joined with other words at runtime")
         }
     }
 
     /// The source, for the one sentence where the device lacks it.
     var source: String {
         switch self {
-        case .upNext: "Calendar"
-        case .due: "Reminders"
-        case .sleep, .activity: "Health data"
+        case .upNext: String(localized: "Calendar", bundle: .module, comment: "TodayVerdicts")
+        case .due: String(localized: "Reminders", bundle: .module, comment: "TodayVerdicts")
+        case .sleep, .activity: String(localized: "Health data", bundle: .module, comment: "TodayVerdicts")
         }
     }
 }
@@ -513,9 +513,9 @@ extension Comparison {
     /// The Activity tile's three words.
     var activityWord: String {
         switch self {
-        case .above: "Ahead"
-        case .usual: "On track"
-        case .below: "Behind"
+        case .above: String(localized: "Ahead", bundle: .module, comment: "TodayVerdicts")
+        case .usual: String(localized: "On track", bundle: .module, comment: "TodayVerdicts")
+        case .below: String(localized: "Behind", bundle: .module, comment: "TodayVerdicts")
         }
     }
 }

@@ -21,6 +21,14 @@ adheres to [semantic versioning](https://semver.org/spec/v2.0.0.html).
 - Crash reports. iOS's own crash, hang and daily exit reports go out with the
   usage data, under the same switch. They hold positions in code, codes and
   counts, and none of the sentences iOS writes in them.
+- Pocketd's screens, notifications, widget, permission prompts and Shortcuts
+  phrases come in 33 more languages: Arabic, Catalan, Chinese (Simplified and
+  Traditional), Croatian, Czech, Danish, Dutch, Finnish, French, German, Greek,
+  Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Malay,
+  Norwegian, Polish, Portuguese (Brazil and Portugal), Romanian, Russian,
+  Slovak, Spanish, Swedish, Thai, Turkish, Ukrainian and Vietnamese. Ask still
+  understands questions in English only, and some counts and durations still
+  read in English.
 
 ### Changed
 

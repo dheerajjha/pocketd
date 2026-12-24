@@ -37,42 +37,42 @@ public enum AppleCloudFailure: Sendable, Equatable {
         let action: String
         switch self {
         case .unavailable:
-            cause = "Apple Private Cloud Compute isn't available here."
-            action = "Choose an on-device brain."
+            cause = String(localized: "Apple Private Cloud Compute isn't available here.", bundle: .module, comment: "Button label · AppleCloudFailure")
+            action = String(localized: "Choose an on-device brain.", bundle: .module, comment: "Button label · AppleCloudFailure")
         case .notReady:
-            cause = "Apple Private Cloud Compute isn't ready on this iPhone yet."
-            action = "Try later or choose an on-device brain."
+            cause = String(localized: "Apple Private Cloud Compute isn't ready on this iPhone yet.", bundle: .module, comment: "AppleCloudFailure")
+            action = String(localized: "Try later or choose an on-device brain.", bundle: .module, comment: "AppleCloudFailure")
         case .serviceUnavailable:
-            cause = "Apple Private Cloud Compute is temporarily unavailable."
-            action = "Try later or choose an on-device brain."
+            cause = String(localized: "Apple Private Cloud Compute is temporarily unavailable.", bundle: .module, comment: "AppleCloudFailure")
+            action = String(localized: "Try later or choose an on-device brain.", bundle: .module, comment: "AppleCloudFailure")
         case .network:
-            cause = "Pocketd couldn't reach Apple Private Cloud Compute."
-            action = "Check your internet connection or choose an on-device brain."
+            cause = String(localized: "Pocketd couldn't reach Apple Private Cloud Compute.", bundle: .module, comment: "AppleCloudFailure")
+            action = String(localized: "Check your internet connection or choose an on-device brain.", bundle: .module, comment: "AppleCloudFailure")
         case let .limitReached(reset):
-            cause = "You've reached today's Apple Private Cloud Compute limit."
-                + (reset.map { " It resets \($0.formatted(date: .abbreviated, time: .shortened))." } ?? "")
-            action = "Wait for it to reset or choose an on-device brain."
+            cause = String(localized: "You've reached today's Apple Private Cloud Compute limit.", bundle: .module, comment: "AppleCloudFailure")
+                + (reset.map { String(localized: " It resets \($0.formatted(date: .abbreviated, time: .shortened)).", bundle: .module, comment: "AppleCloudFailure · FRAGMENT: joined with other words at runtime") } ?? "")
+            action = String(localized: "Wait for it to reset or choose an on-device brain.", bundle: .module, comment: "AppleCloudFailure")
         case .busy:
-            cause = "Apple Private Cloud Compute is busy."
-            action = "Try later or choose an on-device brain."
+            cause = String(localized: "Apple Private Cloud Compute is busy.", bundle: .module, comment: "AppleCloudFailure")
+            action = String(localized: "Try later or choose an on-device brain.", bundle: .module, comment: "AppleCloudFailure")
         case .timedOut:
-            cause = "Apple Private Cloud Compute didn't answer in time."
-            action = "Try later or choose an on-device brain."
+            cause = String(localized: "Apple Private Cloud Compute didn't answer in time.", bundle: .module, comment: "AppleCloudFailure")
+            action = String(localized: "Try later or choose an on-device brain.", bundle: .module, comment: "AppleCloudFailure")
         case .refused:
-            cause = "Apple Private Cloud Compute declined this request."
-            action = "Try rephrasing your question."
+            cause = String(localized: "Apple Private Cloud Compute declined this request.", bundle: .module, comment: "AppleCloudFailure")
+            action = String(localized: "Try rephrasing your question.", bundle: .module, comment: "AppleCloudFailure")
         case .unsupportedLanguage:
-            cause = "Apple Private Cloud Compute can't answer in this language."
-            action = "Try another language or choose an on-device brain."
+            cause = String(localized: "Apple Private Cloud Compute can't answer in this language.", bundle: .module, comment: "AppleCloudFailure")
+            action = String(localized: "Try another language or choose an on-device brain.", bundle: .module, comment: "AppleCloudFailure")
         case .contextExceeded:
-            cause = "This conversation got too long."
-            action = "Start a new chat to keep going."
+            cause = String(localized: "This conversation got too long.", bundle: .module, comment: "AppleCloudFailure")
+            action = String(localized: "Start a new chat to keep going.", bundle: .module, comment: "AppleCloudFailure")
         case .other:
-            cause = "Apple Private Cloud Compute couldn't finish this reply."
-            action = "Try later or choose an on-device brain."
+            cause = String(localized: "Apple Private Cloud Compute couldn't finish this reply.", bundle: .module, comment: "AppleCloudFailure")
+            action = String(localized: "Try later or choose an on-device brain.", bundle: .module, comment: "AppleCloudFailure")
         }
         // A failed narration does not roll back an EventKit write. In
         // particular, don't advise simply retrying a change after a disconnect.
-        return cause + " " + (afterWrite ? "Check your calendar or reminders before asking for the change again." : action)
+        return cause + " " + (afterWrite ? String(localized: "Check your calendar or reminders before asking for the change again.", bundle: .module, comment: "AppleCloudFailure") : action)
     }
 }

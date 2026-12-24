@@ -263,15 +263,15 @@ public struct BuiltInBrainOffer: Sendable, Equatable {
     /// The link under that footnote, which opens Settings.
     public var settingsAction: String?
 
-    public static let title = "Built into iPhone"
-    public static let provider = "Apple Intelligence"
+    public static let title = String(localized: "Built into iPhone", bundle: .module, comment: "Button label · BrainChoice")
+    public static let provider = String(localized: "Apple Intelligence", bundle: .module, comment: "Title · BrainChoice")
     /// Onboarding's option row, beside the download's.
-    public static let onboardingDetail = "Ready now, nothing to download"
-    public static let readyDetail = "Apple Intelligence · Nothing to download · Ready"
-    public static let gettingReadyDetail = "Apple Intelligence · Nothing to download · Getting ready"
-    public static let unavailableFootnote = "Built-in AI isn't available on this iPhone."
-    public static let languageFootnote = "Built-in AI doesn't speak your iPhone's language yet."
-    public static let turnOnAction = "Turn on Apple Intelligence in Settings"
+    public static let onboardingDetail = String(localized: "Ready now, nothing to download", bundle: .module, comment: "Explanatory text · BrainChoice")
+    public static let readyDetail = String(localized: "Apple Intelligence · Nothing to download · Ready", bundle: .module, comment: "Explanatory text · BrainChoice")
+    public static let gettingReadyDetail = String(localized: "Apple Intelligence · Nothing to download · Getting ready", bundle: .module, comment: "Explanatory text · BrainChoice")
+    public static let unavailableFootnote = String(localized: "Built-in AI isn't available on this iPhone.", bundle: .module, comment: "Explanatory text · BrainChoice")
+    public static let languageFootnote = String(localized: "Built-in AI doesn't speak your iPhone's language yet.", bundle: .module, comment: "Explanatory text · BrainChoice")
+    public static let turnOnAction = String(localized: "Turn on Apple Intelligence in Settings", bundle: .module, comment: "Button label · BrainChoice")
 
     public static func make(for availability: BuiltInBrainAvailability) -> BuiltInBrainOffer {
         switch availability {
@@ -312,11 +312,11 @@ public struct BuiltInBrainOffer: Sendable, Equatable {
     /// use. One short phrase, per §3.5.
     public static func rowStatus(for availability: BuiltInBrainAvailability) -> String {
         switch availability {
-        case .available: "Ready"
-        case .gettingReady: "Getting ready"
-        case .turnedOff: "Turn on Apple Intelligence"
-        case .unsupportedLanguage: "Not available in your language"
-        case .notEligible: "Not available on this iPhone"
+        case .available: String(localized: "Ready", bundle: .module, comment: "Status, keep short · BrainChoice")
+        case .gettingReady: String(localized: "Getting ready", bundle: .module, comment: "BrainChoice")
+        case .turnedOff: String(localized: "Turn on Apple Intelligence", bundle: .module, comment: "BrainChoice")
+        case .unsupportedLanguage: String(localized: "Not available in your language", bundle: .module, comment: "BrainChoice")
+        case .notEligible: String(localized: "Not available on this iPhone", bundle: .module, comment: "BrainChoice")
         }
     }
 }

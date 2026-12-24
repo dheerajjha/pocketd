@@ -34,7 +34,7 @@ struct DayDetailView: View {
 
     var body: some View {
         DetailPage(
-            title: "Your day",
+            title: String(localized: "Your day", comment: "Screen title · DayDetailView"),
             summary: agenda?.summary,
             composer: PageQuestion.composer(agenda?.suggestion, topic: .day, navigator: navigator, model: model)
         ) {
@@ -104,9 +104,9 @@ struct DayDetailView: View {
     private func links(for event: DayEvent) -> [DataRow.Link] {
         var links: [DataRow.Link] = []
         if let directions = event.directionsURL {
-            links.append(.init("Directions") { openURL(directions) })
+            links.append(.init(String(localized: "Directions", comment: "DayDetailView")) { openURL(directions) })
         }
-        links.append(.init("Open in Calendar") { openURL(event.calendarURL) })
+        links.append(.init(String(localized: "Open in Calendar", comment: "DayDetailView")) { openURL(event.calendarURL) })
         return links
     }
 

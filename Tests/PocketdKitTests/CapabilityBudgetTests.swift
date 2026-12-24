@@ -333,7 +333,7 @@ struct CapabilityBudgetTests {
         #expect(alarms?.reason == .overBudget)
         #expect(alarms?.additionalTokens == 188)
         #expect(alarms?.contextTokens == 8192)
-        #expect(alarms?.explanation.contains("8192-token context") == true)
+        #expect(alarms?.explanation.contains("\(8192.formatted())-token context") == true)
 
         // Priced cumulatively: timers sit behind alarms in the order, so their
         // price is what it costs to reach them, not what they weigh alone.
@@ -506,7 +506,7 @@ struct CapabilityBudgetTests {
         // to a stepper that cannot fix it.
         #expect(refused.contextTokens == nil)
         #expect(refused.explanation.contains("any context this app offers"))
-        #expect(refused.explanation.contains("\(refused.additionalTokens) more tokens"))
+        #expect(refused.explanation.contains("\(refused.additionalTokens.formatted()) more tokens"))
         #expect(refused.explanation.contains("-token context") == false)
     }
 

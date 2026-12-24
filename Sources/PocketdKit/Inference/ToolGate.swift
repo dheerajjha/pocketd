@@ -171,19 +171,19 @@ public extension ToolGate.Decision {
     func explanation(modelName: String) -> String? {
         switch self {
         case .declaredCapable:
-            return "\(modelName) can work with apps you choose to connect."
+            return String(localized: "\(modelName) can work with apps you choose to connect.", bundle: .module, comment: "Explanatory text · ToolGate")
         case .inferredCapable:
-            return "The chat template for \(modelName) describes tool calls, but Pocketd hasn't verified that this brain can use them."
+            return String(localized: "The chat template for \(modelName) describes tool calls, but Pocketd hasn't verified that this brain can use them.", bundle: .module, comment: "ToolGate")
         case .declaredIncapable:
-            return "\(modelName) is for chat only in Pocketd. \(DayAccess.connectedAppsHint)"
+            return String(localized: "\(modelName) is for chat only in Pocketd. \(DayAccess.connectedAppsHint)", bundle: .module, comment: "ToolGate")
         case .templateHasNoTools:
-            return "The chat template for \(modelName) doesn't support tools. \(DayAccess.connectedAppsHint)"
+            return String(localized: "The chat template for \(modelName) doesn't support tools. \(DayAccess.connectedAppsHint)", bundle: .module, comment: "ToolGate")
         case .tooSmall:
-            return "Pocketd uses \(modelName) for chat only because this small brain hasn't been verified for tools. \(DayAccess.connectedAppsHint)"
+            return String(localized: "Pocketd uses \(modelName) for chat only because this small brain hasn't been verified for tools. \(DayAccess.connectedAppsHint)", bundle: .module, comment: "ToolGate")
         case .unreadable:
-            return "Pocketd couldn't tell from the file whether \(modelName) supports tools. \(DayAccess.connectedAppsHint)"
+            return String(localized: "Pocketd couldn't tell from the file whether \(modelName) supports tools. \(DayAccess.connectedAppsHint)", bundle: .module, comment: "ToolGate")
         case .noModelLoaded:
-            return "No model is loaded."
+            return String(localized: "No model is loaded.", bundle: .module, comment: "ToolGate")
         }
     }
 

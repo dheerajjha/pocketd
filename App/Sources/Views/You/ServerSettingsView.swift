@@ -36,9 +36,9 @@ struct ServerSettingsView: View {
 
     /// nil when the field is a usable port.
     private var portProblem: String? {
-        guard !portText.isEmpty else { return "Enter a port." }
-        guard let value = Int(portText) else { return "Ports are numbers." }
-        guard (1...65535).contains(value) else { return "Port must be between 1 and 65535." }
+        guard !portText.isEmpty else { return String(localized: "Enter a port.", comment: "Explanatory text · ServerSettingsView") }
+        guard let value = Int(portText) else { return String(localized: "Ports are numbers.", comment: "Explanatory text · ServerSettingsView") }
+        guard (1...65535).contains(value) else { return String(localized: "Port must be between 1 and 65535.", comment: "ServerSettingsView") }
         return nil
     }
 
@@ -48,8 +48,8 @@ struct ServerSettingsView: View {
 
     var body: some View {
         YouDetailScreen(
-            title: "Server settings",
-            subtitle: "How this iPhone answers other devices. Nothing changes until you tap Apply."
+            title: String(localized: "Server settings", comment: "Screen title · ServerSettingsView"),
+            subtitle: String(localized: "How this iPhone answers other devices. Nothing changes until you tap Apply.", comment: "Screen subtitle · ServerSettingsView")
         ) {
             network
             access
@@ -80,16 +80,16 @@ struct ServerSettingsView: View {
 
     private var network: some View {
         YouSection(
-            "Network",
-            footnote: "Most apps expect port 11434. Changing it disconnects paired devices."
+            String(localized: "Network", comment: "Section heading in settings · ServerSettingsView"),
+            footnote: String(localized: "Most apps expect port 11434. Changing it disconnects paired devices.", comment: "Footnote under a settings section · ServerSettingsView")
         ) {
             MenuRow(
-                title: "Reachable from",
+                title: String(localized: "Reachable from", comment: "Button label · ServerSettingsView"),
                 selection: $draft.binding,
                 options: ServerConfiguration.Binding.allCases.map { ($0, $0.title) }
             )
             RowDivider(inset: 0)
-            RowShell(title: "Port", detail: nil) {
+            RowShell(title: String(localized: "Port", comment: "Settings row label · ServerSettingsView"), detail: nil) {
                 TextField("11434", text: $portText)
                     .font(Font.pd.monoValue)
                     .foregroundStyle(Color.pd.ink)
@@ -122,33 +122,33 @@ struct ServerSettingsView: View {
 
     private var access: some View {
         YouSection(
-            "Access",
-            footnote: "Without a key, anything on your Wi-Fi can use Pocketd. Only turn it off on a network you trust."
+            String(localized: "Access", comment: "Section heading in settings · ServerSettingsView"),
+            footnote: String(localized: "Without a key, anything on your Wi-Fi can use Pocketd. Only turn it off on a network you trust.", comment: "Footnote under a settings section · ServerSettingsView")
         ) {
-            ToggleRow(title: "Require a key", detail: nil, isOn: $draft.requiresAuth)
+            ToggleRow(title: String(localized: "Require a key", comment: "Settings row label · ServerSettingsView"), detail: nil, isOn: $draft.requiresAuth)
             if draft.requiresAuth {
                 RowDivider(inset: 0)
                 keyBlock
                 RowDivider(inset: 0)
-                ActionRow(symbol: "doc.on.doc", title: "Copy the key", detail: nil) {
+                ActionRow(symbol: "doc.on.doc", title: String(localized: "Copy the key", comment: "Button label · ServerSettingsView"), detail: nil) {
                     // The live key, not the draft: a key that is not applied
                     // yet is one no request would be accepted with.
                     UIPasteboard.general.string = model.configuration.apiKey
                     Haptics.success()
-                    toasts.show("Key copied", symbol: "doc.on.doc")
+                    toasts.show(String(localized: "Key copied", comment: "Short toast message · ServerSettingsView"), symbol: "doc.on.doc")
                 }
                 RowDivider()
                 ActionRow(
                     symbol: "key",
-                    title: "Make a new key",
-                    detail: "Paired devices have to pair again",
+                    title: String(localized: "Make a new key", comment: "Button label · ServerSettingsView"),
+                    detail: String(localized: "Paired devices have to pair again", comment: "Row description · ServerSettingsView"),
                     isDestructive: true
                 ) {
                     showKeyWarning = true
                 }
             }
             RowDivider(inset: 0)
-            ToggleRow(title: "Allow browser requests (CORS)", detail: nil, isOn: $draft.allowCORS)
+            ToggleRow(title: String(localized: "Allow browser requests (CORS)", comment: "Settings row label · ServerSettingsView"), detail: nil, isOn: $draft.allowCORS)
         }
     }
 
@@ -188,25 +188,25 @@ struct ServerSettingsView: View {
 
     private var answers: some View {
         YouSection(
-            "Answers",
-            footnote: "A longer limit uses more memory. One request at a time keeps every answer fastest."
+            String(localized: "Answers", comment: "Section heading in settings · ServerSettingsView"),
+            footnote: String(localized: "A longer limit uses more memory. One request at a time keeps every answer fastest.", comment: "Footnote under a settings section · ServerSettingsView")
         ) {
             ToggleRow(
-                title: "Think before answering",
-                detail: "Other devices only. Slower, sometimes better on hard questions.",
+                title: String(localized: "Think before answering", comment: "Settings row label · ServerSettingsView"),
+                detail: String(localized: "Other devices only. Slower, sometimes better on hard questions.", comment: "Row description · ServerSettingsView"),
                 isOn: $draft.reasoningEnabled
             )
             RowDivider(inset: 0)
             StepperRow(
-                title: "Context limit",
+                title: String(localized: "Context limit", comment: "Settings row label · ServerSettingsView"),
                 value: $draft.maxContextTokens,
                 range: 512...32_768,
                 step: 512,
-                display: { "\(Format.count($0)) tokens" }
+                display: { String(localized: "\(Format.count($0)) tokens", comment: "ServerSettingsView") }
             )
             RowDivider(inset: 0)
             StepperRow(
-                title: "Requests at once",
+                title: String(localized: "Requests at once", comment: "Settings row label · ServerSettingsView"),
                 value: $draft.maxConcurrentRequests,
                 range: 1...4,
                 step: 1,
@@ -219,18 +219,18 @@ struct ServerSettingsView: View {
 
     private var device: some View {
         YouSection(
-            "This iPhone",
-            footnote: "Paused, other devices are asked to wait rather than refused. Charging lifts the battery floor."
+            String(localized: "This iPhone", comment: "Section heading in settings · ServerSettingsView"),
+            footnote: String(localized: "Paused, other devices are asked to wait rather than refused. Charging lifts the battery floor.", comment: "Footnote under a settings section · ServerSettingsView")
         ) {
-            ToggleRow(title: "Keep the screen awake while on", detail: nil, isOn: $draft.keepAwakeWhileServing)
+            ToggleRow(title: String(localized: "Keep the screen awake while on", comment: "Settings row label · ServerSettingsView"), detail: nil, isOn: $draft.keepAwakeWhileServing)
             RowDivider(inset: 0)
             MenuRow(
-                title: "Pause when hot",
+                title: String(localized: "Pause when hot", comment: "Button label · ServerSettingsView"),
                 selection: $draft.thermalTolerance,
                 options: ThermalTolerance.allCases.map { ($0, $0.title) }
             )
             RowDivider(inset: 0)
-            RowShell(title: "Pause below battery", detail: nil) {
+            RowShell(title: String(localized: "Pause below battery", comment: "Settings row label · ServerSettingsView"), detail: nil) {
                 HStack(spacing: PDSpacing.xs) {
                     Text(batteryFloorText)
                         .font(Font.pd.monoValue)
@@ -258,26 +258,26 @@ struct ServerSettingsView: View {
     }
 
     private var batteryFloorText: String {
-        draft.pauseBelowBatteryLevel <= 0 ? "Never" : "\(Int((draft.pauseBelowBatteryLevel * 100).rounded()))%"
+        draft.pauseBelowBatteryLevel <= 0 ? String(localized: "Never", comment: "Explanatory text · ServerSettingsView") : "\(Int((draft.pauseBelowBatteryLevel * 100).rounded()))%"
     }
 
     // MARK: - Sampling
 
     private var sampling: some View {
         YouSection(
-            "Sampling",
-            footnote: "What a request gets when it doesn't set its own. A request that sends a value still wins."
+            String(localized: "Sampling", comment: "Section heading in settings · ServerSettingsView"),
+            footnote: String(localized: "What a request gets when it doesn't set its own. A request that sends a value still wins.", comment: "Footnote under a settings section · ServerSettingsView")
         ) {
-            SliderRow(title: "Temperature", value: $draft.sampling.temperature, range: 0...2, step: 0.05)
+            SliderRow(title: String(localized: "Temperature", comment: "Settings row label · ServerSettingsView"), value: $draft.sampling.temperature, range: 0...2, step: 0.05)
             RowDivider(inset: 0)
-            SliderRow(title: "Top-p", value: $draft.sampling.topP, range: 0...1, step: 0.01)
+            SliderRow(title: String(localized: "Top-p", comment: "Settings row label · ServerSettingsView"), value: $draft.sampling.topP, range: 0...1, step: 0.01)
             RowDivider(inset: 0)
-            StepperRow(title: "Top-k", value: $draft.sampling.topK, range: 0...200, step: 1, display: { "\($0)" })
+            StepperRow(title: String(localized: "Top-k", comment: "Settings row label · ServerSettingsView"), value: $draft.sampling.topK, range: 0...200, step: 1, display: { "\($0)" })
             RowDivider(inset: 0)
-            SliderRow(title: "Repeat penalty", value: $draft.sampling.repeatPenalty, range: 1...2, step: 0.01)
+            SliderRow(title: String(localized: "Repeat penalty", comment: "Settings row label · ServerSettingsView"), value: $draft.sampling.repeatPenalty, range: 1...2, step: 0.01)
             RowDivider(inset: 0)
             ToggleRow(
-                title: "Fixed seed",
+                title: String(localized: "Fixed seed", comment: "Settings row label · ServerSettingsView"),
                 detail: nil,
                 isOn: Binding(
                     get: { draft.sampling.seed != nil },
@@ -285,7 +285,7 @@ struct ServerSettingsView: View {
                 )
             )
             if draft.sampling.seed != nil {
-                RowShell(title: "Seed", detail: nil) {
+                RowShell(title: String(localized: "Seed", comment: "Settings row label · ServerSettingsView"), detail: nil) {
                     TextField("0", value: Binding(
                         get: { draft.sampling.seed ?? 0 },
                         set: { draft.sampling.seed = $0 }
@@ -300,7 +300,7 @@ struct ServerSettingsView: View {
                 }
             }
             RowDivider(inset: 0)
-            ActionRow(symbol: "arrow.uturn.backward", title: "Put the defaults back", detail: nil) {
+            ActionRow(symbol: "arrow.uturn.backward", title: String(localized: "Put the defaults back", comment: "Button label · ServerSettingsView"), detail: nil) {
                 draft.sampling = Self.shippedSampling
             }
             .disabled(draft.sampling == Self.shippedSampling)
@@ -311,7 +311,7 @@ struct ServerSettingsView: View {
 
     private var apply: some View {
         PrimaryButton(
-            title: "Apply",
+            title: String(localized: "Apply", comment: "Button · ServerSettingsView"),
             arrow: false,
             isEnabled: portProblem == nil && !isUnchanged
         ) {
@@ -323,7 +323,7 @@ struct ServerSettingsView: View {
             draft.port = port
             Task {
                 await model.applyConfiguration(draft)
-                toasts.show("Applied", symbol: "checkmark.circle", tint: .pd.positive)
+                toasts.show(String(localized: "Applied", comment: "Short toast message · ServerSettingsView"), symbol: "checkmark.circle", tint: .pd.positive)
             }
         }
         .padding(.top, PDSpacing.xs)

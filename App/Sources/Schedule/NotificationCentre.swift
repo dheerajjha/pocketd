@@ -280,7 +280,7 @@ final class NotificationCentre {
         switch task.body {
         case .watcher:
             content.title = bannerTitle(for: task)
-            content.body = "Due now. Tap to see it."
+            content.body = String(localized: "Due now. Tap to see it.", comment: "NotificationCentre")
         case .prompt:
             // Not "Pocketd can only think while it is open", which is what
             // this said in v2: a sentence about the engine on the lock screen,
@@ -411,7 +411,7 @@ final class NotificationCentre {
     }
 
     /// The line under a routine that asks Pocketd a question.
-    private static let questionBody = "Tap to read it."
+    private static let questionBody = String(localized: "Tap to read it.", comment: "NotificationCentre")
 
     /// Announces a brief routine whose day a background refresh managed to
     /// read.

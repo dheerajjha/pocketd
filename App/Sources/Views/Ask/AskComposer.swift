@@ -58,8 +58,8 @@ struct AskComposer<Accessory: View>: View {
                     .transition(.opacity)
             } else if dictation.canContinue {
                 HStack {
-                    Primer("The mic has stopped.")
-                    TextLink("Continue dictating", symbol: "mic") {
+                    Primer(String(localized: "The mic has stopped.", comment: "Note shown before an iOS permission prompt · AskComposer"))
+                    TextLink(String(localized: "Continue dictating", comment: "Link button · AskComposer"), symbol: "mic") {
                         guard dictation.canContinue, acceptsDictation,
                               dictation.owns(draft: model.draft, in: model.currentConversationID) else { return }
                         cancelDictation()
@@ -68,7 +68,7 @@ struct AskComposer<Accessory: View>: View {
                     .accessibilityIdentifier("ask.mic.continue")
                 }
             } else if micPhase != .idle {
-                Primer(micPhase == .starting ? "Starting microphone…" : micPhase == .finishing ? "Finishing dictation…" : "Tap the stop button to finish.")
+                Primer(micPhase == .starting ? String(localized: "Starting microphone…", comment: "Note shown before an iOS permission prompt · AskComposer") : micPhase == .finishing ? String(localized: "Finishing dictation…", comment: "Note shown before an iOS permission prompt · AskComposer") : String(localized: "Tap the stop button to finish.", comment: "Note shown before an iOS permission prompt · AskComposer"))
                     .padding(.horizontal, PDSpacing.xxs)
             } else {
                 accessory
@@ -76,7 +76,7 @@ struct AskComposer<Accessory: View>: View {
 
             AskBar(
                 text: draft,
-                placeholder: "Ask anything…",
+                placeholder: String(localized: "Ask anything…", comment: "Placeholder in the question field · AskComposer"),
                 micPhase: micPhase,
                 canSend: canSend,
                 showsMic: !awaitingDispatch && !model.isGenerating && (dictation.id != nil || voice.isSupported),
@@ -267,7 +267,7 @@ struct AskComposer<Accessory: View>: View {
             if voice.authorization != .granted {
                 if voice.authorization == .unknown {
                     withAnimation(PDMotion.gentle) {
-                        primer = "Pocketd turns your voice into text on this iPhone. iOS may ask for access."
+                        primer = String(localized: "Pocketd turns your voice into text on this iPhone. iOS may ask for access.", comment: "AskComposer")
                     }
                     // Long enough to be read before the system's alert dims
                     // the screen; it stays readable beneath it.
@@ -323,7 +323,7 @@ struct AskComposer<Accessory: View>: View {
         case .reviewFinal(let words):
             model.draft = words
             isFocused = true
-            toasts?.show("Review your question, then tap Send.", symbol: "pencil", tint: .pd.accent)
+            toasts?.show(String(localized: "Review your question, then tap Send.", comment: "Short toast message · AskComposer"), symbol: "pencil", tint: .pd.accent)
         case .review(let message):
             toasts?.show(message, symbol: "mic.slash", tint: .pd.caution)
             isFocused = true

@@ -24,10 +24,10 @@ public enum Ability: String, Sendable, Equatable, CaseIterable, Identifiable, Co
     /// The row's heading.
     public var title: String {
         switch self {
-        case .calendar: "Calendar"
-        case .reminders: "Reminders"
-        case .health: "Health"
-        case .localServer: "Serve on your network"
+        case .calendar: String(localized: "Calendar", bundle: .module, comment: "Title · Ability")
+        case .reminders: String(localized: "Reminders", bundle: .module, comment: "Ability")
+        case .health: String(localized: "Health", bundle: .module, comment: "Ability")
+        case .localServer: String(localized: "Serve on your network", bundle: .module, comment: "Ability")
         }
     }
 
@@ -47,15 +47,15 @@ public enum Ability: String, Sendable, Equatable, CaseIterable, Identifiable, Co
     public var summary: String {
         switch self {
         case .calendar:
-            "Ask what is on today or whether Thursday is free, and add events by asking."
+            String(localized: "Ask what is on today or whether Thursday is free, and add events by asking.", bundle: .module, comment: "Explanatory text · Ability")
         case .reminders:
-            "Ask what is due or overdue, set reminders that repeat, and tick them off."
+            String(localized: "Ask what is due or overdue, set reminders that repeat, and tick them off.", bundle: .module, comment: "Ability")
         case .health:
-            "Ask how you slept, how active you have been, or where your heart rate sits."
+            String(localized: "Ask how you slept, how active you have been, or where your heart rate sits.", bundle: .module, comment: "Ability")
         case .localServer:
             // No vendor names: none may appear in the app's words, and this
             // one is a sentence a screen could print.
-            "Use Pocketd from your laptop, with the chat apps you already have."
+            String(localized: "Use Pocketd from your laptop, with the chat apps you already have.", bundle: .module, comment: "Ability")
         }
     }
 
@@ -70,10 +70,10 @@ public enum Ability: String, Sendable, Equatable, CaseIterable, Identifiable, Co
     /// What the user calls the thing being read, for the sentences below.
     public var noun: String {
         switch self {
-        case .calendar: "your calendar"
-        case .reminders: "your reminders"
-        case .health: "your health data"
-        case .localServer: "this phone's model"
+        case .calendar: String(localized: "your calendar", bundle: .module, comment: "Ability · FRAGMENT: joined with other words at runtime")
+        case .reminders: String(localized: "your reminders", bundle: .module, comment: "Ability · FRAGMENT: joined with other words at runtime")
+        case .health: String(localized: "your health data", bundle: .module, comment: "Ability · FRAGMENT: joined with other words at runtime")
+        case .localServer: String(localized: "this phone's model", bundle: .module, comment: "Ability · FRAGMENT: joined with other words at runtime")
         }
     }
 
@@ -119,8 +119,8 @@ public enum Ability: String, Sendable, Equatable, CaseIterable, Identifiable, Co
     public var systemSettingsPath: String? {
         switch self {
         case .calendar, .reminders: entity?.settingsPath
-        case .health: "Settings › Privacy & Security › Health › Pocketd"
-        case .localServer: "Settings › Privacy & Security › Local Network › Pocketd"
+        case .health: String(localized: "Settings › Privacy & Security › Health › Pocketd", bundle: .module, comment: "Ability")
+        case .localServer: String(localized: "Settings › Privacy & Security › Local Network › Pocketd", bundle: .module, comment: "Ability")
         }
     }
 
@@ -144,4 +144,4 @@ public enum Ability: String, Sendable, Equatable, CaseIterable, Identifiable, Co
 /// `RequestOrigin.mayReachPersonalData`, and a claim about code belongs next to
 /// something that can be tested against it.
 public let abilityNetworkExclusionNote =
-    "Requests that arrive over the network never reach your calendar, reminders or health data, and can never change them. Only the assistant on this phone can, and only while you are using it — scheduled tasks read but never write."
+    String(localized: "Requests that arrive over the network never reach your calendar, reminders or health data, and can never change them. Only the assistant on this phone can, and only while you are using it — scheduled tasks read but never write.", bundle: .module, comment: "Explanatory text · Ability")

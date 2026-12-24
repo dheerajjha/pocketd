@@ -23,7 +23,7 @@ struct PrivacyView: View {
     }
 
     var body: some View {
-        YouDetailScreen(title: "Privacy") {
+        YouDetailScreen(title: String(localized: "Privacy", comment: "Screen title · PrivacyView")) {
             hero
             whoCanSeeIt
             whatLeaves
@@ -77,7 +77,7 @@ struct PrivacyView: View {
     // MARK: - Who can see it
 
     private var whoCanSeeIt: some View {
-        YouSection("Who can see it") {
+        YouSection(String(localized: "Who can see it", comment: "Section heading in settings · PrivacyView")) {
             ForEach(Array(StoredDataAudit.whoCanSeeIt.enumerated()), id: \.element.id) { index, promise in
                 if index > 0 { RowDivider() }
                 promiseRow(promise)
@@ -95,7 +95,7 @@ struct PrivacyView: View {
     // MARK: - What leaves the phone
 
     private var whatLeaves: some View {
-        YouSection("What leaves the phone", footnote: "Pocketd Pro purchases and restores go through Apple's App Store.") {
+        YouSection(String(localized: "What leaves the phone", comment: "Section heading in settings · PrivacyView"), footnote: String(localized: "Pocketd Pro purchases and restores go through Apple's App Store.", comment: "Footnote under a settings section · PrivacyView")) {
             if model.isUsingPrivateCloudCompute || model.cloudStatus.isListed {
                 promiseRow(StoredDataAudit.cloudRequests)
                 RowDivider()
@@ -103,7 +103,7 @@ struct PrivacyView: View {
             promiseRow(StoredDataAudit.brainDownloads)
             RowDivider()
             usageDataSwitch
-            TextLink("What this shares") {
+            TextLink(String(localized: "What this shares", comment: "Link button · PrivacyView")) {
                 details = DetailsRequest(focus: .usage)
             }
             .padding(.leading, PDMetric.iconTileSmall + PDSpacing.s)
@@ -127,7 +127,7 @@ struct PrivacyView: View {
         )
         return RowShell(
             symbol: "chart.bar",
-            title: "Share Usage Data",
+            title: String(localized: "Share Usage Data", comment: "Settings row label · PrivacyView"),
             detail: StoredDataAudit.usageDataDetail,
             trailingPlacement: typeSize.isAccessibilitySize ? .adaptive : .pinned
         ) {
@@ -148,40 +148,40 @@ struct PrivacyView: View {
         let plan = audit.deletionPlan(model)
         let measuring = audit.survey == nil
 
-        return YouSection("What you can delete") {
+        return YouSection(String(localized: "What you can delete", comment: "Section heading in settings · PrivacyView")) {
             if measuring {
-                RowShell(symbol: "trash", title: "Conversations", detail: "Counting…") { EmptyView() }
+                RowShell(symbol: "trash", title: String(localized: "Conversations", comment: "Settings row label · PrivacyView"), detail: String(localized: "Counting…", comment: "Row description · PrivacyView")) { EmptyView() }
             } else if conversations.fileCount + conversations.remnantCount > 0 {
                 ActionRow(
                     symbol: "trash",
-                    title: "Delete conversations",
+                    title: String(localized: "Delete conversations", comment: "Button label · PrivacyView"),
                     // Files this build cannot open are still conversations
                     // somebody had, so they are counted by size rather than
                     // reported as "0 conversations" beside a non-zero size.
                     detail: conversations.readableCount > 0
                         ? "\(Format.counted(conversations.readableCount, "conversation")) · \(pdBytes(conversations.byteCount))"
-                        : "\(pdBytes(conversations.byteCount)) of conversation files",
+                        : String(localized: "\(pdBytes(conversations.byteCount)) of conversation files", comment: "Row description · PrivacyView"),
                     isDestructive: true
                 ) {
                     pending = .conversations
                 }
             } else {
-                RowShell(symbol: "trash", title: "Conversations", detail: "None on this iPhone") { EmptyView() }
+                RowShell(symbol: "trash", title: String(localized: "Conversations", comment: "Settings row label · PrivacyView"), detail: String(localized: "None on this iPhone", comment: "Row description · PrivacyView")) { EmptyView() }
             }
             RowDivider()
             if measuring {
-                RowShell(symbol: "trash", title: "Everything Pocketd stores", detail: "Counting…") { EmptyView() }
+                RowShell(symbol: "trash", title: String(localized: "Everything Pocketd stores", comment: "Settings row label · PrivacyView"), detail: String(localized: "Counting…", comment: "Row description · PrivacyView")) { EmptyView() }
             } else if !plan.isEmpty {
                 ActionRow(
                     symbol: "trash",
-                    title: "Delete everything Pocketd stores",
-                    detail: "\(pdBytes(plan.byteCount)) on this iPhone",
+                    title: String(localized: "Delete everything Pocketd stores", comment: "Button label · PrivacyView"),
+                    detail: String(localized: "\(pdBytes(plan.byteCount)) on this iPhone", comment: "Row description · PrivacyView"),
                     isDestructive: true
                 ) {
                     pending = .everything
                 }
             } else {
-                RowShell(symbol: "trash", title: "Everything Pocketd stores", detail: "Nothing left to delete") { EmptyView() }
+                RowShell(symbol: "trash", title: String(localized: "Everything Pocketd stores", comment: "Settings row label · PrivacyView"), detail: String(localized: "Nothing left to delete", comment: "Row description · PrivacyView")) { EmptyView() }
             }
             if let freed = audit.lastFreed {
                 Text("\(freed) freed.")
@@ -200,8 +200,8 @@ struct PrivacyView: View {
         PDCard(padding: PDSpacing.m) {
             NavRow(
                 symbol: "doc.text.magnifyingglass",
-                title: "See the details",
-                detail: "Files on this iPhone, permissions and the services Pocketd uses"
+                title: String(localized: "See the details", comment: "Settings row label · PrivacyView"),
+                detail: String(localized: "Files on this iPhone, permissions and the services Pocketd uses", comment: "Row description · PrivacyView")
             ) {
                 details = DetailsRequest(focus: nil)
             }
@@ -218,12 +218,12 @@ struct PrivacyView: View {
 
         var title: String {
             switch self {
-            case .conversations: "Delete every conversation?"
-            case .everything: "Delete everything Pocketd stores?"
+            case .conversations: String(localized: "Delete every conversation?", comment: "Title · PrivacyView")
+            case .everything: String(localized: "Delete everything Pocketd stores?", comment: "PrivacyView")
             }
         }
 
-        var confirmTitle: String { "Delete" }
+        var confirmTitle: String { String(localized: "Delete", comment: "Title · PrivacyView") }
     }
 
     private func message(for action: Pending) -> String {
@@ -241,7 +241,7 @@ struct PrivacyView: View {
         case .everything: await audit.deleteEverythingDeletable(model)
         }
         if let freed = audit.lastFreed {
-            toasts.show("\(freed) freed", symbol: "trash")
+            toasts.show(String(localized: "\(freed) freed", comment: "Short toast message · PrivacyView"), symbol: "trash")
         }
     }
 }

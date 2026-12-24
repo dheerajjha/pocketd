@@ -67,11 +67,11 @@ public enum RoutineTemplate: String, CaseIterable, Sendable, Codable {
 
     public var title: String {
         switch self {
-        case .morningBrief: "Morning brief"
-        case .eveningWrapUp: "Evening wrap-up"
-        case .weeklyReview: "Weekly review"
-        case .overdueWatcher: "Overdue nudge"
-        case .sleepWatcher: "Sleep check"
+        case .morningBrief: String(localized: "Morning brief", bundle: .module, comment: "Title · RoutineTemplate")
+        case .eveningWrapUp: String(localized: "Evening wrap-up", bundle: .module, comment: "RoutineTemplate")
+        case .weeklyReview: String(localized: "Weekly review", bundle: .module, comment: "RoutineTemplate")
+        case .overdueWatcher: String(localized: "Overdue nudge", bundle: .module, comment: "RoutineTemplate")
+        case .sleepWatcher: String(localized: "Sleep check", bundle: .module, comment: "RoutineTemplate")
         }
     }
 
@@ -92,11 +92,11 @@ public enum RoutineTemplate: String, CaseIterable, Sendable, Codable {
     /// narrowest iPhone in support before the line wraps a third time.
     public var blurb: String {
         switch self {
-        case .morningBrief: "Your day in a few lines, ready when you wake."
-        case .eveningWrapUp: "What is still open, and how tomorrow starts."
-        case .weeklyReview: "Sunday evening: the week ahead, before it starts."
-        case .overdueWatcher: "A nudge when something on your list slips past its date."
-        case .sleepWatcher: "Tells you when last night was shorter than your usual."
+        case .morningBrief: String(localized: "Your day in a few lines, ready when you wake.", bundle: .module, comment: "Explanatory text · RoutineTemplate")
+        case .eveningWrapUp: String(localized: "What is still open, and how tomorrow starts.", bundle: .module, comment: "RoutineTemplate")
+        case .weeklyReview: String(localized: "Sunday evening: the week ahead, before it starts.", bundle: .module, comment: "RoutineTemplate")
+        case .overdueWatcher: String(localized: "A nudge when something on your list slips past its date.", bundle: .module, comment: "RoutineTemplate")
+        case .sleepWatcher: String(localized: "Tells you when last night was shorter than your usual.", bundle: .module, comment: "RoutineTemplate")
         }
     }
 
