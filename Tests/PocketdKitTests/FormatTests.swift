@@ -33,6 +33,16 @@ struct FormatTests {
 
     // MARK: - Durations
 
+    @Test("sleep tiles and countdowns use local units while prompts stay in English")
+    func localUnits() {
+        let ja = Locale(identifier: "ja_JP")
+        #expect(Format.minutesText(396, padded: false, locale: ja) == "6時間36分")
+        #expect(Format.minutesText(29, padded: false, locale: ja) == "29分")
+        #expect(Format.minutesText(420, padded: false, locale: ja) == "7時間")
+        #expect(Format.minutesText(396, padded: false, locale: Locale(identifier: "ru_RU")).contains("мин"))
+        #expect(HealthFormat.duration(396 * 60) == "6h 36m")
+    }
+
     @Test("an hour or more is the compact pair; under an hour says min")
     func durations() {
         #expect(Format.duration(6 * 3600 + 36 * 60) == "6h 36m")

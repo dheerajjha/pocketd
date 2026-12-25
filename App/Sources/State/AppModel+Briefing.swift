@@ -107,6 +107,7 @@ final class BriefingState {
 enum DemoClock {
     static var now: Date {
         #if DEBUG
+        if SampleScreen.requested { return SampleScreen.morning }
         let arguments = ProcessInfo.processInfo.arguments
         guard let index = arguments.firstIndex(of: "-pocketd.demoTime"),
               index + 1 < arguments.count else { return Date() }

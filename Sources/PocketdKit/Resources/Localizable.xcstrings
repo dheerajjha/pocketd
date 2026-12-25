@@ -5824,7 +5824,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ %2$@ तक चलता है"
+            "value" : "%1$@ %2$@ तक है"
           }
         },
         "hr" : {
@@ -132184,7 +132184,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لديك %1$@ بموعد استحقاق اليوم و%2$@ بموعد استحقاق فائت"
+            "value" : "لديك %1$@ لليوم، وعدد التذكيرات المتأخرة: %2$@"
           }
         },
         "ca" : {
@@ -132208,7 +132208,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "du hast heute %1$@ fällig und %2$@ überfällig"
+            "value" : "für heute hast du %1$@, überfällig: %2$@"
           }
         },
         "el" : {
@@ -132250,7 +132250,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "आज आपके %1$@ देय हैं और %2$@ अतिदेय हैं"
+            "value" : "आज के लिए %1$@, समय सीमा पार कर चुके रिमाइंडर: %2$@"
           }
         },
         "hr" : {
@@ -132280,13 +132280,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "今日が期限の%1$@があり、期限切れが%2$@件あります"
+            "value" : "今日が期限の%1$@、期限切れのものが%2$@件あります"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "오늘 마감인 %1$@ 있고, 기한이 지난 항목은 %2$@개 있어요"
+            "value" : "오늘 마감인 %1$@와 기한이 지난 항목 %2$@개가 있어요"
           }
         },
         "ms" : {
@@ -132304,7 +132304,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "je hebt %1$@ voor vandaag en %2$@ die verlopen zijn"
+            "value" : "je hebt %1$@ voor vandaag en nog %2$@ van eerder"
           }
         },
         "pl" : {
@@ -132346,7 +132346,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "du har %1$@ som förfaller idag och %2$@ i försening"
+            "value" : "du har %1$@ som förfaller i dag och %2$@ som redan har förfallit"
           }
         },
         "th" : {

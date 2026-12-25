@@ -29,6 +29,12 @@ generated from `project.yml` by XcodeGen) adds llama.cpp through LocalLLMClient 
   when a claim or a capture depends on exactly which code is running, use a TestFlight build.
 - Debug builds started from Xcode load Pocketd Pro from `App/Resources/Pocketd.storekit`. A simulator launched from the
   command line ignores that file; pass `-pocketd.proOverride on|off|early` instead.
+- For an isolated, read-only Debug preview, set `POCKETD_SAMPLE_SCREEN` to `ask-day`, `ask-reminder`, `brain`,
+  `today`, `sleep`, `routines`, `server` or `models`. `SampleApp` replaces the normal launch before any stores or
+  services start. It uses a separate defaults domain, fictional records and a display-only server state. The older
+  interactive seed and tour can write to EventKit. Keep them separate. A new language needs a row in `SampleDay`;
+  `SampleDayTests` checks every translated reminder against Ask. A mounted preview reports its locale and layout
+  in the container's `tmp/sample-ready.json`.
 
 ## Cancellation and dictation
 - An interrupted scheduled prompt stays due. A cancelled stream can end without throwing, even after emitting words; neither that prefix nor an empty result is a completed run.

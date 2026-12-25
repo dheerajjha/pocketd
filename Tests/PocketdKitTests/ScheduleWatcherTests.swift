@@ -362,6 +362,16 @@ struct ScheduleWatcherTests {
 
     // MARK: - The whole text
 
+    @Test("overdue reports use the whole counted phrase outside English")
+    func overduePhrase() async throws {
+        let row = Self.reminder("Something", dueHour: 9)
+        let headline = try await AppLanguage.$pretend.withValue("sv") {
+            let (result, _) = await evaluate(.reminders(.overdue), reminders: .rows([row], truncated: false))
+            return try report(result).headline
+        }
+        #expect(headline == Format.counted(1, "overdue reminder"))
+    }
+
     @Test("the text is the headline, the lines, and nothing invented in between")
     func textAssembly() async throws {
         let (result, _) = await evaluate(.events(.today), events: .rows([

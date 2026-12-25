@@ -136,6 +136,13 @@ struct AskMessageRow: View {
                     }
                 }
             }
+            #if DEBUG
+            .background {
+                if SampleScreen.current == .reminder, message.cards.contains(where: { undoOffer(for: $0) != nil }) {
+                    SampleMarker(screen: .reminder)
+                }
+            }
+            #endif
             // Lets a reader lift one row rather than the whole answer.
             .textSelection(.enabled)
             .contextMenu { copyButton }

@@ -49,6 +49,10 @@ struct AskView: View {
         }
         .task {
             #if DEBUG
+            if SampleScreen.requested {
+                writes = SampleScreen.writes
+                return
+            }
             // Every card shape on screen at once, without waiting on a brain
             // for each — see `AskPreviewChat`.
             await AskPreviewChat.seedIfRequested(into: model)

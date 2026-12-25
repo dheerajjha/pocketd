@@ -26,7 +26,7 @@ struct SectionLabel: View {
     var body: some View {
         Text(text.uppercased(with: AppLanguage.locale))
             .font(Font.pd.label)
-            .tracking(1.4)
+            .tracking(Font.pd.labelTracking)
             .foregroundStyle(tint)
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityLabel(text)
@@ -47,7 +47,7 @@ struct MiniLabel: View {
     var body: some View {
         Text(text.uppercased(with: AppLanguage.locale))
             .font(Font.pd.miniLabel)
-            .tracking(1.2)
+            .tracking(Font.pd.miniTracking)
             .foregroundStyle(tint)
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityLabel(text)

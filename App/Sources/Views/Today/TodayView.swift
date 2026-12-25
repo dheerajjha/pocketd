@@ -115,6 +115,9 @@ struct TodayView: View {
         .pdCanvas()
         .contextComposer(composer)
         .task {
+            #if DEBUG
+            if SampleScreen.requested { return }
+            #endif
             if !routinesKnown {
                 await model.loadScheduledTasks()
                 routinesKnown = true
@@ -446,7 +449,7 @@ struct TodayView: View {
     /// "Morning brief set for 7:30 AM on weekdays."
     static func morningBriefSet(_ recurrence: Recurrence) -> String {
         let hero = ScheduleWords.hero(recurrence)
-        let time = hero.period.map { "\(hero.time) \($0)" } ?? hero.time
+        let time = hero.period.map { hero.periodFirst ? "\($0) \(hero.time)" : "\(hero.time) \($0)" } ?? hero.time
         let days = ScheduleWords.pattern(recurrence)
         let when = switch days {
         case String(localized: "Weekdays", comment: "TodayView"): String(localized: "on weekdays", comment: "TodayView · FRAGMENT: joined with other words at runtime")

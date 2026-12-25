@@ -369,9 +369,13 @@ public enum TodayVerdicts {
     /// `29 min under`, `1h 5m over`, `about`. A phrase to finish with "your
     /// usual", shared by the tile, the brief and the Sleep page.
     public static func deltaPhrase(_ difference: TimeInterval) -> String {
+        deltaPhrase(difference, locale: .current)
+    }
+
+    static func deltaPhrase(_ difference: TimeInterval, locale: Locale) -> String {
         let minutes = Int((abs(difference) / 60).rounded())
         guard minutes >= 5 else { return String(localized: "about", bundle: .module, comment: "TodayVerdicts · FRAGMENT: joined with other words at runtime") }
-        let amount = Format.minutesText(minutes, padded: false)
+        let amount = Format.minutesText(minutes, padded: false, locale: locale)
         return difference < 0 ? String(localized: "\(amount) under", bundle: .module, comment: "TodayVerdicts") : String(localized: "\(amount) over", bundle: .module, comment: "TodayVerdicts")
     }
 

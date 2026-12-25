@@ -95,6 +95,16 @@ final class ProStore {
     /// How long the sheet waits for a price before it says Pro isn't available.
     private static let offerTimeout: Duration = .seconds(12)
 
+    #if DEBUG
+    /// The read-only sample has neither transactions nor listeners.
+    init(sample: ProEntitlement) {
+        recordAnalytics = { _ in }
+        publishAnalyticsPlan = { _ in }
+        entitlement = sample
+        hasChecked = true
+    }
+    #endif
+
     init(recordAnalytics: @escaping @MainActor (AnalyticsEvent) -> Void,
          publishAnalyticsPlan: @escaping @MainActor (AnalyticsPlan) -> Void = { _ in }) {
         self.recordAnalytics = recordAnalytics

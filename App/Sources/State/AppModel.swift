@@ -519,6 +519,46 @@ final class AppModel {
 
     // MARK: - Lifecycle
 
+    #if DEBUG
+    /// Preview only. No normal launch, persisted configuration, store load,
+    /// attached tools, system observers, downloads or listening socket.
+    init(sample: SampleScreen) {
+        precondition(UserDefaults.standard === SampleScreen.defaults)
+        let scratch = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let budget = DeviceBudget(physicalMemoryBytes: 8 << 30, hasIncreasedMemoryLimit: true, environment: .device)
+        let configuration = ServerConfiguration(apiKey: "")
+        let engine = LlamaEngine(fileURL: { _ in scratch })
+        self.configurationStore = ServerConfigurationStore(defaults: SampleScreen.defaults)
+        self.configuration = configuration
+        self.budget = budget
+        self.store = ModelStore(directory: scratch, budget: budget)
+        self.conversations = ConversationStore(directory: scratch)
+        self.tasks = ScheduledTaskStore(directory: scratch)
+        self.engine = engine
+        self.phoneBrain = PhoneBrain(downloaded: engine)
+        self.server = InferenceServer(configuration: configuration, engine: engine, models: { [] }, deviceBudget: budget)
+        analyticsConsent = .refused
+        hasCompletedOnboarding = true
+        builtInAvailability = BuiltInBrainAvailability.spokenLanguages.contains(AppLanguage.current) ? .available : .unsupportedLanguage
+        if sample == .brain, builtInAvailability == .available {
+            brainChoice = .builtIn
+            loadedModelID = ModelRecord.builtInID
+        } else if sample != .models {
+            let local = BrainRecommendation.recommended(for: budget)!
+            installed = [local]
+            brainChoice = .downloaded(id: local.id)
+            loadedModelID = local.id
+            personalDataToolGate = .declaredCapable
+        }
+        if sample == .server {
+            // RFC 5737 documentation address. This display value has no
+            // corresponding pairing session, listener or credential.
+            serverState = .running(host: "192.0.2.24", port: configuration.port)
+            pairing = .init(code: "123456", expires: Date().addingTimeInterval(280), attemptsRemaining: 3)
+        }
+    }
+    #endif
+
     init() {
         // The configuration comes first because the memory budget depends on
         // it: how much KV cache a model needs is set by the context this

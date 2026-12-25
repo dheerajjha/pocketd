@@ -130,6 +130,11 @@ struct AnswerCardView: View {
                 }
             }
             .padding(.top, PDSpacing.xxs)
+            #if DEBUG
+            .background {
+                if SampleScreen.current == .calendar { SampleMarker(screen: .calendar) }
+            }
+            #endif
         }
     }
 

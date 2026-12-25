@@ -210,8 +210,12 @@ public enum WatcherEvaluation {
             if leftPriority != rightPriority { return leftPriority < rightPriority }
             return left.title < right.title
         }
+        // A suffix cannot agree with the number and gender of “reminder”
+        // in every language. Use the complete counted phrase where available.
+        let overdue = filter == .overdue && !AppLanguage.isEnglish
         return WatcherReport(
-            headline: headline(count: rows.count, noun: "reminder", phrase: phrase(filter), truncated: truncated),
+            headline: headline(count: rows.count, noun: overdue ? "overdue reminder" : "reminder",
+                               phrase: overdue ? "" : phrase(filter), truncated: truncated),
             lines: ordered.prefix(WatcherReport.lineLimit).map { line(for: $0, calendar: calendar) },
             itemCount: rows.count,
             readTruncated: truncated
@@ -224,7 +228,7 @@ public enum WatcherEvaluation {
     static func headline(count: Int, noun: String, phrase: String, truncated: Bool) -> String {
         var counted = Format.counted(count, noun)
         if truncated, let digits = counted.range(of: Format.count(count)) { counted.insert("+", at: digits.upperBound) }
-        return "\(counted) \(phrase)"
+        return phrase.isEmpty ? counted : "\(counted) \(phrase)"
     }
 
     /// One event.

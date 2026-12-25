@@ -44,7 +44,12 @@ struct BrainView: View {
                 }
             }
         }
-        .task { await model.watchCloudStatus() }
+        .task {
+            #if DEBUG
+            if SampleScreen.requested { return }
+            #endif
+            await model.watchCloudStatus()
+        }
         .onDisappear { choosingCloud?.cancel() }
     }
 

@@ -1,3 +1,4 @@
+import PocketdKit
 import SwiftUI
 import UIKit
 
@@ -263,11 +264,15 @@ extension Font {
         /// Mono has exactly two jobs in this system: these small caps labels,
         /// and right-aligned values in a list (`monoValue`). Never a title, a
         /// hero number, or a word in a sentence.
-        static let label = Font.system(.caption2, design: .monospaced)
+        // Give joined letters and combining marks their natural advance.
+        static let naturalLabels = ["ar", "hi", "th"].contains(AppLanguage.current)
+        static let label = naturalLabels ? Font.system(.caption, weight: .medium) : Font.system(.caption2, design: .monospaced)
         /// An eyebrow inside a card or tile. The same style as `label` — text
         /// styles stop at `.caption2` — and set apart by `MiniLabel`'s tighter
         /// tracking.
-        static let miniLabel = Font.system(.caption2, design: .monospaced)
+        static let miniLabel = label
+        static let labelTracking: CGFloat = naturalLabels ? 0 : 1.4
+        static let miniTracking: CGFloat = naturalLabels ? 0 : 1.2
         /// A value right-aligned against other values in a list — "6:30",
         /// "7h 05m" — `.callout` mono semibold, 16pt.
         static let monoValue = Font.system(.callout, design: .monospaced, weight: .semibold)

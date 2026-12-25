@@ -38,7 +38,7 @@ struct HeroHeader<Trailing: View>: View {
                 .accessibilityAddTraits(.isHeader)
             Text(date.uppercased(with: AppLanguage.locale))
                 .font(Font.pd.label)
-                .tracking(1.4)
+                .tracking(Font.pd.labelTracking)
                 .foregroundStyle(Color.pd.inkSecondary)
                 .accessibilityLabel(date)
         }

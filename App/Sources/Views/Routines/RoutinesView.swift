@@ -186,6 +186,9 @@ struct RoutinesView: View {
         // this is a catch-up rather than the only load: a background refresh
         // settles runs into these files while the app is closed.
         .task {
+            #if DEBUG
+            if SampleScreen.requested { return }
+            #endif
             await model.loadScheduledTasks()
             hasLoaded = true
             // Writes whatever is owed while somebody is looking — the reason a
@@ -274,6 +277,9 @@ struct RoutinesView: View {
     }
 
     private func readNotificationSettings() async {
+        #if DEBUG
+        if SampleScreen.requested { return }
+        #endif
         let status = await NotificationCentre.shared.authorizationStatus()
         notificationsOff = status == .denied
         notificationsUndecided = status == .notDetermined
@@ -295,7 +301,6 @@ private struct RoutineCard: View {
     let openResult: () -> Void
     let setEnabled: (Bool) -> Void
 
-    private var hero: (time: String, period: String?) { ScheduleWords.hero(task.recurrence) }
     private var result: ScheduleWords.Summary? { ScheduleWords.cardResult(task, isWriting: isWriting) }
 
     var body: some View {
@@ -340,7 +345,9 @@ private struct RoutineCard: View {
                             Text(result.text)
                                 .font(Font.pd.secondary)
                                 .foregroundStyle(result.isTrouble ? Color.pd.caution : Color.pd.ink)
-                                .lineLimit(1)
+                                .lineLimit(4)
+                                .multilineTextAlignment(.leading)
+                                .fixedSize(horizontal: false, vertical: true)
                             Spacer(minLength: 0)
                             Image(systemName: "chevron.forward")
                                 .font(Font.pd.chevron)
@@ -360,11 +367,15 @@ private struct RoutineCard: View {
     /// "7:30" big, "AM" beside it at a reading size — the shape of an alarm.
     /// Proportional digits: this is a number to read, not a column to align.
     private var timeText: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 3) {
+        let hero = ScheduleWords.hero(task.recurrence)
+        return HStack(alignment: .firstTextBaseline, spacing: 3) {
+            if hero.periodFirst, let period = hero.period {
+                Text(period).font(Font.pd.secondary)
+            }
             Text(hero.time)
                 .font(Font.pd.timeHero)
                 .tracking(-0.5)
-            if let period = hero.period {
+            if !hero.periodFirst, let period = hero.period {
                 Text(period)
                     .font(Font.pd.secondary)
             }

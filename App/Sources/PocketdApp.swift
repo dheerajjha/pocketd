@@ -15,7 +15,22 @@ private struct PocketdCloudProbeApp: App {
     }
 }
 #else
+#if DEBUG
 @main
+enum AppEntry {
+    @MainActor static func main() {
+        if SampleScreen.requested {
+            SampleScreen.isolateDefaults()
+            SampleApp.main()
+        } else {
+            PocketdApp.main()
+        }
+    }
+}
+#endif
+#if !DEBUG
+@main
+#endif
 struct PocketdApp: App {
     /// The app exists for two things that have to happen before launch
     /// finishes, and SwiftUI's `App` has no hook that early. See `AppDelegate`.

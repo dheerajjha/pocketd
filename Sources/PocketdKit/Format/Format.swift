@@ -40,14 +40,22 @@ public enum Format {
     ///   monospaced column, where an unpadded minute makes the `h` jump a column
     ///   between rows. Never for prose.
     public static func duration(_ seconds: TimeInterval, padded: Bool = false) -> String {
-        guard seconds.isFinite, seconds > 0 else { return "0 min" }
-        let minutes = Int((seconds / 60).rounded())
+        let minutes = seconds.isFinite && seconds > 0 ? Int((seconds / 60).rounded()) : 0
         return minutesText(minutes, padded: padded)
     }
 
     /// The same shape, from a whole number of minutes. Shared so that a delta
     /// and a duration can never round differently.
-    static func minutesText(_ minutes: Int, padded: Bool) -> String {
+    static func minutesText(_ minutes: Int, padded: Bool, locale: Locale = .current) -> String {
+        guard locale.language.languageCode?.identifier == "en" else {
+            // Keep the units short enough for two side-by-side sleep tiles.
+            // Standalone minutes need the less ambiguous abbreviation (e.g. min, not m).
+            let spaced = ["ar", "th"].contains(locale.language.languageCode?.identifier ?? "")
+            let width: Duration.UnitsFormatStyle.UnitWidth = minutes < 60 || spaced ? .abbreviated : .narrow
+            return Duration.seconds(max(0, minutes) * 60).formatted(
+                .units(allowed: [.hours, .minutes], width: width).locale(locale)
+            )
+        }
         guard minutes > 0 else { return "0 min" }
         let hours = minutes / 60
         let remainder = minutes % 60

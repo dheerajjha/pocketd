@@ -442,9 +442,9 @@ public enum HealthSummary {
         let usual = Usual.typicalSleep(earlier)
         let band = TodayVerdicts.sleepBand(latest.value, usual: usual)
 
-        var line = "\(HealthMetric.sleep.label) \(Format.duration(latest.value)) on \(on) — \(band.word)"
+        var line = "\(HealthMetric.sleep.label) \(HealthFormat.duration(latest.value)) on \(on) — \(band.word)"
         if let usual, usual > 0 {
-            line += ", \(TodayVerdicts.deltaPhrase(latest.value - usual)) your usual of \(Format.duration(usual))."
+            line += ", \(TodayVerdicts.deltaPhrase(latest.value - usual, locale: Locale(identifier: "en"))) your usual of \(HealthFormat.duration(usual))."
         } else {
             line += ". There is no usual to compare it with yet."
         }
@@ -724,7 +724,8 @@ public enum HealthFormat {
     /// "45 min". This used to write "6 h 36 m", so the conversation's card and
     /// the Sleep tile beside it spelled last night two ways.
     public static func duration(_ seconds: TimeInterval) -> String {
-        Format.duration(seconds)
+        let minutes = seconds.isFinite && seconds > 0 ? Int((seconds / 60).rounded()) : 0
+        return Format.minutesText(minutes, padded: false, locale: Locale(identifier: "en"))
     }
 
     public static func percent(_ value: Double, locale: Locale = .current) -> String {

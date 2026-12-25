@@ -49,7 +49,7 @@ enum ScheduleWords {
         _ recurrence: Recurrence,
         calendar: Calendar = .current,
         locale: Locale = .current
-    ) -> (time: String, period: String?) {
+    ) -> (time: String, period: String?, periodFirst: Bool) {
         let date: Date
         switch recurrence {
         case .once(let when):
@@ -62,10 +62,10 @@ enum ScheduleWords {
             if let range = full.range(of: symbol) {
                 var time = full
                 time.removeSubrange(range)
-                return (time.trimmingCharacters(in: .whitespaces), symbol)
+                return (time.trimmingCharacters(in: .whitespaces), symbol, range.lowerBound == full.startIndex)
             }
         }
-        return (full, nil)
+        return (full, nil, false)
     }
 
     /// The locale's AM and PM, read once for the phone's own locale: every
@@ -114,13 +114,13 @@ enum ScheduleWords {
     }
 
     /// What a card says about its routine's latest result, or `nil` when there
-    /// is nothing yet. One line, and the colour that is not grey is reserved
-    /// for something the person can do something about.
+    /// is nothing yet. The morning notification already has a length budget
+    /// of its own. Don't cut off the sleep figure halfway through the last clause.
     static func cardResult(_ task: ScheduledTask, isWriting: Bool) -> Summary? {
         if isWriting { return Summary(text: String(localized: "Writing…", comment: "Explanatory text · ScheduleWords"), isTrouble: false) }
         guard let run = task.lastCompletedRun else { return nil }
         let summary = summary(of: run, in: task)
-        return Summary(text: preview(of: summary.text), isTrouble: summary.isTrouble)
+        return Summary(text: task.body == .brief ? summary.text : preview(of: summary.text), isTrouble: summary.isTrouble)
     }
 
     // MARK: The editor

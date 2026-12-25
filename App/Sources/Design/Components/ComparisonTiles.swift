@@ -70,7 +70,7 @@ struct ComparisonTiles: View {
                 if let unit = reading.unit {
                     Text(unit.uppercased(with: AppLanguage.locale))
                         .font(Font.pd.miniLabel)
-                        .tracking(1.2)
+                        .tracking(Font.pd.miniTracking)
                         .foregroundStyle(Color.pd.inkSecondary)
                 }
             }
