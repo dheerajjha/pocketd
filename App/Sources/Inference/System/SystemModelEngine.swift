@@ -88,24 +88,20 @@ actor SystemModelEngine: InferenceEngine {
     /// `.available` is not enough on its own: Apple's model can be present and
     /// still not support the phone's language, and only `supportsLocale()`
     /// says so — a question in that language fails with an error instead of an
-    /// answer. A reason this build has never heard of hides the option rather
-    /// than guessing at what to tell the user.
+    /// answer. `BuiltInBrainAvailability.reading` weighs the two. A reason this
+    /// build has never heard of hides the option rather than guessing at what
+    /// to tell the user.
     nonisolated static var availability: BuiltInBrainAvailability {
         #if canImport(FoundationModels)
         if #available(iOS 26.0, *) {
             let model = SystemLanguageModel.default
-            switch model.availability {
-            case .available:
-                return model.supportsLocale() ? .available : .unsupportedLanguage
-            case .unavailable(.appleIntelligenceNotEnabled):
-                return .turnedOff
-            case .unavailable(.modelNotReady):
-                return .gettingReady
-            case .unavailable(.deviceNotEligible):
-                return .notEligible
-            case .unavailable:
-                return .notEligible
+            let reported: BuiltInBrainAvailability = switch model.availability {
+            case .available: .available
+            case .unavailable(.appleIntelligenceNotEnabled): .turnedOff
+            case .unavailable(.modelNotReady): .gettingReady
+            case .unavailable: .notEligible
             }
+            return reported.reading(supported: model.supportsLocale())
         }
         #endif
         return .notEligible

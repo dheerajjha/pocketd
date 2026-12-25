@@ -102,6 +102,31 @@ struct BrainChoiceTests {
         #expect(BuiltInBrainAvailability.allCases.filter(\.canNeverAnswer) == [.unsupportedLanguage, .notEligible])
     }
 
+    @Test("a model that is not ready is on its way only in a language it speaks")
+    func languageItSpeaks() {
+        let codes = Set(ShippedLanguage.codes + ["en"])
+        #expect(BuiltInBrainAvailability.spokenLanguages.isSubset(of: codes))
+        #expect(codes.subtracting(BuiltInBrainAvailability.spokenLanguages).count == 17)
+        for code in codes {
+            let speaks = BuiltInBrainAvailability.spokenLanguages.contains(code)
+            for waiting in [BuiltInBrainAvailability.gettingReady, .turnedOff] {
+                // `supportsLocale()` may not know yet while the model is away.
+                #expect(waiting.reading(in: code, supported: false) == (speaks ? waiting : .unsupportedLanguage), "\(code)")
+                // The day Apple adds the language, its framework says so first.
+                #expect(waiting.reading(in: code, supported: true) == waiting, "\(code)")
+            }
+            #expect(BuiltInBrainAvailability.available.reading(in: code, supported: true) == .available)
+            #expect(BuiltInBrainAvailability.available.reading(in: code, supported: false) == .unsupportedLanguage)
+            #expect(BuiltInBrainAvailability.notEligible.reading(in: code, supported: true) == .notEligible)
+        }
+        // What an Arabic phone then does: no option that never answers, and a
+        // chosen one gives way to a download, or to the choice.
+        let arabic = BuiltInBrainAvailability.gettingReady.reading(in: "ar", supported: false)
+        #expect(!BuiltInBrainOffer.make(for: arabic).isListed)
+        #expect(BrainChoice.effective(chosen: .builtIn, builtIn: arabic, installed: ["qwen3-1.7b"]) == .downloaded(id: "qwen3-1.7b"))
+        #expect(BrainChoice.effective(chosen: .builtIn, builtIn: arabic, installed: []) == nil)
+    }
+
     @Test("a removed download is replaced by the next installed one, then by the built-in brain")
     func removedDownload() {
         #expect(BrainChoice.effective(chosen: .downloaded(id: "gone"), builtIn: .available, installed: ["llama-3.2-1b"]) == .downloaded(id: "llama-3.2-1b"))

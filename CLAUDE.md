@@ -79,7 +79,9 @@ Match on ids, never on display text: `ScheduledTask.template`, `AnswerCard.subje
 `SystemModelFailure.sentence` (shown as `.display`), `ReplyMarker.stopped` (shown as `.label`). Outside English
 (`AppLanguage.isEnglish`) the brief is always the template, because `BriefFactCheck` reads only English, and the
 sentences the phone writes are parts that stand in any order ("Heute: 3 Termine."). Health's sentences are English, for
-the brain; the card is drawn from `HealthReading`.
+the brain; the card is drawn from `HealthReading`. Don't read a value back out of a localized sentence either: an event's
+row takes its times from `AnswerCard.Item.when`, because the clock scanner in `AnswerCardView` knows only AM and PM and
+takes Finnish "26.12." for a time.
 
 A sentence put together in code takes its joints from the app's language: `Format.list` for "a, b and c",
 `BriefPrompt.sentence(from:)` for clauses, `Format.counted` for a number and its noun, `AppLanguage.marks` for a comma or
@@ -91,7 +93,10 @@ What a listing may say about asking in its own language: you can ask about your 
 reminders and events. On first sight the tables read 907 of 988 machine-translated questions about the day, in 26
 languages, and mistook 3 of 520 others for one. Catalan, Croatian, Czech, Greek, Hungarian, Romanian and Slovak were
 checked on the app's own strings and a few typed sentences only. So never "ask any way you like", and never that AI
-writes the brief outside English. Apple's built-in brain speaks 16 of the 33; the others need a downloaded brain.
+writes the brief outside English. Apple's built-in brain speaks 16 of the 33 (`BuiltInBrainAvailability.spokenLanguages`);
+the others need a downloaded brain. The phone answers questions about the day itself there. Anything else is as good as
+the brain: Qwen3 1.7B kept to the language asked for every time, in nonsense Greek, Finnish and Hebrew and clumsy Czech,
+Dutch, Polish and Swedish among others, so don't promise good chat in those.
 
 ## What belongs in this repository
 It is a public MIT repository that holds only the product. Listing copy, store screenshots, competitor material and the

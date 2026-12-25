@@ -234,6 +234,35 @@ public enum BuiltInBrainAvailability: String, Sendable, Equatable, CaseIterable 
     }
 }
 
+public extension BuiltInBrainAvailability {
+    /// The languages Pocketd is in that Apple's model answers in, as its
+    /// framework listed them on iOS 27.2. Used for one thing only, telling
+    /// "on its way" from "never"; `supportsLocale()` is asked first.
+    static let spokenLanguages: Set<String> = [
+        "en", "da", "de", "es", "fr", "it", "ja", "ko", "nb", "nl", "pt-BR", "pt-PT", "sv", "tr", "vi", "zh-Hans", "zh-Hant"
+    ]
+
+    /// What the framework's answer means to somebody reading Pocketd in
+    /// `language`.
+    ///
+    /// iOS can say "not ready" for a language the model does not have, exactly
+    /// as it does while the model downloads, and that wait has no end: Ask
+    /// promised an Arabic question would go "as soon as it's ready", and setup
+    /// would list the choice. Seen in the app, in Arabic and Hindi, on the iOS
+    /// 27.2 simulator; a command-line tool there was told "available", so ask
+    /// from the app. Turning Apple Intelligence on would not help in such a
+    /// language either, so neither answer is passed on in one.
+    ///
+    /// - Parameter supported: `SystemLanguageModel.supportsLocale()`.
+    func reading(in language: String = AppLanguage.current, supported: Bool) -> BuiltInBrainAvailability {
+        switch self {
+        case .available: supported ? .available : .unsupportedLanguage
+        case .gettingReady, .turnedOff: supported || Self.spokenLanguages.contains(language) ? self : .unsupportedLanguage
+        case .unsupportedLanguage, .notEligible: self
+        }
+    }
+}
+
 /// How the built-in brain is presented, in one place, so the Brain page,
 /// onboarding and the You row cannot word it three ways.
 ///
