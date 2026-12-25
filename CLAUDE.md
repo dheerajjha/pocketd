@@ -15,6 +15,10 @@ generated from `project.yml` by XcodeGen) adds llama.cpp through LocalLLMClient 
   probe; both parts count toward fit. `make smoke BASE=http://<phone-ip>:11434 KEY=pk-...` exercises a running server on a device.
 - CI runs on every push to `main` and every pull request: package tests on macOS 26 and 15, and a simulator build of
   the app on Xcode 27.
+- Those package jobs use older Swift toolchains than Xcode 27. Before Swift 6.4 a struct with a private stored
+  property has a private memberwise initializer (write the `init` out), and `swift build` copies String Catalogs
+  without compiling them (tests that need another language take the `.needsCompiledCatalogs` trait). Reproduce both
+  with `swift test --build-system native --scratch-path <temporary folder>`.
 
 ## Simulator and device limits
 - A simulator gives the app about 722 MB (`os_proc_available_memory()`, which the no-memory-limit entitlements file does
