@@ -75,6 +75,19 @@ public enum RoutineTemplate: String, CaseIterable, Sendable, Codable {
         }
     }
 
+    /// The title in English, which is what every routine saved before Pocketd
+    /// was in any other language is called, whatever the app is in now.
+    /// Written out and never looked up: this one is an identity.
+    var englishTitle: String {
+        switch self {
+        case .morningBrief: "Morning brief"
+        case .eveningWrapUp: "Evening wrap-up"
+        case .weeklyReview: "Weekly review"
+        case .overdueWatcher: "Overdue nudge"
+        case .sleepWatcher: "Sleep check"
+        }
+    }
+
     /// Titles a template used to have, so a routine saved under one is still
     /// recognised as this template. `RoutineMigration` renames the stored ones;
     /// this covers a file read before that migration has been written back.
@@ -84,6 +97,13 @@ public enum RoutineTemplate: String, CaseIterable, Sendable, Codable {
         case .sleepWatcher: ["Sleep watcher"]
         case .morningBrief, .eveningWrapUp, .weeklyReview: []
         }
+    }
+
+    /// Whether `title` is a name Pocketd gave this template: in English, or in
+    /// the language the app is in.
+    func isNamed(_ title: String) -> Bool {
+        let title = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        return ([self.title, englishTitle] + formerTitles).contains { $0.caseInsensitiveCompare(title) == .orderedSame }
     }
 
     /// One sentence under the title on the templates sheet.
@@ -162,6 +182,25 @@ public enum RoutineTemplate: String, CaseIterable, Sendable, Codable {
         }
     }
 
+    /// The Weekly review's question as somebody reads it in the editor.
+    ///
+    /// What is stored stays the English one, whatever the app is in: it is the
+    /// text `CapabilityRouter` finds the week and the overdue list in, and the
+    /// text `RoutineMigration` knows the routine by. The answer comes back in
+    /// the app's language either way (`AppLanguage.replyLine`).
+    static var shownWeeklyReview: String {
+        String(localized: "Look at the week ahead. In three or four sentences: what the week looks like, which days have the most on them, and anything already overdue. Plain and specific. No lists and no headings. Only mention things you actually found.", bundle: .module, comment: "The question a “Weekly review” routine asks the assistant, shown in its editor where the user can change it · RoutineTemplate")
+    }
+
+    static func shownPrompt(for stored: String, review: String = shownWeeklyReview) -> String {
+        TaskBody.prompt(stored) == RoutineTemplate.weeklyReview.body ? review : stored
+    }
+
+    static func storedPrompt(for shown: String, review: String = shownWeeklyReview) -> String {
+        guard shown == review, case .prompt(let stored) = RoutineTemplate.weeklyReview.body else { return shown }
+        return stored
+    }
+
     /// A real `ScheduledTask`, ready to save or to open in the editor.
     ///
     /// - Parameter time: Overrides `defaultTime`. The onboarding time picker
@@ -186,6 +225,7 @@ public enum RoutineTemplate: String, CaseIterable, Sendable, Codable {
     ) -> ScheduledTask {
         ScheduledTask(
             title: title,
+            template: self,
             body: body,
             recurrence: recurrence(time: time ?? defaultTime, weekdaysOnly: weekdaysOnly),
             // `createdAt` is what `settledThrough` starts at, and that single
@@ -205,22 +245,16 @@ public enum RoutineTemplate: String, CaseIterable, Sendable, Codable {
         }
     }
 
-    /// The template a saved task came from, if any.
+    /// The template a saved task is, if any.
     ///
-    /// Matched on the title, which is the only thing a `ScheduledTask` carries
-    /// that could say. That is a deliberate limit rather than an oversight: a
-    /// stored `template` field would be a second source of truth about a task
-    /// the user is free to rename, retime and rewrite until it has nothing to
-    /// do with the card it started from, and the one thing it is used for — not
-    /// offering a routine somebody already has, and the icon on its card — is
-    /// better served by the name they are looking at than by a provenance they
-    /// cannot see.
+    /// By the id stored with it (`ScheduledTask.template`), and by its name for
+    /// one that has none. The name used to be all there was, on purpose — a
+    /// person who renames a routine has made it theirs, and what this decides
+    /// is only which icon it wears and what is still offered — and that holds:
+    /// renaming one drops the id. What a name cannot survive is translation.
+    /// "Morning brief" stopped being the template's title the day the title
+    /// became "Morgenbriefing", and everybody who had one was offered another.
     public static func matching(_ task: ScheduledTask) -> RoutineTemplate? {
-        let title = task.title.trimmingCharacters(in: .whitespacesAndNewlines)
-        return allCases.first { template in
-            ([template.title] + template.formerTitles).contains {
-                $0.caseInsensitiveCompare(title) == .orderedSame
-            }
-        }
+        task.template ?? allCases.first { $0.isNamed(task.title) }
     }
 }

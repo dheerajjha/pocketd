@@ -4,12 +4,25 @@ import Foundation
 /// be useful on “how do I set a reminder?”; that sentence authorizes no write.
 /// Only a direct, affirmative command is recognized, before seeing any model
 /// arguments. Unknown phrasings/languages fail closed; titles may be in any script.
+///
+/// "Unknown languages" means unknown to `AskCommand`, which reads the forms
+/// Pocketd teaches in each language it is in. What it read is held to exactly:
+/// the title as typed and the time as read, and nothing else.
 struct ModelWriteIntent: Sendable {
     typealias Change = SystemToolPolicy.Change
     let change: Change
     private let target: String
+    /// The whole change, when it was read from another language.
+    let command: AskCommand?
+
+    init(_ command: AskCommand) {
+        change = command.change
+        target = ""
+        self.command = command
+    }
 
     init?(_ submitted: String) {
+        command = nil
         var s = Self.fold(submitted).trimmingCharacters(in: .whitespacesAndNewlines)
         // A quoted command, pasted transcript, second sentence or condition is
         // not a single instruction. Do not remove punctuation from the front.
@@ -99,6 +112,7 @@ struct ModelWriteIntent: Sendable {
     /// day or recurrence invented by the model. Omitted *requested* times also
     /// fail; an undated reminder is a different change from a dated one.
     func covers(title: String?, when: String?, minutes: Int?) -> Bool {
+        if let command { return title == command.title && when == command.when && minutes == nil }
         guard let title, title.count <= 1_024, (when?.count ?? 0) <= 1_024,
               !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return false }
         func literal(_ text: String) -> String { NSRegularExpression.escapedPattern(for: Self.fold(text).trimmingCharacters(in: .whitespacesAndNewlines)) }

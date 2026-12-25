@@ -32,6 +32,8 @@ actor PhoneBrain: InferenceEngine {
     let builtIn: SystemModelEngine
     let cloud: any PhoneAppleInference
     private var choice: BrainChoice?
+    /// The ability switches, for the changes the phone makes with no brain.
+    private var abilities: Set<CapabilityGroup> = []
 
     init(downloaded: LlamaEngine, builtIn: SystemModelEngine? = nil, cloud: (any PhoneAppleInference)? = nil) {
         self.downloaded = downloaded
@@ -100,7 +102,10 @@ actor PhoneBrain: InferenceEngine {
     func generate(_ request: GenerationRequest) async throws -> AsyncThrowingStream<GenerationEvent, any Error> {
         try BrainChoice.validateCloudRoute(request, selected: choice)
         let request = request.trackingPhoneWriteResults()
-        let stream = try await active.generate(request)
+        // A change asked for outside English is the phone's to make: see
+        // `PhoneChange`. Which brain is chosen makes no difference to it.
+        let change = PhoneChange.answer(request, enabled: abilities) { await ToolBodies.make($0) }
+        let stream: AsyncThrowingStream<GenerationEvent, any Error> = if let change { change } else { try await active.generate(request) }
         return request.modelWriteTurn?.reporting(stream) ?? stream
     }
 
@@ -150,6 +155,7 @@ actor PhoneBrain: InferenceEngine {
         registrations: [(tool: any LLMTool, group: CapabilityGroup)],
         exempt: [any LLMTool] = []
     ) async {
+        abilities = Set([(calendar, CapabilityGroup.calendar), (reminders, .reminders), (health, .health)].filter(\.0).map(\.1))
         await downloaded.updateTools(registrations, exempt: exempt)
         await builtIn.updateAbilities(calendar: calendar, reminders: reminders, health: health)
         await cloud.updateAbilities(calendar: calendar, reminders: reminders, health: health)

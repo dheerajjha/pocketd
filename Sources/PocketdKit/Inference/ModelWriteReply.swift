@@ -8,7 +8,7 @@ extension ModelWriteTurn {
     public func reporting(_ source: AsyncThrowingStream<GenerationEvent, any Error>) -> AsyncThrowingStream<GenerationEvent, any Error> {
         AsyncThrowingStream { output in
             let worker = Task {
-                var prose = ModelWriteReply()
+                var prose = ModelWriteReply(lexicons: lexicons)
                 var reported = false
                 var toolWasCalled = false
                 func finishText(interrupted: Bool = false) async {
@@ -20,10 +20,15 @@ extension ModelWriteTurn {
                     guard !Task.isCancelled else { return }
                     let result: String
                     if let actual { result = actual }
-                    else if let intent {
+                    else if let change = intent?.change ?? unread {
                         guard !interrupted else { return }
                         let answer = prose.tail.trimmingCharacters(in: .whitespacesAndNewlines)
-                        result = answer.hasSuffix("?") && !ModelWriteReply.claimsChange(answer) ? answer : Self.refusal(for: intent.change)
+                        // A question back is worth showing in English, where a
+                        // claim inside it would be recognised. A change asked
+                        // for in another language was read whole or not at all,
+                        // so there is nothing left for a brain to ask.
+                        let asksBack = intent?.command == nil && unread == nil && answer.hasSuffix("?")
+                        result = asksBack && !ModelWriteReply.claimsChange(answer) ? answer : Self.refusal(for: change)
                     } else {
                         let tail = prose.finish(toolWasCalled: toolWasCalled)
                         result = !prose.hasEmitted && tail.isEmpty ? settled ?? tail : tail
@@ -35,14 +40,14 @@ extension ModelWriteTurn {
                         switch event {
                         case .token(let text):
                             if narrationReceipt != nil { continue } // the action's own words replace any narration
-                            if intent != nil { prose.tail += text; continue }
+                            if intent != nil || unread != nil { prose.tail += text; continue }
                             let safe = prose.feed(text)
                             if !safe.isEmpty { output.yield(.token(safe)) }
                         case .finished(let reason, _):
                             await finishText(interrupted: reason == .cancelled)
                             output.yield(event)
                         case .toolCallStarted:
-                            toolWasCalled = true; output.yield(event)
+                            toolWasCalled = true; prose.hasRead = true; output.yield(event)
                         case .answerCard(let card) where isRecall && Change.allCases.contains(where: { card.lede == Self.refusal(for: $0) }):
                             break // an unsolicited, refused write isn't the answer to a recall question
                         default: output.yield(event)
@@ -63,6 +68,12 @@ extension ModelWriteTurn {
 /// write status* forms, not words such as “set”/“done” anywhere in prose. This
 /// is a presentation backstop for unparsed calls, not the authorization gate.
 struct ModelWriteReply {
+    /// The languages besides English to recognise a claim in. With any, prose
+    /// is passed on a sentence at a time rather than a word at a time: most
+    /// languages put the verb that would give a claim away at the end.
+    var lexicons: [AskLexicon] = []
+    /// Whether the answer is written from something just looked up.
+    var hasRead = false
     var tail = ""
     private(set) var hasEmitted = false
     private var ordinary = false
@@ -78,7 +89,15 @@ struct ModelWriteReply {
     static let noChange = String(localized: "Pocketd didn't change your calendar or reminders.", bundle: .module, comment: "ModelWriteReply")
     static let noLookup = String(localized: "Pocketd didn't run that lookup.", bundle: .module, comment: "ModelWriteReply")
 
+    /// The end of a sentence in any script Pocketd is in. Thai writes none and
+    /// ends a sentence with a space, so there a line is as good as it gets.
+    private static let sentenceEnds: Set<Character> = [".", "!", "?", "\n", "。", "！", "？", "।", "؟", "…"]
+    /// Longer than any one claim, so a paragraph without a full stop in it is
+    /// not kept back to its end.
+    private static let longestHeld = 240
+
     mutating func feed(_ text: String) -> String {
+        guard lexicons.isEmpty else { return feedBySentence(text) }
         var safe = ""
         for c in text {
             if holding {
@@ -115,9 +134,27 @@ struct ModelWriteReply {
         return safe
     }
 
+    private mutating func feedBySentence(_ text: String) -> String {
+        var safe = ""
+        for c in text {
+            tail.append(c)
+            // The whole of a call a brain only wrote out is judged at the end.
+            guard !tail.drop(while: \.isWhitespace).hasPrefix("<") else { continue }
+            // Not "3.": a list's number and a time both have a stop in them.
+            let isStop = c == "." && tail.dropLast().last?.isNumber == true
+            guard (Self.sentenceEnds.contains(c) && !isStop) || tail.count >= Self.longestHeld else { continue }
+            let sentence = finish(toolWasCalled: true)
+            safe += sentence
+            if c == "\n", !sentence.hasSuffix("\n") { safe.append(c) }
+            tail = ""
+        }
+        if !safe.isEmpty { hasEmitted = true }
+        return safe
+    }
+
     func finish(toolWasCalled: Bool) -> String {
         let prefix = String(tail.prefix(while: \.isWhitespace))
-        if Self.claimsChange(tail) { return prefix + Self.noChange }
+        if Self.claimsChange(tail) || lexicons.contains(where: { $0.claimsAChange(tail, hasRead: hasRead) }) { return prefix + Self.noChange }
         // Liquid can print a native lookup followed by “I am retrieving…”
         // without the backend accepting a single call. A literal tool prelude
         // and zero dispatches are evidence; conversational prose alone isn't.

@@ -93,8 +93,23 @@ public enum Format {
     /// The plural is passed rather than derived, because English plurals are
     /// not all an `s` and a derived one is how "1 overdues" happens. Digits,
     /// always: "one reminder" belongs to speech.
+    ///
+    /// The English plural is also the key: in another language the whole phrase
+    /// comes from "%lld events" in the catalogue, which holds every form that
+    /// language counts with. Polish has three and Arabic six.
     public static func counted(_ value: Int, _ singular: String, _ plural: String? = nil, locale: Locale = .current) -> String {
-        "\(count(value, locale: locale)) \(value == 1 ? singular : (plural ?? singular + "s"))"
+        let nouns = plural ?? singular + "s"
+        // The kit's own words, then the app's, which counts files and requests.
+        for bundle in [Bundle.pocketdKit, .main] where bundle.preferredLocalizations.first != "en" {
+            if let phrase = counted(value, key: "%lld " + nouns, in: bundle, locale: locale) { return phrase }
+        }
+        return "\(count(value, locale: locale)) \(value == 1 ? singular : nouns)"
+    }
+
+    /// The counted phrase a catalogue holds under `key`, or nil when it has none.
+    static func counted(_ value: Int, key: String, in bundle: Bundle, locale: Locale) -> String? {
+        let format = bundle.localizedString(forKey: key, value: nil, table: nil)
+        return format == key ? nil : String(format: format, locale: locale, value)
     }
 
     // MARK: - Relative
@@ -114,11 +129,11 @@ public enum Format {
         let seconds = date.timeIntervalSince(now)
         guard seconds.isFinite else { return String(localized: "now", bundle: .pocketdKit, comment: "Format · FRAGMENT: joined with other words at runtime") }
         if seconds > 0 {
-            return "in " + minutesText(Int((seconds / 60).rounded(.up)), padded: false)
+            return String(localized: "in \(minutesText(Int((seconds / 60).rounded(.up)), padded: false))", bundle: .pocketdKit, comment: "How soon something starts, e.g. “in 2h 10m” · Format")
         }
         let minutes = Int((-seconds / 60).rounded(.down))
         guard minutes > 0 else { return String(localized: "now", bundle: .pocketdKit, comment: "Format · FRAGMENT: joined with other words at runtime") }
-        return minutesText(minutes, padded: false) + " ago"
+        return String(localized: "\(minutesText(minutes, padded: false)) ago", bundle: .pocketdKit, comment: "How long ago something happened, e.g. “25 min ago” · Format")
     }
 
     // MARK: - Compact

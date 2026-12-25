@@ -6,7 +6,17 @@ public final class ModelWriteTurn: @unchecked Sendable, Equatable {
     public static func == (lhs: ModelWriteTurn, rhs: ModelWriteTurn) -> Bool { lhs === rhs }
     @TaskLocal public static var current: ModelWriteTurn?
     let question: String?
+    /// The question in the English the parsers read: itself, or the reading of
+    /// words in another language.
+    let routed: String?
     let intent: ModelWriteIntent?
+    /// Asked for in another language, in a way that was not read whole. Nothing
+    /// is changed for it, and nothing a brain says about it is shown: the reply
+    /// is how to ask.
+    let unread: Change?
+    /// The languages besides English this turn may be answered in, for
+    /// recognising a change the answer only claims. Empty on an English phone.
+    let lexicons: [AskLexicon]
     let isRecall: Bool
     private let lock = NSLock()
     private enum Phase { case available, checking, saving, saved, finished }
@@ -15,10 +25,22 @@ public final class ModelWriteTurn: @unchecked Sendable, Equatable {
     private var receipts: [String] = []
     private var waiters: [CheckedContinuation<String?, Never>] = []
 
-    init(question: String?) {
+    init(question: String?, reading: AskReading? = nil, languages: [String]? = nil) {
         self.question = question
-        intent = question.flatMap(ModelWriteIntent.init)
-        isRecall = intent == nil && question.flatMap(ModelWriteIntent.recallSubject) != nil
+        routed = reading?.english ?? question
+        unread = reading?.unread
+        // A question in English in the German app is answered in German, so
+        // the app's language counts whatever the question was typed in.
+        lexicons = (languages ?? (reading != nil || AppLanguage.current != "en" ? AppLanguage.spoken : [])).compactMap(AskLexicon.of)
+        if let reading {
+            // Never the English grammar over words that are not English: "Not"
+            // is an emergency in German.
+            intent = reading.command.map(ModelWriteIntent.init)
+            isRecall = false
+        } else {
+            intent = question.flatMap { ModelWriteIntent($0) }
+            isRecall = intent == nil && question.flatMap(ModelWriteIntent.recallSubject) != nil
+        }
     }
 
     public typealias Payload = [String: any Sendable]

@@ -8,7 +8,7 @@ public enum ModelPersonalDataWrites {
                                    write: @Sendable (NewEvent) async -> WriteResult) async -> ModelWriteTurn.Payload {
         await ModelWriteTurn.perform(.addEvent, title: title, when: start, minutes: durationMinutes, origin: origin) {
             await PersonalDataWrites.createEvent(title: title, start: start, durationMinutes: durationMinutes,
-                                                  userText: ModelWriteTurn.current?.question, origin: origin, write: write)
+                                                  userText: ModelWriteTurn.current?.routed, origin: origin, write: write)
         }
     }
 

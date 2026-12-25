@@ -21,12 +21,12 @@ import Foundation
 /// Only a question with no such signal at all — "hello", "write a poem about
 /// the sea" — arms nothing.
 ///
-/// The vocabulary is English, which is a real limit rather than an oversight:
-/// there is no cheap language-independent way to tell "how did I sleep" from
-/// "write me a sonnet", and a router that guessed would spend the context it
-/// exists to save. A question in another language falls through to the
-/// fail-open test and, failing that, to no tools — the same place a model that
-/// cannot use tools ends up.
+/// The vocabulary is English and stays English. A question in another language
+/// arrives here as the English it stands for (`ChatMessage.routed`), worked out
+/// by `AskReading` from a table for that language, so there is one router to
+/// keep right rather than thirty-four. Words `AskReading` could not read arrive
+/// as nothing at all, which arms nothing: read raw, Danish "i" ("in") is the
+/// asker and every question with a preposition in it opened the calendar.
 public enum CapabilityRouter {
 
     /// What one prompt asked for, and how much that answer is worth.
@@ -212,7 +212,7 @@ public enum CapabilityRouter {
     /// cue — and one that does not is a miss the fail-open test still catches.
     public static func decide(_ messages: [ChatMessage]) -> Decision {
         guard let last = messages.last(where: { $0.role == .user }) else { return .unrelated }
-        return decide(last.content)
+        return decide(last.routed)
     }
 
     private static func asksAboutTheAsker(_ words: [String], prompt: String) -> Bool {

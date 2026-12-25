@@ -13,6 +13,17 @@ public enum PersonalDataEntity: Sendable, Equatable, CaseIterable {
         }
     }
 
+    /// The noun in a sentence for the reader. Outside English that is the
+    /// source's own name, "Kalender", which every language's sentence was
+    /// written to take; `noun` stays English for the diagnostics log.
+    var name: String {
+        guard !AppLanguage.isEnglish else { return noun }
+        return switch self {
+        case .calendar: String(localized: "Calendar", bundle: .module, comment: "The user's calendar, named inside a sentence · PersonalDataAccess")
+        case .reminders: String(localized: "Reminders", bundle: .module, comment: "The user's reminders, named inside a sentence · PersonalDataAccess")
+        }
+    }
+
     /// Where the switch actually is.
     ///
     /// "Permission denied" on its own sends people to the app's own page in
@@ -74,20 +85,20 @@ public enum PersonalDataAuthorization: Sendable, Equatable, CaseIterable {
     public func explanation(for entity: PersonalDataEntity) -> String {
         switch self {
         case .granted:
-            String(localized: "Pocketd can read your \(entity.noun).", bundle: .module, comment: "Explanatory text · PersonalDataAccess")
+            String(localized: "Pocketd can read your \(entity.name).", bundle: .module, comment: "Explanatory text · PersonalDataAccess")
         case .notDetermined:
             // A tool no longer raises the iOS sheet mid-answer (it reads the
             // standing status), so "ask again and allow the prompt" would send
             // somebody round in a circle. Connecting is done in Pocketd, once.
             entity.isPlural
-                ? String(localized: "Your \(entity.noun) aren't connected yet. Connect them in Pocketd, then ask again.", bundle: .module, comment: "PersonalDataAccess")
-                : String(localized: "Your \(entity.noun) isn't connected yet. Connect it in Pocketd, then ask again.", bundle: .module, comment: "PersonalDataAccess")
+                ? String(localized: "Your \(entity.name) aren't connected yet. Connect them in Pocketd, then ask again.", bundle: .module, comment: "PersonalDataAccess")
+                : String(localized: "Your \(entity.name) isn't connected yet. Connect it in Pocketd, then ask again.", bundle: .module, comment: "PersonalDataAccess")
         case .denied:
-            String(localized: "Pocketd cannot read your \(entity.noun): permission is switched off. Turn it on in \(entity.settingsPath).", bundle: .module, comment: "PersonalDataAccess")
+            String(localized: "Pocketd cannot read your \(entity.name): permission is switched off. Turn it on in \(entity.settingsPath).", bundle: .module, comment: "PersonalDataAccess")
         case .restricted:
-            String(localized: "Pocketd cannot read your \(entity.noun): access is restricted on this device, by Screen Time or a management profile. This cannot be changed from inside Pocketd.", bundle: .module, comment: "PersonalDataAccess")
+            String(localized: "Pocketd cannot read your \(entity.name): access is restricted on this device, by Screen Time or a management profile. This cannot be changed from inside Pocketd.", bundle: .module, comment: "PersonalDataAccess")
         case .writeOnly:
-            String(localized: "Pocketd can only add to your \(entity.noun), not read it. Change the permission to Full Access in \(entity.settingsPath).", bundle: .module, comment: "PersonalDataAccess")
+            String(localized: "Pocketd can only add to your \(entity.name), not read it. Change the permission to Full Access in \(entity.settingsPath).", bundle: .module, comment: "PersonalDataAccess")
         }
     }
 }

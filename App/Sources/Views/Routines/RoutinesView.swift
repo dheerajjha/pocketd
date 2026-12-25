@@ -60,7 +60,7 @@ struct RoutinesView: View {
         model.scheduledTasks.sorted { left, right in
             let l = ScheduleWords.minuteOfDay(left.recurrence)
             let r = ScheduleWords.minuteOfDay(right.recurrence)
-            return l == r ? left.title < right.title : l < r
+            return l == r ? left.displayTitle < right.displayTitle : l < r
         }
     }
 
@@ -168,7 +168,7 @@ struct RoutinesView: View {
             .interactiveDismissDisabled(settingUp)
         }
         .confirmationDialog(
-            "Delete \(deleting?.title ?? "this routine")?",
+            "Delete \(deleting?.displayTitle ?? "this routine")?",
             isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
             titleVisibility: .visible
         ) {
@@ -320,14 +320,14 @@ private struct RoutineCard: View {
                     }
                     .buttonStyle(PDPressStyle())
                     .accessibilityLabel(
-                        "\(task.title). \(ScheduleWords.recurrence(task.recurrence))\(task.isEnabled ? "" : ". Off")"
+                        "\(task.displayTitle). \(ScheduleWords.recurrence(task.recurrence))\(task.isEnabled ? "" : ". Off")"
                     )
                     .accessibilityHint("Edits the routine")
 
                     Toggle("", isOn: Binding(get: { task.isEnabled }, set: { setEnabled($0) }))
                         .labelsHidden()
                         .tint(Color.pd.accent)
-                        .accessibilityLabel(task.title)
+                        .accessibilityLabel(task.displayTitle)
                 }
 
                 if let result {

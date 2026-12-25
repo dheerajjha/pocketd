@@ -89,7 +89,7 @@ enum ScheduleWords {
     /// number above it; the name second, because a card a person made has a
     /// name they will recognise at a glance anyway.
     static func cardLine(_ task: ScheduledTask, now: Date = DemoClock.now, calendar: Calendar = .current) -> String {
-        let title = task.title.trimmingCharacters(in: .whitespacesAndNewlines)
+        let title = task.displayTitle.trimmingCharacters(in: .whitespacesAndNewlines)
         let pattern = pattern(task.recurrence, now: now, calendar: calendar)
         return title.isEmpty ? pattern : "\(pattern) · \(title)"
     }

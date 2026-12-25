@@ -123,11 +123,11 @@ struct ReviewMomentTests {
     @Test("a day page counts only when the calendar is connected and has something on it")
     func dayPage() {
         let event = DayEvent(eventIdentifier: "e1", title: "Design review", start: noon, end: noon.addingTimeInterval(3600))
-        let full = DayAgenda(availability: .connected, sections: [.init(group: .laterToday, events: [event])], summary: "", suggestion: "")
+        let full = DayAgenda(availability: .connected, sections: [.init(group: .laterToday, events: [event])], summary: "", suggestion: .today)
         #expect(full.reportsSomething)
-        #expect(!DayAgenda(availability: .connected, sections: [], summary: "", suggestion: "").reportsSomething)
+        #expect(!DayAgenda(availability: .connected, sections: [], summary: "", suggestion: .today).reportsSomething)
         for closed in [TodaySnapshot.Availability.off, .refused, .unavailable] {
-            #expect(!DayAgenda(availability: closed, sections: full.sections, summary: "", suggestion: "").reportsSomething)
+            #expect(!DayAgenda(availability: closed, sections: full.sections, summary: "", suggestion: .today).reportsSomething)
         }
     }
 

@@ -188,6 +188,19 @@ public extension SystemModelPlan {
     For health, repeat only figures the health tool returned. Never estimate, never add a number of your own, and never give medical advice.
     """
 
+    /// What the model is told for a question in another language that
+    /// `AskReading` found nothing about the day in, and so gets no tools.
+    ///
+    /// Nine questions in ten about the day are recognised in the languages this
+    /// was tested in, which leaves the tenth: "Muss ich am Montag früh raus?"
+    /// Without this Apple's model asked where the person was and what they did
+    /// for a living; with it, "Ich konnte nicht nachsehen, ob du am Montag früh
+    /// raus musst." A capital city, a poem and what to cook tonight came back
+    /// the same either way (macOS 27.2, two runs each).
+    static let unseenRule = """
+    You can't see the user's calendar, reminders or health data in this answer. If the question is about them, say that you couldn't look it up, and never make up an event, a time or a figure.
+    """
+
     /// The tool preamble for one set of armed tools.
     static func preamble(for tools: [CapabilityGroup]) -> String? {
         guard !tools.isEmpty else { return nil }
@@ -233,7 +246,7 @@ public extension SystemModelPlan {
     ) -> [CapabilityGroup] {
         guard request.origin.mayReachPersonalData else { return [] }
         let switchedOn = toolOrder.filter(enabled.contains)
-        let question = request.messages.last(where: { $0.role == .user })?.content ?? ""
+        let question = request.messages.last(where: { $0.role == .user })?.routed ?? ""
         if let subject = ModelWriteIntent.recallSubject(question) {
             guard case let .named(groups) = CapabilityRouter.decide(subject) else { return [] }
             return switchedOn.filter(groups.contains)
@@ -331,7 +344,8 @@ public extension SystemModelPlan {
             .filter { $0.role == .system }
             .map(\.content)
             .filter { !$0.isEmpty }
-        let instructions = ([preamble(for: tools)].compactMap { $0 } + systems).joined(separator: "\n\n")
+        let unseen = tools.isEmpty && request.messages[last].english?.isEmpty == true ? unseenRule : nil
+        let instructions = ([preamble(for: tools), unseen].compactMap { $0 } + systems).joined(separator: "\n\n")
 
         var turns: [Turn] = []
         for message in request.messages[..<last] {
@@ -499,7 +513,7 @@ public enum SystemModelReads {
         guard request.origin.mayReachPersonalData,
               let last = request.messages.last(where: { $0.role == .user })
         else { return nil }
-        let submitted = SystemModelPlan.withoutReasoningSwitch(last.content)
+        let submitted = SystemModelPlan.withoutReasoningSwitch(last.routed)
         let recall = ModelWriteIntent.recallSubject(submitted)
         let question = recall ?? submitted
         let words = SystemModelPlan.words(in: question)
@@ -691,7 +705,7 @@ public enum SystemModelWrites {
         guard request.origin.mayWritePersonalData,
               let last = request.messages.last(where: { $0.role == .user })
         else { return false }
-        let question = SystemModelPlan.withoutReasoningSwitch(last.content)
+        let question = SystemModelPlan.withoutReasoningSwitch(last.routed)
         return ModelWriteIntent.recallSubject(question) == nil && SystemModelPlan.asksToChangeSomething(SystemModelPlan.words(in: question))
     }
 
@@ -734,7 +748,7 @@ public enum SystemModelWrites {
 
     public static func notDoneSentence(for request: GenerationRequest) -> String {
         let words = request.messages.last(where: { $0.role == .user }).map {
-            SystemModelPlan.words(in: $0.content)
+            SystemModelPlan.words(in: $0.routed)
         } ?? []
         let opening = words.prefix(3)
         if opening.contains(where: ["tick", "mark", "complete"].contains) {
@@ -978,6 +992,25 @@ public enum SystemModelFailure: String, Sendable, Equatable, CaseIterable {
         }
     }
 
+    /// `sentence` in the app's language: what the screen shows.
+    ///
+    /// Two properties, because `sentence` is also how this failure is known
+    /// after it has been through `InferenceError.backend`, and an identity that
+    /// changes with the language is not one.
+    public var display: String {
+        switch self {
+        case .contextExceeded: String(localized: "This conversation is too long to continue. Start a new chat.", bundle: .module, comment: "Error shown under a question · SystemModelFailure")
+        case .guardrail, .refusal: String(localized: "Pocketd can't help with that one.", bundle: .module, comment: "Error shown under a question · SystemModelFailure")
+        case .unsupportedLanguage: String(localized: "Pocketd can't answer in this language yet.", bundle: .module, comment: "Error shown under a question · SystemModelFailure")
+        case .rateLimited, .busy: String(localized: "Pocketd is busy right now. Try again in a moment.", bundle: .module, comment: "Error shown under a question · SystemModelFailure")
+        case .assetsUnavailable, .gettingReady: String(localized: "Pocketd is getting ready. Try again in a few minutes.", bundle: .module, comment: "Error shown under a question · SystemModelFailure")
+        case .timedOut: String(localized: "That took too long. Try again.", bundle: .module, comment: "Error shown under a question · SystemModelFailure")
+        case .turnedOff: String(localized: "Turn on Apple Intelligence in Settings to ask Pocketd.", bundle: .module, comment: "Error shown under a question · SystemModelFailure")
+        case .pictures: String(localized: "Pocketd can't look at pictures yet. Ask in words instead.", bundle: .module, comment: "Error shown under a question · SystemModelFailure")
+        case .unreadableOutput, .nothingToAnswer, .other: String(localized: "That one didn't work. Try again.", bundle: .module, comment: "Error shown under a question · SystemModelFailure")
+        }
+    }
+
     public var error: InferenceError {
         switch self {
         case .contextExceeded: .contextExhausted
@@ -1020,8 +1053,14 @@ public enum SystemModelFailure: String, Sendable, Equatable, CaseIterable {
     /// screen asks here first. A closed set, matched exactly, so no other
     /// engine's detail can ever reach the screen this way.
     public static func screenSentence(for error: any Error) -> String? {
-        guard case let .backend(detail) = error as? InferenceError, sentences.contains(detail) else { return nil }
-        return detail
+        failure(for: error)?.display
+    }
+
+    /// The failure behind an error from the built-in brain, for a screen that
+    /// has something to offer beside the sentence.
+    public static func failure(for error: any Error) -> SystemModelFailure? {
+        guard case let .backend(detail) = error as? InferenceError else { return nil }
+        return allCases.first { $0.sentence == detail }
     }
 
     /// What a built-in brain that cannot answer right now says, by why.

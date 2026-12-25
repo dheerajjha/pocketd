@@ -86,6 +86,18 @@ enum ToolBodies {
         }
     }
 
+    // MARK: - A change read out of the person's own words
+
+    /// The write behind `PhoneChange`: the tool call a brain would have made,
+    /// under the same authority.
+    static func make(_ command: AskCommand) async -> [String: any Sendable] {
+        switch command.change {
+        case .addEvent: await calendar(action: .create, title: command.title, start: command.when)
+        case .addReminder: await reminders(action: .create, title: command.title, when: command.when)
+        case .tickOff: await reminders(action: .complete, title: command.title)
+        }
+    }
+
     // MARK: - Health
 
     /// `get_health_summary`: one focus, already compared with the person's own

@@ -21,7 +21,7 @@ struct AskEmptyState: View {
     /// changes nothing for it. The notice under this says what to do instead.
     var readsYourDay: Bool = true
     /// Ask this, or start it in the box.
-    let onExample: (AskSuggestion) -> Void
+    let onExample: (OfferedQuestion) -> Void
     /// Connect the source that is off.
     let onConnect: (Ability) -> Void
     /// Calendar or Reminders, whichever is off first, or `nil` when both are
@@ -67,7 +67,7 @@ struct AskEmptyState: View {
         }
 
         VStack(alignment: .leading, spacing: 0) {
-            ForEach(Array(AskSuggestion.examples.enumerated()), id: \.element.id) { index, example in
+            ForEach(Array(OfferedQuestion.examples.enumerated()), id: \.element.id) { index, example in
                 if index > 0 {
                     Rectangle()
                         .fill(Color.pd.divider)
@@ -80,7 +80,7 @@ struct AskEmptyState: View {
         .pdStaggerIn(2)
     }
 
-    private func row(_ example: AskSuggestion) -> some View {
+    private func row(_ example: OfferedQuestion) -> some View {
         Button {
             Haptics.tap()
             onExample(example)

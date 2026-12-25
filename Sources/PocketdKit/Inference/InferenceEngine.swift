@@ -24,6 +24,9 @@ public struct GenerationRequest: Sendable, Equatable {
     private var submittedTurn: ModelWriteTurn?
     /// Only Ask supplies the contemporaneous human input. A brief also has
     /// `.onDeviceChat` origin, but its user-role text is assembled from data.
+    ///
+    /// Held against the words as they were typed, whatever language they are
+    /// in: a reading of them is made from them and can never stand in for them.
     public var modelWriteTurn: ModelWriteTurn? {
         guard origin.isThisPhone, let submittedTurn else { return nil }
         if let question = submittedTurn.question {
@@ -47,7 +50,8 @@ public struct GenerationRequest: Sendable, Equatable {
         options: GenerationOptions = .default,
         sampling: SamplingParameters? = nil,
         origin: RequestOrigin = .network(host: "unknown", port: 0),
-        submittedQuestion: String? = nil
+        submittedQuestion: String? = nil,
+        reading: AskReading? = nil
     ) {
         self.modelID = modelID
         self.messages = messages
@@ -56,7 +60,7 @@ public struct GenerationRequest: Sendable, Equatable {
         self.origin = origin
         if origin.mayWritePersonalData, let submittedQuestion, let last = messages.last,
            last.role == .user, last.content == submittedQuestion {
-            submittedTurn = ModelWriteTurn(question: submittedQuestion)
+            submittedTurn = ModelWriteTurn(question: submittedQuestion, reading: reading)
         } else { submittedTurn = nil }
     }
 }
@@ -150,13 +154,13 @@ extension InferenceError: LocalizedError {
             String(localized: "Stopped.", bundle: .module, comment: "InferenceEngine")
         case let .privateCloud(failure, afterWrite):
             failure.sentence(afterWrite: afterWrite)
-        case let .backend(detail):
+        case .backend:
             // The built-in brain's failures are already written for the
             // screen, as a closed, tested set; anything else here is an
             // engine talking to itself, and only the plain sentence goes out.
             // An exact match on that set is what keeps a llama.cpp detail from
             // ever passing for one of them.
-            SystemModelFailure.sentences.contains(detail) ? detail : String(localized: "That one didn't work. Try again.", bundle: .module, comment: "InferenceEngine")
+            SystemModelFailure.screenSentence(for: self) ?? String(localized: "That one didn't work. Try again.", bundle: .module, comment: "InferenceEngine")
         }
     }
 

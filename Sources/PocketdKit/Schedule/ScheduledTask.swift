@@ -128,8 +128,17 @@ public struct ScheduledTask: Sendable, Codable, Equatable, Identifiable {
     public static let runHistoryLimit = 20
 
     public var id: UUID
-    /// What the user called it. Their own text.
-    public var title: String
+    /// What it was called when it was saved: the user's own text, or the
+    /// template's name in the language the app was in that day. A screen draws
+    /// `displayTitle`.
+    ///
+    /// A new name is a person's, and takes the routine out of its template.
+    public var title: String {
+        didSet { if title != oldValue { template = nil } }
+    }
+    /// The template this still is, by id, or nil for a routine somebody made or
+    /// renamed. See `RoutineTemplate.matching`.
+    public var template: RoutineTemplate?
     public var body: TaskBody
     public var recurrence: Recurrence
     /// Off means it keeps its schedule and produces nothing — the state a user
@@ -157,6 +166,7 @@ public struct ScheduledTask: Sendable, Codable, Equatable, Identifiable {
     public init(
         id: UUID = UUID(),
         title: String,
+        template: RoutineTemplate? = nil,
         body: TaskBody,
         recurrence: Recurrence,
         isEnabled: Bool = true,
@@ -167,6 +177,7 @@ public struct ScheduledTask: Sendable, Codable, Equatable, Identifiable {
     ) {
         self.id = id
         self.title = title
+        self.template = template
         self.body = body
         self.recurrence = recurrence
         self.isEnabled = isEnabled
@@ -174,6 +185,17 @@ public struct ScheduledTask: Sendable, Codable, Equatable, Identifiable {
         self.updatedAt = updatedAt ?? createdAt
         self.settledThrough = settledThrough ?? createdAt
         self.runs = runs
+    }
+
+    /// The name to show: a template's own, in the language the app is in now,
+    /// and otherwise what the routine is called.
+    public var displayTitle: String { template?.title ?? title }
+
+    /// Gives the routine the name the editor holds. The template's own, in
+    /// whatever language it was shown, leaves the stored one as it is.
+    public mutating func rename(to name: String) {
+        guard template?.isNamed(name) != true else { return }
+        title = name
     }
 
     // MARK: - The clock
@@ -214,7 +236,7 @@ public struct ScheduledTask: Sendable, Codable, Equatable, Identifiable {
     /// `nil` for a watcher, which has no prompt to hand over.
     public func handoff(firing: Date) -> PromptHandoff? {
         guard case .prompt(let text) = body else { return nil }
-        return PromptHandoff(taskID: id, title: title, prompt: text, firing: firing)
+        return PromptHandoff(taskID: id, title: displayTitle, prompt: text, firing: firing)
     }
 
     // MARK: - Settling
@@ -282,7 +304,7 @@ public struct ScheduledTask: Sendable, Codable, Equatable, Identifiable {
 
 extension ScheduledTask {
     private enum CodingKeys: String, CodingKey {
-        case id, title, body, recurrence, isEnabled, createdAt, updatedAt, settledThrough, runs
+        case id, title, template, body, recurrence, isEnabled, createdAt, updatedAt, settledThrough, runs
     }
 
     /// Written by hand for the same two reasons `ChatMessage`'s is.
@@ -305,6 +327,8 @@ extension ScheduledTask {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         id = try container.decode(UUID.self, forKey: .id)
         title = try container.decode(String.self, forKey: .title)
+        // Lenient: a template only a later build has is a routine without one.
+        template = (try? container.decodeIfPresent(RoutineTemplate.self, forKey: .template)) ?? nil
         body = try container.decode(TaskBody.self, forKey: .body)
         recurrence = try container.decode(Recurrence.self, forKey: .recurrence)
         isEnabled = try container.decodeIfPresent(Bool.self, forKey: .isEnabled) ?? true
@@ -327,6 +351,7 @@ extension ScheduledTask {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
         try container.encode(title, forKey: .title)
+        try container.encodeIfPresent(template, forKey: .template)
         try container.encode(body, forKey: .body)
         try container.encode(recurrence, forKey: .recurrence)
         try container.encode(isEnabled, forKey: .isEnabled)

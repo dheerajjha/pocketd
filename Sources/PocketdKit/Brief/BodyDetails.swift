@@ -136,7 +136,7 @@ public struct SleepDetail: Sendable, Equatable {
     public var verdict: TileVerdict
     /// The grey line under the title.
     public var summary: String
-    public var suggestion: String { String(localized: "How did I sleep compared with my usual?", bundle: .module, comment: "Explanatory text · BodyDetails") }
+    public var suggestion: OfferedQuestion { .sleepAgainstUsual }
 
     /// `6h 36m — 29 min under your usual.`
     public var deltaSentence: String { verdict.sentence }
@@ -259,7 +259,7 @@ public struct ActivityDetail: Sendable, Equatable {
     /// The verdict the Activity tile shows, from the same rule.
     public var verdict: TileVerdict
     public var summary: String
-    public var suggestion: String { String(localized: "How active was I this week?", bundle: .module, comment: "Explanatory text · BodyDetails") }
+    public var suggestion: OfferedQuestion { .activityThisWeek }
 
     public var deltaSentence: String { verdict.sentence }
 

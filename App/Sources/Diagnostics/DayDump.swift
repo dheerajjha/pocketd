@@ -80,7 +80,7 @@ enum DayDump {
         let agenda = await DayReader.agenda(now: now, calendar: calendar, availability: access.calendar)
         lines.append("")
         lines.append("## Your day — \(agenda.summary)")
-        lines.append("chip: \(agenda.suggestion)")
+        lines.append("chip: \(agenda.suggestion.text)")
         for section in agenda.sections {
             lines.append("  \(section.group.title.uppercased()) (showing \(section.visible().count), more \(section.hiddenCount()))")
             for event in section.events {
@@ -91,7 +91,7 @@ enum DayDump {
         let reminders = await DayReader.reminders(now: now, calendar: calendar, availability: access.reminders)
         lines.append("")
         lines.append("## Reminders — \(reminders.summary)")
-        lines.append("chip: \(reminders.suggestion)")
+        lines.append("chip: \(reminders.suggestion.text)")
         for section in reminders.sections {
             lines.append("  \(section.group.title.uppercased())")
             for reminder in section.reminders {
@@ -107,7 +107,7 @@ enum DayDump {
         lines.append("")
         lines.append("## Sleep — \(sleep.summary)")
         lines.append("USUAL \(sleep.usualText) | LAST NIGHT \(sleep.lastNightText) | [\(sleep.verdict.status)] \(sleep.deltaSentence)")
-        lines.append("chip: \(sleep.suggestion)")
+        lines.append("chip: \(sleep.suggestion.text)")
         for night in sleep.nights {
             lines.append("    \(night.label(relativeTo: now, calendar: calendar)) \(night.valueText)")
         }
@@ -116,7 +116,7 @@ enum DayDump {
         lines.append("")
         lines.append("## Activity — \(activity.summary)")
         lines.append("TODAY \(activity.todayText()) | \(activity.usualLabel.uppercased()) \(activity.usualText()) | [\(activity.verdict.status)] \(activity.deltaSentence)")
-        lines.append("chip: \(activity.suggestion)")
+        lines.append("chip: \(activity.suggestion.text)")
         for day in activity.days {
             lines.append("    \(day.label(relativeTo: now, calendar: calendar)) \(day.valueText())")
         }

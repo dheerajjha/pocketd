@@ -299,7 +299,7 @@ struct TodayView: View {
             let said = ScheduleWords.summary(of: entry.run, in: entry.task)
             return (
                 taskID: entry.task.id,
-                title: entry.task.title,
+                title: entry.task.displayTitle,
                 text: ScheduleWords.preview(of: said.text),
                 isTrouble: said.isTrouble
             )
@@ -461,7 +461,7 @@ struct TodayView: View {
 
     private var composer: ContextComposer {
         PageQuestion.composer(
-            TodayQuestion.pick(briefing.snapshot, now: DemoClock.now),
+            .onToday(briefing.snapshot, now: DemoClock.now),
             topic: nil,
             placeholder: String(localized: "Ask about your day…", comment: "Placeholder in the question field · TodayView"),
             navigator: navigator,

@@ -687,9 +687,9 @@ extension AppModel {
             case .gettingReady:
                 inputs.arriving = inputs.arriving ?? BrainStatus.Arrival()
             case .turnedOff:
-                inputs.loadFailure = SystemModelFailure.turnedOff.sentence
+                inputs.loadFailure = SystemModelFailure.turnedOff.display
             case .unsupportedLanguage:
-                inputs.loadFailure = SystemModelFailure.unsupportedLanguage.sentence
+                inputs.loadFailure = SystemModelFailure.unsupportedLanguage.display
             case .available, .notEligible:
                 break
             }

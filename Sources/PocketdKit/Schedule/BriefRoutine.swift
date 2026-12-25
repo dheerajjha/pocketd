@@ -25,7 +25,7 @@ public enum BriefRoutine {
         case .morningBrief: return String(localized: "Your morning brief is ready.", bundle: .module, comment: "Title · BriefRoutine")
         case .eveningWrapUp: return String(localized: "Your evening wrap-up is ready.", bundle: .module, comment: "BriefRoutine")
         default:
-            let title = task.title.trimmingCharacters(in: .whitespacesAndNewlines)
+            let title = task.displayTitle.trimmingCharacters(in: .whitespacesAndNewlines)
             return title.isEmpty ? String(localized: "Your brief is ready.", bundle: .module, comment: "Title · BriefRoutine") : String(localized: "\(title) is ready.", bundle: .module, comment: "Title · BriefRoutine")
         }
     }

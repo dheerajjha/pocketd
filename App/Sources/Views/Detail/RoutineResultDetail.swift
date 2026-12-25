@@ -19,21 +19,8 @@ struct RoutineResultDetail: View {
         )
     }
 
-    /// The question that follows on from what this routine reports: a brief
-    /// leads to the day it was about, the overdue nudge to the overdue list,
-    /// the weekly review to the week ahead. A routine somebody wrote
-    /// themselves could be about anything, so it gets the most useful
-    /// question there is.
-    private var question: String {
-        guard let task = model.scheduledTasks.first(where: { $0.id == taskID }),
-              let template = RoutineTemplate.matching(task)
-        else { return TodayQuestion.today }
-        switch template {
-        case .morningBrief: return TodayQuestion.today
-        case .eveningWrapUp: return TodayQuestion.tomorrow
-        case .weeklyReview: return String(localized: "What's on next week?", comment: "RoutineResultDetail")
-        case .overdueWatcher: return TodayQuestion.overdue
-        case .sleepWatcher: return TodayQuestion.sleep
-        }
+    /// The question that follows on from what this routine reports.
+    private var question: OfferedQuestion {
+        .after(model.scheduledTasks.first { $0.id == taskID }.flatMap(RoutineTemplate.matching))
     }
 }

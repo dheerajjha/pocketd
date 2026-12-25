@@ -84,15 +84,14 @@ struct AskView: View {
 
     /// Examples and follow-ups stay with the thread that drew them. Neither
     /// can appropriate text or photos the person hasn't chosen to send.
-    private func ask(_ suggestion: AskSuggestion, in thread: UUID) {
+    private func ask(_ question: OfferedQuestion, in thread: UUID) {
         guard navigator.isAskPresented, !navigator.isHistoryPresented, model.currentConversationID == thread else { return }
-        let accepted = model.deliver(suggestion.stem ?? suggestion.text, in: thread,
-                                     sendNow: suggestion.sends, usingCloud: model.isUsingPrivateCloudCompute)
+        let accepted = model.deliver(question, in: thread, usingCloud: model.isUsingPrivateCloudCompute)
         if !accepted {
             guard !model.isGenerating else { return }
             toasts?.show(ConversationDraft.occupiedMessage, seconds: 4)
         }
-        navigator.presentAsk(in: thread, focus: !accepted || !suggestion.sends || !model.draft.isEmpty)
+        navigator.presentAsk(in: thread, focus: !accepted || !question.sends || !model.draft.isEmpty)
     }
 
     /// Through the one door. "Connected" only when iOS said yes.
@@ -189,7 +188,7 @@ struct AskView: View {
 private struct ConversationContent: View {
     let writes: [PersonalDataWrite]
     let forcedThinking: Bool
-    let onExample: (AskSuggestion, UUID) -> Void
+    let onExample: (OfferedQuestion, UUID) -> Void
     let onConnect: (Ability) -> Void
     let reminderActions: AnswerCardView.ReminderActions
     let onUndo: (PersonalDataWrite) -> Void
@@ -256,7 +255,7 @@ private struct ConversationContent: View {
 private struct AskBarAccessory: View {
     /// A notice to draw instead of the model's own. DEBUG launch argument only.
     let stagedNotice: AskNotice?
-    let onSuggestion: (AskSuggestion, UUID) -> Void
+    let onSuggestion: (OfferedQuestion, UUID) -> Void
 
     @Environment(AppModel.self) private var model
     @Environment(Navigator.self) private var navigator
@@ -301,12 +300,12 @@ private struct AskBarAccessory: View {
 
     /// From the last answer only, and only one that drew something: what to
     /// ask next depends on what was just read.
-    private var followUp: AskSuggestion? {
+    private var followUp: OfferedQuestion? {
         guard let lastIndex = model.conversation.indices.last else { return nil }
         let last = model.conversation[lastIndex]
         guard last.role == .assistant, !last.cards.isEmpty,
               !ReplyMarker.isMarkedStopped(last.content) else { return nil }
-        let question = model.conversation[..<lastIndex].last(where: { $0.role == .user })?.content
-        return AskSuggestion.followUp(after: last.cards, lastQuestion: question)
+        let question = model.conversation[..<lastIndex].last(where: { $0.role == .user })
+        return OfferedQuestion.followUp(after: last.cards, lastQuestion: question, now: DemoClock.now)
     }
 }

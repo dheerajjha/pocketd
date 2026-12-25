@@ -48,12 +48,18 @@ extension AppModel {
             if !text.isEmpty { askWhenReady(text) }
             return
         }
+        // The English these words stand for, when they are not English: what
+        // decides which of the person's data the answer may use. From the chip
+        // when it is one of Pocketd's own questions, and read on the phone from
+        // `AskReading`'s word tables when somebody typed it.
+        let reading = offeredQuestion?.text == text ? offeredQuestion?.reading : AskReading.of(text)
+        let routed = reading?.english ?? text
         // A brain that cannot read the day is not asked about it. Asked "what's
         // on today?" a chat-only brain answered "a visit from a local artisan",
         // and "remind me to call mom" got "Sure, I'll call the customer at 6pm"
         // with nothing filed. The question stays in the box and the notice
         // above it says why, with the way to a brain that can.
-        if brainStatus == .cannotReadYourDay, let refusal = Self.dayRefusal(for: text) {
+        if brainStatus == .cannotReadYourDay, let refusal = Self.dayRefusal(for: routed) {
             dayRefusal = refusal
             return
         }
@@ -88,7 +94,7 @@ extension AppModel {
         // change nothing and the offer would be a lie about what happens next.
         pendingToolOffer = personalDataToolGate.registersTools
             ? ToolOffer.decide(
-                for: SystemModelWrites.subjectForRouting(text),
+                for: SystemModelWrites.subjectForRouting(routed),
                 enabled: .init(
                     calendar: calendarToolsEnabled,
                     reminders: reminderToolsEnabled,
@@ -117,7 +123,7 @@ extension AppModel {
         // conversation picked up again the next morning says where "today"
         // starts in it.
         let now = Date()
-        conversation.append(ChatMessage(role: .user, content: text, images: images, sentAt: now))
+        conversation.append(ChatMessage(role: .user, content: text, images: images, sentAt: now, english: reading?.english))
         conversation.append(ChatMessage(role: .assistant, content: "", sentAt: now))
         isGenerating = true
         // Both written weeks ago and never called. A generation is exactly the
@@ -168,6 +174,10 @@ extension AppModel {
         // an obviously right one — an answer that is a second slower against an
         // answer that is wrong about what day it is.
         messages = DateContext.inject(into: messages)
+        // Outside English, the language to answer in. A brain whose
+        // instructions are all English drifts into it, and answered a German
+        // phone in English.
+        messages = AppLanguage.askingForReply(messages)
         // What this brain was told, so the instructions it reads back can be
         // taken out of its answer — see the end of the reply below.
         let echo = PromptEcho(messages: messages)
@@ -181,7 +191,8 @@ extension AppModel {
             messages: messages,
             options: GenerationOptions(maxTokens: configuration.maxContextTokens),
             origin: .onDeviceChat,
-            submittedQuestion: text
+            submittedQuestion: text,
+            reading: reading
         )
         let writeTurn = request.modelWriteTurn
         lastChatWriteTurn = writeTurn
@@ -472,16 +483,11 @@ extension AppModel {
             }
         }
         if let failure = error as? InferenceError, failure.suggestsNewConversation { return .startNewChat }
-        if let sentence = SystemModelFailure.screenSentence(for: error) {
-            switch sentence {
-            case SystemModelFailure.turnedOff.sentence: return .openSettings
-            case SystemModelFailure.guardrail.sentence,
-                 SystemModelFailure.unsupportedLanguage.sentence,
-                 SystemModelFailure.pictures.sentence: return nil
-            default: return .tryAgain
-            }
+        switch SystemModelFailure.failure(for: error) {
+        case .turnedOff: return .openSettings
+        case .guardrail, .refusal, .unsupportedLanguage, .pictures: return nil
+        default: return .tryAgain
         }
-        return .tryAgain
     }
 
     /// Asks the question whose answer failed, again.
@@ -525,7 +531,8 @@ extension AppModel {
         }
     }
 
-    /// Whether `question` is about the day, and which part of it.
+    /// Whether `question` is about the day, and which part of it. In English:
+    /// the reading of a question in another language, not its words.
     ///
     /// Two detectors, the strict one first. `ToolOffer` hears "what's on
     /// today?", "remind me to…" and "how did I sleep?" and stays silent for
@@ -720,10 +727,13 @@ extension AppModel {
 
     /// The shell selected the thread. Claim its empty editor and dispatch on
     /// this actor, not on a later appearance of the sheet.
-    func deliver(_ text: String, in id: UUID, sendNow: Bool = false, usingCloud: Bool = false) -> Bool {
+    func deliver(_ question: OfferedQuestion, in id: UUID, usingCloud: Bool = false) -> Bool {
         visibleDraft.acceptSuggestion(in: id, busy: isGenerating) {
-            draft = text
-            if sendNow, usingCloud == isUsingPrivateCloudCompute { send() }
+            draft = question.stem ?? question.text
+            // Kept with the draft, and used only while the box still says
+            // exactly this. Half a sentence is the person's once they finish it.
+            offeredQuestion = question.sends ? question : nil
+            if question.sends, usingCloud == isUsingPrivateCloudCompute { send() }
             else { scheduleConversationSave() }
         }
     }

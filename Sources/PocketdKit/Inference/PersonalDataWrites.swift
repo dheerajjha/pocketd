@@ -202,7 +202,7 @@ public enum PersonalDataWrites {
             // their list. Reported as done because from where the user is
             // standing it is.
             return [
-                "text": String(localized: "That reminder is already on the list\(clash.due.map { " for \(describe($0, hasTime: clash.dueHasTime, calendar: calendar))" } ?? "").", bundle: .module, comment: "PersonalDataWrites"),
+                "text": String(localized: "That reminder is already on the list\(clash.due.map { aside(" for ", describe($0, hasTime: clash.dueHasTime, calendar: calendar)) } ?? "").", bundle: .module, comment: "PersonalDataWrites"),
                 "already_existed": true
             ]
         }
@@ -339,7 +339,7 @@ public enum PersonalDataWrites {
             // about how long dinner was — and the card, not the model's
             // sentence beside it, is what the person checks.
             return [
-                "text": String(localized: "Added \"\(title)\" to your calendar for \(describe(start, hasTime: true, calendar: calendar)), for \(EventLength.spoken(minutes))\(repeats.map { ", repeating \($0.sentence)" } ?? "").", bundle: .module, comment: "PersonalDataWrites"),
+                "text": String(localized: "Added \"\(title)\" to your calendar for \(describe(start, hasTime: true, calendar: calendar)), for \(EventLength.spoken(minutes))\(repeats.map { aside(", repeating ", $0.sentence) } ?? "").", bundle: .module, comment: "PersonalDataWrites"),
                 "created": true
             ]
         case let .unauthorised(authorization):
@@ -350,6 +350,13 @@ public enum PersonalDataWrites {
     }
 
     // MARK: - Shared judgement
+
+    /// The part of a confirmation that is only sometimes there. English says it
+    /// in words; every other language gets it in brackets, which are the same in
+    /// all of them.
+    private static func aside(_ english: String, _ detail: String) -> String {
+        AppLanguage.isEnglish ? english + detail : " (\(detail))"
+    }
 
     private static let incompleteReminderLookup = String(localized: "I could not check every open reminder, so I made no change.", bundle: .module, comment: "PersonalDataWrites")
 
@@ -393,7 +400,8 @@ public enum PersonalDataWrites {
     static func usableTitle(_ raw: String?) -> String? {
         guard let raw else { return nil }
         let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard trimmed.count >= 2 else { return nil }
+        // One letter is a slip; one character can be a whole word: 薬 is medicine.
+        guard trimmed.count >= 2 || trimmed.unicodeScalars.contains(where: \.properties.isIdeographic) else { return nil }
         let lowered = trimmed.lowercased()
         guard !["null", "none", "nil", "undefined", "n/a", "todo", "string"].contains(lowered) else { return nil }
         return trimmed

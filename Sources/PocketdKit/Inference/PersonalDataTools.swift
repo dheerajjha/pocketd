@@ -165,6 +165,9 @@ public enum PersonalDataTools {
     /// tokens of context that the answer then has to fit alongside.
     public static let rowLimit = 20
 
+    /// What a reminder without one has for a due date, in the payload.
+    static let noDueDate = "no due date"
+
     /// - Parameter read: The actual calendar read. Never called for an origin
     ///   that may not have the data — the refusal is decided before this
     ///   closure exists, which is the property `origin refusal` tests assert.
@@ -297,7 +300,7 @@ public enum PersonalDataTools {
                 ? PersonalDataFormat.moment(due)
                 : PersonalDataFormat.day(due)
         } else {
-            fields["due"] = "no due date"
+            fields["due"] = noDueDate
         }
 
         // Zero is EventKit's "the user set none", not a priority of zero, and

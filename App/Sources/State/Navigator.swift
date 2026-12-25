@@ -95,12 +95,13 @@ struct AskHandoff: Identifiable, Equatable {
 /// tapped during a reply must not use the outgoing editor as a scratch buffer.
 struct AskEntryRequest: Identifiable {
     enum Action {
-        case keyboard, voice, draft(String), send(String, usingCloud: Bool), shortcut(ShortcutQuestionInbox.Question)
+        /// `offer` asks a question at once, or puts the start of one in the box.
+        case keyboard, voice, offer(OfferedQuestion, usingCloud: Bool), shortcut(ShortcutQuestionInbox.Question)
 
         var needsEmptyDraft: Bool {
             switch self {
             case .keyboard, .shortcut: false
-            case .voice, .draft, .send: true
+            case .voice, .offer: true
             }
         }
 

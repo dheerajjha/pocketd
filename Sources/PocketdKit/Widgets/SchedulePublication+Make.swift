@@ -27,7 +27,7 @@ public extension SchedulePublication {
         let next = live
             .compactMap { task -> Upcoming? in
                 guard let firing = task.dueness(now: now, calendar: calendar).next else { return nil }
-                return Upcoming(title: task.title, firing: firing, needsModel: task.body.needsModel)
+                return Upcoming(title: task.displayTitle, firing: firing, needsModel: task.body.needsModel)
             }
             .min { $0.firing < $1.firing }
 
@@ -41,7 +41,7 @@ public extension SchedulePublication {
                     // uses. An owed firing is reported by `waitingCount`, and
                     // counting it here as well describes one firing twice.
                     .filter { !$0.isAwaitingForeground }
-                    .map { (title: task.title, run: $0) }
+                    .map { (title: task.displayTitle, run: $0) }
             }
             .max { $0.run.ranAt < $1.run.ranAt }
             .map { Latest(title: $0.title, ranAt: $0.run.ranAt, standing: Standing($0.run.outcome)) }

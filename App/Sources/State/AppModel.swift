@@ -280,6 +280,10 @@ final class AppModel {
     /// one can. See `askWhenReady(_:)`.
     var waitingQuestion: String?
 
+    /// The question of Pocketd's own that was last put in the box, for the
+    /// English it stands for. `send()` uses it only while the box still says it.
+    var offeredQuestion: OfferedQuestion?
+
     /// Notices put away for good, by `AskNotice.Dismissal` key. Persisted:
     /// the old silencing lived in view state and came back on every visit.
     var dismissedNotices: Set<String> = Set(UserDefaults.standard.stringArray(forKey: Keys.dismissedNotices) ?? []) {

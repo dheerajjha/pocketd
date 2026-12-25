@@ -74,11 +74,11 @@ struct DayDetailsTests {
     func agendaSummary() {
         let morning = DayAgenda.make(events: Self.demoEvents, availability: .connected, now: Self.date(9, 41), calendar: Self.calendar, locale: Self.locale)
         #expect(Self.plain(morning.summary) == "3 events left today. You're free after 5:15 PM.")
-        #expect(morning.suggestion == "Anything due before Lunch at The Arches?")
+        #expect(morning.suggestion.text == "Anything due before Lunch at The Arches?")
 
         let evening = DayAgenda.make(events: Self.demoEvents, availability: .connected, now: Self.date(18), calendar: Self.calendar, locale: Self.locale)
         #expect(Self.plain(evening.summary) == "Nothing else today. Tomorrow starts at 10:00 AM.")
-        #expect(evening.suggestion == "What's on tomorrow?")
+        #expect(evening.suggestion.text == "What's on tomorrow?")
 
         let empty = DayAgenda.make(events: [], availability: .connected, now: Self.date(9), calendar: Self.calendar, locale: Self.locale)
         #expect(empty.summary == "Nothing on your calendar today.")
@@ -166,7 +166,7 @@ struct DayDetailsTests {
         #expect(agenda.overdueCount == 1)
         #expect(agenda.todayCount == 1)
         #expect(agenda.summary == "1 overdue and 1 due today.")
-        #expect(agenda.suggestion == "Remind me to…")
+        #expect(agenda.suggestion.text == "Remind me to…")
     }
 
     @Test("the Reminders page and the Due tile count the same thing")
@@ -265,7 +265,7 @@ struct DayDetailsTests {
         #expect(detail.nights.first?.morning == Self.calendar.startOfDay(for: Self.date(9)))
         #expect(detail.nights.first?.valueText == "6h 36m")
         #expect(detail.summary.hasPrefix("You averaged "))
-        let request = GenerationRequest(modelID: "", messages: [.user(detail.suggestion)], origin: .onDeviceChat)
+        let request = GenerationRequest(modelID: "", messages: [.user(detail.suggestion.text)], origin: .onDeviceChat)
         #expect(SystemModelReads.plan(for: request, enabled: [.calendar, .health]) == [.health(.sleep)])
     }
 

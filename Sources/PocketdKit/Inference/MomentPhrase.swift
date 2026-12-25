@@ -35,11 +35,11 @@ public enum ReminderRepeat: String, Sendable, Equatable, CaseIterable {
     /// How the confirmation says it, so the user can catch a wrong reading.
     public var sentence: String {
         switch self {
-        case .daily: "every day"
-        case .weekdays: "every weekday"
-        case .weekly: "every week"
-        case .monthly: "every month"
-        case .yearly: "every year"
+        case .daily: String(localized: "every day", bundle: .module, comment: "How often a reminder or event repeats, inside a sentence · MomentPhrase")
+        case .weekdays: String(localized: "every weekday", bundle: .module, comment: "How often a reminder or event repeats, inside a sentence: Monday to Friday · MomentPhrase")
+        case .weekly: String(localized: "every week", bundle: .module, comment: "How often a reminder or event repeats, inside a sentence · MomentPhrase")
+        case .monthly: String(localized: "every month", bundle: .module, comment: "How often a reminder or event repeats, inside a sentence · MomentPhrase")
+        case .yearly: String(localized: "every year", bundle: .module, comment: "How often a reminder or event repeats, inside a sentence · MomentPhrase")
         }
     }
 }

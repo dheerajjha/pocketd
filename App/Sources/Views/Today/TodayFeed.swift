@@ -1,10 +1,10 @@
 import Foundation
 import PocketdKit
 
-// The two decisions Today makes about itself — which cards sit under the tiles,
-// and which one question sits above the composer — as plain functions of what
-// the screen already holds, so they can be read in one place and do not drift
-// into `body`.
+// Which cards sit under the tiles, as a plain function of what the screen
+// already holds, so it can be read in one place and does not drift into `body`.
+// The other decision Today makes about itself, which one question sits above
+// the composer, is `OfferedQuestion.onToday`.
 
 // MARK: - Feed cards
 
@@ -112,55 +112,5 @@ enum TodayFeed {
             let list = names.dropLast().joined(separator: ", ") + " and " + (names.last ?? "")
             return String(localized: "\(list) are off in iOS Settings.", comment: "Title · TodayFeed")
         }
-    }
-}
-
-// MARK: - The one question
-
-/// The question above Today's composer: one, and the one most worth asking at
-/// this hour about this day — and never one about a source Pocketd cannot
-/// read.
-///
-/// Evening is for tomorrow. Something overdue outranks the rest of the day,
-/// because it is the thing the person is most likely to want handled. The
-/// morning asks what today holds; the rest of the day offers "Remind me to…",
-/// which is half a sentence the person finishes — the thing people most often
-/// think of mid-afternoon — but only with Reminders connected: offered with
-/// Reminders off, it was a chip that led straight to a refusal. Without
-/// Reminders it is the calendar's question, without either Health's, and with
-/// nothing connected there is no chip at all.
-///
-/// Morning and evening are the brief's own (`TimeOfDayKind`), so the chip and
-/// the greeting above it never disagree about what time of day it is.
-enum TodayQuestion {
-    static let today = String(localized: "What's on today?", comment: "TodayFeed")
-    static let tomorrow = String(localized: "What's on tomorrow?", comment: "TodayFeed")
-    static let overdue = String(localized: "Anything overdue?", comment: "TodayFeed")
-    static let remind = String(localized: "Remind me to…", comment: "TodayFeed")
-    static let sleep = String(localized: "How did I sleep?", comment: "TodayFeed")
-
-    static func topic(for question: String) -> ConversationTopic {
-        switch question {
-        case overdue, remind: .reminders
-        case sleep: .sleep
-        default: .day
-        }
-    }
-
-    static func pick(_ snapshot: TodaySnapshot, now: Date, calendar: Calendar = .current) -> String? {
-        let time = TimeOfDayKind.from(now: now, calendar: calendar)
-        if time == .evening, snapshot.calendar.isReadable {
-            return tomorrow
-        }
-        if snapshot.reminders.isReadable, !DueSplit.of(snapshot, now: now, calendar: calendar).overdue.isEmpty {
-            return overdue
-        }
-        if time == .morning, snapshot.calendar.isReadable {
-            return today
-        }
-        if snapshot.reminders.isReadable { return remind }
-        if snapshot.calendar.isReadable { return today }
-        if snapshot.health.isReadable { return sleep }
-        return nil
     }
 }

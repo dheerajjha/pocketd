@@ -14,6 +14,9 @@ import PocketdKit
 /// I love about the sea" is a sentence, not a count; `AskMessageRow` leaves
 /// those exactly as written. Display only, too: the brain's history keeps its
 /// own words.
+///
+/// And only in English. Every rule here knows English words and nothing else:
+/// to `formattingTimes` the German "um 9 am Freitag" is nine in the morning.
 enum AnswerWords {
 
     static func screened(
@@ -22,6 +25,7 @@ enum AnswerWords {
         calendar: Calendar = .current,
         locale: Locale = .current
     ) -> String {
+        guard AppLanguage.isEnglish else { return text }
         let timed = formattingTimes(relativeDays(text, now: now, calendar: calendar), calendar: calendar, locale: locale)
         return curlingQuotes(digitisingCounts(timed))
     }

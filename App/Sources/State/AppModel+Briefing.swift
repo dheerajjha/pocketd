@@ -364,8 +364,13 @@ extension AppModel {
     /// - the intro is over. A brief written before anyone has given a name or
     ///   connected a calendar greets nobody about nothing, and it used to stay
     ///   on Today until a manual refresh.
+    /// - the app is in English. What a brain writes is held against the day
+    ///   before anybody sees it (`BriefPrompt.screened`, `BriefFactCheck`), and
+    ///   those checks read English: a German paragraph with an invented meeting
+    ///   in it would pass them. The template says the same day in every
+    ///   language Pocketd is in.
     var mayWriteBrief: Bool {
-        brainStatus.canWriteBrief && hasCompletedOnboarding
+        AppLanguage.isEnglish && brainStatus.canWriteBrief && hasCompletedOnboarding
     }
 
     /// The deterministic brief, from the snapshot and the name.
@@ -446,6 +451,8 @@ extension AppModel {
     /// when the text is mostly its own instructions, whoever wrote it.
     func keepsStoredBrief(_ brief: DailyBrief) -> Bool {
         guard case let .model(id) = brief.source else { return true }
+        // Written in English, before the app was put in another language.
+        guard AppLanguage.isEnglish else { return false }
         // Apple's model is in no catalogue, and reads the day.
         guard let writer = (catalog + [.builtIn, .privateCloudCompute]).first(where: { $0.id == id }),
               writer.dayAccess(resident: loadedModelID == id ? personalDataToolGate : nil).readsYourDay

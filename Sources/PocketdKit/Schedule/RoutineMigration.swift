@@ -2,7 +2,7 @@ import Foundation
 
 /// Brings a routine written by an older build into the current model.
 ///
-/// Two changes, both about names a person never chose:
+/// Three changes, all about names a person never chose:
 ///
 /// 1. **The two template briefs become brief routines.** v2 (1.1.0) stored
 ///    "Morning brief" and "Evening wrap-up" as free-text prompts that needed a
@@ -24,6 +24,13 @@ import Foundation
 ///    the code that reached the screen (spec §8: never "watcher"). Renamed only
 ///    when the routine is still the template's own rule, so a task somebody
 ///    built themselves and happened to call that is not touched.
+///
+/// 3. **A routine that is still a template's own gets that template's id.** Ids
+///    are new, and until them the title was the only thing that said which
+///    template a routine was. The title is left as it is stored — it is what an
+///    older build would read — and the id is what draws it in the app's
+///    language. Only when both the name and the work are the template's, so
+///    nothing somebody wrote or renamed is touched.
 ///
 /// Applied at decode — see `ScheduledTask.init(from:)` — and idempotent, so it
 /// needs no flag and no ordering between the app and a background refresh.
@@ -70,7 +77,14 @@ public enum RoutineMigration {
         where task.title.trimmingCharacters(in: .whitespacesAndNewlines)
             .caseInsensitiveCompare(rename.old) == .orderedSame
             && task.body == rename.new.body {
-            task.title = rename.new.title
+            // The English name whatever the app is in: this is a stored name,
+            // and `ScheduledTask.displayTitle` is the one that is read.
+            task.title = rename.new.englishTitle
+        }
+        if task.template == nil {
+            // To the letter: "MORNING BRIEF" is how somebody wanted it written.
+            let title = task.title.trimmingCharacters(in: .whitespacesAndNewlines)
+            task.template = RoutineTemplate.allCases.first { [$0.englishTitle, $0.title].contains(title) && $0.body == task.body }
         }
     }
 

@@ -147,11 +147,11 @@ public struct DayAgenda: Sendable, Equatable {
     /// The grey sentence under the title, at most fourteen words.
     public var summary: String
     /// The one question above the composer.
-    public var suggestion: String
+    public var suggestion: OfferedQuestion
 
     public var isEmpty: Bool { sections.isEmpty }
 
-    public init(availability: TodaySnapshot.Availability, sections: [Section], summary: String, suggestion: String) {
+    public init(availability: TodaySnapshot.Availability, sections: [Section], summary: String, suggestion: OfferedQuestion) {
         self.availability = availability
         self.sections = sections
         self.summary = summary
@@ -183,11 +183,11 @@ public struct DayAgenda: Sendable, Equatable {
                 summary: availability == .refused
                     ? String(localized: "Calendar is off in Settings.", bundle: .module, comment: "DayDetails")
                     : String(localized: "Your day shows here once Pocketd can read your calendar.", bundle: .module, comment: "DayDetails"),
-                suggestion: String(localized: "What's on tomorrow?", bundle: .module, comment: "Suggested question; tapping it sends this text to the assistant · DayDetails")
+                suggestion: .tomorrow
             )
         }
         guard let tomorrowStart = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: now)) else {
-            return DayAgenda(availability: availability, sections: [], summary: "", suggestion: String(localized: "What's on tomorrow?", bundle: .module, comment: "Suggested question; tapping it sends this text to the assistant · DayDetails"))
+            return DayAgenda(availability: availability, sections: [], summary: "", suggestion: .tomorrow)
         }
 
         let ordered = events.sorted(by: chronological)
@@ -214,8 +214,7 @@ public struct DayAgenda: Sendable, Equatable {
             availability: availability,
             sections: sections,
             summary: summary(today: today, tomorrow: tomorrow, now: now, calendar: calendar, locale: locale),
-            suggestion: later.first.map { String(localized: "Anything due before \(BriefPrompt.clipped($0.title, limit: 32))?", bundle: .module, comment: "DayDetails") }
-                ?? String(localized: "What's on tomorrow?", bundle: .module, comment: "Suggested question; tapping it sends this text to the assistant · DayDetails")
+            suggestion: later.first.map { .dueBefore(BriefPrompt.clipped($0.title, limit: 32)) } ?? .tomorrow
         )
     }
 
@@ -335,7 +334,7 @@ public struct ReminderAgenda: Sendable, Equatable {
     public var summary: String
     /// Always the same chip on this page: the thing people come here to do
     /// next is add one.
-    public var suggestion: String { String(localized: "Remind me to…", bundle: .module, comment: "Explanatory text · DayDetails") }
+    public var suggestion: OfferedQuestion { .remind }
 
     public var isEmpty: Bool { sections.isEmpty }
 

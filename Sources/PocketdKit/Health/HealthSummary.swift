@@ -264,7 +264,9 @@ public enum HealthSummary {
 
         switch readout.availability {
         case .noHealthData:
-            return ["text": "Health data is not available on this device, so there is nothing to read."]
+            return ["text": AppLanguage.isEnglish
+                ? "Health data is not available on this device, so there is nothing to read."
+                : String(localized: "Health data is not available on this device, so there is nothing here to read.", bundle: .module, comment: "AbilityPresentation")]
         case .requestFailed(let reason):
             // The sentence alone: it already says what happened and what to
             // do, and a prefix before it was the second of two stacked
@@ -281,7 +283,10 @@ public enum HealthSummary {
         case .workouts:
             return workoutPayload(readout, locale: locale, timeZone: timeZone, calendar: calendar)
         case .activity, .heart, .sleep, .body:
-            return seriesPayload(focus, readout, now: now, calendar: calendar, locale: locale, timeZone: timeZone)
+            var rows: [HealthReading] = []
+            let data = seriesPayload(focus, readout, now: now, calendar: calendar, locale: locale, timeZone: timeZone, rows: &rows)
+            await HealthReadings.current?.record(rows)
+            return data
         }
     }
 
@@ -310,7 +315,8 @@ public enum HealthSummary {
         now: Date,
         calendar: Calendar,
         locale: Locale,
-        timeZone: TimeZone
+        timeZone: TimeZone,
+        rows: inout [HealthReading]
     ) -> [String: any Sendable] {
         var readings: [String] = []
         var notable: [String] = []
@@ -337,6 +343,7 @@ public enum HealthSummary {
                     // today is still going up. Filing that under "no data" would
                     // be the same conflation this whole file exists to avoid.
                     readings.append("\(metric.label): only today's figures exist so far, and a day still being added to cannot be measured against whole ones.")
+                    rows.append(HealthReading(metric: metric))
                 }
                 continue
             }
@@ -349,6 +356,7 @@ public enum HealthSummary {
             // without this the 10,000-step and 30-minute streaks never fire at
             // all in real use — they are only ever compared against 9am.
             let history = days.filter { $0.day <= latest.day }
+            rows.append(row(metric, latest: latest, days: history, now: now, calendar: calendar, locale: locale, timeZone: timeZone))
 
             readings.append(metric == .sleep
                 ? sleepReading(latest: latest, days: history, now: now, calendar: calendar, locale: locale, timeZone: timeZone)
@@ -383,6 +391,29 @@ public enum HealthSummary {
             data["note"] = noData(for: asked)
         }
         return data
+    }
+
+    /// The same reading as values, compared with the same usual the sentence
+    /// beside it uses.
+    private static func row(
+        _ metric: HealthMetric,
+        latest: DailyValue,
+        days: [DailyValue],
+        now: Date,
+        calendar: Calendar,
+        locale: Locale,
+        timeZone: TimeZone
+    ) -> HealthReading {
+        let isStale = HealthArithmetic.dayGap(from: latest.day, to: now, calendar: calendar) > HealthArithmetic.currentWithinDays
+        let usual = metric == .sleep
+            ? Usual.typicalSleep(days.filter { $0.day < latest.day }.sorted { $0.day < $1.day }.map(\.value))
+            : HealthArithmetic.baseline(of: days, endingBefore: latest.day, calendar: calendar)?.mean
+        return HealthReading(
+            metric: metric,
+            figure: HealthFormat.figure(latest.value, metric: metric, locale: locale),
+            day: HealthFormat.day(latest.day, includingYear: isStale, locale: locale, timeZone: timeZone, calendar: calendar),
+            usual: usual.flatMap { $0 > 0 ? HealthFormat.figure($0, metric: metric, locale: locale) : nil }
+        )
     }
 
     /// Sleep, judged exactly as the Sleep tile and the Sleep page judge it.
@@ -613,13 +644,25 @@ public enum HealthSummary {
     /// who refused hides the switch that would fix it.
     /// What the tool says when Health has never been connected: one sentence
     /// and the one remedy. The model repeats it; the sheet is not raised.
-    public static let notConnected = "Health isn't connected yet. Connect it in Pocketd, then ask again."
+    public static var notConnected: String {
+        String(localized: "Health isn't connected yet. Connect it in Pocketd, then ask again.", bundle: .module, comment: "Answer to a question about sleep, steps or heart rate when Health has never been connected · HealthSummary")
+    }
 
     /// Nothing at all came back: the one case that carries the Settings path,
     /// because iOS answers a refused read and an empty one identically and
     /// only that screen can tell them apart.
+    ///
+    /// Outside English it is put together from two sentences the app already
+    /// says on its own pages, which name the same two possibilities and the same
+    /// path.
     static func ambiguity(for focus: HealthFocus) -> String {
-        "No \(focus.noun) data came back from Health. \(ambiguityNote)"
+        guard AppLanguage.isEnglish else {
+            let nothing = String(localized: "Nothing came back for \(AnswerCardBuilders.name(for: focus)).", bundle: .module, comment: "Explanatory text · AnswerCard")
+            let settings = Ability.health.systemSettingsPath ?? ""
+            let why = String(localized: "iOS never tells an app whether a Health read was allowed, so nothing here can show you a state — a refused read and a day with nothing recorded look identical from inside Pocketd. Check what you have shared in \(settings).", bundle: .module, comment: "AbilityPresentation")
+            return nothing + " " + why
+        }
+        return "No \(focus.noun) data came back from Health. \(ambiguityNote)"
     }
 
     static let ambiguityNote = "That can mean nothing has been recorded, or that Pocketd was not allowed to read it — iOS deliberately does not tell an app which, so neither can be ruled out. Health permissions are under Settings › Privacy & Security › Health › Pocketd."

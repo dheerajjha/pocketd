@@ -24,6 +24,16 @@ public struct AnswerCard: Sendable, Codable, Equatable {
     /// reopened transcript attributable to something other than the model,
     /// which is the entire claim these cards exist to make.
     public var source: String?
+    /// Which part of that tool's data the card is about: the `rawValue` of the
+    /// `CalendarRange`, `ReminderFilter` or `HealthFocus` that was read, and nil
+    /// for a write. Never drawn, and never `title`, which says the same thing in
+    /// whatever language the card was drawn in: a follow-up chosen by heading
+    /// stopped working the moment "Tomorrow" became "Morgen".
+    public var subject: String?
+    /// The title of the reminder or event this card reports adding, exactly as
+    /// it was added. `WriteUndo` matches on it rather than on the sentence, whose
+    /// quotation marks belong to its language.
+    public var wrote: String?
     /// SF Symbol name for the card's header.
     public var symbol: String?
     public var title: String?
@@ -42,9 +52,13 @@ public struct AnswerCard: Sendable, Codable, Equatable {
         symbol: String? = nil,
         title: String? = nil,
         lede: String? = nil,
-        sections: [Section] = []
+        sections: [Section] = [],
+        subject: String? = nil,
+        wrote: String? = nil
     ) {
         self.source = source
+        self.subject = subject
+        self.wrote = wrote
         self.symbol = symbol
         self.title = title
         self.lede = lede
@@ -326,12 +340,14 @@ extension AnswerCard.Section: Codable {
 
 extension AnswerCard {
     private enum CodingKeys: String, CodingKey {
-        case source, symbol, title, lede, sections
+        case source, subject, wrote, symbol, title, lede, sections
     }
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(source, forKey: .source)
+        try container.encodeIfPresent(subject, forKey: .subject)
+        try container.encodeIfPresent(wrote, forKey: .wrote)
         try container.encodeIfPresent(symbol, forKey: .symbol)
         try container.encodeIfPresent(title, forKey: .title)
         try container.encodeIfPresent(lede, forKey: .lede)
@@ -344,6 +360,9 @@ extension AnswerCard {
         symbol = try container.decodeIfPresent(String.self, forKey: .symbol)
         title = try container.decodeIfPresent(String.self, forKey: .title)
         lede = try container.decodeIfPresent(String.self, forKey: .lede)
+        // Both lenient: neither is worth a transcript.
+        wrote = (try? container.decodeIfPresent(String.self, forKey: .wrote)) ?? nil
+        subject = (try? container.decodeIfPresent(String.self, forKey: .subject)) ?? nil
         // A section this build has never heard of is dropped, not thrown.
         // `ConversationStore.all()` skips a file it cannot decode, so a card
         // written by a later build and opened by an earlier one — a TestFlight
@@ -351,6 +370,23 @@ extension AnswerCard {
         // transcript to save them one block of it.
         sections = (try container.decodeIfPresent([LossySection].self, forKey: .sections) ?? [])
             .compactMap(\.section)
+    }
+
+    /// `subject`, and for a card saved before cards had one, what its heading
+    /// says: every such card was drawn in English, whatever the app is in now.
+    var about: String? {
+        if let subject { return subject }
+        guard let source, let title else { return nil }
+        let headings: [String: String] = switch source {
+        case PersonalDataToolNames.calendar:
+            ["Today": "today", "Tomorrow": "tomorrow", "This week": "this_week", "Next week": "next_week"]
+        case PersonalDataToolNames.reminders:
+            ["Overdue": "overdue", "Due today": "today", "Due tomorrow": "tomorrow", "Due this week": "this_week", "Open reminders": "all_open"]
+        case PersonalDataToolNames.health:
+            ["Activity": "activity", "Heart": "heart", "Sleep": "sleep", "Body": "body", "Workouts": "workouts"]
+        default: [:]
+        }
+        return headings[title]
     }
 
     /// Carries the forward-compatibility rescue, and carries nothing else.
@@ -454,7 +490,7 @@ public struct AnswerCardCatalogue: Sendable {
     public func card(for tool: String, arguments: String, data: [String: any Sendable]) -> AnswerCard? {
         guard let build = builders[tool] else { return nil }
         guard let card = build(arguments, data), !card.isEmpty else { return nil }
-        return card
+        return card.identified(arguments: arguments, data: data)
     }
 
     public func registering(_ tool: String, _ build: @escaping AnswerCardBuilder) -> AnswerCardCatalogue {
@@ -496,6 +532,21 @@ public extension AnswerCard {
             return true
         }
         return hasContent || lede != nil
+    }
+}
+
+extension AnswerCard {
+    /// The card with what it is about and what it wrote, both from the call and
+    /// neither from its words.
+    func identified(arguments: String, data: [String: any Sendable]) -> AnswerCard {
+        var card = self
+        func argument(_ name: String) -> String? { AnswerCardBuilders.text(named: name, in: arguments) }
+        if data["created"] as? Bool == true {
+            card.wrote = PersonalDataWrites.usableTitle(argument("title"))
+        } else if data["completed"] as? Bool != true {
+            card.subject = ["range", "filter", "focus"].lazy.compactMap(argument).first
+        }
+        return card
     }
 }
 
@@ -552,10 +603,10 @@ public enum AnswerCardBuilders {
         }
 
         var sections: [AnswerCard.Section] = [
-            .list(AnswerCard.Items(eyebrow: count(items.count, of: "event"), items: items))
+            .list(AnswerCard.Items(eyebrow: Format.counted(items.count, "event"), items: items))
         ]
         if let note = data["note"] as? String {
-            sections.append(.note(AnswerCard.Note(text: note, symbol: "ellipsis", tone: .info)))
+            sections.append(.note(AnswerCard.Note(text: more(note, after: items.count), symbol: "ellipsis", tone: .info)))
         }
         return AnswerCard(source: source, symbol: symbol, title: title, sections: sections)
     }
@@ -583,10 +634,10 @@ public enum AnswerCardBuilders {
         let items = nativeItems ?? rows.map { reminderItem($0, target: nil) }
 
         var sections: [AnswerCard.Section] = [
-            .list(AnswerCard.Items(eyebrow: count(items.count, of: "reminder"), items: items))
+            .list(AnswerCard.Items(eyebrow: Format.counted(items.count, "reminder"), items: items))
         ]
         if let note = data["note"] as? String {
-            sections.append(.note(AnswerCard.Note(text: note, symbol: "ellipsis", tone: .info)))
+            sections.append(.note(AnswerCard.Note(text: more(note, after: items.count), symbol: "ellipsis", tone: .info)))
         }
         return AnswerCard(source: source, symbol: symbol, title: title, sections: sections)
     }
@@ -596,7 +647,10 @@ public enum AnswerCardBuilders {
         let priority = row["priority"] as? Int
         var item = AnswerCard.Item(
             text: row["title"] as? String ?? String(localized: "Untitled reminder", bundle: .module, comment: "AnswerCard"),
-            detail: row["due"] as? String,
+            detail: (row["due"] as? String).map { due in
+                due == PersonalDataTools.noDueDate && !AppLanguage.isEnglish
+                    ? String(localized: "no due date", bundle: .module, comment: "Under a reminder's title in an answer, in place of the day it is due · AnswerCard") : due
+            },
             accent: priority.flatMap { (1...4).contains($0) ? "!" : nil },
             symbol: "circle"
         )
@@ -628,10 +682,10 @@ public enum AnswerCardBuilders {
                 return AnswerCard.Item(text: parts.head, detail: parts.tail, symbol: "figure.run")
             }
             var sections: [AnswerCard.Section] = [
-                .list(AnswerCard.Items(eyebrow: count(items.count, of: "workout"), items: items))
+                .list(AnswerCard.Items(eyebrow: Format.counted(items.count, "workout"), items: items))
             ]
             if let note = data["note"] as? String {
-                sections.append(.note(AnswerCard.Note(text: note, symbol: "ellipsis", tone: .info)))
+                sections.append(.note(AnswerCard.Note(text: more(note, after: items.count), symbol: "ellipsis", tone: .info)))
             }
             return AnswerCard(source: source, symbol: symbol, title: title, sections: sections)
         }
@@ -685,6 +739,13 @@ public enum AnswerCardBuilders {
     }
 
     // MARK: - Pieces
+
+    /// "There are more", under a list that was cut short. The note in the
+    /// payload is a brain's, in English; the reader's is in their language.
+    static func more(_ note: String, after count: Int) -> String {
+        AppLanguage.isEnglish ? note
+            : String(localized: "Only the first \(count) are listed; there are more.", bundle: .module, comment: "Note under a list in an answer that was cut short. The argument is how many are shown · AnswerCard")
+    }
 
     /// A health payload that is one sentence and no data.
     ///
@@ -816,7 +877,9 @@ public enum AnswerCardBuilders {
         return tail.isEmpty ? start : "\(start) – \(tail)"
     }
 
-    /// The count, said once, above the rows it counts.
+    /// The count a brain reads above the rows it counts, in English like the
+    /// rest of what it is told. The card's own is `Format.counted`, in the
+    /// reader's language.
     ///
     /// This is the number a small model gets wrong most often and the reader
     /// checks first, so it is derived here from the rows themselves rather than
@@ -835,11 +898,14 @@ public enum AnswerCardBuilders {
         named field: String,
         in arguments: String
     ) -> Value? where Value.RawValue == String {
+        text(named: field, in: arguments).flatMap(Value.init(rawValue:))
+    }
+
+    static func text(named field: String, in arguments: String) -> String? {
         guard let data = arguments.data(using: .utf8),
-              let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-              let raw = object[field] as? String
+              let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any]
         else { return nil }
-        return Value(rawValue: raw)
+        return object[field] as? String
     }
 
     static func name(for range: CalendarRange) -> String {

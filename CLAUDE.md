@@ -66,12 +66,26 @@ files the widget compiles (`Format`, `WidgetBrief`, `WidgetBriefStore`, `Schedul
 `SchedulePublicationStore`; only `Format` has strings today). Those pass `bundle: .pocketdKit`, which is `.module` in
 the package and the widget's own bundle in the widget, so their keys belong in the widget's catalogue too.
 
-Ask understands English only. `CapabilityRouter` and `ModelWriteIntent` match English words, so a question in another
-language usually reaches no tools and a "remind me" in another language writes nothing. Translated Today questions
-and suggestion chips are sent as typed and hit the same limit. No listing may promise asking in your own language
-until routing works per language. Display text that is also matched on breaks when the language changes:
-`RoutineTemplate.matching` compares stored routine titles, `AskSuggestion` switches on answer-card titles, and
-`HealthMetric.label` goes into model-facing Health text that `AnswerCard` parses back. Match on ids instead.
+Ask reads other languages by way of English. The router, the offers, the day reads and the write grammar match English
+words and stay that way. `AskReading` (`Sources/PocketdKit/Language`) turns a question in another language into the
+English sentence it stands for, on the phone, from one word table per language (`AskLexicon+Europe`, `AskLexicon+World`),
+and `ChatMessage.english` carries it beside the words. Code that matches words reads `message.routed`; a person and a
+brain get `message.content`. Pocketd's own chips and examples are `OfferedQuestion`s, which hold their English
+themselves. "Remind me", "add" and "tick off" in another language are read whole by `AskCommand` and made by the phone
+(`PhoneChange`), never by a brain; what is not read whole changes nothing and the reply says how to ask. An English phone
+takes none of these paths. After adding a word, a chip or a language, run `swift test --filter AskLanguage`.
+
+Match on ids, never on display text: `ScheduledTask.template`, `AnswerCard.subject` and `.wrote`,
+`SystemModelFailure.sentence` (shown as `.display`), `ReplyMarker.stopped` (shown as `.label`). Outside English
+(`AppLanguage.isEnglish`) the brief is always the template, because `BriefFactCheck` reads only English, and the
+sentences the phone writes are parts that stand in any order ("Heute: 3 Termine."). Health's sentences are English, for
+the brain; the card is drawn from `HealthReading`.
+
+What a listing may say about asking in its own language: you can ask about your calendar, reminders and health and add
+reminders and events. On first sight the tables read 907 of 988 machine-translated questions about the day, in 26
+languages, and mistook 3 of 520 others for one. Catalan, Croatian, Czech, Greek, Hungarian, Romanian and Slovak were
+checked on the app's own strings and a few typed sentences only. So never "ask any way you like", and never that AI
+writes the brief outside English. Apple's built-in brain speaks 16 of the 33; the others need a downloaded brain.
 
 ## What belongs in this repository
 It is a public MIT repository that holds only the product. Listing copy, store screenshots, competitor material and the

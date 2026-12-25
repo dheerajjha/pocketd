@@ -100,6 +100,11 @@ public struct RoutineDraft: Identifiable, Equatable, Sendable {
     /// it started from. `nil` means "Custom".
     public var origin: RoutineTemplate?
 
+    /// The template the routine still is, in the name as well as in the work.
+    /// Unlike `origin` it is there when one is being edited, and it is what the
+    /// saved routine carries, unless the name has been changed.
+    private var template: RoutineTemplate?
+
     public var title: String
     public var kind: Kind
     public var source: Source
@@ -154,7 +159,8 @@ public struct RoutineDraft: Identifiable, Equatable, Sendable {
     public init(_ task: ScheduledTask, now: Date = Date(), calendar: Calendar = .current) {
         self.init(now: now, calendar: calendar)
         load(task.body, task.recurrence, calendar: calendar)
-        title = task.title
+        title = task.displayTitle
+        template = task.template
         isEnabled = task.isEnabled
         self = RoutineDraft(copying: self, taskID: task.id)
     }
@@ -172,6 +178,7 @@ public struct RoutineDraft: Identifiable, Equatable, Sendable {
         load(task.body, task.recurrence, calendar: calendar)
         title = task.title
         origin = template
+        self.template = template
     }
 
     /// The same draft under a different `taskID`, which is a `let` because a
@@ -181,6 +188,7 @@ public struct RoutineDraft: Identifiable, Equatable, Sendable {
         id = other.id
         self.taskID = taskID
         origin = other.origin
+        template = other.template
         title = other.title
         kind = other.kind
         source = other.source
@@ -214,7 +222,7 @@ public struct RoutineDraft: Identifiable, Equatable, Sendable {
             }
         case .prompt(let text):
             kind = .ask
-            prompt = text
+            prompt = RoutineTemplate.shownPrompt(for: text)
         }
 
         switch recurrence {
@@ -284,7 +292,7 @@ public struct RoutineDraft: Identifiable, Equatable, Sendable {
             case .reminders: .watcher(rule: .reminders(reminderFilter), notifyWhenEmpty: notifyWhenEmpty)
             }
         case .ask:
-            .prompt(prompt.trimmingCharacters(in: .whitespacesAndNewlines))
+            .prompt(RoutineTemplate.storedPrompt(for: prompt.trimmingCharacters(in: .whitespacesAndNewlines)))
         }
     }
 
@@ -304,6 +312,7 @@ public struct RoutineDraft: Identifiable, Equatable, Sendable {
         ScheduledTask(
             id: taskID ?? UUID(),
             title: cleanTitle,
+            template: template.flatMap { $0.isNamed(cleanTitle) ? $0 : nil },
             body: work,
             recurrence: recurrence(calendar: calendar),
             isEnabled: isEnabled,
@@ -342,7 +351,7 @@ public struct RoutineDraft: Identifiable, Equatable, Sendable {
         if case .prompt = body {} else {
             task.runs.removeAll(where: \.isAwaitingForeground)
         }
-        task.title = cleanTitle
+        task.rename(to: cleanTitle)
         task.body = body
         task.recurrence = updated
         task.updatedAt = now

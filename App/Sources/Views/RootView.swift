@@ -337,12 +337,9 @@ private struct Shell: View {
             // A control can also arrive over an explicitly open draft.
             if model.draft.isEmpty && model.attachments.isEmpty { model.askComposerFocusRequested = true }
             navigator.isAskPresented = true
-        case let .draft(text):
-            if !model.deliver(text, in: thread) { askToasts.show(ConversationDraft.occupiedMessage, seconds: 4) }
-            navigator.presentAsk(in: thread, focus: true)
-        case let .send(text, cloud):
-            if !model.deliver(text, in: thread, sendNow: true, usingCloud: cloud) { askToasts.show(ConversationDraft.occupiedMessage, seconds: 4) }
-            navigator.presentAsk(in: thread, focus: !model.draft.isEmpty)
+        case let .offer(question, cloud):
+            if !model.deliver(question, in: thread, usingCloud: cloud) { askToasts.show(ConversationDraft.occupiedMessage, seconds: 4) }
+            navigator.presentAsk(in: thread, focus: !question.sends || !model.draft.isEmpty)
         case let .shortcut(question):
             model.openShortcutQuestion(question)
             navigator.presentAsk(in: thread, focus: !model.draft.isEmpty)

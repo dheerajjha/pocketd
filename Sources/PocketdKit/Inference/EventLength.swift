@@ -73,7 +73,10 @@ public enum EventLength {
 
     /// "an hour", "90 minutes", "2 hours" — the length as the confirmation says
     /// it, so the card states what was actually written.
-    static func spoken(_ minutes: Int) -> String {
+    static func spoken(_ minutes: Int, locale: Locale = .current) -> String {
+        guard AppLanguage.isEnglish else {
+            return Duration.seconds(minutes * 60).formatted(.units(allowed: [.days, .hours, .minutes], width: .wide).locale(locale))
+        }
         let hours = minutes / 60
         let rest = minutes % 60
         if minutes >= 1440, minutes % 1440 == 0 {
@@ -299,6 +302,6 @@ public extension ToolContext {
     /// this phone, and nothing for anyone else.
     static func userText(of request: GenerationRequest) -> String? {
         guard request.origin.isThisPhone else { return nil }
-        return request.messages.last(where: { $0.role == .user })?.content
+        return request.messages.last(where: { $0.role == .user })?.routed
     }
 }

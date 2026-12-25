@@ -26,9 +26,14 @@ adheres to [semantic versioning](https://semver.org/spec/v2.0.0.html).
   Traditional), Croatian, Czech, Danish, Dutch, Finnish, French, German, Greek,
   Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Malay,
   Norwegian, Polish, Portuguese (Brazil and Portugal), Romanian, Russian,
-  Slovak, Spanish, Swedish, Thai, Turkish, Ukrainian and Vietnamese. Ask still
-  understands questions in English only, and some counts and durations still
-  read in English.
+  Slovak, Spanish, Swedish, Thai, Turkish, Ukrainian and Vietnamese. Lengths of
+  time still read "6h 36m" in all of them.
+- Ask works in those languages too. Questions about your calendar, reminders and
+  health, and requests to add or tick off, are recognised on the phone from
+  word lists, and the answer comes back in the app's language. A request to
+  add something that Pocketd can't read whole changes nothing and says how to
+  ask. Outside English the daily brief is always the one Pocketd puts together
+  itself.
 
 ### Changed
 
@@ -47,6 +52,8 @@ adheres to [semantic versioning](https://semver.org/spec/v2.0.0.html).
   conversation; History keeps unsent drafts and photos with their own thread.
 - The Sleep page asks explicitly about sleep, so its suggestion no longer
   reads the calendar when it means Health.
+- A routine made from a template is known by an id rather than its title, so it
+  isn't offered again after the app's language changes.
 
 ## [1.1.2] - Unreleased
 

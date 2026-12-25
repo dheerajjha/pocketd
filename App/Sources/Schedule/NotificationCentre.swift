@@ -507,7 +507,7 @@ final class NotificationCentre {
     /// empty title renders as a body with nothing above it, attributable to
     /// nothing.
     private func bannerTitle(for task: ScheduledTask) -> String {
-        let trimmed = task.title.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmed = task.displayTitle.trimmingCharacters(in: .whitespacesAndNewlines)
         return trimmed.isEmpty ? "Pocketd" : trimmed
     }
 

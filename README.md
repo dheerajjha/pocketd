@@ -473,6 +473,7 @@ been run on iOS 27 simulators, where Apple's model answers. The package suite is
 ```
 Sources/PocketdKit/      the server, the wire formats, the model store, the rules
   Inference/             InferenceEngine protocol — the seam; brain choice, tool gates
+  Language/              questions in 33 more languages, read into the English the gates know
   Models/                catalogue, downloads, memory budget, the recommended brain
   Server/                lifecycle, routes, SSE and NDJSON streaming
   Brief/                 the brief: snapshot, prompt, cache; tile verdicts, pages
@@ -638,11 +639,12 @@ can also add events and reminders, including repeating ones, using a native
 allows writes only from the conversation in the app. Neither a network client
 nor a routine can change your calendar or reminders. In Ask, request one change
 directly: “Remind me to buy milk at 6pm”, “Add lunch to my calendar at 1pm”,
-or “Tick off buy milk”. The write check recognizes English command forms;
-the title itself can be in another language. If it cannot match the requested
-action, title and timing, nothing is saved. You can rephrase or use Calendar
-or Reminders directly. Tapping a reminder's own completion button and Undo
-doesn't depend on how you phrase a chat message.
+or “Tick off buy milk”. The write check recognizes these forms in English and,
+from word lists on the phone, in the other languages Pocketd is in; the title
+itself can be in any language. If it cannot match the requested action, title
+and timing, nothing is saved, and outside English the reply says how to ask.
+You can rephrase or use Calendar or Reminders directly. Tapping a reminder's own
+completion button and Undo doesn't depend on how you phrase a chat message.
 
 Usage events cannot carry
 those details either: `AnalyticsSchema` is an allow-list of property names beside a list of

@@ -44,7 +44,7 @@ struct RoutineResultView: View {
     private func page(_ task: ScheduledTask) -> some View {
         let history = Self.history(of: task)
         let isWriting = model.isWritingRoutine(task)
-        return DetailPage(title: task.title, summary: summary(task, latest: history.first, isWriting: isWriting), composer: composer) {
+        return DetailPage(title: task.displayTitle, summary: summary(task, latest: history.first, isWriting: isWriting), composer: composer) {
             if isWriting {
                 writingCard
             } else if let latest = history.first {

@@ -41,12 +41,29 @@ public struct ChatMessage: Sendable, Codable, Equatable {
     /// serialise their own message types.
     public var sentAt: Date?
 
-    public init(role: Role, content: String, images: [Data] = [], cards: [AnswerCard] = [], sentAt: Date? = nil) {
+    /// The English this turn stands for, when its own words are not English.
+    ///
+    /// Kept beside the words rather than instead of them. The words are what the
+    /// person asked and what a brain answers; this is what decides which of
+    /// their data the answer may use, because the router, the write grammar and
+    /// the follow-up chip all read English. Set from `OfferedQuestion` for a
+    /// question the app offered and from `AskReading` for one somebody typed,
+    /// and `nil` wherever the words are English already. Stored, so that a
+    /// conversation reopened in another language still knows what was asked.
+    public var english: String?
+
+    /// What the parts of Pocketd that match English words read for this turn.
+    public var routed: String { english ?? content }
+
+    public init(
+        role: Role, content: String, images: [Data] = [], cards: [AnswerCard] = [], sentAt: Date? = nil, english: String? = nil
+    ) {
         self.role = role
         self.content = content
         self.images = images
         self.cards = cards
         self.sentAt = sentAt
+        self.english = english
     }
 
     public static func system(_ content: String) -> ChatMessage { .init(role: .system, content: content) }
@@ -68,7 +85,7 @@ private struct LossyCard: Decodable {
 
 extension ChatMessage {
     private enum CodingKeys: String, CodingKey {
-        case role, content, images, cards, sentAt
+        case role, content, images, cards, sentAt, english
     }
 
     /// Written by hand only because a synthesised decoder throws on a key that
@@ -103,6 +120,7 @@ extension ChatMessage {
         // Lossy for the same reason as `cards`: a date this build cannot read
         // costs a separator, never the conversation.
         sentAt = (try? container.decodeIfPresent(Date.self, forKey: .sentAt)) ?? nil
+        english = (try? container.decodeIfPresent(String.self, forKey: .english)) ?? nil
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -114,6 +132,7 @@ extension ChatMessage {
             try container.encode(cards, forKey: .cards)
         }
         try container.encodeIfPresent(sentAt, forKey: .sentAt)
+        try container.encodeIfPresent(english, forKey: .english)
     }
 }
 

@@ -11,7 +11,7 @@ actor NativeReminderCard {
     init(arguments: String) { self.arguments = arguments }
 
     func record(_ data: [String: any Sendable], items: [AnswerCard.Item]) {
-        card = AnswerCardBuilders.reminderCard(arguments, data, nativeItems: items)
+        card = AnswerCardBuilders.reminderCard(arguments, data, nativeItems: items)?.identified(arguments: arguments, data: data)
     }
 }
 
@@ -23,7 +23,13 @@ public extension ToolResult {
     static func withCard(from tool: String, arguments: String,
                          _ body: @Sendable () async throws -> [String: any Sendable]) async rethrows -> CardOutput {
         let capture = tool == PersonalDataToolNames.reminders ? NativeReminderCard(arguments: arguments) : nil
-        let data = try await NativeReminderCard.$current.withValue(capture) { try await body() }
+        let readings = tool == PersonalDataToolNames.health && !AppLanguage.isEnglish ? HealthReadings() : nil
+        let data = try await HealthReadings.$current.withValue(readings) {
+            try await NativeReminderCard.$current.withValue(capture) { try await body() }
+        }
+        if let rows = await readings?.rows, let card = AnswerCardBuilders.healthCard(rows, arguments: arguments, data: data) {
+            return (data, card.identified(arguments: arguments, data: data))
+        }
         let card = await capture?.card ?? AnswerCardCatalogue.standard.card(for: tool, arguments: arguments, data: data)
         return (data, card)
     }

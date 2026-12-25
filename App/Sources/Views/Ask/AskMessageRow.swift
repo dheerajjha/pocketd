@@ -270,7 +270,7 @@ private struct AnswerText: View {
 /// "Stopped." — quiet, grey, and never in a card of its own.
 private struct StoppedLine: View {
     var body: some View {
-        Label(ReplyMarker.stopped, systemImage: "stop.circle")
+        Label(ReplyMarker.label, systemImage: "stop.circle")
             .font(Font.pd.secondary)
             .foregroundStyle(Color.pd.inkSecondary)
             .padding(.leading, PDSpacing.xxs)
@@ -315,7 +315,7 @@ struct AskThinkingRow: View {
         HStack(spacing: PDSpacing.s) {
             ThinkingOrb(size: 24, dotCount: 6)
                 .accessibilityHidden(true)
-            Text(toolName.map(AskSuggestion.checkingSentence(forTool:)) ?? "Thinking…")
+            Text(toolName.map(AskChecking.sentence(forTool:)) ?? String(localized: "Thinking…", comment: "AskMessageRow"))
                 .font(Font.pd.secondary)
                 .foregroundStyle(Color.pd.inkSecondary)
                 .contentTransition(.opacity)

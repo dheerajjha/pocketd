@@ -308,12 +308,15 @@ final class ScheduleRunner {
         // `handoff.prompt` is the user's own words — the one piece of text in
         // this feature that arrived from the keyboard of the person who owns the
         // phone, and therefore the one that is not `Untrusted`. See `TaskBody`.
-        messages.append(.user(handoff.prompt))
+        // Read into English for the router when it is in another language, as a
+        // question typed in Ask is.
+        messages.append(ChatMessage(role: .user, content: handoff.prompt, english: AskReading.of(handoff.prompt)?.english))
         // The same injection the Chat tab makes, and it matters more here: a
         // prompt task is nearly always about a moment, and a run collected hours
         // after its firing has to be told what time it is *now* or it answers
         // "what's on today" from whenever its training data stopped.
         messages = DateContext.inject(into: messages, now: now())
+        messages = AppLanguage.askingForReply(messages)
 
         let request = GenerationRequest(
             modelID: resident.id,

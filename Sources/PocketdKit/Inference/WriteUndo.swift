@@ -54,10 +54,12 @@ public struct PersonalDataWrite: Sendable, Identifiable, Equatable {
 /// A card is drawn from a tool payload, and the payload for a write is one
 /// sentence: `Reminder set: "Call the dentist" for 4:00 PM.` The identifier is
 /// not in it and must not be, so the join is made on the one thing both halves
-/// hold: the title, quoted, exactly as the write recorded it. That is not a
-/// fuzzy match — `PersonalDataWrites.confirmation` puts the title in quotes
-/// verbatim, and the ledger stores the same string the same call passed to
-/// EventKit.
+/// hold: the title, exactly as the write recorded it. That is not a fuzzy
+/// match — the card carries the title of the call that made it
+/// (`AnswerCard.wrote`), and the ledger stores the same string the same call
+/// passed to EventKit. A card saved before cards carried one is matched on the
+/// quoted title in its sentence, which was always English then; looked for in
+/// every card, those quotes cost thirty-two languages their Undo.
 ///
 /// Deliberately conservative in three ways, because the button this decides to
 /// show deletes something:
@@ -88,7 +90,7 @@ public enum WriteUndo {
                 write.kind.toolName == source
                     && !isExpired(write, now: now)
                     && !write.title.isEmpty
-                    && lede.contains("\"\(write.title)\"")
+                    && (card.wrote == write.title || (card.wrote == nil && lede.contains("\"\(write.title)\"")))
             }
             // Newest first: the same title written twice in five minutes is
             // two cards, and the lower one is the later write.

@@ -46,7 +46,7 @@ struct RemindersDetailView: View {
             title: String(localized: "Reminders", comment: "Screen title · RemindersDetailView"),
             summary: agenda?.summary,
             composer: PageQuestion.composer(
-                agenda?.suggestion ?? String(localized: "Remind me to…", comment: "RemindersDetailView"),
+                agenda?.suggestion ?? .remind,
                 topic: .reminders,
                 navigator: navigator,
                 model: model
