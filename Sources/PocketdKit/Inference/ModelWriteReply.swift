@@ -80,6 +80,13 @@ struct ModelWriteReply {
     private var holding = false
     private var holdingToolSyntax = false
 
+    /// Written out because compilers before Swift 6.4 make the automatic
+    /// initializer private when a stored property is private.
+    init(lexicons: [AskLexicon] = [], hasRead: Bool = false) {
+        self.lexicons = lexicons
+        self.hasRead = hasRead
+    }
+
     private static let verbs = ["add", "set", "schedule", "book", "create", "save", "mark", "tick", "complete", "added", "scheduled", "booked", "created", "saved", "marked", "ticked", "completed", "put", "creating", "adding", "setting", "scheduling", "booking", "saving", "completing", "ticking"]
     private static let leads = ["i ", "i've ", "i have ", "i'm ", "i am ", "i'll ", "i will ", "i'm going to ", "i am going to ", "i've just ", "i have just ", "i just "].flatMap { prefix in verbs.map { prefix + $0 } }
         + ["reminder ", "event ", "calendar event ", "your reminder ", "your event ", "your appointment ", "the reminder ", "the event "].flatMap { prefix in
