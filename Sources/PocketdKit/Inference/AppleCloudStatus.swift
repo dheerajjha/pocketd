@@ -35,7 +35,7 @@ public enum AppleCloudStatus: Sendable, Equatable {
         case .approachingLimit: String(localized: "Approaching your daily Apple cloud limit.", bundle: .module, comment: "AppleCloudStatus")
         case .limitReached(let reset):
             if let reset {
-                String(localized: "Daily Apple cloud limit reached. Resets \(reset.formatted(date: .abbreviated, time: .shortened)).", bundle: .module, comment: "AppleCloudStatus")
+                Format.closed(String(localized: "Daily Apple cloud limit reached. Resets \(reset.formatted(date: .abbreviated, time: .shortened)).", bundle: .module, comment: "AppleCloudStatus"))
             } else {
                 String(localized: "Daily Apple cloud limit reached. Try again later or choose a local brain.", bundle: .module, comment: "AppleCloudStatus")
             }

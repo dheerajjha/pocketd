@@ -108,9 +108,7 @@ enum TodayFeed {
         switch names.count {
         case 0: return ""
         case 1: return String(localized: "\(names[0]) is off in iOS Settings.", comment: "Title · TodayFeed")
-        default:
-            let list = names.dropLast().joined(separator: ", ") + " and " + (names.last ?? "")
-            return String(localized: "\(list) are off in iOS Settings.", comment: "Title · TodayFeed")
+        default: return String(localized: "\(Format.list(names)) are off in iOS Settings.", comment: "Title · TodayFeed")
         }
     }
 }

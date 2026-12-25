@@ -138,8 +138,7 @@ struct TodayView: View {
     /// one sentence about today that is true before anything has been read.
     private var briefText: String {
         if let text = briefing.brief?.text, !text.isEmpty { return text }
-        let greeting = TimeOfDayKind.from(now: DemoClock.now).greeting
-        return model.profile.greetingName.map { "\(greeting), \($0)." } ?? "\(greeting)."
+        return BriefPrompt.greeting(TimeOfDayKind.from(now: DemoClock.now), name: model.profile.greetingName)
     }
 
     /// The status line, only when it is true. "Writing…" while a brain
@@ -454,7 +453,7 @@ struct TodayView: View {
         case String(localized: "Every day", comment: "TodayView"): String(localized: "every day", comment: "TodayView · FRAGMENT: joined with other words at runtime")
         default: String(localized: "on \(days)", comment: "TodayView · FRAGMENT: joined with other words at runtime")
         }
-        return String(localized: "Morning brief set for \(time) \(when).", comment: "TodayView")
+        return Format.closed(String(localized: "Morning brief set for \(time) \(when).", comment: "TodayView"))
     }
 
     // MARK: - Composer

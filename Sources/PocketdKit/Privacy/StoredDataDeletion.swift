@@ -273,7 +273,7 @@ public enum DeletionNarrative {
         } else if plan.included.isEmpty {
             sentences.append(String(localized: "There is nothing here left for this screen to delete.", bundle: .module, comment: "Part of a sentence built at runtime · StoredDataDeletion"))
         } else {
-            sentences.append(String(localized: "Removes \(formattedByteCount(plan.byteCount)): \(joined(plan.included.map(\.name))).", bundle: .module, comment: "Part of a sentence built at runtime · StoredDataDeletion"))
+            sentences.append(String(localized: "Removes \(formattedByteCount(plan.byteCount)): \(Format.list(plan.included.map(\.name))).", bundle: .module, comment: "Part of a sentence built at runtime · StoredDataDeletion"))
         }
         for entry in plan.skipped {
             guard let reason = entry.skippedBecause else { continue }
@@ -290,7 +290,7 @@ public enum DeletionNarrative {
         sentences.append(String(localized: "Your laptop stays connected; replacing the key in Server settings ends that.", bundle: .module, comment: "Part of a sentence built at runtime · StoredDataDeletion"))
 
         if !systemOwnedTitles.isEmpty {
-            sentences.append(String(localized: "It can't touch \(joined(systemOwnedTitles)) — nothing inside this app can; deleting the app removes them.", bundle: .module, comment: "Part of a sentence built at runtime · StoredDataDeletion"))
+            sentences.append(String(localized: "It can't touch \(Format.list(systemOwnedTitles)) — nothing inside this app can; deleting the app removes them.", bundle: .module, comment: "Part of a sentence built at runtime · StoredDataDeletion"))
         }
         if preferencesBytes > 0, let limitation = StoredDataKind.preferences.disposal.limitation {
             // Its own sentence, from its own disposal. Appending it to the one
@@ -303,7 +303,7 @@ public enum DeletionNarrative {
             // bytes are in this app's own folder and it could remove them; it
             // will not, because it cannot say what they are, and that is a
             // different claim from "nothing inside this app can".
-            sentences.append(String(localized: "It also leaves \(joined(unnamedTitles)) — \(formattedByteCount(unnamedBytes)) this page has no name for and so will not delete.", bundle: .module, comment: "Part of a sentence built at runtime · StoredDataDeletion"))
+            sentences.append(String(localized: "It also leaves \(Format.list(unnamedTitles)) — \(formattedByteCount(unnamedBytes)) this page has no name for and so will not delete.", bundle: .module, comment: "Part of a sentence built at runtime · StoredDataDeletion"))
         }
         return sentences
     }
@@ -316,7 +316,7 @@ public enum DeletionNarrative {
         if plan.included.isEmpty {
             sentences.append(String(localized: "There is nothing here left for this screen to delete.", bundle: .module, comment: "Part of a sentence built at runtime · StoredDataDeletion"))
         } else {
-            sentences.append(String(localized: "Removes \(formattedByteCount(plan.byteCount)): \(joined(plan.included.map(\.name))).", bundle: .module, comment: "Part of a sentence built at runtime · StoredDataDeletion"))
+            sentences.append(String(localized: "Removes \(formattedByteCount(plan.byteCount)): \(Format.list(plan.included.map(\.name))).", bundle: .module, comment: "Part of a sentence built at runtime · StoredDataDeletion"))
         }
         for entry in plan.skipped {
             guard let reason = entry.skippedBecause else { continue }
@@ -324,13 +324,5 @@ public enum DeletionNarrative {
         }
         if !plan.isEmpty { sentences.append(localDeletionNotice) }
         return sentences
-    }
-
-    /// "a, b and c", because a footer reading "a, b, c" looks truncated on the
-    /// one screen whose subject is completeness.
-    static func joined(_ items: [String]) -> String {
-        guard let last = items.last else { return "" }
-        guard items.count > 1 else { return last }
-        return items.dropLast().joined(separator: ", ") + " and " + last
     }
 }

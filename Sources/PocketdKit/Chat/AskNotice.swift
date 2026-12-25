@@ -53,7 +53,7 @@ public enum AskNotice: Sendable, Equatable {
         case let .offer(offer):
             return String(localized: "Pocketd needs \(offer.ability.noun) to answer that.", bundle: .module, comment: "AskNotice")
         case let .gettingReady(minutesLeft, waiting):
-            let minutes = minutesLeft.map { String(localized: "about \($0) minute\($0 == 1 ? "" : "s")", bundle: .module, comment: "AskNotice · FRAGMENT: joined with other words at runtime") }
+            let minutes = minutesLeft.map { String(localized: "about \($0) minutes", bundle: .module, comment: "Time left while Pocketd gets ready · AskNotice") }
             switch (waiting, minutes) {
             case let (false, minutes?): return String(localized: "Pocketd is getting ready — \(minutes).", bundle: .module, comment: "AskNotice")
             case (false, nil): return String(localized: "Pocketd is getting ready.", bundle: .module, comment: "AskNotice")

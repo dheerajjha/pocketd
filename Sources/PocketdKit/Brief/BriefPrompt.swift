@@ -360,9 +360,22 @@ public enum BriefPrompt {
         locale: Locale = .current
     ) -> String {
         let kind = TimeOfDayKind.from(now: now, calendar: calendar)
-        let greeting = displayName(name).map { String(localized: "\(kind.greeting), \($0).", bundle: .module, comment: "Title · BriefPrompt") } ?? String(localized: "\(kind.greeting).", bundle: .module, comment: "BriefPrompt")
         let facts = factSentences(snapshot: snapshot, now: now, calendar: calendar, locale: locale)
-        return ([greeting] + facts).joined(separator: " ")
+        return ([greeting(kind, name: name)] + facts).joined(separator: AppLanguage.marks.gap)
+    }
+
+    /// `Good morning, Sam.` — how the template opens.
+    ///
+    /// Public because the screen looks for these words again, to set them in
+    /// grey, and two spellings of a greeting would be one too many.
+    public static func greeting(_ kind: TimeOfDayKind, name: String?) -> String {
+        Format.closed(greetingLine(kind, name: name) + AppLanguage.marks.stop)
+    }
+
+    /// The same without its full stop, which the widget puts there itself.
+    static func greetingLine(_ kind: TimeOfDayKind, name: String?) -> String {
+        guard let name = displayName(name) else { return kind.greeting }
+        return kind.greeting + AppLanguage.marks.comma + name
     }
 
     /// The first sentence after the greeting: what a notification that says
@@ -476,8 +489,8 @@ public enum BriefPrompt {
         }
         let time = clock(next.start, calendar: calendar, locale: locale)
         if calendar.isDate(next.start, inSameDayAs: now) {
-            if let running { return String(localized: "\(running), then \(clipped(next.title)) at \(time).", bundle: .module, comment: "BriefPrompt") }
-            return String(localized: "\(clipped(next.title)) at \(time) is next.", bundle: .module, comment: "BriefPrompt")
+            if let running { return Format.closed(String(localized: "\(running), then \(clipped(next.title)) at \(time).", bundle: .module, comment: "BriefPrompt")) }
+            return Format.closed(String(localized: "\(clipped(next.title)) at \(time) is next.", bundle: .module, comment: "BriefPrompt"))
         }
         let isTomorrow = calendar.date(byAdding: .day, value: 1, to: now)
             .map { calendar.isDate(next.start, inSameDayAs: $0) } ?? false
@@ -485,11 +498,11 @@ public enum BriefPrompt {
         // greeting and the reminders have the other two.
         if let running {
             guard isTomorrow else { return String(localized: "\(running), and nothing else is on today.", bundle: .module, comment: "BriefPrompt") }
-            return String(localized: "\(running), then nothing until \(clipped(next.title)) tomorrow at \(time).", bundle: .module, comment: "BriefPrompt")
+            return Format.closed(String(localized: "\(running), then nothing until \(clipped(next.title)) tomorrow at \(time).", bundle: .module, comment: "BriefPrompt"))
         }
         let opening = empty ? String(localized: "Nothing on your calendar today", bundle: .module, comment: "BriefPrompt") : String(localized: "Nothing else is on today", bundle: .module, comment: "BriefPrompt")
-        guard isTomorrow else { return opening + String(localized: ".", bundle: .module, comment: "BriefPrompt") }
-        return String(localized: "\(opening), and tomorrow starts with \(clipped(next.title)) at \(time).", bundle: .module, comment: "BriefPrompt")
+        guard isTomorrow else { return opening + AppLanguage.marks.stop }
+        return Format.closed(String(localized: "\(opening), and tomorrow starts with \(clipped(next.title)) at \(time).", bundle: .module, comment: "BriefPrompt"))
     }
 
     /// Counted by `DueSplit`, the rule the Due tile uses, so the paragraph and
@@ -537,29 +550,25 @@ public enum BriefPrompt {
         if !snapshot.reminders.isReadable { missing.append(missing.isEmpty ? String(localized: "your reminders", bundle: .module, comment: "Part of a sentence built at runtime · BriefPrompt · FRAGMENT: joined with other words at runtime") : String(localized: "reminders", bundle: .module, comment: "Part of a sentence built at runtime · BriefPrompt · FRAGMENT: joined with other words at runtime")) }
         if !snapshot.health.isReadable { missing.append(String(localized: "Health", bundle: .module, comment: "Part of a sentence built at runtime · BriefPrompt")) }
         guard !missing.isEmpty else { return String(localized: "There's nothing to report yet.", bundle: .module, comment: "Explanatory text · BriefPrompt") }
-        return String(localized: "Your day shows here once Pocketd can read \(listed(missing)).", bundle: .module, comment: "Explanatory text · BriefPrompt")
-    }
-
-    /// `a`, `a and b`, `a, b and c`.
-    static func listed(_ items: [String]) -> String {
-        switch items.count {
-        case 0: return String(localized: "", bundle: .module, comment: "BriefPrompt")
-        case 1: return items[0]
-        default: return items.dropLast().joined(separator: ", ") + " and " + (items.last ?? String(localized: "", bundle: .module, comment: "BriefPrompt"))
-        }
+        return String(localized: "Your day shows here once Pocketd can read \(Format.list(missing)).", bundle: .module, comment: "Explanatory text · BriefPrompt")
     }
 
     /// Two clauses joined with a comma before the "and", because the second
     /// routinely carries a comma of its own ("you slept 6h 36m, about your
     /// usual") and without it the list and the aside run together.
-    static func sentence(from clauses: [String]) -> String {
-        let joined: String
-        switch clauses.count {
-        case 1: joined = clauses[0]
-        case 2: joined = String(localized: "\(clauses[0]), and \(clauses[1])", bundle: .module, comment: "BriefPrompt")
-        default: joined = clauses.dropLast().joined(separator: ", ") + ", and " + (clauses.last ?? String(localized: "", bundle: .module, comment: "BriefPrompt"))
-        }
-        return capitalisingFirst(joined) + String(localized: ".", bundle: .module, comment: "Explanatory text · BriefPrompt")
+    ///
+    /// However many clauses there are, the last joint is the catalogue's: the
+    /// banner has three on a connected phone, and it said "and" in German.
+    ///
+    /// - Parameter pair: How two clauses are joined, which a test can take from
+    ///   any language's catalogue.
+    static func sentence(
+        from clauses: [String],
+        pair: (String, String) -> String = { String(localized: "\($0), and \($1)", bundle: .module, comment: "BriefPrompt") }
+    ) -> String {
+        guard let last = clauses.last else { return "" }
+        let first = clauses.dropLast().joined(separator: AppLanguage.marks.clause)
+        return Format.closed(capitalisingFirst(first.isEmpty ? last : pair(first, last)) + AppLanguage.marks.stop)
     }
 
     // MARK: - When a brief stops being true
@@ -916,6 +925,6 @@ public enum BriefPrompt {
 
     static func capitalisingFirst(_ text: String) -> String {
         guard let first = text.first else { return text }
-        return String(first).uppercased() + text.dropFirst()
+        return String(first).uppercased(with: AppLanguage.locale) + text.dropFirst()
     }
 }

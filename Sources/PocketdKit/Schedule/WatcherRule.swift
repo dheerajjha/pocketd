@@ -222,8 +222,9 @@ public enum WatcherEvaluation {
     /// is a floor once the read hit its own row cap, and printing it as an
     /// exact number would be the one part of this sentence that is false.
     static func headline(count: Int, noun: String, phrase: String, truncated: Bool) -> String {
-        let plural = count == 1 ? noun : noun + "s"
-        return truncated ? "\(count)+ \(plural) \(phrase)" : "\(count) \(plural) \(phrase)"
+        var counted = Format.counted(count, noun)
+        if truncated, let digits = counted.range(of: Format.count(count)) { counted.insert("+", at: digits.upperBound) }
+        return "\(counted) \(phrase)"
     }
 
     /// One event.

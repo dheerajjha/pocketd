@@ -235,11 +235,11 @@ public struct DayAgenda: Sendable, Equatable {
             guard calendar.isDate(lastEnd, inSameDayAs: now) else {
                 return String(localized: "\(count) left today. The last one runs past midnight.", bundle: .module, comment: "DayDetails")
             }
-            return String(localized: "\(count) left today. You're free after \(Format.time(lastEnd, calendar: calendar, locale: locale)).", bundle: .module, comment: "DayDetails")
+            return Format.closed(String(localized: "\(count) left today. You're free after \(Format.time(lastEnd, calendar: calendar, locale: locale)).", bundle: .module, comment: "DayDetails"))
         }
         let opening = today.isEmpty ? String(localized: "Nothing on your calendar today.", bundle: .module, comment: "DayDetails") : String(localized: "Nothing else today.", bundle: .module, comment: "DayDetails")
         guard let first = tomorrow.first(where: { !$0.isAllDay }) else { return opening }
-        return String(localized: "\(opening) Tomorrow starts at \(Format.time(first.start, calendar: calendar, locale: locale)).", bundle: .module, comment: "DayDetails")
+        return Format.closed(String(localized: "\(opening) Tomorrow starts at \(Format.time(first.start, calendar: calendar, locale: locale)).", bundle: .module, comment: "DayDetails"))
     }
 
     static func chronological(_ left: DayEvent, _ right: DayEvent) -> Bool {
@@ -418,7 +418,7 @@ public struct ReminderAgenda: Sendable, Equatable {
             return String(localized: "\(late) overdue. Nothing else due today.", bundle: .module, comment: "DayDetails")
         case (true, false):
             if let first = today.first, first.dueHasTime, let time = first.due {
-                return String(localized: "\(due) due today, the first at \(Format.time(time, calendar: calendar, locale: locale)).", bundle: .module, comment: "DayDetails")
+                return Format.closed(String(localized: "\(due) due today, the first at \(Format.time(time, calendar: calendar, locale: locale)).", bundle: .module, comment: "DayDetails"))
             }
             return String(localized: "\(due) due today.", bundle: .module, comment: "DayDetails")
         case (true, true):

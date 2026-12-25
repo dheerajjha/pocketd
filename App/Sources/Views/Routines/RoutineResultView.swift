@@ -84,7 +84,7 @@ struct RoutineResultView: View {
         if let latest { return ScheduleWords.ran(latest, of: task) }
         guard task.isEnabled else { return String(localized: "It's switched off.", comment: "Explanatory text · RoutineResultView") }
         guard let next = task.dueness().next else { return String(localized: "It won't run again.", comment: "RoutineResultView") }
-        return String(localized: "It runs \(ScheduleWords.when(next)).", comment: "Explanatory text · RoutineResultView")
+        return Format.closed(String(localized: "It runs \(ScheduleWords.when(next)).", comment: "Explanatory text · RoutineResultView"))
     }
 
     // MARK: - The last thing it said

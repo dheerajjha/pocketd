@@ -59,13 +59,8 @@ struct BriefLead: View {
     /// three, with and without the name — rather than split at the first full
     /// stop, which would grey "Good morning, Dr." and leave "Sam." in ink.
     static func split(_ text: String, name: String?) -> (greeting: String, rest: String) {
-        let trimmedName = name?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         for kind in TimeOfDayKind.allCases {
-            var openings = ["\(kind.greeting)."]
-            if !trimmedName.isEmpty {
-                openings.insert("\(kind.greeting), \(trimmedName).", at: 0)
-            }
-            for opening in openings where text.hasPrefix(opening) {
+            for opening in [BriefPrompt.greeting(kind, name: name), BriefPrompt.greeting(kind, name: nil)] where text.hasPrefix(opening) {
                 return (opening, String(text.dropFirst(opening.count)))
             }
         }

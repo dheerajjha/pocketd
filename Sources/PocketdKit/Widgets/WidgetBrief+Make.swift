@@ -17,7 +17,7 @@ public extension WidgetBrief {
         let kind = TimeOfDayKind.from(now: now, calendar: calendar)
         let next = brief.snapshot.nextEvent(now: now)
         return WidgetBrief(
-            greetingLine: BriefPrompt.displayName(name).map { "\(kind.greeting), \($0)" } ?? kind.greeting,
+            greetingLine: BriefPrompt.greetingLine(kind, name: name),
             firstSentence: firstSentence(of: brief.text),
             // Nil rather than "Nothing on" when the calendar is switched off, so
             // the widget can tell "your day is clear" from "I cannot see your
@@ -39,6 +39,7 @@ public extension WidgetBrief {
     ///
     /// A decimal point is not a full stop. "You walked 4.2 km" has to survive,
     /// so a stop only ends a sentence when what follows is a space or nothing.
+    /// The full stops of Japanese, Chinese and Hindi are nothing else.
     static func firstSentence(of text: String) -> String {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         var index = trimmed.startIndex
@@ -50,6 +51,7 @@ public extension WidgetBrief {
                     return String(trimmed[trimmed.startIndex...index])
                 }
             }
+            if "。।！？".contains(character) { return String(trimmed[trimmed.startIndex...index]) }
             index = next
         }
         return trimmed

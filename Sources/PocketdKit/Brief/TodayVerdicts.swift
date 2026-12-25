@@ -264,7 +264,7 @@ public enum TodayVerdicts {
             return TileVerdict(
                 tile: .due,
                 status: String(localized: "\(Format.count(split.overdue.count, locale: locale)) overdue", bundle: .module, comment: "Today tile verdict, one or two words · TodayVerdicts"),
-                sentence: String(localized: "\(BriefPrompt.clipped(first.title, limit: 32)) was due \(dueWords(first, now: now, calendar: calendar, locale: locale)).", bundle: .module, comment: "Today tile sentence · TodayVerdicts"),
+                sentence: Format.closed(String(localized: "\(BriefPrompt.clipped(first.title, limit: 32)) was due \(dueWords(first, now: now, calendar: calendar, locale: locale)).", bundle: .module, comment: "Today tile sentence · TodayVerdicts")),
                 tone: .warning,
                 action: .openDetail
             )
@@ -273,7 +273,7 @@ public enum TodayVerdicts {
             return TileVerdict(
                 tile: .due,
                 status: String(localized: "\(Format.count(split.today.count, locale: locale)) today", bundle: .module, comment: "Today tile verdict, one or two words · TodayVerdicts"),
-                sentence: String(localized: "\(BriefPrompt.clipped(first.title, limit: 32)) is due \(dueWords(first, now: now, calendar: calendar, locale: locale)).", bundle: .module, comment: "Today tile sentence · TodayVerdicts"),
+                sentence: Format.closed(String(localized: "\(BriefPrompt.clipped(first.title, limit: 32)) is due \(dueWords(first, now: now, calendar: calendar, locale: locale)).", bundle: .module, comment: "Today tile sentence · TodayVerdicts")),
                 tone: .neutral,
                 action: .openDetail
             )
@@ -476,7 +476,7 @@ public enum TodayVerdicts {
         case .off:
             return TileVerdict(tile: tile, status: String(localized: "Off", bundle: .module, comment: "Today tile verdict, one or two words · TodayVerdicts"), sentence: String(localized: "Shows \(tile.payoff) once connected.", bundle: .module, comment: "Today tile sentence · TodayVerdicts"), tone: .neutral, action: .connect)
         case .refused:
-            return TileVerdict(tile: tile, status: String(localized: "Off", bundle: .module, comment: "Today tile verdict, one or two words · TodayVerdicts"), sentence: String(localized: "Turn on in Settings to see \(tile.payoff).", bundle: .module, comment: "Today tile sentence · TodayVerdicts"), tone: .warning, action: .openSettings)
+            return TileVerdict(tile: tile, status: String(localized: "Off", bundle: .module, comment: "Today tile verdict, one or two words · TodayVerdicts"), sentence: Format.closed(String(localized: "Turn on in Settings to see \(tile.payoff).", bundle: .module, comment: "Today tile sentence · TodayVerdicts")), tone: .warning, action: .openSettings)
         case .unavailable:
             return TileVerdict(tile: tile, status: String(localized: "Not here", bundle: .module, comment: "Today tile verdict, one or two words · TodayVerdicts"), sentence: String(localized: "This iPhone has no \(tile.source).", bundle: .module, comment: "Today tile sentence · TodayVerdicts"), tone: .neutral, action: .none)
         }
@@ -484,7 +484,7 @@ public enum TodayVerdicts {
 
     static func capitalisingFirst(_ text: String) -> String {
         guard let first = text.first else { return text }
-        return String(first).uppercased() + text.dropFirst()
+        return String(first).uppercased(with: AppLanguage.locale) + text.dropFirst()
     }
 }
 

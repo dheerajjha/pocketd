@@ -39,7 +39,7 @@ private struct TodayCopy {
     /// overnight looks broken.
     static let staleAfter: TimeInterval = 20 * 3_600
 
-    /// "TODAY", or "YESTERDAY" when the brief has aged out.
+    /// "Today", or "Yesterday" when the brief has aged out. Drawn in capitals.
     var label: String
     /// Already punctuated — `WidgetBrief.greetingLine` deliberately arrives
     /// without a full stop so that the layout gets to end it.
@@ -54,7 +54,7 @@ private struct TodayCopy {
             // Nothing published yet. A greeting the widget works out itself,
             // with no name in it — the name lives in the brief, and inventing
             // one is the single fastest way to look like it is guessing.
-            label = "TODAY"
+            label = String(localized: "Today", comment: "TodayWidget")
             greeting = Self.punctuated(Self.greeting(at: entry.date))
             sentence = String(localized: "Open Pocketd to get your first brief.", comment: "TodayWidget")
             nextTitle = nil
@@ -63,7 +63,7 @@ private struct TodayCopy {
             return
         }
         let age = entry.date.timeIntervalSince(brief.generatedAt)
-        label = age > Self.staleAfter ? "YESTERDAY" : "TODAY"
+        label = age > Self.staleAfter ? String(localized: "Yesterday", comment: "TodayWidget") : String(localized: "Today", comment: "TodayWidget")
         greeting = Self.punctuated(brief.greetingLine)
         sentence = brief.firstSentence
         nextTitle = brief.nextEventTitle
@@ -91,11 +91,18 @@ private struct TodayCopy {
         }
     }
 
-    /// Ends the greeting, unless whoever wrote it already did.
+    /// Ends the greeting, unless whoever wrote it already did, the way the
+    /// widget's language ends a sentence. `AppLanguage.marks` has the same few
+    /// in the kit, which this target does not link.
     static func punctuated(_ line: String) -> String {
         let trimmed = line.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard let last = trimmed.last else { return trimmed }
-        return ".!?".contains(last) ? trimmed : trimmed + "."
+        guard let last = trimmed.last, !".!?".contains(last) else { return trimmed }
+        switch Bundle.main.preferredLocalizations.first {
+        case "ja", "zh-Hans", "zh-Hant": return trimmed + "。"
+        case "hi": return trimmed + "।"
+        case "th": return trimmed
+        default: return trimmed + "."
+        }
     }
 }
 

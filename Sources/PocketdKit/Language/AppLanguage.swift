@@ -16,6 +16,40 @@ public enum AppLanguage {
     /// keep the shape they were written in.
     public static var isEnglish: Bool { current == "en" }
 
+    /// The language as a locale, for what the system puts together: a list, a
+    /// word in capitals. Not `Locale.current`, which follows the region and can
+    /// be in another language than the words around it.
+    public static var locale: Locale { Locale(identifier: current) }
+
+    /// The marks this language writes with, for the few sentences code has to
+    /// put together itself. Whole sentences carry their own in the catalogue.
+    struct Marks: Equatable {
+        /// Between a greeting and a name.
+        var comma = ", "
+        /// Between clauses, up to the last one, which "%@, and %@" joins.
+        /// Japanese and Korean start a new sentence there, as that pair does.
+        var clause = ", "
+        /// The full stop. Thai has none.
+        var stop = "."
+        /// Between what was counted and the count.
+        var colon = ": "
+        /// Between two sentences.
+        var gap = " "
+    }
+
+    static var marks: Marks {
+        switch current {
+        case "ja": Marks(comma: "、", clause: "。", stop: "。", colon: "：", gap: "")
+        case "zh-Hans", "zh-Hant": Marks(comma: "，", clause: "，", stop: "。", colon: "：", gap: "")
+        case "ko": Marks(clause: ". ")
+        case "ar": Marks(comma: "، ", clause: "، ")
+        case "fr": Marks(colon: "\u{00A0}: ")
+        case "hi": Marks(stop: "।")
+        case "th": Marks(comma: " ", clause: " ", stop: "")
+        default: Marks()
+        }
+    }
+
     /// A language for a test to say the app is in. Set nowhere else: a process
     /// has one language, and it does not change while the app runs.
     @TaskLocal static var pretend: String?

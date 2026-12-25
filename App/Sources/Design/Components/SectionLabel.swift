@@ -1,3 +1,4 @@
+import PocketdKit
 import SwiftUI
 
 /// WHAT POCKETD CAN SEE. LAST 7 NIGHTS. ABOUT.
@@ -23,7 +24,7 @@ struct SectionLabel: View {
     }
 
     var body: some View {
-        Text(text.uppercased())
+        Text(text.uppercased(with: AppLanguage.locale))
             .font(Font.pd.label)
             .tracking(1.4)
             .foregroundStyle(tint)
@@ -44,7 +45,7 @@ struct MiniLabel: View {
     }
 
     var body: some View {
-        Text(text.uppercased())
+        Text(text.uppercased(with: AppLanguage.locale))
             .font(Font.pd.miniLabel)
             .tracking(1.2)
             .foregroundStyle(tint)

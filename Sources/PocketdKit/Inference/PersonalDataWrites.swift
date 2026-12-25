@@ -202,7 +202,7 @@ public enum PersonalDataWrites {
             // their list. Reported as done because from where the user is
             // standing it is.
             return [
-                "text": String(localized: "That reminder is already on the list\(clash.due.map { aside(" for ", describe($0, hasTime: clash.dueHasTime, calendar: calendar)) } ?? "").", bundle: .module, comment: "PersonalDataWrites"),
+                "text": Format.closed(String(localized: "That reminder is already on the list\(clash.due.map { aside(" for ", describe($0, hasTime: clash.dueHasTime, calendar: calendar)) } ?? "").", bundle: .module, comment: "PersonalDataWrites")),
                 "already_existed": true
             ]
         }
@@ -453,10 +453,10 @@ public enum PersonalDataWrites {
     ///   confirmation rendered in the machine's zone while the reminder was
     ///   filed in the calendar's would read as a different hour — which is the
     ///   exact class of bug this sentence exists to let the user catch.
-    static func describe(_ date: Date, hasTime: Bool, calendar: Calendar) -> String {
+    static func describe(_ date: Date, hasTime: Bool, calendar: Calendar, locale: Locale = .current) -> String {
         hasTime
-            ? PersonalDataFormat.moment(date, timeZone: calendar.timeZone, calendar: calendar)
-            : PersonalDataFormat.day(date, timeZone: calendar.timeZone, calendar: calendar)
+            ? PersonalDataFormat.moment(date, locale: locale, timeZone: calendar.timeZone, calendar: calendar)
+            : PersonalDataFormat.day(date, locale: locale, timeZone: calendar.timeZone, calendar: calendar)
     }
 
     /// - Parameter movedForward: Whether the due date was rolled to tomorrow
@@ -466,17 +466,18 @@ public enum PersonalDataWrites {
     static func confirmation(
         for reminder: NewReminder,
         calendar: Calendar,
-        movedForward: Bool = false
+        movedForward: Bool = false,
+        locale: Locale = .current
     ) -> String {
         guard let due = reminder.due else {
             return String(localized: "Reminder added: \"\(reminder.title)\", with no due date.", bundle: .module, comment: "PersonalDataWrites")
         }
-        let when = describe(due, hasTime: reminder.dueHasTime, calendar: calendar)
+        let when = describe(due, hasTime: reminder.dueHasTime, calendar: calendar, locale: locale)
         if movedForward, reminder.repeats == nil {
-            return String(localized: "That time has already passed today, so I have set \"\(reminder.title)\" for \(when).", bundle: .module, comment: "PersonalDataWrites")
+            return Format.closed(String(localized: "That time has already passed today, so I have set \"\(reminder.title)\" for \(when).", bundle: .module, comment: "PersonalDataWrites"))
         }
         guard let repeats = reminder.repeats else {
-            return String(localized: "Reminder set: \"\(reminder.title)\" for \(when).", bundle: .module, comment: "PersonalDataWrites")
+            return Format.closed(String(localized: "Reminder set: \"\(reminder.title)\" for \(when).", bundle: .module, comment: "PersonalDataWrites"))
         }
         // The pattern is read back in words for the same reason the time is:
         // "every weekday" and "every week" are one misparse apart, and the user

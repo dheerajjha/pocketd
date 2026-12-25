@@ -50,7 +50,7 @@ public enum AppleCloudFailure: Sendable, Equatable {
             action = String(localized: "Check your internet connection or choose an on-device brain.", bundle: .module, comment: "AppleCloudFailure")
         case let .limitReached(reset):
             cause = String(localized: "You've reached today's Apple Private Cloud Compute limit.", bundle: .module, comment: "AppleCloudFailure")
-                + (reset.map { String(localized: " It resets \($0.formatted(date: .abbreviated, time: .shortened)).", bundle: .module, comment: "AppleCloudFailure · FRAGMENT: joined with other words at runtime") } ?? "")
+                + (reset.map { Format.closed(String(localized: " It resets \($0.formatted(date: .abbreviated, time: .shortened)).", bundle: .module, comment: "AppleCloudFailure · FRAGMENT: joined with other words at runtime")) } ?? "")
             action = String(localized: "Wait for it to reset or choose an on-device brain.", bundle: .module, comment: "AppleCloudFailure")
         case .busy:
             cause = String(localized: "Apple Private Cloud Compute is busy.", bundle: .module, comment: "AppleCloudFailure")

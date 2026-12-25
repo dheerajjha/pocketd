@@ -51,7 +51,7 @@ struct DeskModeView: View {
                     Circle()
                         .fill(statusTint)
                         .frame(width: 7, height: 7)
-                    Text(statusWord.uppercased())
+                    Text(statusWord.uppercased(with: AppLanguage.locale))
                         .font(Font.pd.label)
                         .tracking(1.4)
                         .foregroundStyle(statusTint)

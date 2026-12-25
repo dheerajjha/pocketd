@@ -204,9 +204,7 @@ enum ScheduleWords {
            Array(week[start..<min(start + chosen.count, week.count)]) == chosen {
             return "\(shortName(chosen[0], calendar: calendar))–\(shortName(chosen[chosen.count - 1], calendar: calendar))"
         }
-        let names = chosen.map { shortName($0, calendar: calendar) }
-        guard names.count > 1 else { return names[0] }
-        return names.dropLast().joined(separator: ", ") + " and " + names[names.count - 1]
+        return Format.list(chosen.map { shortName($0, calendar: calendar) })
     }
 
     /// Where a routine sits in the day, for putting a list in the order of
@@ -275,7 +273,7 @@ enum ScheduleWords {
     /// The grey sentence under a result page's title: when it last ran.
     static func ran(_ run: TaskRun, of task: ScheduledTask, now: Date = DemoClock.now) -> String {
         let moment = when(run.ranAt, now: now)
-        return task.body == .brief ? String(localized: "Ready \(moment).", comment: "ScheduleWords") : String(localized: "Ran \(moment).", comment: "ScheduleWords")
+        return Format.closed(task.body == .brief ? String(localized: "Ready \(moment).", comment: "ScheduleWords") : String(localized: "Ran \(moment).", comment: "ScheduleWords"))
     }
 
     // MARK: What a run said
@@ -383,6 +381,6 @@ extension String {
     /// every word, giving "Today At 07:00".
     var capitalisedFirst: String {
         guard let first else { return self }
-        return String(first).uppercased() + String(dropFirst())
+        return String(first).uppercased(with: AppLanguage.locale) + String(dropFirst())
     }
 }

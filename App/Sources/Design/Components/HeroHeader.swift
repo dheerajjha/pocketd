@@ -1,3 +1,4 @@
+import PocketdKit
 import SwiftUI
 
 /// The top of the home screen, instead of a navigation bar.
@@ -35,7 +36,7 @@ struct HeroHeader<Trailing: View>: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
                 .accessibilityAddTraits(.isHeader)
-            Text(date.uppercased())
+            Text(date.uppercased(with: AppLanguage.locale))
                 .font(Font.pd.label)
                 .tracking(1.4)
                 .foregroundStyle(Color.pd.inkSecondary)

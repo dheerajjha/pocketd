@@ -1,9 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "" : {
-      "comment" : "BriefPrompt"
-    },
     " It resets %@." : {
       "comment" : "AppleCloudFailure · FRAGMENT: joined with other words at runtime",
       "localizations" : {
@@ -8448,17 +8445,6 @@
         }
       }
     },
-    "%@, %@." : {
-      "comment" : "Title · BriefPrompt",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@, %2$@."
-          }
-        }
-      }
-    },
     "%@, and %@" : {
       "comment" : "BriefPrompt",
       "localizations" : {
@@ -9497,9 +9483,6 @@
           }
         }
       }
-    },
-    "%@." : {
-      "comment" : "BriefPrompt"
     },
     "%lld events" : {
       "comment" : "A count, e.g. “3 events”. Plural forms needed",
@@ -16787,9 +16770,6 @@
           }
         }
       }
-    },
-    "." : {
-      "comment" : "BriefPrompt\nExplanatory text · BriefPrompt"
     },
     "A file Pocketd doesn't recognise in its brains folder." : {
       "comment" : "StoredDataDeletion",

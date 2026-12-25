@@ -81,6 +81,12 @@ Match on ids, never on display text: `ScheduledTask.template`, `AnswerCard.subje
 sentences the phone writes are parts that stand in any order ("Heute: 3 Termine."). Health's sentences are English, for
 the brain; the card is drawn from `HealthReading`.
 
+A sentence put together in code takes its joints from the app's language: `Format.list` for "a, b and c",
+`BriefPrompt.sentence(from:)` for clauses, `Format.counted` for a number and its noun, `AppLanguage.marks` for a comma or
+a full stop, and `Format.closed` where a sentence ends in a date, which in German brings a full stop of its own. A test
+scans the source for a list joined with "and". It can't show the result: strings come from the process's language, which
+in `swift test` is English whatever `AppLanguage.pretend` says, so read such a sentence in the app itself.
+
 What a listing may say about asking in its own language: you can ask about your calendar, reminders and health and add
 reminders and events. On first sight the tables read 907 of 988 machine-translated questions about the day, in 26
 languages, and mistook 3 of 520 others for one. Catalan, Croatian, Czech, Greek, Hungarian, Romanian and Slovak were

@@ -320,7 +320,8 @@ private struct RoutineCard: View {
                     }
                     .buttonStyle(PDPressStyle())
                     .accessibilityLabel(
-                        "\(task.displayTitle). \(ScheduleWords.recurrence(task.recurrence))\(task.isEnabled ? "" : ". Off")"
+                        [task.displayTitle, ScheduleWords.recurrence(task.recurrence), task.isEnabled ? nil : String(localized: "Off", comment: "RoutinesView")]
+                            .compactMap(\.self).joined(separator: ". ")
                     )
                     .accessibilityHint("Edits the routine")
 

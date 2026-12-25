@@ -145,19 +145,20 @@ public enum DownloadedDayRead {
     /// the card, which also says when there are more than it lists.
     private static func count(for read: SystemModelReads.Read, data: [String: any Sendable], card: AnswerCard) -> String? {
         func rows(_ key: String) -> Int? { (data[key] as? [Any])?.count }
+        let marks = AppLanguage.marks
         switch read {
         case .calendar(let range):
-            return rows("events").map { "\(AnswerCardBuilders.name(for: range)): \(Format.counted($0, "event"))." }
+            return rows("events").map { "\(AnswerCardBuilders.name(for: range))\(marks.colon)\(Format.counted($0, "event"))\(marks.stop)" }
         case .reminders(let filter):
             return rows("reminders").map { count in
                 switch filter {
-                case .all_open: "\(Format.counted(count, "open reminder"))."
-                case .overdue: "\(Format.counted(count, "overdue reminder"))."
-                default: "\(AnswerCardBuilders.name(for: filter)): \(Format.counted(count, "reminder"))."
+                case .all_open: "\(Format.counted(count, "open reminder"))\(marks.stop)"
+                case .overdue: "\(Format.counted(count, "overdue reminder"))\(marks.stop)"
+                default: "\(AnswerCardBuilders.name(for: filter))\(marks.colon)\(Format.counted(count, "reminder"))\(marks.stop)"
                 }
             }
         case .health(.workouts):
-            return rows("workouts").map { "\(Format.counted($0, "recent workout"))." }
+            return rows("workouts").map { "\(Format.counted($0, "recent workout"))\(marks.stop)" }
         case .health: return AnswerCardBuilders.healthSentence(for: card)
         case .switchedOff: return nil
         }

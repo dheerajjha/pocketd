@@ -1,3 +1,4 @@
+import PocketdKit
 import SwiftUI
 
 /// Your usual, beside the latest: USUAL 7h 10m | LAST NIGHT 6h 36m.
@@ -67,7 +68,7 @@ struct ComparisonTiles: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
                 if let unit = reading.unit {
-                    Text(unit.uppercased())
+                    Text(unit.uppercased(with: AppLanguage.locale))
                         .font(Font.pd.miniLabel)
                         .tracking(1.2)
                         .foregroundStyle(Color.pd.inkSecondary)
