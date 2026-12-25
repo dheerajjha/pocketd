@@ -26,7 +26,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd læser din kalender for at fortælle dig, hvad der er næste punkt, og tilføjer begivenheder, når du beder om det. Hvis du vælger Apples private cloudcomputing, behandler Apple relevante oplysninger om begivenheder til dine svar og overblik."
+            "value" : "Pocketd læser din kalender for at fortælle dig, hvad din næste begivenhed er, og tilføjer begivenheder, når du beder om det. Hvis du vælger Apple Private Cloud Compute, behandler Apple relevante oplysninger om begivenheder til dine svar og overblik."
           }
         },
         "de" : {
@@ -80,13 +80,13 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd čita vaš kalendar kako bi vam rekao što slijedi i dodaje događaje kada to zatražite. Ako odaberete Appleovo privatno računanje u oblaku, Apple obrađuje relevantne podatke o događajima za vaše odgovore i preglede."
+            "value" : "Pocketd čita vaš kalendar kako bi vam rekao što slijedi i dodaje događaje kada to zatražite. Ako odaberete Privatno računanje u oblaku, Apple obrađuje relevantne podatke o događajima za vaše odgovore i preglede."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A Pocketd az Ön naptárát olvassa, hogy elmondja, mi következik, és kérésére eseményeket ad hozzá. Ha az Apple privát felhőalapú számítását választja, az Apple feldolgozza a releváns eseményadatokat a válaszokhoz és az összefoglalókhoz."
+            "value" : "A Pocketd az Ön naptárát olvassa, hogy elmondja, mi következik, és kérésére eseményeket ad hozzá. Ha a Privát felhőalapú számítást választja, az Apple feldolgozza a releváns eseményadatokat a válaszokhoz és az összefoglalókhoz."
           }
         },
         "id" : {
@@ -116,13 +116,13 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd membaca kalendar anda untuk memberitahu anda apa yang seterusnya, dan menambah acara apabila anda meminta. Jika anda memilih Komputasi Awan Peribadi Apple, Apple memproses butiran acara yang berkaitan untuk jawapan dan ringkasan anda."
+            "value" : "Pocketd membaca kalendar anda untuk memberitahu anda apa yang seterusnya, dan menambah peristiwa apabila anda meminta. Jika anda memilih Komputasi Awan Peribadi Apple, Apple memproses butiran peristiwa yang berkaitan untuk jawapan dan ringkasan anda."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd leser kalenderen din for å fortelle deg hva som er neste, og legger til hendelser når du ber om det. Hvis du velger Apples private skybehandling, behandler Apple relevante hendelsesdetaljer for svarene og oversiktene dine."
+            "value" : "Pocketd leser kalenderen din for å fortelle deg hva som skjer videre, og legger til hendelser når du ber om det. Hvis du velger Privat skybehandling, behandler Apple relevante hendelsesdetaljer for svarene og oversiktene dine."
           }
         },
         "nl" : {
@@ -134,7 +134,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd odczytuje Twój kalendarz, aby informować Cię, co jest następne, i dodaje wydarzenia, gdy o to poprosisz. Jeśli wybierzesz prywatną chmurę obliczeniową Apple, Apple przetwarza odpowiednie szczegóły wydarzeń na potrzeby Twoich odpowiedzi i podsumowań."
+            "value" : "Pocketd odczytuje Twój kalendarz, aby informować Cię o najbliższych wydarzeniach, i dodaje wydarzenia na Twoją prośbę. Jeśli wybierzesz prywatną chmurę obliczeniową, Apple przetwarza odpowiednie szczegóły wydarzeń na potrzeby Twoich odpowiedzi i podsumowań."
           }
         },
         "pt-BR" : {
@@ -146,7 +146,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Pocketd lê o seu calendário para lhe dizer o que vem a seguir e adiciona eventos quando pedir. Se escolher a computação privada na nuvem da Apple, a Apple processa os detalhes relevantes dos eventos para as suas respostas e resumos."
+            "value" : "O Pocketd lê o seu calendário para lhe dizer o que vem a seguir e adiciona eventos quando pedir. Se escolher o Private Cloud Compute da Apple, a Apple processa os detalhes relevantes dos eventos para as suas respostas e resumos."
           }
         },
         "ro" : {
@@ -170,7 +170,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd läser din kalender för att berätta vad som är nästa, och lägger till händelser när du ber om det. Om du väljer Apples privata molnbehandling behandlar Apple relevanta uppgifter om händelser för dina svar och översikter."
+            "value" : "Pocketd läser din kalender för att berätta vad som står på tur och lägger till händelser när du ber om det. Om du väljer Privat molnbehandling behandlar Apple relevanta uppgifter om händelser för dina svar och översikter."
           }
         },
         "th" : {
@@ -236,7 +236,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd læser dine søvn-, aktivitets- og hjertedata for at sammenligne i dag med dit normale. Hvis du vælger Apples private cloudcomputing, behandler Apple relevante sundhedsresuméer til dine svar og overblik."
+            "value" : "Pocketd læser dine søvn-, aktivitets- og hjertedata for at sammenligne dagens tal med dit normale niveau. Hvis du vælger Apple Private Cloud Compute, behandler Apple relevante sundhedsresuméer til dine svar og overblik."
           }
         },
         "de" : {
@@ -248,7 +248,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Το Pocketd διαβάζει τα δεδομένα ύπνου, δραστηριότητας και καρδιάς σας για να συγκρίνει τη σημερινή ημέρα με το συνηθισμένο σας. Αν επιλέξετε την Ιδιωτική υπολογιστική στο cloud της Apple, η Apple επεξεργάζεται σχετικές συνοπτικές πληροφορίες υγείας για τις απαντήσεις και τις ενημερώσεις σας."
+            "value" : "Το Pocketd διαβάζει τα δεδομένα ύπνου, δραστηριότητας και καρδιάς σας για να συγκρίνει τις σημερινές τιμές με τις συνηθισμένες σας τιμές. Αν επιλέξετε την Ιδιωτική υπολογιστική στο cloud της Apple, η Apple επεξεργάζεται σχετικές συνοπτικές πληροφορίες υγείας για τις απαντήσεις και τις ενημερώσεις σας."
           }
         },
         "en" : {
@@ -266,7 +266,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd lukee untasi, aktiivisuuttasi ja sydäntietojasi verratakseen tätä päivää tavalliseen tasoosi. Jos valitset Apple Private Cloud Compute -palvelun, Apple käsittelee olennaisia terveysyhteenvetoja vastauksiasi ja katsauksiasi varten."
+            "value" : "Pocketd lukee uni-, aktiivisuus- ja sydäntietojasi verratakseen tätä päivää tavalliseen tasoosi. Jos valitset Apple Private Cloud Compute -palvelun, Apple käsittelee olennaisia terveysyhteenvetoja vastauksiasi ja katsauksiasi varten."
           }
         },
         "fr" : {
@@ -278,25 +278,25 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "‏Pocketd קורא את נתוני השינה, הפעילות והלב שלך כדי להשוות את היום לרגיל שלך. אם בוחרים ב״ענן חישוב פרטי של Apple״, סיכומי בריאות רלוונטיים מעובדים על ידי Apple עבור התשובות והתדריכים."
+            "value" : "‏Pocketd קורא את נתוני השינה, הפעילות והלב שלך כדי להשוות את נתוני היום לנתונים הרגילים שלך. אם בוחרים ב״ענן חישוב פרטי״ של Apple, סיכומי בריאות רלוונטיים מעובדים על ידי Apple עבור התשובות והתדריכים."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd आज की तुलना आपके सामान्य से करने के लिए आपकी नींद, गतिविधि और हृदय का डेटा पढ़ता है। अगर आप Apple प्राइवेट क्लाउड कंप्यूट चुनते हैं, तो Apple आपके जवाबों और ब्रीफ़ के लिए संबंधित सेहत सारांश प्रोसेस करता है।"
+            "value" : "आज के आँकड़ों की तुलना आपके सामान्य स्तर से करने के लिए Pocketd आपकी नींद, गतिविधि और हृदय का डेटा पढ़ता है। अगर आप Apple प्राइवेट क्लाउड कंप्यूट चुनते हैं, तो Apple आपके जवाबों और ब्रीफ़ के लिए आपकी सेहत से जुड़े प्रासंगिक सारांश प्रोसेस करता है।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd čita vaše podatke o spavanju, aktivnosti i srcu kako bi usporedio današnji dan s uobičajenim. Ako odaberete Appleovo privatno računanje u oblaku, Apple obrađuje relevantne sažetke o zdravlju za vaše odgovore i preglede."
+            "value" : "Pocketd čita vaše podatke o spavanju, aktivnosti i srcu kako bi usporedio današnji dan s uobičajenim. Ako odaberete Privatno računanje u oblaku, Apple obrađuje relevantne sažetke o zdravlju za vaše odgovore i preglede."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A Pocketd az Ön alvási, tevékenységi és szívadatait olvassa, hogy összehasonlítsa a mai napot a szokásossal. Ha az Apple privát felhőalapú számítását választja, az Apple feldolgozza a releváns egészségügyi összesítéseket a válaszokhoz és az összefoglalókhoz."
+            "value" : "A Pocketd beolvassa az alvási és aktivitási adatait, valamint a szívével kapcsolatos méréseket, hogy összevesse a mai értékeket a szokásos értékeivel. Ha a Privát felhőalapú számítást választja, az Apple feldolgozza a releváns egészségügyi összesítéseket a válaszokhoz és az összefoglalókhoz."
           }
         },
         "id" : {
@@ -332,7 +332,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd leser søvn-, aktivitets- og hjertedataene dine for å sammenligne i dag med det vanlige for deg. Hvis du velger Apples private skybehandling, behandler Apple relevante helsesammendrag for svarene og oversiktene dine."
+            "value" : "Pocketd leser søvn-, aktivitets- og hjertedataene dine for å sammenligne i dag med det vanlige for deg. Hvis du velger Privat skybehandling, behandler Apple relevante helsesammendrag for svarene og oversiktene dine."
           }
         },
         "nl" : {
@@ -344,7 +344,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd odczytuje dane o Twoim śnie, aktywności i pracy serca, aby porównać dzisiejszy dzień z Twoimi zwykłymi wynikami. Jeśli wybierzesz prywatną chmurę obliczeniową Apple, Apple przetwarza odpowiednie zestawienia danych zdrowotnych na potrzeby Twoich odpowiedzi i podsumowań."
+            "value" : "Pocketd odczytuje dane o Twoim śnie, aktywności i pracy serca, aby porównać dzisiejsze wyniki z Twoimi typowymi wynikami. Jeśli wybierzesz prywatną chmurę obliczeniową, Apple przetwarza odpowiednie podsumowania danych zdrowotnych na potrzeby Twoich odpowiedzi i podsumowań."
           }
         },
         "pt-BR" : {
@@ -356,7 +356,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Pocketd lê os seus dados de sono, de atividade e cardíacos para comparar hoje com o seu habitual. Se escolher a computação privada na nuvem da Apple, a Apple processa as sínteses de saúde relevantes para as suas respostas e resumos."
+            "value" : "O Pocketd lê os seus dados de sono, atividade e saúde cardíaca para comparar os valores de hoje com os habituais. Se escolher o Private Cloud Compute da Apple, a Apple processa as sínteses de dados de saúde relevantes para preparar as respostas e os resumos."
           }
         },
         "ro" : {
@@ -368,7 +368,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd читает данные о вашем сне, активности и сердце, чтобы сравнить сегодняшний день с вашим обычным уровнем. Если вы выберете Частные облачные вычисления Apple, Apple обрабатывает нужные обобщённые данные о здоровье для ваших ответов и сводок."
+            "value" : "Pocketd читает данные о сне, активности и работе сердца, чтобы сравнить сегодняшние показатели с вашими обычными. Если вы выберете Частные облачные вычисления Apple, компания Apple будет обрабатывать нужные обобщённые данные о здоровье для ваших ответов и сводок."
           }
         },
         "sk" : {
@@ -380,7 +380,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd läser din sömn, aktivitet och hjärtdata för att jämföra idag med din vanliga nivå. Om du väljer Apples privata molnbehandling behandlar Apple relevanta hälsosammanfattningar för dina svar och översikter."
+            "value" : "Pocketd läser uppgifter om din sömn, din aktivitet och ditt hjärta för att jämföra dagens värden med dina vanliga nivåer. Om du väljer Privat molnbehandling behandlar Apple relevanta sammanfattningar av hälsodata för dina svar och översikter."
           }
         },
         "th" : {
@@ -392,19 +392,19 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd, bugünü normalinizle karşılaştırmak için uyku, aktivite ve kalp verilerinizi okur. Apple Özel Bulut Bilişim’i seçerseniz Apple, yanıtlarınız ve özetleriniz için ilgili sağlık özetlerini işler."
+            "value" : "Pocketd, bugünkü değerlerinizi olağan düzeylerinizle karşılaştırmak için uyku, aktivite ve kalp verilerinizi okur. Apple Özel Bulut Bilişim’i seçerseniz Apple, yanıtlarınız ve özetleriniz için ilgili sağlık özetlerini işler."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd читає дані про ваш сон, активність і серце, щоб порівнювати сьогодні з вашою нормою. Якщо ви виберете приватні хмарні обчислення Apple, Apple обробляє відповідні підсумки даних про здоровʼя для ваших відповідей і зведень."
+            "value" : "Pocketd читає дані про ваш сон, активність і серце, щоб порівнювати сьогоднішні показники зі звичними для вас. Якщо ви виберете приватні хмарні обчислення Apple, Apple обробляє відповідні зведені дані про здоровʼя для ваших відповідей і зведень."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd đọc dữ liệu giấc ngủ, hoạt động và nhịp tim của bạn để so sánh hôm nay với mức thông thường của bạn. Nếu bạn chọn Điện toán đám mây riêng của Apple, Apple sẽ xử lý các thông tin sức khỏe được tóm lược có liên quan cho câu trả lời và bản tóm tắt của bạn."
+            "value" : "Pocketd đọc dữ liệu về giấc ngủ, hoạt động và sức khỏe tim mạch của bạn để so sánh hôm nay với mức thông thường. Nếu bạn chọn Điện toán đám mây riêng của Apple, Apple sẽ xử lý các bản tóm tắt dữ liệu sức khỏe có liên quan để trả lời bạn và soạn bản tóm tắt cho bạn."
           }
         },
         "zh-Hans" : {
@@ -428,7 +428,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لا يكتب Pocketd في صحتي. يُطلب هذا الإذن فقط لأن iOS يشترط وجود هذا الوصف كلما ربط تطبيق HealthKit."
+            "value" : "لا يضيف Pocketd أي بيانات إلى تطبيق «صحتي». يُطلب هذا الإذن فقط لأن iOS يشترط وجود هذا الوصف عند ربط أي تطبيق بإطار HealthKit."
           }
         },
         "ca" : {
@@ -446,7 +446,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd skriver ikke til Sundhed. Denne tilladelse anmodes kun om, fordi iOS kræver, at beskrivelsen er til stede, når en app bruger HealthKit."
+            "value" : "Pocketd skriver ikke til Sundhed. Der spørges kun om denne tilladelse, fordi iOS kræver en beskrivelse, når en app er bygget med HealthKit."
           }
         },
         "de" : {
@@ -536,7 +536,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd tidak menulis ke Kesihatan. Kebenaran ini diminta hanya kerana iOS memerlukan keterangan itu wujud apabila sesuatu app memaut HealthKit."
+            "value" : "Pocketd tidak menulis data dalam app Kesihatan. Kebenaran ini diminta hanya kerana iOS mewajibkan keterangan ini apabila app dipautkan dengan HealthKit."
           }
         },
         "nb" : {
@@ -554,7 +554,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd nie zapisuje danych w aplikacji Zdrowie. To uprawnienie jest wymagane wyłącznie dlatego, że iOS wymaga obecności tego opisu, gdy aplikacja korzysta z HealthKit."
+            "value" : "Pocketd nie zapisuje danych w aplikacji Zdrowie. Prosimy o to uprawnienie tylko dlatego, że iOS wymaga tego opisu, gdy aplikacja korzysta z HealthKit."
           }
         },
         "pt-BR" : {
@@ -566,7 +566,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Pocketd não escreve na Saúde. Esta permissão é pedida apenas porque o iOS exige que a descrição exista sempre que uma app liga o HealthKit."
+            "value" : "O Pocketd não grava dados na app Saúde. Esta permissão só é pedida porque o iOS exige esta descrição sempre que uma app integra o HealthKit."
           }
         },
         "ro" : {
@@ -584,7 +584,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd nezapisuje do aplikácie Zdravie. Toto povolenie sa vyžaduje len preto, že iOS vyžaduje prítomnosť tohto popisu vždy, keď aplikácia prepojí HealthKit."
+            "value" : "Pocketd nezapisuje údaje do aplikácie Zdravie. O toto povolenie žiada len preto, že iOS vyžaduje tento popis vždy, keď je aplikácia prepojená s rozhraním HealthKit."
           }
         },
         "sv" : {
@@ -608,7 +608,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd нічого не записує в «Здоровʼя». Цей дозвіл запитується лише тому, що iOS вимагає наявності опису, щойно програма підʼєднує HealthKit."
+            "value" : "Pocketd нічого не записує в програму «Здоровʼя». Цей дозвіл запитується лише тому, що iOS вимагає такого опису від усіх програм, що використовують фреймворк HealthKit."
           }
         },
         "vi" : {
@@ -656,7 +656,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Når du slår Brug fra din laptop til, svarer Pocketd dine andre enheder via dit Wi-Fi. Deres spørgsmål besvares af en downloadet hjerne på denne iPhone, ikke af Apples private cloudcomputing."
+            "value" : "Når du slår Brug fra din laptop til, svarer Pocketd dine andre enheder via dit Wi-Fi. Deres spørgsmål besvares af en downloadet hjerne på denne iPhone, ikke af Apple Private Cloud Compute."
           }
         },
         "de" : {
@@ -686,7 +686,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kun laitat Käytä kannettavalta -asetuksen päälle, Pocketd vastaa muille laitteillesi Wi-Fi-verkkosi kautta. Niiden kysymyksiin vastaa tämän iPhonen lataamat aivot, eikä Apple Private Cloud Compute -palvelu."
+            "value" : "Kun laitat Käytä kannettavalta -asetuksen päälle, Pocketd vastaa muille laitteillesi Wi-Fi-verkkosi kautta. Niiden kysymyksiin vastaavat tähän iPhoneen ladatut aivot, ei Apple Private Cloud Compute -palvelu."
           }
         },
         "fr" : {
@@ -704,19 +704,19 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "जब आप ‘लैपटॉप से इस्तेमाल करें’ चालू करते हैं, तब Pocketd आपके वाई-फ़ाई पर आपके दूसरे डिवाइस को जवाब देता है। उनके सवालों के जवाब इस iPhone पर डाउनलोड किया हुआ दिमाग़ देता है, Apple प्राइवेट क्लाउड कंप्यूट नहीं।"
+            "value" : "जब आप ‘लैपटॉप से इस्तेमाल करें’ चालू करते हैं, तब Pocketd आपके वाई-फ़ाई पर आपके दूसरे डिवाइस को जवाब देता है। उनके सवालों के जवाब इस iPhone पर डाउनलोड किया हुआ मॉडल देता है, Apple प्राइवेट क्लाउड कंप्यूट नहीं।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kada uključite Korištenje s računala, Pocketd odgovara vašim drugim uređajima putem vaše Wi‑Fi mreže. Na njihova pitanja odgovara preuzeti mozak na ovom iPhoneu, a ne Appleovo privatno računanje u oblaku."
+            "value" : "Kada uključite Korištenje s računala, Pocketd odgovara vašim drugim uređajima putem vaše Wi‑Fi mreže. Na njihova pitanja odgovara preuzeti mozak na ovom iPhoneu, a ne Privatno računanje u oblaku."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Amikor bekapcsolja a Használat laptopról funkciót, a Pocketd a Wi‑Fi hálózaton keresztül válaszol az Ön többi eszközének. Azok kérdéseire az ezen az iPhone-on lévő letöltött agy válaszol, nem az Apple privát felhőalapú számítása."
+            "value" : "Ha bekapcsolja a Használat laptopról funkciót, a Pocketd a Wi‑Fi-hálózaton keresztül válaszol a többi eszközének. Azok kérdéseire az erre az iPhone-ra letöltött modell válaszol, nem a Privát felhőalapú számítás."
           }
         },
         "id" : {
@@ -746,13 +746,13 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apabila anda menghidupkan Guna dari komputer riba anda, Pocketd menjawab peranti anda yang lain melalui Wi-Fi anda. Soalan mereka dijawab oleh otak yang dimuat turun pada iPhone ini, bukan oleh Komputasi Awan Peribadi Apple."
+            "value" : "Apabila anda mengaktifkan “Guna dari komputer riba anda”, Pocketd menjawab soalan daripada peranti anda yang lain melalui Wi-Fi anda. Soalan tersebut dijawab oleh otak yang dimuat turun pada iPhone ini, bukan oleh Komputasi Awan Peribadi Apple."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Når du slår på Bruk fra datamaskinen din, svarer Pocketd de andre enhetene dine over Wi‑Fi-nettverket ditt. Spørsmålene deres besvares av en nedlastet hjerne på denne iPhone, ikke av Apples private skybehandling."
+            "value" : "Når du slår på «Bruk fra datamaskinen din», svarer Pocketd de andre enhetene dine over Wi‑Fi-nettverket ditt. Spørsmålene deres besvares av en nedlastet hjerne på denne iPhonen, ikke av Privat skybehandling."
           }
         },
         "nl" : {
@@ -776,7 +776,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quando ativa “Usar a partir do portátil”, o Pocketd responde aos seus outros dispositivos através da rede Wi‑Fi. As perguntas deles são respondidas por um cérebro descarregado neste iPhone, não pela computação privada na nuvem da Apple."
+            "value" : "Quando ativa “Usar a partir do portátil”, o Pocketd responde aos seus outros dispositivos através da rede Wi‑Fi. As perguntas deles são respondidas por um cérebro descarregado neste iPhone, não pelo Private Cloud Compute da Apple."
           }
         },
         "ro" : {
@@ -788,7 +788,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Когда вы включаете «Использовать с ноутбука», Pocketd отвечает вашим другим устройствам по сети Wi‑Fi. На их вопросы отвечает скачанный мозг на этом iPhone, а не Частные облачные вычисления Apple."
+            "value" : "Когда вы включаете «Использовать с ноутбука», Pocketd отвечает другим вашим устройствам по сети Wi‑Fi. На их вопросы отвечает скачанная на этот iPhone модель, а не Частные облачные вычисления Apple."
           }
         },
         "sk" : {
@@ -800,7 +800,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "När du slår på Använd från din dator svarar Pocketd dina andra enheter över ditt Wi‑Fi. Deras frågor besvaras av en hämtad hjärna på den här iPhone, inte av Apples privata molnbehandling."
+            "value" : "När du slår på Använd från din dator svarar Pocketd dina andra enheter via ditt Wi‑Fi. Deras frågor besvaras av en hämtad hjärna på den här iPhone-enheten, inte av Privat molnbehandling."
           }
         },
         "th" : {
@@ -878,7 +878,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Το Pocketd ακούει όσο το μικρόφωνο είναι ενεργό για να μετατρέψει την ερώτησή σας σε κείμενο. Ο ήχος του μικροφώνου σας επεξεργάζεται σε αυτό το iPhone και δεν ανεβαίνει ποτέ."
+            "value" : "Το Pocketd ακούει όσο το μικρόφωνο είναι ενεργό για να μετατρέψει την ερώτησή σας σε κείμενο. Η επεξεργασία του ήχου από το μικρόφωνό σας γίνεται σε αυτό το iPhone και ο ήχος δεν μεταφορτώνεται ποτέ."
           }
         },
         "en" : {
@@ -926,7 +926,7 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A Pocketd hallgat, amíg a mikrofon be van kapcsolva, hogy szöveggé alakítsa a kérdését. A mikrofon hangját ezen az iPhone-on dolgozza fel, és soha nem tölti fel."
+            "value" : "Amíg a mikrofon be van kapcsolva, a Pocketd figyeli, mit mond, hogy szöveggé alakítsa a kérdését. A mikrofon hangját ezen az iPhone-on dolgozza fel, és soha nem tölti fel."
           }
         },
         "id" : {
@@ -962,7 +962,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd lytter mens mikrofonen er på, for å gjøre spørsmålet ditt om til tekst. Lyden fra mikrofonen behandles på denne iPhone og lastes aldri opp."
+            "value" : "Pocketd lytter mens mikrofonen er på, for å gjøre spørsmålet ditt om til tekst. Lyden fra mikrofonen behandles på denne iPhonen og lastes aldri opp."
           }
         },
         "nl" : {
@@ -1004,13 +1004,13 @@
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd počúva, kým je mikrofón zapnutý, aby premenil vašu otázku na text. Zvuk z mikrofónu sa spracúva na tomto iPhone a nikdy sa nenahráva."
+            "value" : "Pocketd počúva, kým je mikrofón zapnutý, aby previedol vašu otázku na text. Zvuk z mikrofónu sa spracúva na tomto iPhone a nikdy sa neodosiela na server."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd lyssnar medan mikrofonen är på för att omvandla din fråga till text. Ljudet från din mikrofon behandlas på den här iPhone och laddas aldrig upp."
+            "value" : "Pocketd lyssnar medan mikrofonen är på för att omvandla din fråga till text. Ljudet från din mikrofon behandlas på den här iPhone-enheten och laddas aldrig upp."
           }
         },
         "th" : {
@@ -1076,7 +1076,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd læser dine påmindelser for at fortælle dig, hvad der forfalder, og tilføjer eller markerer dem som færdige, når du beder om det. Hvis du vælger Apples private cloudcomputing, behandler Apple relevante oplysninger om påmindelser til dine svar og overblik."
+            "value" : "Pocketd læser dine påmindelser for at fortælle dig, hvad der forfalder, og tilføjer eller markerer dem som færdige, når du beder om det. Hvis du vælger Apple Private Cloud Compute, behandler Apple relevante oplysninger om påmindelser til dine svar og overblik."
           }
         },
         "de" : {
@@ -1118,25 +1118,25 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "‏Pocketd קורא את התזכורות שלך כדי לספר מה לביצוע, ומוסיף אותן או מסמן אותן כהושלמו כשמבקשים ממנו. אם בוחרים ב״ענן חישוב פרטי של Apple״, פרטי תזכורות רלוונטיים מעובדים על ידי Apple עבור התשובות והתדריכים."
+            "value" : "‏Pocketd קורא את התזכורות שלך כדי לעדכן אותך מה צריך לעשות, ומוסיף תזכורות או מסמן אותן כהושלמו כשמבקשים ממנו. אם בוחרים ב״ענן חישוב פרטי״ של Apple, פרטי תזכורות רלוונטיים מעובדים על ידי Apple עבור התשובות והתדריכים."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd आपके रिमाइंडर पढ़कर बताता है कि क्या देय है, और आपके कहने पर उन्हें जोड़ता या पूरा करता है। अगर आप Apple प्राइवेट क्लाउड कंप्यूट चुनते हैं, तो Apple आपके जवाबों और ब्रीफ़ के लिए संबंधित रिमाइंडर का ब्योरा प्रोसेस करता है।"
+            "value" : "Pocketd आपके रिमाइंडर पढ़कर बताता है कि कौन-से काम पूरे करने हैं। आपके कहने पर यह रिमाइंडर जोड़ता है या उन पर पूरा होने का निशान लगाता है। अगर आप Apple प्राइवेट क्लाउड कंप्यूट चुनते हैं, तो Apple आपके जवाबों और ब्रीफ़ के लिए संबंधित रिमाइंडर का ब्योरा प्रोसेस करता है।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd čita vaše podsjetnike kako bi vam rekao što treba obaviti te ih dodaje ili dovršava kada to zatražite. Ako odaberete Appleovo privatno računanje u oblaku, Apple obrađuje relevantne podatke o podsjetnicima za vaše odgovore i preglede."
+            "value" : "Pocketd čita vaše podsjetnike kako bi vam rekao što treba obaviti te ih dodaje ili dovršava kada to zatražite. Ako odaberete Privatno računanje u oblaku, Apple obrađuje relevantne podatke o podsjetnicima za vaše odgovore i preglede."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A Pocketd az Ön emlékeztetőit olvassa, hogy elmondja, mi esedékes, és kérésére hozzáadja vagy befejezettnek jelöli őket. Ha az Apple privát felhőalapú számítását választja, az Apple feldolgozza a releváns emlékeztetőadatokat a válaszokhoz és az összefoglalókhoz."
+            "value" : "A Pocketd az Ön emlékeztetőit olvassa, hogy elmondja, mi esedékes, és kérésére hozzáadja vagy befejezettnek jelöli őket. Ha a Privát felhőalapú számítást választja, az Apple feldolgozza a releváns emlékeztetőadatokat a válaszokhoz és az összefoglalókhoz."
           }
         },
         "id" : {
@@ -1172,7 +1172,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd leser påminnelsene dine for å fortelle deg hva som forfaller, og legger til eller fullfører dem når du ber om det. Hvis du velger Apples private skybehandling, behandler Apple relevante påminnelsesdetaljer for svarene og oversiktene dine."
+            "value" : "Pocketd leser påminnelsene dine for å fortelle deg hva som forfaller, og legger til eller fullfører dem når du ber om det. Hvis du velger Privat skybehandling, behandler Apple relevante påminnelsesdetaljer for svarene og oversiktene dine."
           }
         },
         "nl" : {
@@ -1184,7 +1184,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd odczytuje Twoje przypomnienia, aby informować Cię, co ma termin, oraz dodaje je lub oznacza jako ukończone, gdy o to poprosisz. Jeśli wybierzesz prywatną chmurę obliczeniową Apple, Apple przetwarza odpowiednie szczegóły przypomnień na potrzeby Twoich odpowiedzi i podsumowań."
+            "value" : "Pocketd odczytuje Twoje przypomnienia, aby informować Cię o terminach zadań. Na Twoją prośbę dodaje przypomnienia lub oznacza je jako ukończone. Jeśli wybierzesz prywatną chmurę obliczeniową, Apple przetwarza odpowiednie szczegóły przypomnień na potrzeby Twoich odpowiedzi i podsumowań."
           }
         },
         "pt-BR" : {
@@ -1196,7 +1196,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Pocketd lê os seus lembretes para lhe dizer o que tem prazo e adiciona-os ou marca-os como concluídos quando pedir. Se escolher a computação privada na nuvem da Apple, a Apple processa os detalhes relevantes dos lembretes para as suas respostas e resumos."
+            "value" : "O Pocketd lê os seus lembretes para lhe dizer quais tem a cumprir e adiciona-os ou marca-os como concluídos quando pedir. Se escolher o Private Cloud Compute da Apple, a Apple processa os detalhes relevantes dos lembretes para as suas respostas e resumos."
           }
         },
         "ro" : {
@@ -1220,7 +1220,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd läser dina påminnelser för att berätta vad som förfaller, och lägger till eller bockar av dem när du ber om det. Om du väljer Apples privata molnbehandling behandlar Apple relevanta uppgifter om påminnelser för dina svar och översikter."
+            "value" : "Pocketd läser dina påminnelser för att berätta vad som förfaller och lägger till eller bockar av dem när du ber om det. Om du väljer Privat molnbehandling behandlar Apple relevanta uppgifter om påminnelser för dina svar och översikter."
           }
         },
         "th" : {
@@ -1280,7 +1280,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd převádí váš hlas na text přímo v tomto iPhonu, takže se můžete ptát mluvením. Zvuk se zpracovává v zařízení a nikdy se nenahrává na server."
+            "value" : "Pocketd převádí váš hlas na text přímo v tomto iPhonu, takže můžete otázky pokládat hlasem. Zvuk se zpracovává v zařízení a nikdy se nenahrává na server."
           }
         },
         "da" : {
@@ -1298,7 +1298,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Το Pocketd μετατρέπει τη φωνή σας σε κείμενο σε αυτό το iPhone, ώστε να μπορείτε να ρωτάτε μιλώντας. Ο ήχος επεξεργάζεται στη συσκευή και δεν ανεβαίνει ποτέ."
+            "value" : "Το Pocketd μετατρέπει τη φωνή σας σε κείμενο σε αυτό το iPhone, ώστε να μπορείτε να ρωτάτε μιλώντας. Η επεξεργασία του ήχου γίνεται στη συσκευή και ο ήχος δεν μεταφορτώνεται ποτέ."
           }
         },
         "en" : {
@@ -1382,7 +1382,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd gjør stemmen din om til tekst på denne iPhone, slik at du kan spørre ved å snakke. Lyd behandles på enheten og lastes aldri opp."
+            "value" : "Pocketd gjør stemmen din om til tekst på denne iPhonen, slik at du kan spørre ved å snakke. Lyd behandles på enheten og lastes aldri opp."
           }
         },
         "nl" : {
@@ -1406,7 +1406,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Pocketd converte a sua voz em texto neste iPhone para poder perguntar a falar. O áudio é processado no dispositivo e nunca é enviado."
+            "value" : "O Pocketd converte a sua voz em texto neste iPhone para que possa fazer perguntas por voz. O áudio é processado no dispositivo e nunca é enviado para um servidor."
           }
         },
         "ro" : {
@@ -1424,13 +1424,13 @@
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd prevádza váš hlas na text na tomto iPhone, aby ste sa mohli pýtať hovorením. Zvuk sa spracúva v zariadení a nikdy sa nenahráva."
+            "value" : "Pocketd prevádza váš hlas na text na tomto iPhone, aby ste mohli klásť otázky hlasom. Zvuk sa spracúva v zariadení a nikdy sa neodosiela na server."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd omvandlar din röst till text på den här iPhone så att du kan fråga genom att tala. Ljudet behandlas på enheten och laddas aldrig upp."
+            "value" : "Pocketd omvandlar din röst till text på den här iPhone-enheten så att du kan fråga genom att tala. Ljudet behandlas på enheten och laddas aldrig upp."
           }
         },
         "th" : {

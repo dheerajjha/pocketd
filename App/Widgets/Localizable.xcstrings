@@ -93,7 +93,7 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ ezelőtt"
+            "value" : "%@ telt el"
           }
         },
         "id" : {
@@ -284,7 +284,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ देय"
+            "value" : "%@ नियत"
           }
         },
         "hr" : {
@@ -362,7 +362,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ scadente"
+            "value" : "Scadente: %@"
           }
         },
         "ru" : {
@@ -3044,7 +3044,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mọi thói quen đã chạy."
+            "value" : "Mọi tác vụ đã chạy."
           }
         },
         "zh-Hans" : {
@@ -3067,13 +3067,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اعرف يومك كل صباح."
+            "value" : "تلقّ موجز يومك كل صباح."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rep el teu dia cada matí."
+            "value" : "Rep el resum del dia cada matí."
           }
         },
         "cs" : {
@@ -3085,7 +3085,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Få din dag hver morgen."
+            "value" : "Få dagens overblik hver morgen."
           }
         },
         "de" : {
@@ -3109,7 +3109,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Näe päiväsi joka aamu."
+            "value" : "Saat aamuisin päivän katsauksen."
           }
         },
         "fr" : {
@@ -3127,7 +3127,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "हर सुबह अपना दिन पाएँ।"
+            "value" : "हर सुबह दिन का सार पाएँ।"
           }
         },
         "hr" : {
@@ -3139,7 +3139,7 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Minden reggel megkapja a napját."
+            "value" : "Minden reggel összefoglalót kap a napjáról."
           }
         },
         "id" : {
@@ -3169,7 +3169,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dapatkan hari anda setiap pagi."
+            "value" : "Dapatkan ringkasan harian setiap pagi."
           }
         },
         "nb" : {
@@ -3187,7 +3187,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otrzymuj swój dzień co rano."
+            "value" : "Co rano otrzymuj podsumowanie dnia."
           }
         },
         "pt-BR" : {
@@ -3199,7 +3199,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Receba o seu dia todas as manhãs."
+            "value" : "Receba um resumo do dia todas as manhãs."
           }
         },
         "ro" : {
@@ -3211,13 +3211,13 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Узнавайте о своём дне каждое утро."
+            "value" : "Утренняя сводка на каждый день."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dozvedzte sa o svojom dni každé ráno."
+            "value" : "Každé ráno získajte prehľad o svojom dni."
           }
         },
         "sv" : {
@@ -3235,19 +3235,19 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gününüzü her sabah öğrenin."
+            "value" : "Her sabah gününüzün özetini alın."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отримуйте свій день щоранку."
+            "value" : "Щоранку отримуйте зведення на день."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nắm bắt ngày của bạn mỗi buổi sáng."
+            "value" : "Nhận bản tóm tắt trong ngày mỗi sáng."
           }
         },
         "zh-Hans" : {
@@ -3503,7 +3503,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Καλό απόγευμα"
+            "value" : "Καλησπέρα"
           }
         },
         "es" : {
@@ -4506,7 +4506,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ingen rutiner forude"
+            "value" : "Ingen rutiner skal køre nu"
           }
         },
         "de" : {
@@ -4548,7 +4548,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "कोई रूटीन देय नहीं"
+            "value" : "अभी कोई रूटीन तय नहीं"
           }
         },
         "hr" : {
@@ -4566,7 +4566,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tanpa rutinitas"
+            "value" : "Tak Ada Jadwal Saat Ini"
           }
         },
         "it" : {
@@ -4626,7 +4626,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nicio rutină scadentă"
+            "value" : "Nicio rutină de rulat"
           }
         },
         "ru" : {
@@ -4668,7 +4668,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Không có gì đến lượt"
+            "value" : "Chưa có tác vụ đến giờ"
           }
         },
         "zh-Hans" : {
@@ -4871,7 +4871,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chưa có thói quen nào"
+            "value" : "Chưa có tác vụ nào"
           }
         },
         "zh-Hans" : {
@@ -4900,7 +4900,7 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Res pròximament"
+            "value" : "Res previst aviat"
           }
         },
         "cs" : {
@@ -4948,7 +4948,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "אין דבר בקרוב"
+            "value" : "אין שגרות בקרוב"
           }
         },
         "hi" : {
@@ -5002,7 +5002,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ingenting snart"
+            "value" : "Ingenting i vente"
           }
         },
         "nl" : {
@@ -5157,7 +5157,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "कुछ देय नहीं"
+            "value" : "कोई काम नियत नहीं"
           }
         },
         "hr" : {
@@ -5169,13 +5169,13 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nincs esedékes"
+            "value" : "Nincs esedékes teendő"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tanpa tenggat"
+            "value" : "Jatuh Tempo: Nihil"
           }
         },
         "it" : {
@@ -5199,7 +5199,7 @@
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tiada perlu siap"
+            "value" : "Tiada yang perlu siap"
           }
         },
         "nb" : {
@@ -5265,7 +5265,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yapılacak Yok"
+            "value" : "Yapılacak İş Yok"
           }
         },
         "uk" : {
@@ -5420,7 +5420,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otwórz Pocketd po pierwsze podsumowanie."
+            "value" : "Otwórz Pocketd, aby otrzymać pierwsze podsumowanie."
           }
         },
         "pt-BR" : {
@@ -5951,7 +5951,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avaa keskustelun Pocketdin kanssa valmiina kysymystäsi varten."
+            "value" : "Avaa keskustelun, jossa voit heti esittää kysymyksesi Pocketdille."
           }
         },
         "fr" : {
@@ -6077,7 +6077,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sorunuz için hazır, Pocketd ile bir sohbet açar."
+            "value" : "Pocketd ile hemen soru sorabileceğiniz bir sohbet açar."
           }
         },
         "uk" : {
@@ -6495,7 +6495,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "THÓI QUEN"
+            "value" : "TÁC VỤ"
           }
         },
         "zh-Hans" : {
@@ -6698,7 +6698,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Thói quen"
+            "value" : "Tác vụ"
           }
         },
         "zh-Hans" : {
@@ -6984,7 +6984,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ पर टीम मीटिंग अगली है। आज आपके 2 रिमाइंडर देय हैं।"
+            "value" : "अगली टीम मीटिंग %@ पर है। आज आपके 2 रिमाइंडर नियत हैं।"
           }
         },
         "hr" : {
@@ -7092,7 +7092,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sırada %@ saatinde toplantı var. Bugün yapılacak 2 anımsatıcı var."
+            "value" : "Sırada %@ saatinde ekip toplantısı var. Son tarihi bugün olan 2 anımsatıcınız var."
           }
         },
         "uk" : {
@@ -7856,7 +7856,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zapisywane po otwarciu Pocketd"
+            "value" : "Tworzone po otwarciu Pocketd"
           }
         },
         "pt-BR" : {
@@ -8142,25 +8142,25 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "موجزك، وما هو التالي، وكم هو المستحق."
+            "value" : "موجزك، وما ينتظرك، وعدد التذكيرات المستحقة."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El teu resum, què ve ara i quant tens per fer."
+            "value" : "El teu resum, què toca ara i quants recordatoris tens per fer."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Váš přehled, co je dál na řadě a kolik má termín."
+            "value" : "Váš přehled, nejbližší událost a počet připomínek s termínem."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dit overblik, hvad der er næste punkt, og hvor meget der forfalder."
+            "value" : "Dit overblik, din næste begivenhed og antallet af påmindelser, der forfalder."
           }
         },
         "de" : {
@@ -8184,7 +8184,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Katsauksesi, mitä on seuraavaksi ja kuinka paljon erääntyy."
+            "value" : "Katsauksesi, seuraava tapahtumasi ja erääntyvien muistutusten määrä."
           }
         },
         "fr" : {
@@ -8196,31 +8196,31 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "התדריך שלך, מה הבא בתור, וכמה לביצוע."
+            "value" : "התדריך שלך, מה הבא בתור וכמה משימות יש לבצע."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "आपकी ब्रीफ़, आगे क्या है, और कितना देय है।"
+            "value" : "आपकी ब्रीफ़, अगला इवेंट और पूरे करने वाले कामों की संख्या।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vaš pregled, što slijedi i koliko je za obaviti."
+            "value" : "Vaš pregled, što slijedi i koliko toga treba obaviti."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Az összefoglalója, mi következik, és mennyi az esedékes."
+            "value" : "Napi összefoglaló, a következő program és az esedékes teendők száma."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ringkasan Anda, apa yang berikutnya, dan berapa banyak yang jatuh tempo."
+            "value" : "Ringkasan Anda, agenda berikutnya, dan jumlah pengingat yang jatuh tempo."
           }
         },
         "it" : {
@@ -8250,7 +8250,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Oversikten din, hva som er neste, og hvor mye som forfaller."
+            "value" : "Oversikten din, hva som skjer videre, og hvor mange påminnelser som forfaller."
           }
         },
         "nl" : {
@@ -8262,7 +8262,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Twoje podsumowanie, co dalej i ile jest do zrobienia."
+            "value" : "Podsumowanie dnia, najbliższe wydarzenia i liczba zadań z terminem."
           }
         },
         "pt-BR" : {
@@ -8274,31 +8274,31 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O seu resumo, o que vem a seguir e quanto tem prazo."
+            "value" : "O seu resumo, o que vem a seguir e quantos lembretes tem para hoje."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rezumatul dvs., ce urmează și cât este scadent."
+            "value" : "Rezumatul dvs., ce urmează și câte mementouri sunt scadente."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ваша сводка, что дальше и сколько всего нужно сделать."
+            "value" : "Ваша сводка: что дальше и сколько дел пора выполнить."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Váš prehľad, čo nasleduje a koľko má termín."
+            "value" : "Váš prehľad, najbližšia udalosť a počet pripomienok s termínom."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Din översikt, vad som är nästa och hur mycket som förfaller."
+            "value" : "Din översikt, vad som står på tur och hur många påminnelser som förfaller."
           }
         },
         "th" : {
@@ -8316,7 +8316,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ваше зведення, що далі і скільки потрібно виконати."
+            "value" : "Ваше зведення, найближчі події та кількість завдань до виконання."
           }
         },
         "vi" : {
@@ -8525,7 +8525,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Thói quen tiếp theo của bạn, và mọi thứ đang chờ bạn."
+            "value" : "Tác vụ tiếp theo và những gì đang chờ bạn."
           }
         },
         "zh-Hans" : {
