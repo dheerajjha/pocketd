@@ -946,7 +946,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ kan werken met apps die je kiest te koppelen."
+            "value" : "%@ kan werken met apps die je zelf koppelt."
           }
         },
         "pl" : {
@@ -1495,7 +1495,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vencen hoy: %1$@, el primero a las %2$@."
+            "value" : "Para hoy: %1$@, el primero a las %2$@."
           }
         },
         "fi" : {
@@ -1698,7 +1698,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vencen hoy: %@."
+            "value" : "Para hoy: %@."
           }
         },
         "fi" : {
@@ -3943,7 +3943,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quedan hoy: %@. El último termina pasada la medianoche."
+            "value" : "Hoy aún tienes %@. El último termina pasada la medianoche."
           }
         },
         "fi" : {
@@ -4152,7 +4152,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quedan hoy: %1$@. Estás libre después de las %2$@."
+            "value" : "Hoy aún tienes %1$@. Estás libre después de las %2$@."
           }
         },
         "fi" : {
@@ -4648,7 +4648,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ heeft %2$lld tokens meer nodig dan elke context die deze app biedt kan missen."
+            "value" : "%1$@ heeft %2$lld tokens meer nodig dan zelfs de grootste context van deze app kan vrijmaken."
           }
         },
         "pl" : {
@@ -7096,7 +7096,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ — %2$@."
+            "value" : "%1$@ — %2$@ 잤어요."
           }
         },
         "ms" : {
@@ -14357,13 +14357,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld recente workout"
+                  "value" : "%lld recente work-out"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld recente workouts"
+                  "value" : "%lld recente work-outs"
                 }
               }
             }
@@ -16481,13 +16481,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld workout"
+                  "value" : "%lld work-out"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld workouts"
+                  "value" : "%lld work-outs"
                 }
               }
             }
@@ -17004,7 +17004,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ein Hinweis, wenn etwas auf deiner Liste sein Datum überschreitet."
+            "value" : "Ein Hinweis, wenn etwas auf deiner Liste überfällig wird."
           }
         },
         "el" : {
@@ -17094,7 +17094,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Een seintje wanneer iets op je lijst zijn datum voorbij is."
+            "value" : "Een seintje wanneer er iets op je lijst is verlopen."
           }
         },
         "pl" : {
@@ -17207,7 +17207,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aktive Energie"
+            "value" : "Aktivitätsenergie"
           }
         },
         "el" : {
@@ -17375,7 +17375,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "活動能量"
+            "value" : "動態能量"
           }
         }
       }
@@ -18085,7 +18085,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In anticipo"
+            "value" : "In vantaggio"
           }
         },
         "ja" : {
@@ -18163,7 +18163,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "นำหน้า"
+            "value" : "มากกว่าปกติ"
           }
         },
         "tr" : {
@@ -18497,7 +18497,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "期限なし"
+            "value" : "問題なし"
           }
         },
         "ko" : {
@@ -19876,7 +19876,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tout ce que vous avez ignoré se trouve à un toucher dans Aujourd’hui."
+            "value" : "Tout ce que vous avez ignoré reste accessible en un geste dans Aujourd’hui."
           }
         },
         "he" : {
@@ -19912,7 +19912,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tutto ciò che hai saltato è a un tocco di distanza in Oggi."
+            "value" : "Tutto ciò che hai saltato è a un tocco di distanza, nella scheda Oggi."
           }
         },
         "ja" : {
@@ -19924,7 +19924,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "건너뛴 항목은 오늘 탭에서 한 번의 탭으로 설정할 수 있어요."
+            "value" : "건너뛴 항목은 오늘 탭에서 바로 설정할 수 있어요."
           }
         },
         "ms" : {
@@ -21769,7 +21769,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Private Cloud Compute is bezig."
+            "value" : "Apple Private Cloud Compute is druk bezet."
           }
         },
         "pl" : {
@@ -23668,7 +23668,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请重新询问一份最新列表，再从这条回答中标记完成提醒事项。"
+            "value" : "要把这条回答里的事项标记为已完成，请先让 Pocketd 重新列出提醒事项。"
           }
         },
         "zh-Hant" : {
@@ -23799,7 +23799,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vraag hoe je hebt geslapen, hoe actief je bent geweest of waar je hartslag ligt."
+            "value" : "Vraag hoe je hebt geslapen, hoe actief je bent geweest of hoe hoog je hartslag is."
           }
         },
         "pl" : {
@@ -24611,7 +24611,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vragen…"
+            "value" : "Aan het vragen…"
           }
         },
         "pl" : {
@@ -25065,7 +25065,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ตามหลัง"
+            "value" : "น้อยกว่าปกติ"
           }
         },
         "tr" : {
@@ -28247,7 +28247,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "하루를 읽을 수 없어요 — 전환할까요?"
+            "value" : "하루 정보를 읽을 수 없어요 — 전환할까요?"
           }
         },
         "ms" : {
@@ -28265,7 +28265,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kan je dag niet lezen – overschakelen?"
+            "value" : "Leest je dag niet – overschakelen?"
           }
         },
         "pl" : {
@@ -28337,7 +28337,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无法读取你的一天，要切换吗？"
+            "value" : "无法读取你的日常信息，要切换吗？"
           }
         },
         "zh-Hant" : {
@@ -28402,7 +28402,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chat seul"
+            "value" : "Chat uniquement"
           }
         },
         "he" : {
@@ -30838,7 +30838,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choisissez comment Pocketd réfléchit à tout moment dans Vous."
+            "value" : "Dans Vous, choisissez à tout moment comment Pocketd réfléchit."
           }
         },
         "he" : {
@@ -30904,7 +30904,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kies op elk moment hoe Pocketd denkt via Jij."
+            "value" : "Kies op elk moment via Jij hoe Pocketd denkt."
           }
         },
         "pl" : {
@@ -30916,7 +30916,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escolha como o Pocketd pensa a qualquer momento em Você."
+            "value" : "Quando quiser, escolha na tela Você como o Pocketd pensa."
           }
         },
         "pt-PT" : {
@@ -31107,7 +31107,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kies hoe Pocketd denkt om te beginnen met vragen."
+            "value" : "Kies hoe Pocketd denkt en begin met vragen stellen."
           }
         },
         "pl" : {
@@ -31692,13 +31692,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "あなたの1日をつなぎます。"
+            "value" : "予定やデータを連携します。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "하루를 연결하세요."
+            "value" : "하루 정보를 연결하세요."
           }
         },
         "ms" : {
@@ -31764,7 +31764,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เชื่อมต่อวันของคุณ"
+            "value" : "เชื่อมต่อข้อมูลประจำวัน"
           }
         },
         "tr" : {
@@ -31788,7 +31788,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "连接你的一天。"
+            "value" : "连接你的日常信息。"
           }
         },
         "zh-Hant" : {
@@ -32982,7 +32982,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "บันทึกการสนทนานี้ไม่ได้ ร่างของคุณยังอยู่ที่นี่ ตรวจสอบพื้นที่จัดเก็บข้อมูลที่ว่างอยู่ แล้วลองอีกครั้ง"
+            "value" : "บันทึกการสนทนานี้ไม่ได้ ฉบับร่างของคุณยังอยู่ที่นี่ ตรวจสอบพื้นที่จัดเก็บข้อมูลที่ว่างอยู่ แล้วลองอีกครั้ง"
           }
         },
         "tr" : {
@@ -35710,7 +35710,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bilans du soir, bilans de la semaine et les vôtres."
+            "value" : "Bilans du soir, bilans de la semaine et vos propres routines."
           }
         },
         "he" : {
@@ -35776,7 +35776,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avondoverzichten, weekoverzichten en je eigen."
+            "value" : "Avondoverzichten, weekoverzichten en je eigen routines."
           }
         },
         "pl" : {
@@ -37991,7 +37991,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "매일 아침 하루를 받아보세요."
+            "value" : "매일 아침 하루 브리핑을 받아보세요."
           }
         },
         "ms" : {
@@ -38021,7 +38021,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Receba o seu dia toda manhã."
+            "value" : "Receba o resumo do seu dia toda manhã."
           }
         },
         "pt-PT" : {
@@ -38755,7 +38755,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bon après-midi"
+            "value" : "Bonjour"
           }
         },
         "he" : {
@@ -39102,7 +39102,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "晚上好"
+            "value" : "晚安"
           }
         }
       }
@@ -44911,7 +44911,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ik heb geen herinnering toegevoegd. Vraag om er een toe te voegen ‘Herinner me eraan om [taak]’ en noem een tijd als je die wilt."
+            "value" : "Ik heb geen herinnering toegevoegd. Om er een toe te voegen, vraag je: ‘Herinner me eraan om [taak]’. Noem een tijd als je die wilt."
           }
         },
         "pl" : {
@@ -44983,7 +44983,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "我没有添加提醒事项。要添加，请这样说：‘提醒我[任务]’，如果需要设定时间，请一并说出。"
+            "value" : "我没有添加提醒事项。要添加，请这样说：“提醒我[任务]”，如果需要设定时间，请一并说出。"
           }
         },
         "zh-Hant" : {
@@ -45114,7 +45114,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ik heb geen afspraak toegevoegd. Vraag om er een toe te voegen ‘Zet [titel] in mijn agenda om [tijd]’."
+            "value" : "Ik heb geen afspraak toegevoegd. Om er een toe te voegen, vraag je: ‘Zet [titel] in mijn agenda om [tijd]’."
           }
         },
         "pl" : {
@@ -45186,7 +45186,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "我没有添加日程。要添加，请这样说：‘在[时间]添加[标题]到我的日历’。"
+            "value" : "我没有添加日程。要添加，请这样说：“把[时间]的[标题]添加到我的日历”。"
           }
         },
         "zh-Hant" : {
@@ -45317,7 +45317,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ik heb geen herinnering afgevinkt. Vraag om er een te voltooien ‘Vink [exacte titel van de herinnering] af’."
+            "value" : "Ik heb geen herinnering afgevinkt. Om er een te voltooien, vraag je: ‘Vink [exacte titel van de herinnering] af’."
           }
         },
         "pl" : {
@@ -45389,7 +45389,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "我没有完成任何提醒事项。要完成某项，请这样说：‘完成[提醒事项的确切标题]’。"
+            "value" : "我没有完成任何提醒事项。要完成某项，请这样说：“完成[提醒事项的确切标题]”。"
           }
         },
         "zh-Hant" : {
@@ -47616,7 +47616,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ต้องใช้หน่วยความจำมากกว่าที่ iPhone เครื่องนี้ว่างอยู่"
+            "value" : "ต้องใช้หน่วยความจำมากกว่าที่ว่างอยู่บน iPhone เครื่องนี้"
           }
         },
         "tr" : {
@@ -48899,7 +48899,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lokale Antworten halten deine Fragen auf diesem iPhone"
+            "value" : "Bei lokalen Antworten bleiben deine Fragen auf diesem iPhone"
           }
         },
         "el" : {
@@ -49037,7 +49037,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "คำตอบในเครื่องทำให้คำถามของคุณอยู่บน iPhone เครื่องนี้"
+            "value" : "เมื่อตอบในเครื่อง คำถามของคุณจะอยู่บน iPhone เครื่องนี้"
           }
         },
         "tr" : {
@@ -49174,7 +49174,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "로컬 브레인은 이 iPhone에서 답해요. Apple의 비공개 클라우드에서 처리하는 대화, 브리핑, 루틴은 사람당 하루 사용량을 함께 써요."
+            "value" : "로컬 브레인은 이 iPhone에서 답해요. Apple의 비공개 클라우드에서 처리하는 대화, 브리핑, 루틴은 1인당 하루 사용 한도를 함께 써요."
           }
         },
         "ms" : {
@@ -49264,7 +49264,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "本地大脑在此 iPhone 上作答。使用 Apple 专用云的聊天、简报和例行任务，每人共用一份每日额度。"
+            "value" : "本地大脑在此 iPhone 上作答。使用 Apple 专用云的聊天、简报和例行任务共用一份每日额度，按人计算。"
           }
         },
         "zh-Hant" : {
@@ -50177,7 +50177,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conosci Pocketd."
+            "value" : "Ecco Pocketd."
           }
         },
         "ja" : {
@@ -50691,7 +50691,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "靜心分鐘數"
+            "value" : "正念分鐘數"
           }
         }
       }
@@ -56112,7 +56112,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sem habitual ainda"
+            "value" : "Ainda sem referência"
           }
         },
         "pt-PT" : {
@@ -56351,7 +56351,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ยังไม่มีสมองของ Pocketd ที่ iPhone เครื่องนี้รองรับได้ คุณตรวจสอบอีกครั้งได้ทุกเมื่อที่ คุณ › สมอง"
+            "value" : "ยังไม่มีสมองของ Pocketd ที่ iPhone เครื่องนี้รองรับได้ คุณตรวจสอบอีกครั้งได้ทุกเมื่อในแท็บ “คุณ” › “สมอง”"
           }
         },
         "tr" : {
@@ -56578,7 +56578,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你的语言暂不可用"
+            "value" : "暂不支持你的语言"
           }
         },
         "zh-Hant" : {
@@ -57240,7 +57240,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aquí no"
+            "value" : "No disponible"
           }
         },
         "fi" : {
@@ -57646,7 +57646,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No en este iPhone"
+            "value" : "No disponible aquí"
           }
         },
         "fi" : {
@@ -62333,7 +62333,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Désactivé. iOS n’a accordé qu’un accès réseau partiel, insuffisant pour servir — modifiez-le dans %@ avant de démarrer le serveur."
+            "value" : "Désactivé. iOS n’a accordé qu’un accès réseau partiel, insuffisant pour faire office de serveur — modifiez-le dans %@ avant de démarrer le serveur."
           }
         },
         "he" : {
@@ -62375,7 +62375,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "オフ。iOSが許可しているネットワークアクセスは一部のみで、提供するには足りません。サーバーを起動する前に、%@で変更してください。"
+            "value" : "オフ。iOSが許可しているネットワークアクセスは一部のみで、サーバーとして使うには足りません。サーバーを起動する前に、%@で変更してください。"
           }
         },
         "ko" : {
@@ -63086,7 +63086,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开"
+            "value" : "已开启"
           }
         },
         "zh-Hant" : {
@@ -63151,7 +63151,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activé ici, mais iOS n’a accordé qu’un accès réseau partiel, insuffisant pour servir. Modifiez-le dans %@."
+            "value" : "Activé ici, mais iOS n’a accordé qu’un accès réseau partiel, insuffisant pour faire office de serveur. Modifiez-le dans %@."
           }
         },
         "he" : {
@@ -63193,7 +63193,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ここではオンですが、iOSが許可しているネットワークアクセスは一部のみで、提供するには足りません。%@で変更してください。"
+            "value" : "ここではオンですが、iOSが許可しているネットワークアクセスは一部のみで、サーバーとして使うには足りません。%@で変更してください。"
           }
         },
         "ko" : {
@@ -63217,7 +63217,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hier aan, maar iOS heeft maar gedeeltelijke netwerktoegang verleend, en dat is niet genoeg om als server te fungeren. Wijzig dit in %@."
+            "value" : "Hier staat dit aan, maar iOS heeft maar gedeeltelijke netwerktoegang verleend, en dat is niet genoeg om als server te fungeren. Wijzig dit in %@."
           }
         },
         "pl" : {
@@ -63420,7 +63420,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hier aan, maar iOS weigert Pocketd toegang tot het lokale netwerk. Sta dit toe in %@."
+            "value" : "Hier staat dit aan, maar iOS weigert Pocketd toegang tot het lokale netwerk. Sta dit toe in %@."
           }
         },
         "pl" : {
@@ -63623,7 +63623,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hier aan, maar netwerktoegang is op dit apparaat beperkt door Schermtijd of een beheerprofiel. Dit kan niet vanuit Pocketd worden gewijzigd."
+            "value" : "Hier staat dit aan, maar netwerktoegang is op dit apparaat beperkt door Schermtijd of een beheerprofiel. Dit kan niet vanuit Pocketd worden gewijzigd."
           }
         },
         "pl" : {
@@ -63826,7 +63826,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hier aan, maar het model in het geheugen ondersteunt dit niet. %@"
+            "value" : "Hier staat dit aan, maar het model in het geheugen ondersteunt dit niet. %@"
           }
         },
         "pl" : {
@@ -64029,7 +64029,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hier aan, maar er is nog geen beslissing over het lokale netwerk. Je kunt het opnieuw vragen."
+            "value" : "Hier staat dit aan, maar iOS heeft nog niet beslist over het lokale netwerk. Je kunt het opnieuw vragen."
           }
         },
         "pl" : {
@@ -64560,7 +64560,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Al ritmo"
+            "value" : "A buen ritmo"
           }
         },
         "fi" : {
@@ -64608,7 +64608,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In linea"
+            "value" : "Nella media"
           }
         },
         "ja" : {
@@ -64751,7 +64751,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ein – danke, dass du früh dabei warst"
+            "value" : "Aktiv – danke, dass du so früh dabei warst"
           }
         },
         "el" : {
@@ -64913,7 +64913,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已打开，感谢你的早期支持"
+            "value" : "已开启，感谢你的早期支持"
           }
         },
         "zh-Hant" : {
@@ -65014,7 +65014,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Attivo, ma Pocketd non ha potuto chiedere l’accesso a iOS: %@"
+            "value" : "Attivo, ma Pocketd non ha potuto chiedere a iOS l’accesso: %@"
           }
         },
         "ja" : {
@@ -66602,7 +66602,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uniquement en cas de très forte chaleur"
+            "value" : "Seulement s’il est très chaud"
           }
         },
         "he" : {
@@ -68089,7 +68089,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seintje bij verlopen"
+            "value" : "Verlopen herinneringen"
           }
         },
         "pl" : {
@@ -69038,7 +69038,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En pause : la batterie est faible. Brancher l’iPhone reprend le service."
+            "value" : "En pause : la batterie est faible. Le service reprendra dès que l’iPhone sera branché."
           }
         },
         "he" : {
@@ -69074,7 +69074,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In pausa perché la batteria è scarica. Collegandolo alla corrente riprende."
+            "value" : "In pausa perché la batteria è scarica. Riprende quando colleghi l’iPhone alla corrente."
           }
         },
         "ja" : {
@@ -70167,7 +70167,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ร่างรูปภาพ"
+            "value" : "ฉบับร่างรูปภาพ"
           }
         },
         "tr" : {
@@ -71003,7 +71003,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd Pro 已打开。谢谢你。"
+            "value" : "Pocketd Pro 已开启。谢谢你。"
           }
         },
         "zh-Hant" : {
@@ -71355,7 +71355,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Pocketd só pode adicionar a %1$@, não ler. Altere a permissão para Acesso Total em %2$@."
+            "value" : "O Pocketd só pode adicionar itens ao app %1$@, não ler os que já existem. Altere a permissão para Acesso Total em %2$@."
           }
         },
         "pt-PT" : {
@@ -71421,7 +71421,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd 只能新增到你的%1$@，無法讀取。請在 %2$@ 中將權限改為「完整取用權限」。"
+            "value" : "Pocketd 只能在你的%1$@中新增項目，無法讀取。請在 %2$@ 中將權限改為「完整取用權限」。"
           }
         }
       }
@@ -71558,7 +71558,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Pocketd pode ler %@."
+            "value" : "O Pocketd pode ler os dados do app %@."
           }
         },
         "pt-PT" : {
@@ -71964,7 +71964,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Pocketd não consegue verificar %@ nesta conversa agora."
+            "value" : "O Pocketd não consegue verificar isto nesta conversa agora: %@."
           }
         },
         "pt-PT" : {
@@ -72573,7 +72573,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Pocketd não pode ler %@: o acesso está restrito neste dispositivo pelo Tempo de Uso ou por um perfil de gerenciamento. Isso não pode ser alterado dentro do Pocketd."
+            "value" : "O Pocketd não pode ler os dados do app %@: o acesso está restrito neste dispositivo pelo Tempo de Uso ou por um perfil de gerenciamento. Isso não pode ser alterado dentro do Pocketd."
           }
         },
         "pt-PT" : {
@@ -72782,7 +72782,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Pocketd não pode ler %1$@: a permissão está desativada. Ative em %2$@."
+            "value" : "O Pocketd não pode ler os dados do app %1$@: a permissão está desativada. Ative em %2$@."
           }
         },
         "pt-PT" : {
@@ -73188,7 +73188,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Pocketd não conseguiu verificar %@ desta vez."
+            "value" : "O Pocketd não conseguiu verificar isto desta vez: %@."
           }
         },
         "pt-PT" : {
@@ -75224,7 +75224,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Pocketd tem o seu cérebro."
+            "value" : "O cérebro do Pocketd está pronto."
           }
         },
         "pt-PT" : {
@@ -75630,7 +75630,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Pocketd está recebendo o seu cérebro."
+            "value" : "O cérebro do Pocketd está chegando."
           }
         },
         "pt-PT" : {
@@ -78152,7 +78152,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd leest deze op deze iPhone om je briefing te schrijven en je te antwoorden. Elk is optioneel."
+            "value" : "Pocketd leest deze gegevens op deze iPhone om je briefing te schrijven en je te antwoorden. Elke bron is optioneel."
           }
         },
         "pl" : {
@@ -78200,7 +78200,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd อ่านข้อมูลเหล่านี้บน iPhone เครื่องนี้เพื่อเขียนสรุปและตอบคำถามของคุณ แต่ละรายการเป็นตัวเลือก"
+            "value" : "Pocketd อ่านข้อมูลเหล่านี้บน iPhone เครื่องนี้เพื่อเขียนสรุปและตอบคำถามของคุณ แต่ละรายการไม่บังคับ"
           }
         },
         "tr" : {
@@ -78403,7 +78403,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd แชร์ข้อมูลการใช้งานและรายงานข้อขัดข้อง แต่ไม่เคยแชร์สิ่งที่คุณถามหรืออ่าน คุณปิดการแชร์นี้ได้ที่ คุณ › ความเป็นส่วนตัว"
+            "value" : "Pocketd แชร์ข้อมูลการใช้งานและรายงานข้อขัดข้อง แต่ไม่เคยแชร์สิ่งที่คุณถามหรืออ่าน คุณปิดการแชร์นี้ได้ในแท็บ “คุณ” › “ความเป็นส่วนตัว”"
           }
         },
         "tr" : {
@@ -78701,7 +78701,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd basculait pendant que vous posiez votre question. Posez-la de nouveau."
+            "value" : "Pocketd changeait de cerveau pendant que vous posiez votre question. Posez-la de nouveau."
           }
         },
         "he" : {
@@ -80391,7 +80391,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Leest en voegt afspraken toe"
+            "value" : "Leest en plant afspraken"
           }
         },
         "pl" : {
@@ -80779,7 +80779,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "하루 읽기 지원"
+            "value" : "하루 정보 읽기"
           }
         },
         "ms" : {
@@ -80869,7 +80869,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "可读取你的一天"
+            "value" : "可读取你的日常信息"
           }
         },
         "zh-Hant" : {
@@ -81000,7 +81000,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Leest, voegt toe en vinkt herinneringen af"
+            "value" : "Leest en maakt herinneringen, en vinkt ze af"
           }
         },
         "pl" : {
@@ -83317,7 +83317,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已设置提醒事项：“%1$@”，从%2$@开始，重复%3$@。"
+            "value" : "已设置提醒事项：“%1$@”，从%2$@开始，%3$@重复。"
           }
         },
         "zh-Hant" : {
@@ -85060,7 +85060,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "충분히 잠"
+            "value" : "충분한 수면"
           }
         },
         "ms" : {
@@ -86839,7 +86839,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Servir sur votre réseau"
+            "value" : "Serveur sur votre réseau"
           }
         },
         "he" : {
@@ -86881,7 +86881,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ネットワークで提供"
+            "value" : "ローカルサーバー"
           }
         },
         "ko" : {
@@ -86917,7 +86917,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Servir na sua rede"
+            "value" : "Servidor na sua rede"
           }
         },
         "pt-PT" : {
@@ -87084,7 +87084,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "提供中"
+            "value" : "稼働中"
           }
         },
         "ko" : {
@@ -87287,7 +87287,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "提供中です。"
+            "value" : "サーバーは稼働中です。"
           }
         },
         "ko" : {
@@ -89616,7 +89616,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "睡眠检查"
+            "value" : "睡眠回顾"
           }
         },
         "zh-Hant" : {
@@ -90535,7 +90535,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "提供を開始"
+            "value" : "サーバーを起動"
           }
         },
         "ko" : {
@@ -91550,7 +91550,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "提供を停止"
+            "value" : "サーバーを停止"
           }
         },
         "ko" : {
@@ -92589,7 +92589,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Laat het weten wanneer je afgelopen nacht korter sliep dan normaal."
+            "value" : "Laat het je weten als je vannacht korter hebt geslapen dan normaal."
           }
         },
         "pl" : {
@@ -95622,7 +95622,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iPhoneのバッテリー残量が、提供用に設定したレベルを下回っています。充電するか、Pocketdのサーバー設定で下限を下げてください。"
+            "value" : "iPhoneのバッテリー残量が、サーバー稼働用に設定したレベルを下回っています。充電するか、Pocketdのサーバー設定で下限を下げてください。"
           }
         },
         "ko" : {
@@ -98261,7 +98261,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このデバイスはネットワークで提供できません。"
+            "value" : "このデバイスは、ネットワーク上のサーバーとして使えません。"
           }
         },
         "ko" : {
@@ -103778,7 +103778,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ativar o Apple Intelligence"
+            "value" : "Ativar a Apple Intelligence"
           }
         },
         "pt-PT" : {
@@ -103981,7 +103981,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ativar o Apple Intelligence em Ajustes"
+            "value" : "Ativar a Apple Intelligence em Ajustes"
           }
         },
         "pt-PT" : {
@@ -104184,7 +104184,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ative o Apple Intelligence em Ajustes para perguntar ao Pocketd."
+            "value" : "Ative a Apple Intelligence em Ajustes para perguntar ao Pocketd."
           }
         },
         "pt-PT" : {
@@ -107187,7 +107187,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abituale al giorno"
+            "value" : "Di solito al giorno"
           }
         },
         "ja" : {
@@ -107390,7 +107390,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abituale a quest’ora"
+            "value" : "Di solito a quest’ora"
           }
         },
         "ja" : {
@@ -108620,7 +108620,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd가 %@ 모델을 확인하게 할까요?"
+            "value" : "Pocketd가 %@ 내용을 확인하게 할까요?"
           }
         },
         "ms" : {
@@ -113767,7 +113767,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เมื่อเลือกการประมวลผลบนคลาวด์แบบส่วนตัวของ Apple Apple อาจประมวลผลรายละเอียดจากแหล่งข้อมูลเหล่านี้สำหรับแชท สรุป และกิจวัตร การเชื่อมต่อแต่ละรายการเป็นตัวเลือก"
+            "value" : "เมื่อเลือกการประมวลผลบนคลาวด์แบบส่วนตัวของ Apple ไว้ ทาง Apple อาจประมวลผลรายละเอียดจากแหล่งข้อมูลเหล่านี้สำหรับแชท สรุป และกิจวัตร การเชื่อมต่อแต่ละรายการไม่บังคับ"
           }
         },
         "tr" : {
@@ -114125,7 +114125,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Workouts"
+            "value" : "Work-outs"
           }
         },
         "pl" : {
@@ -114340,7 +114340,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Funciona até com o Apple Intelligence desativado."
+            "value" : "Funciona até com a Apple Intelligence desativada."
           }
         },
         "pt-PT" : {
@@ -114806,7 +114806,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "代码有误"
+            "value" : "配对码有误"
           }
         },
         "zh-Hant" : {
@@ -116274,7 +116274,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du liegst heute vor deinem üblichen Tempo."
+            "value" : "Du liegst heute über deinem üblichen Tempo."
           }
         },
         "el" : {
@@ -116412,7 +116412,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "วันนี้คุณนำหน้าจังหวะปกติของคุณ"
+            "value" : "วันนี้คุณเดินมากกว่าปกติ"
           }
         },
         "tr" : {
@@ -116680,7 +116680,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du liegst heute hinter deinem üblichen Tempo."
+            "value" : "Du liegst heute unter deinem üblichen Tempo."
           }
         },
         "el" : {
@@ -116818,7 +116818,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "วันนี้คุณตามหลังจังหวะปกติของคุณ"
+            "value" : "วันนี้คุณเดินน้อยกว่าปกติ"
           }
         },
         "tr" : {
@@ -117086,7 +117086,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du bist heute in deinem üblichen Tempo."
+            "value" : "Du bist heute in deinem üblichen Tempo unterwegs."
           }
         },
         "el" : {
@@ -117594,7 +117594,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ainda não há conexão com %@. Conecte-os no Pocketd e pergunte de novo."
+            "value" : "Ainda não há conexão com o app %@. Conecte-o no Pocketd e pergunte de novo."
           }
         },
         "pt-PT" : {
@@ -117797,7 +117797,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ainda não há conexão com %@. Conecte-o no Pocketd e pergunte de novo."
+            "value" : "Ainda não há conexão com o app %@. Conecte-o no Pocketd e pergunte de novo."
           }
         },
         "pt-PT" : {
@@ -119409,7 +119409,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Je dag, vanaf je telefoon, in gewone woorden."
+            "value" : "Je dag, rechtstreeks van je telefoon, in gewone taal."
           }
         },
         "pl" : {
@@ -119481,7 +119481,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你的一天，来自手机，用大白话告诉你。"
+            "value" : "你的一天，手机用大白话讲给你听。"
           }
         },
         "zh-Hant" : {
@@ -119660,7 +119660,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เก็บร่างของคุณไว้แล้ว ให้ส่งร่างนั้น หรือล้างข้อความและรูปภาพของร่างก่อนถามคำถามใหม่"
+            "value" : "เก็บฉบับร่างของคุณไว้แล้ว ให้ส่ง หรือล้างข้อความและรูปภาพในฉบับร่างก่อนถามคำถามใหม่"
           }
         },
         "tr" : {
@@ -120394,7 +120394,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La tua lista è libera."
+            "value" : "La tua lista è vuota."
           }
         },
         "ja" : {
@@ -121349,7 +121349,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ungefähr"
+            "value" : "ungefähr wie"
           }
         },
         "el" : {
@@ -126344,7 +126344,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS peut ensuite vous interroger sur les notifications. Vous pouvez modifier cela dans les Réglages."
+            "value" : "iOS peut ensuite vous demander d’autoriser les notifications. Vous pouvez modifier cela dans les Réglages."
           }
         },
         "he" : {
@@ -126410,7 +126410,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS kan hierna naar meldingen vragen. Je kunt dit wijzigen in Instellingen."
+            "value" : "iOS kan hierna om toestemming voor meldingen vragen. Je kunt dit wijzigen in Instellingen."
           }
         },
         "pl" : {
@@ -126547,7 +126547,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS peut ensuite vous demander, en listant chaque type de données de santé. Pocketd fonctionne dans les deux cas, et vous pouvez modifier cela dans les Réglages."
+            "value" : "iOS peut ensuite vous demander votre autorisation, en listant chaque type de données de santé. Pocketd fonctionne dans les deux cas, et vous pouvez modifier cela dans les Réglages."
           }
         },
         "he" : {
@@ -126613,7 +126613,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS kan hierna vragen, met elk soort gezondheidsgegeven apart vermeld. Pocketd werkt hoe dan ook, en je kunt dit wijzigen in Instellingen."
+            "value" : "iOS kan hierna om toestemming vragen, met elk soort gezondheidsgegeven apart vermeld. Pocketd werkt hoe dan ook, en je kunt dit wijzigen in Instellingen."
           }
         },
         "pl" : {
@@ -126750,7 +126750,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS peut ensuite vous demander. Pocketd fonctionne dans les deux cas, et vous pouvez modifier cela dans les Réglages."
+            "value" : "iOS peut ensuite vous demander votre autorisation. Pocketd fonctionne dans les deux cas, et vous pouvez modifier cela dans les Réglages."
           }
         },
         "he" : {
@@ -126816,7 +126816,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS kan hierna vragen. Pocketd werkt hoe dan ook, en je kunt dit wijzigen in Instellingen."
+            "value" : "iOS kan hierna om toestemming vragen. Pocketd werkt hoe dan ook, en je kunt dit wijzigen in Instellingen."
           }
         },
         "pl" : {
@@ -129098,7 +129098,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ใน "
+            "value" : "​"
           }
         },
         "tr" : {
@@ -131050,7 +131050,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "abituale %@"
+            "value" : "di solito %@"
           }
         },
         "ja" : {

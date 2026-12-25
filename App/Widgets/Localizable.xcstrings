@@ -260,7 +260,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vencen: %@"
+            "value" : "Para hoy: %@"
           }
         },
         "fi" : {
@@ -314,7 +314,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "期限：%@"
+            "value" : "%@件が期限"
           }
         },
         "ko" : {
@@ -3163,7 +3163,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "매일 아침 하루를 받아보세요."
+            "value" : "매일 아침 하루 브리핑을 받아보세요."
           }
         },
         "ms" : {
@@ -3193,7 +3193,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Receba o seu dia toda manhã."
+            "value" : "Receba o resumo do seu dia toda manhã."
           }
         },
         "pt-PT" : {
@@ -3521,7 +3521,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bon après-midi"
+            "value" : "Bonjour"
           }
         },
         "he" : {
@@ -3868,7 +3868,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "晚上好"
+            "value" : "晚安"
           }
         }
       }
@@ -5187,7 +5187,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "期限なし"
+            "value" : "今日の期限なし"
           }
         },
         "ko" : {
@@ -5527,7 +5527,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öffne Pocketd, um fortzusetzen."
+            "value" : "Öffne Pocketd, um ihn fortzusetzen."
           }
         },
         "el" : {
@@ -8178,7 +8178,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tu resumen, lo siguiente y cuánto vence."
+            "value" : "Tu resumen, lo siguiente y cuántos recordatorios vencen."
           }
         },
         "fi" : {
@@ -8226,7 +8226,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il tuo briefing, cosa c’è dopo e quanto scade."
+            "value" : "Il tuo briefing, cosa c’è dopo e quante scadenze hai."
           }
         },
         "ja" : {
@@ -9117,7 +9117,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ใน "
+            "value" : "​"
           }
         },
         "tr" : {

@@ -662,7 +662,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wenn du „Vom Laptop aus nutzen“ einschaltest, beantwortet Pocketd deine anderen Geräte über dein WLAN. Ihre Fragen beantwortet ein heruntergeladenes Gehirn auf diesem iPhone, nicht Apple Private Cloud Compute."
+            "value" : "Wenn du „Vom Laptop aus nutzen“ einschaltest, antwortet Pocketd deinen anderen Geräten über dein WLAN. Deren Fragen beantwortet ein heruntergeladenes Gehirn auf diesem iPhone, nicht Apple Private Cloud Compute."
           }
         },
         "el" : {
@@ -758,7 +758,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Als je Gebruik vanaf je laptop aanzet, antwoordt Pocketd je andere apparaten via je wifi. Hun vragen worden beantwoord door een gedownload brein op deze iPhone, niet door Apple Private Cloud Compute."
+            "value" : "Als je “Gebruik vanaf je laptop” aanzet, antwoordt Pocketd je andere apparaten via je wifi. Hun vragen worden beantwoord door een gedownload brein op deze iPhone, niet door Apple Private Cloud Compute."
           }
         },
         "pl" : {
@@ -968,7 +968,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd luistert zolang de microfoon aan staat om je vraag om te zetten in tekst. De audio van je microfoon wordt op deze iPhone verwerkt en nooit geüpload."
+            "value" : "Pocketd luistert zolang de microfoon aanstaat om je vraag om te zetten in tekst. De audio van je microfoon wordt op deze iPhone verwerkt en nooit geüpload."
           }
         },
         "pl" : {

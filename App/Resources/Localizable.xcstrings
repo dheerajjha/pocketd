@@ -7499,7 +7499,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@, 있을 때"
+            "value" : "%@, 해당 날짜가 있는 달만"
           }
         },
         "ms" : {
@@ -15454,7 +15454,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "충전기에 올려 두고 답변을 대기하는 iPhone을 위한 어두운 화면"
+            "value" : "충전기에 올려 둔 채 요청에 답하는 iPhone을 위한 어두운 화면"
           }
         },
         "ms" : {
@@ -15890,7 +15890,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Um download, quando você pedir"
+            "value" : "Um download, quando pedirem"
           }
         },
         "pt-PT" : {
@@ -15956,7 +15956,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "僅在你要求時下載"
+            "value" : "已下載的大腦（裝置提問時）"
           }
         }
       }
@@ -18989,7 +18989,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เพิ่มคำลงในร่างของคุณโดยไม่ส่ง"
+            "value" : "เพิ่มคำลงในฉบับร่างของคุณโดยไม่ส่ง"
           }
         },
         "tr" : {
@@ -19956,7 +19956,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Een eerdere download is gestopt. Hervat probeert deze voort te zetten."
+            "value" : "Een eerdere download is gestopt. Met “Hervat” probeer je deze voort te zetten."
           }
         },
         "pl" : {
@@ -20565,7 +20565,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Voorlopig lokaal antwoorden."
+            "value" : "Antwoordt voorlopig lokaal."
           }
         },
         "pl" : {
@@ -21389,7 +21389,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Qualquer outro"
+            "value" : "Outras opções"
           }
         },
         "pt-PT" : {
@@ -24017,7 +24017,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vraag Pocketd iets vanuit een browser op je laptop. Deze iPhone doet het antwoorden, via je wifi."
+            "value" : "Vraag Pocketd iets vanuit een browser op je laptop. Deze iPhone geeft de antwoorden, via je wifi."
           }
         },
         "pl" : {
@@ -27874,7 +27874,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het laden van breinen, antwoorden op toestemmingsvragen, wat Pocketd heeft opgezocht en wat is mislukt. Nooit je agenda, herinneringen of gezondheid, en nooit wat jij of Pocketd hebt gezegd."
+            "value" : "Het laden van breinen, antwoorden op toestemmingsvragen, wat Pocketd heeft opgezocht en wat is mislukt. Nooit je agenda, herinneringen of gezondheid, en nooit wat jij of Pocketd zei."
           }
         },
         "pl" : {
@@ -36736,7 +36736,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kopiert es"
+            "value" : "Kopiert sie"
           }
         },
         "el" : {
@@ -38044,7 +38044,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Als je het adres of de sleutel kopieert, komt die op het klembord. Als Handoff aan staat, deelt iOS het klembord met je andere Apple-apparaten."
+            "value" : "Als je het adres of de sleutel kopieert, komt die op het klembord. Als Handoff aanstaat, deelt iOS het klembord met je andere Apple-apparaten."
           }
         },
         "pl" : {
@@ -46025,7 +46025,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ร่าง"
+            "value" : "ฉบับร่าง"
           }
         },
         "tr" : {
@@ -49034,7 +49034,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Todo download é executado neste iPhone. %@"
+            "value" : "Todo cérebro baixado funciona neste iPhone. %@"
           }
         },
         "pt-PT" : {
@@ -49500,7 +49500,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "所有已配对的设备都会停止工作，直到用新代码重新配对。"
+            "value" : "所有已配对的设备都会停止工作，直到用新的配对码重新配对。"
           }
         },
         "zh-Hant" : {
@@ -54193,7 +54193,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "获取一个用于配对电脑的代码。"
+            "value" : "获取配对码，与你的电脑配对。"
           }
         },
         "zh-Hant" : {
@@ -54234,7 +54234,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Starte jeden Morgen mit deinem Tag, noch bevor du zum iPhone greifst."
+            "value" : "Jeden Morgen dein Tag im Überblick, noch bevor du zum iPhone greifst."
           }
         },
         "el" : {
@@ -54306,7 +54306,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iPhone을 집어 들기 전에, 매일 아침 하루를 받아보세요."
+            "value" : "iPhone을 집어 들기 전에, 매일 아침 하루 브리핑을 받아보세요."
           }
         },
         "ms" : {
@@ -54336,7 +54336,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Receba o seu dia toda manhã, antes de pegar o iPhone."
+            "value" : "Receba o resumo do seu dia toda manhã, antes de pegar o iPhone."
           }
         },
         "pt-PT" : {
@@ -54449,7 +54449,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Obteniéndolo"
+            "value" : "Descargando"
           }
         },
         "fi" : {
@@ -59747,7 +59747,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elle n’a pas pu lire ce dont elle avait besoin. Vérifiez ce que Pocketd peut voir dans Vous."
+            "value" : "Elle n’a pas pu lire ce dont elle avait besoin. Dans Vous, vérifiez ce que Pocketd peut voir."
           }
         },
         "he" : {
@@ -59783,7 +59783,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Non ha potuto leggere ciò che serviva. Controlla cosa può vedere Pocketd in Tu."
+            "value" : "Non ha potuto leggere ciò che serviva. Controlla cosa può vedere Pocketd nella scheda Tu."
           }
         },
         "ja" : {
@@ -59813,7 +59813,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het kon niet lezen wat het nodig had. Controleer wat Pocketd kan zien via Jij."
+            "value" : "Het kon niet lezen wat het nodig had. Controleer via Jij wat Pocketd kan zien."
           }
         },
         "pl" : {
@@ -59825,7 +59825,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Não foi possível ler o que precisava. Verifique o que o Pocketd pode ver em Você."
+            "value" : "Não foi possível ler o que precisava. Verifique na tela Você o que o Pocketd pode ver."
           }
         },
         "pt-PT" : {
@@ -61437,7 +61437,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Houd huidige keuze"
+            "value" : "Behoud huidige keuze"
           }
         },
         "pl" : {
@@ -61843,7 +61843,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Houd het scherm wakker zolang het aan staat"
+            "value" : "Houd het scherm wakker zolang het aanstaat"
           }
         },
         "pl" : {
@@ -63674,7 +63674,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Laat een laptop op je wifi deze iPhone vinden zolang Gebruik vanaf je laptop aan staat. iOS vertelt een app nooit of dit is toegestaan."
+            "value" : "Laat een laptop op je wifi deze iPhone vinden zolang Gebruik vanaf je laptop aanstaat. iOS vertelt een app nooit of dit is toegestaan."
           }
         },
         "pl" : {
@@ -66430,7 +66430,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MIT · beantwortet andere Geräte"
+            "value" : "MIT · antwortet anderen Geräten"
           }
         },
         "el" : {
@@ -66520,7 +66520,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MIT · beantwoordt andere apparaten"
+            "value" : "MIT · antwoordt aan andere apparaten"
           }
         },
         "pl" : {
@@ -66735,7 +66735,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MIT · executa downloads privados"
+            "value" : "MIT · executa os cérebros baixados"
           }
         },
         "pt-PT" : {
@@ -67672,7 +67672,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mesuré sur de vraies réponses. Il baisse quand le téléphone chauffe."
+            "value" : "Mesurée sur de vraies réponses. Elle baisse quand le téléphone chauffe."
           }
         },
         "he" : {
@@ -69487,7 +69487,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cada mes, el %@ día"
+            "value" : "Cada mes, el día %@"
           }
         },
         "fi" : {
@@ -69499,7 +69499,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chaque mois, le %@"
+            "value" : "Chaque mois, le %@ jour"
           }
         },
         "he" : {
@@ -69541,13 +69541,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "毎月%@"
+            "value" : "毎月%@日"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "매월 %@"
+            "value" : "매월 %@ 날"
           }
         },
         "ms" : {
@@ -69643,7 +69643,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "每月 %@"
+            "value" : "每月%@天"
           }
         }
       }
@@ -72079,7 +72079,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "新代码"
+            "value" : "新配对码"
           }
         },
         "zh-Hant" : {
@@ -76246,7 +76246,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOSは通知しません"
+            "value" : "iOSからは確認不可"
           }
         },
         "ko" : {
@@ -80199,7 +80199,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已打开。新设备需要输入下方的代码。"
+            "value" : "已打开。新设备需要输入下方的配对码。"
           }
         },
         "zh-Hant" : {
@@ -80402,7 +80402,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已打开。此 Wi-Fi 上的任何设备都可以直接提问，无需代码。"
+            "value" : "已打开。此 Wi-Fi 上的任何设备都可以直接提问，无需配对码。"
           }
         },
         "zh-Hant" : {
@@ -81052,7 +81052,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hier erscheinen nur Dateien in iPhone-Größe. Probiere den Familiennamen allein."
+            "value" : "Hier erscheinen nur Dateien in iPhone-Größe. Probiere es nur mit dem Namen der Modellfamilie."
           }
         },
         "el" : {
@@ -81064,7 +81064,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aquí solo aparecen archivos del tamaño de un teléfono. Prueba con el nombre de la familia solamente."
+            "value" : "Aquí solo aparecen archivos que caben en un teléfono. Prueba solo con el nombre de la familia de modelos."
           }
         },
         "fi" : {
@@ -81076,7 +81076,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seuls les fichiers adaptés à un téléphone apparaissent ici. Essayez le nom de la famille seul."
+            "value" : "Seuls les fichiers adaptés à un téléphone apparaissent ici. Essayez uniquement le nom de la famille de modèles."
           }
         },
         "he" : {
@@ -81142,7 +81142,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hier verschijnen alleen bestanden op telefoonformaat. Probeer alleen de familienaam."
+            "value" : "Hier verschijnen alleen bestanden op telefoonformaat. Probeer alleen de naam van de modelfamilie."
           }
         },
         "pl" : {
@@ -87913,7 +87913,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已配对。其他设备需要新的代码。"
+            "value" : "已配对。其他设备需要新的配对码。"
           }
         },
         "zh-Hant" : {
@@ -89465,7 +89465,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gepauzeerd – %@ bewaard. Hervat gaat verder waar het was gebleven."
+            "value" : "Gepauzeerd – %@ bewaard. Met “Hervat” ga je verder waar je was gebleven."
           }
         },
         "pl" : {
@@ -91089,7 +91089,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd kan aan je %@ toevoegen maar het niet lezen."
+            "value" : "Pocketd kan iets aan je %@ toevoegen, maar niet lezen wat erin staat."
           }
         },
         "pl" : {
@@ -91167,7 +91167,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd 可以新增到你的%@，但無法讀取。"
+            "value" : "Pocketd 可以在你的%@中新增項目，但無法讀取。"
           }
         }
       }
@@ -91340,7 +91340,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd สรุปให้คุณทุกเช้า จับสิ่งที่หลุดไป และอื่นๆ อีกมาก ตามเวลาที่คุณเลือก"
+            "value" : "Pocketd สรุปให้คุณทุกเช้า คอยเก็บตกสิ่งที่พลาดไป และอื่นๆ อีกมาก ตามเวลาที่คุณเลือก"
           }
         },
         "tr" : {
@@ -92689,7 +92689,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketdが提供を開始できませんでした。もう一度お試しいただくか、サーバー設定で別のポートを選んでください。"
+            "value" : "Pocketdはサーバーを起動できませんでした。もう一度お試しいただくか、サーバー設定で別のポートを選んでください。"
           }
         },
         "ko" : {
@@ -93244,7 +93244,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd no pudo confirmar Deshacer. Revisa Recordatorios."
+            "value" : "Pocketd no pudo confirmar que se haya deshecho. Revisa Recordatorios."
           }
         },
         "fi" : {
@@ -93931,7 +93931,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd heeft deze niet gecontroleerd, dus ze gelden als alleen chat."
+            "value" : "Pocketd heeft deze niet gecontroleerd, dus ze gelden als “Alleen chat”."
           }
         },
         "pl" : {
@@ -95149,7 +95149,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd leest dit voor elk gesprek op deze iPhone. Een of twee zinnen werkt het best."
+            "value" : "Pocketd leest dit vóór elk gesprek op deze iPhone. Een of twee zinnen werken het best."
           }
         },
         "pl" : {
@@ -95322,7 +95322,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd ti avvisa che il briefing è pronto e lo scrive in Oggi."
+            "value" : "Pocketd ti avvisa che il briefing è pronto e lo scrive nella scheda Oggi."
           }
         },
         "ja" : {
@@ -100962,7 +100962,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Leyéndolo."
+            "value" : "Leyendo el modelo."
           }
         },
         "fi" : {
@@ -101834,7 +101834,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "하루 읽기 지원"
+            "value" : "하루 정보 읽기"
           }
         },
         "ms" : {
@@ -101924,7 +101924,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "可读取你的一天"
+            "value" : "可读取你的日常信息"
           }
         },
         "zh-Hant" : {
@@ -102228,7 +102228,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pronto in Oggi."
+            "value" : "È nella scheda Oggi."
           }
         },
         "ja" : {
@@ -104019,7 +104019,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Retire cet enregistrement de téléchargement et tous les fichiers restants."
+            "value" : "Retire la trace de ce téléchargement et tous les fichiers restants."
           }
         },
         "he" : {
@@ -108692,7 +108692,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enregistrer fait demander à iOS l’autorisation d’envoyer des notifications, afin que Pocketd puisse vous prévenir quand c’est prêt."
+            "value" : "Au moment d’enregistrer, iOS vous demandera d’autoriser les notifications, afin que Pocketd puisse vous prévenir quand c’est prêt."
           }
         },
         "he" : {
@@ -108758,7 +108758,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Door het bewaren vraagt iOS naar meldingen, zodat Pocketd het je kan laten weten wanneer het klaar is."
+            "value" : "Als je dit bewaart, vraagt iOS om toestemming voor meldingen, zodat Pocketd het je kan laten weten als het klaar is."
           }
         },
         "pl" : {
@@ -113191,7 +113191,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "为另一台设备显示新的六位数代码"
+            "value" : "为另一台设备显示新的六位配对码"
           }
         },
         "zh-Hant" : {
@@ -121251,7 +121251,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gestopt. Deze kan niet worden voortgezet, dus Hervat begint opnieuw."
+            "value" : "Gestopt. Deze kan niet worden voortgezet, dus met “Hervat” begin je opnieuw."
           }
         },
         "pl" : {
@@ -125387,7 +125387,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "这个代码已过期。"
+            "value" : "这个配对码已过期。"
           }
         },
         "zh-Hant" : {
@@ -127689,7 +127689,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le fichier enregistré est indisponible. L’enregistrement de votre téléchargement est conservé."
+            "value" : "Le fichier enregistré est indisponible. La trace de votre téléchargement est conservée."
           }
         },
         "he" : {
@@ -131815,7 +131815,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deze pagina vraagt iOS niet of het is toegestaan, dus beweert geen van beide."
+            "value" : "Deze pagina vraagt iOS niet of het is toegestaan, en beweert dus geen van beide."
           }
         },
         "pl" : {
@@ -132541,7 +132541,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hakt es ab"
+            "value" : "Hakt sie ab"
           }
         },
         "el" : {
@@ -133921,7 +133921,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "错误尝试次数过多，该代码已失效。"
+            "value" : "错误尝试次数过多，该配对码已失效。"
           }
         },
         "zh-Hant" : {
@@ -134774,7 +134774,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gib einen Familiennamen ein."
+            "value" : "Gib eine Modellfamilie ein."
           }
         },
         "el" : {
@@ -134786,7 +134786,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escribe un nombre de familia."
+            "value" : "Escribe una familia de modelos."
           }
         },
         "fi" : {
@@ -134798,7 +134798,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Saisissez le nom d’une famille."
+            "value" : "Saisissez le nom d’une famille de modèles."
           }
         },
         "he" : {
@@ -134864,7 +134864,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Typ een familienaam."
+            "value" : "Typ een modelfamilie."
           }
         },
         "pl" : {
@@ -141939,13 +141939,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cosa lascia questo iPhone"
+            "value" : "Cosa esce da questo iPhone"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このiPhoneから出るもの"
+            "value" : "このiPhoneから送信される情報"
           }
         },
         "ko" : {
@@ -142375,7 +142375,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wat Pocketd op deze iPhone draait en hoe snel."
+            "value" : "Wat Pocketd op deze iPhone aandrijft, en hoe snel."
           }
         },
         "pl" : {
@@ -144202,7 +144202,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wanneer Pocketd controleert of je Pro bezit, de prijs toont, of je het koopt of herstelt."
+            "value" : "Wanneer Pocketd de prijs toont of controleert of je Pro bezit, en wanneer je het koopt of herstelt."
           }
         },
         "pl" : {
@@ -146232,7 +146232,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zolang Gebruik vanaf je laptop aan staat, maakt deze iPhone zijn naam, de versie van Pocketd en het gedownloade brein dat hij aanbiedt bekend aan apparaten op hetzelfde wifi-netwerk."
+            "value" : "Zolang Gebruik vanaf je laptop aanstaat, maakt deze iPhone zijn naam, de versie van Pocketd en het gedownloade brein dat hij aanbiedt bekend aan apparaten op hetzelfde wifi-netwerk."
           }
         },
         "pl" : {
@@ -146417,7 +146417,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd를 사용하는 동안이며, 사용 데이터 공유를 끄면 제외돼요. 처음에는 켜져 있어요."
+            "value" : "Pocketd를 사용하는 동안 보내며, 사용 데이터 공유를 끄면 보내지 않아요. 처음에는 켜져 있어요."
           }
         },
         "ms" : {
@@ -146435,7 +146435,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Terwijl je Pocketd gebruikt, tenzij je Deel gebruiksgegevens uitzet. In het begin staat het aan."
+            "value" : "Terwijl je Pocketd gebruikt, tenzij je “Deel gebruiksgegevens” uitzet. Standaard staat het aan."
           }
         },
         "pl" : {
@@ -147653,7 +147653,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Workout"
+            "value" : "Work-out"
           }
         },
         "pl" : {
@@ -147868,7 +147868,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Funciona em qualquer iPhone, mesmo com o Apple Intelligence desativado"
+            "value" : "Funciona em qualquer iPhone, mesmo com a Apple Intelligence desativada"
           }
         },
         "pt-PT" : {
@@ -149661,7 +149661,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il tuo briefing sarà pronto in Oggi a quell’ora."
+            "value" : "Il tuo briefing sarà pronto nella scheda Oggi a quell’ora."
           }
         },
         "ja" : {
@@ -150300,7 +150300,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Je dag, gelezen van je telefoon, in gewone woorden."
+            "value" : "Je dag, rechtstreeks van je telefoon, in gewone taal."
           }
         },
         "pl" : {
@@ -150372,7 +150372,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "从手机读取你的一天，用大白话告诉你。"
+            "value" : "读取手机里的信息，用大白话讲述你的一天。"
           }
         },
         "zh-Hant" : {
@@ -150515,7 +150515,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seu dia, esperando quando você acordar"
+            "value" : "Seu dia, pronto quando você acordar"
           }
         },
         "pt-PT" : {
@@ -150640,7 +150640,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Votre première routine fait demander à iOS l’autorisation d’envoyer des notifications, afin que Pocketd puisse vous prévenir quand c’est prêt."
+            "value" : "À la création de votre première routine, iOS vous demandera d’autoriser les notifications, afin que Pocketd puisse vous prévenir quand c’est prêt."
           }
         },
         "he" : {
@@ -150706,7 +150706,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Door je eerste routine vraagt iOS naar meldingen, zodat Pocketd het je kan laten weten wanneer het klaar is."
+            "value" : "Bij je eerste routine vraagt iOS om toestemming voor meldingen, zodat Pocketd het je kan laten weten als het klaar is."
           }
         },
         "pl" : {
@@ -151046,7 +151046,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Votre nom, votre heure et vos jours."
+            "value" : "Le nom, l’heure et les jours de votre choix."
           }
         },
         "he" : {
@@ -153646,7 +153646,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS vraagt hierna naar meldingen, zodat Pocketd je kan laten weten wanneer je briefing klaar is."
+            "value" : "iOS vraagt hierna om toestemming voor meldingen, zodat Pocketd je kan laten weten wanneer je briefing klaar is."
           }
         },
         "pl" : {
@@ -154052,7 +154052,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS kan hierna vragen naar je lokale netwerk, zodat je laptop deze iPhone kan vinden."
+            "value" : "iOS kan hierna om toegang tot je lokale netwerk vragen, zodat je laptop deze iPhone kan vinden."
           }
         },
         "pl" : {
@@ -154713,7 +154713,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ใน %@"
+            "value" : "%@"
           }
         },
         "tr" : {
@@ -156060,7 +156060,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "fino a %@"
+            "value" : "fino alle %@"
           }
         },
         "ja" : {
@@ -157356,7 +157356,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "กู้คืน “%@” ไม่ได้"
+            "value" : "เมื่อลบแล้วจะกู้คืน “%@” ไม่ได้อีก"
           }
         },
         "tr" : {
