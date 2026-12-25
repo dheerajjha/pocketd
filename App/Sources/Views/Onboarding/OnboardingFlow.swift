@@ -107,7 +107,7 @@ struct OnboardingFlow: View {
     private var chrome: some View {
         HStack(spacing: PDSpacing.m) {
             if index > 0 {
-                CircleIconButton(symbol: "chevron.left", label: String(localized: "Back", comment: "VoiceOver label for an icon button · OnboardingFlow")) { back() }
+                CircleIconButton(symbol: "chevron.backward", label: String(localized: "Back", comment: "VoiceOver label for an icon button · OnboardingFlow")) { back() }
                     .accessibilityIdentifier("intro.back")
             }
             ProgressStripe(fraction: Double(index + 1) / Double(Self.order.count))

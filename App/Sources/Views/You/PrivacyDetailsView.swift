@@ -229,7 +229,7 @@ struct PrivacyDetailsView: View {
                 ? String(localized: "None downloaded.", comment: "Row description · PrivacyDetailsView")
                 : StoredDataKind.models.detail + String(localized: " Remove them on the Brain page.", comment: "Row description · PrivacyDetailsView · FRAGMENT: joined with other words at runtime"),
             value: pdBytes(brains),
-            links: audit.models.isEmpty ? [] : [.init(String(localized: "Brain page", comment: "PrivacyDetailsView"), symbol: "arrow.right") { navigator.push(.brain) }]
+            links: audit.models.isEmpty ? [] : [.init(String(localized: "Brain page", comment: "PrivacyDetailsView"), symbol: "arrow.forward") { navigator.push(.brain) }]
         ))
 
         let conversations = audit.conversations

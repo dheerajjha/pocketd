@@ -201,7 +201,7 @@ struct RowShell<Trailing: View>: View {
 /// The trailing chevron: decoration, so tertiary ink, in the chevron token
 /// that grows with the row's text.
 struct RowChevron: View {
-    var symbol: String = "chevron.right"
+    var symbol: String = "chevron.forward"
 
     var body: some View {
         Image(systemName: symbol)

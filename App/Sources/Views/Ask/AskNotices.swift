@@ -26,7 +26,7 @@ struct AskNoticeView: View {
             tint: tint,
             text: notice.sentence,
             linkTitle: link?.title,
-            linkSymbol: link?.symbol ?? "arrow.right",
+            linkSymbol: link?.symbol ?? "arrow.forward",
             action: linkAction,
             onDismiss: dismissAction
         )
@@ -41,14 +41,14 @@ struct AskNoticeView: View {
     private var link: (title: String, symbol: String)? {
         if case .replyFailed = notice {
             switch model.replyFailureRemedy {
-            case .startNewChat?: return (String(localized: "Start a new chat", comment: "AskNotices"), "arrow.right")
+            case .startNewChat?: return (String(localized: "Start a new chat", comment: "AskNotices"), "arrow.forward")
             case .tryAgain?: return (String(localized: "Try again", comment: "AskNotices"), "arrow.clockwise")
             case .openSettings?: return (String(localized: "Open Settings", comment: "AskNotices"), "arrow.up.right")
             case .chooseLocalBrain?: return (String(localized: "Choose a local brain", comment: "AskNotices"), "arrow.left.arrow.right")
             case nil: return nil
             }
         }
-        return notice.actionTitle.map { ($0, "arrow.right") }
+        return notice.actionTitle.map { ($0, "arrow.forward") }
     }
 
     private var linkAction: (() -> Void)? {

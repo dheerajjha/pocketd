@@ -38,7 +38,7 @@ struct PrimaryButton: View {
                         .lineLimit(2)
                         .multilineTextAlignment(.center)
                     if arrow {
-                        Image(systemName: "arrow.right")
+                        Image(systemName: "arrow.forward")
                     }
                 }
                 .opacity(isLoading ? 0 : 1)

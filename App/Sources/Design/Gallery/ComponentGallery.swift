@@ -254,7 +254,7 @@ private struct GalleryButtons: View {
                 HeaderCapsule(initial: "S", showsBadge: true, onRoutines: { count += 1 }, onYou: { count += 1 })
             }
             HStack(spacing: PDSpacing.xs) {
-                CircleIconButton(symbol: "chevron.left", label: "Back") { count += 1 }
+                CircleIconButton(symbol: "chevron.backward", label: "Back") { count += 1 }
                 CircleIconButton(symbol: "clock", label: "History", badge: 2) { count += 1 }
                 CircleIconButton(symbol: "hand.thumbsup", label: "Good answer", size: 32) { count += 1 }
                 AvatarButton(initial: "D") { count += 1 }

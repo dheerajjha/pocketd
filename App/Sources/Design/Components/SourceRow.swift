@@ -130,7 +130,7 @@ struct SourceRow: View {
                     // under the text, where it reads from the leading edge.
                     .multilineTextAlignment(.leading)
                 if action != nil {
-                    Image(systemName: "chevron.right")
+                    Image(systemName: "chevron.forward")
                         .font(Font.pd.chevron)
                         .foregroundStyle(Color.pd.inkTertiary)
                         .padding(.leading, PDSpacing.xxs)

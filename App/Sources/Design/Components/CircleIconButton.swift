@@ -149,7 +149,7 @@ private struct CircleIconButtonPreview: View {
     var body: some View {
         VStack(spacing: PDSpacing.xl) {
             HStack(spacing: PDSpacing.s) {
-                CircleIconButton(symbol: "chevron.left", label: "Back") {}
+                CircleIconButton(symbol: "chevron.backward", label: "Back") {}
                 CircleIconButton(symbol: "bell", label: "Routines", badge: 2) {}
                 CircleIconButton(symbol: "bell", label: "Routines", badge: 14) {}
                 AvatarButton(initial: "D") {}

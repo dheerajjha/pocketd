@@ -342,7 +342,7 @@ private struct RoutineCard: View {
                                 .foregroundStyle(result.isTrouble ? Color.pd.caution : Color.pd.ink)
                                 .lineLimit(1)
                             Spacer(minLength: 0)
-                            Image(systemName: "chevron.right")
+                            Image(systemName: "chevron.forward")
                                 .font(Font.pd.chevron)
                                 .foregroundStyle(Color.pd.inkTertiary)
                         }

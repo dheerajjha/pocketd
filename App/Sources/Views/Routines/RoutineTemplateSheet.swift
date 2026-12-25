@@ -148,7 +148,7 @@ struct RoutineTemplateSheet: View {
                         .foregroundStyle(Color.pd.inkSecondary)
                 }
                 Spacer(minLength: PDSpacing.xs)
-                Image(systemName: "chevron.right")
+                Image(systemName: "chevron.forward")
                     .font(Font.pd.chevron)
                     .foregroundStyle(Color.pd.inkTertiary)
                     .accessibilityHidden(true)

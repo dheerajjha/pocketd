@@ -12,12 +12,12 @@ import SwiftUI
 /// least 44pt.
 struct TextLink: View {
     let title: String
-    var symbol: String = "arrow.right"
+    var symbol: String = "arrow.forward"
     /// The words' colour. Ink; `inkSecondary` for an escape like "Not now".
     var tint: Color = .pd.ink
     let action: () -> Void
 
-    init(_ title: String, symbol: String = "arrow.right", tint: Color = .pd.ink, action: @escaping () -> Void) {
+    init(_ title: String, symbol: String = "arrow.forward", tint: Color = .pd.ink, action: @escaping () -> Void) {
         self.title = title
         self.symbol = symbol
         self.tint = tint
@@ -75,7 +75,7 @@ struct NoticeCard: View {
     var title: String?
     let text: String
     var linkTitle: String?
-    var linkSymbol: String = "arrow.right"
+    var linkSymbol: String = "arrow.forward"
     var action: (() -> Void)?
     var onDismiss: (() -> Void)?
 
