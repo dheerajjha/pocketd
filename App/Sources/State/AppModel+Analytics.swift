@@ -24,27 +24,6 @@ extension AppModel {
         } else {
             analytics.stopAndForget()
         }
-        listenForCrashReports()
-    }
-
-    /// Starts or stops listening for crash reports, so that it matches the
-    /// switch. A build that sends nothing never listens.
-    func listenForCrashReports() {
-        guard analyticsConsent.permitsSending, !(analytics is NoAnalytics) else {
-            crashReporting?.stop()
-            crashReporting = nil
-            return
-        }
-        // Made now rather than when the first report arrives: it notes whether
-        // this install is an update before `bootstrap` marks the launch.
-        let productAnalytics = productAnalytics
-        guard crashReporting == nil else { return }
-        let reporting = CrashReporting { [weak self] reports in
-            guard let self else { return }
-            productAnalytics.receive(reports, consent: analyticsConsent)
-        }
-        crashReporting = reporting
-        reporting.start()
     }
 
     private var reviewState: ReviewMoment.State {

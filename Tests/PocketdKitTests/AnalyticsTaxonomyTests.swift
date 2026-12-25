@@ -61,10 +61,7 @@ struct AnalyticsTaxonomyTests {
         .purchasePending(entry: .appStore),
         .purchaseFailed(entry: .inApp),
         .answerFinished(AnswerReport(modelID: "qwen3-1.7b", outcome: .succeeded, reason: .none, tool: .calendar,
-                                     firstWordMilliseconds: 900, totalMilliseconds: 4_200, length: .medium)),
-        .appCrashed(SystemReportSamples.crash),
-        .appHung(SystemReportSamples.hang),
-        .appExits(SystemReportSamples.exits)
+                                     firstWordMilliseconds: 900, totalMilliseconds: 4_200, length: .medium))
     ]
 
     @Test("every event's properties match the schema exactly")
@@ -140,7 +137,7 @@ struct AnalyticsTaxonomyTests {
         // other test in this file silently stops covering it. The count is
         // hand-maintained on purpose: bumping it is the moment you notice you
         // must also add a sample.
-        #expect(Self.sample.count == 50)
+        #expect(Self.sample.count == 47)
         #expect(Set(Self.sample.map(\.name)).count == Self.sample.count, "duplicate event in sample")
         #expect(Set(Self.sample.map(\.name)) == Set(AnalyticsSchema.allowedProperties.keys),
                 "sample and schema disagree about which events exist")
@@ -174,8 +171,7 @@ struct AnalyticsTaxonomyTests {
             + AnalyticsAnswerOutcome.allCases.map(\.rawValue)
             + AnalyticsAnswerReason.allCases.map(\.rawValue)
             + AnalyticsAnswerTool.allCases.map(\.rawValue)
-            + AnalyticsAnswerLength.allCases.map(\.rawValue)
-            + CrashEnding.Cause.allCases.map(\.rawValue) {
+            + AnalyticsAnswerLength.allCases.map(\.rawValue) {
             #expect(raw.count <= 24, "'\(raw)' is long enough to be carrying a message")
             #expect(raw.allSatisfy { $0.isLowercase || $0 == "_" || $0.isNumber })
         }

@@ -18,9 +18,6 @@ adheres to [semantic versioning](https://semver.org/spec/v2.0.0.html).
   or was stopped and why, the time to its first word and to its end, its length
   as a range, the model, and which kind of tool it used. Never the question, the
   reply or what a tool found.
-- Crash reports. iOS's own crash, hang and daily exit reports go out with the
-  usage data, under the same switch. They hold positions in code, codes and
-  counts, and none of the sentences iOS writes in them.
 - Pocketd's screens, notifications, widget, permission prompts and Shortcuts
   phrases come in 33 more languages: Arabic, Catalan, Chinese (Simplified and
   Traditional), Croatian, Czech, Danish, Dutch, Finnish, French, German, Greek,
@@ -42,8 +39,6 @@ adheres to [semantic versioning](https://semver.org/spec/v2.0.0.html).
   installation, so one phone's events can be read together. The intro, the
   Privacy pages and the published policy now say that, and say what a purchase
   event carries besides its outcome.
-- The privacy manifest declares all of it as linked, and adds Performance Data,
-  Crash Data and Other Diagnostic Data.
 
 ### Fixed
 

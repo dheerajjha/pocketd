@@ -441,10 +441,6 @@ final class AppModel {
     private(set) var analytics: any AnalyticsSink = AnalyticsForBuild.make()
     @ObservationIgnored lazy var productAnalytics = ProductAnalytics(sink: analytics)
 
-    /// Listening for iOS's crash, hang and exit reports, while the switch is
-    /// on. See `listenForCrashReports()`.
-    @ObservationIgnored var crashReporting: CrashReporting?
-
     /// Set when the app has just done its job and has earned the question.
     ///
     /// A flag rather than a call, because asking is a SwiftUI environment
@@ -704,9 +700,6 @@ final class AppModel {
             self?.productAnalytics.context.notifications = status
         }
         NotificationCentre.shared.analyticsEvent = { [weak self] event in self?.record(event) }
-        // Here rather than in `bootstrap`, whose end an app that crashes on the
-        // way up never reaches.
-        listenForCrashReports()
     }
 
     func bootstrap() async {

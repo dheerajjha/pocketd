@@ -356,13 +356,6 @@ public enum AnalyticsEvent: Sendable, Equatable {
     /// One follows every `chatMessageSent`, unless the app died in between.
     case answerFinished(AnswerReport)
 
-    /// Pocketd crashed. iOS reports it after a later launch.
-    case appCrashed(CrashReport)
-    /// Pocketd stopped responding for a while.
-    case appHung(HangReport)
-    /// How often iOS closed Pocketd in one day, and why.
-    case appExits(ExitReport)
-
     public var name: String {
         switch self {
         case .appForegrounded: "app_foregrounded"
@@ -412,9 +405,6 @@ public enum AnalyticsEvent: Sendable, Equatable {
         case .purchasePending: "purchase_pending"
         case .purchaseFailed: "purchase_failed"
         case .answerFinished: "answer_finished"
-        case .appCrashed: "app_crashed"
-        case .appHung: "app_hang"
-        case .appExits: "app_exits"
         }
     }
 
@@ -498,9 +488,6 @@ public enum AnalyticsEvent: Sendable, Equatable {
              let .purchaseFailed(entry):
             ["purchase_entry": .string(entry.rawValue)]
         case let .answerFinished(report): report.properties
-        case let .appCrashed(report): report.properties
-        case let .appHung(report): report.properties
-        case let .appExits(report): report.properties
         }
     }
 
@@ -573,20 +560,7 @@ public enum AnalyticsSchema {
         "purchase_cancelled": ["purchase_entry"],
         "purchase_pending": ["purchase_entry"],
         "purchase_failed": ["purchase_entry"],
-        "answer_finished": ["model_id", "outcome", "reason", "tool", "first_word_ms", "total_ms", "length"],
-        "app_crashed": [
-            "exception_type", "exception_code", "signal", "termination_cause", "termination_code",
-            "crash_frames", "crash_frame_top", "crash_stack_depth", "crash_binary_uuid",
-            "app_build", "os_version", "is_testflight", "payload_window_start"
-        ],
-        "app_hang": ["duration_seconds", "app_build", "os_version", "is_testflight", "payload_window_start"],
-        "app_exits": [
-            "exit_build", "os_version", "is_testflight", "includes_multiple_versions",
-            "payload_window_start", "payload_window_end", "fg_abnormal_total", "bg_abnormal_total",
-            "fg_normal", "fg_memory_limit", "fg_bad_access", "fg_abnormal", "fg_illegal_instruction", "fg_watchdog",
-            "bg_normal", "bg_memory_limit", "bg_cpu_limit", "bg_memory_pressure", "bg_bad_access", "bg_abnormal",
-            "bg_illegal_instruction", "bg_watchdog", "bg_file_lock", "bg_task_timeout"
-        ]
+        "answer_finished": ["model_id", "outcome", "reason", "tool", "first_word_ms", "total_ms", "length"]
     ]
 
     public static let allowedProperties: [String: Set<String>] =

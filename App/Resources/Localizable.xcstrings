@@ -4095,205 +4095,205 @@
         }
       }
     },
-    "%@ kinds of event, including how each reply in Ask went, crash reports, and whether a Pocketd Pro purchase started, completed, was cancelled, is pending or failed. Also this iPhone's network address, which Mixpanel can use to estimate a rough location. No price, product identifier, transaction, Apple Account, question, answer, or data from Health, Calendar or Reminders." : {
+    "%@ kinds of event, including how each reply in Ask went and whether a Pocketd Pro purchase started, completed, was cancelled, is pending or failed. Also this iPhone's network address, which Mixpanel can use to estimate a rough location. No price, product identifier, transaction, Apple Account, question, answer, or data from Health, Calendar or Reminders." : {
       "comment" : "Privacy details: what is sent · StoredDataAudit",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "‏%@ نوعًا من الأحداث، بما في ذلك كيف سارت كل إجابة في «اسأل»، وتقارير الأعطال، وهل بدأت عملية شراء Pocketd Pro أو اكتملت أو أُلغيت أو هي معلّقة أو فشلت. وأيضًا عنوان الشبكة لهذا الـ iPhone، الذي يمكن لـ Mixpanel استخدامه لتقدير موقع تقريبي. ولا يتضمن السعر أو معرّف المنتج أو المعاملة أو حساب Apple أو السؤال أو الإجابة أو أي بيانات من صحتي أو التقويم أو التذكيرات."
+            "value" : "‏%@ نوعًا من الأحداث، بما في ذلك كيف سارت كل إجابة في «اسأل»، وهل بدأت عملية شراء Pocketd Pro أو اكتملت أو أُلغيت أو هي معلّقة أو فشلت. وأيضًا عنوان الشبكة لهذا الـ iPhone، الذي يمكن لـ Mixpanel استخدامه لتقدير موقع تقريبي. ولا يتضمن السعر أو معرّف المنتج أو المعاملة أو حساب Apple أو السؤال أو الإجابة أو أي بيانات من صحتي أو التقويم أو التذكيرات."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ tipus d’esdeveniments, incloent-hi com ha anat cada resposta a Pregunta, informes de fallades i si una compra de Pocketd Pro s’ha iniciat, completat, cancel·lat, està pendent o ha fallat. També l’adreça de xarxa d’aquest iPhone, que Mixpanel pot utilitzar per estimar una ubicació aproximada. Cap preu, identificador de producte, transacció, compte d’Apple, pregunta, resposta ni dades de Salut, Calendari o Recordatoris."
+            "value" : "%@ tipus d’esdeveniments, incloent-hi com ha anat cada resposta a Pregunta i si una compra de Pocketd Pro s’ha iniciat, completat, cancel·lat, està pendent o ha fallat. També l’adreça de xarxa d’aquest iPhone, que Mixpanel pot utilitzar per estimar una ubicació aproximada. Cap preu, identificador de producte, transacció, compte d’Apple, pregunta, resposta ni dades de Salut, Calendari o Recordatoris."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ druhů událostí, včetně toho, jak dopadla každá odpověď v chatu, hlášení o pádech a toho, zda nákup Pocketd Pro začal, dokončil se, byl zrušen, čeká na vyřízení nebo selhal. Také síťová adresa tohoto iPhonu, ze které může Mixpanel odhadnout přibližnou polohu. Žádná cena, identifikátor produktu, transakce, Účet Apple, otázka, odpověď ani údaje ze Zdraví, Kalendáře či Připomínek."
+            "value" : "%@ druhů událostí, včetně toho, jak dopadla každá odpověď v chatu a toho, zda nákup Pocketd Pro začal, dokončil se, byl zrušen, čeká na vyřízení nebo selhal. Také síťová adresa tohoto iPhonu, ze které může Mixpanel odhadnout přibližnou polohu. Žádná cena, identifikátor produktu, transakce, Účet Apple, otázka, odpověď ani údaje ze Zdraví, Kalendáře či Připomínek."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ slags hændelser, herunder hvordan hvert svar under Spørg gik, nedbrudsrapporter, og om et køb af Pocketd Pro blev startet, gennemført, annulleret, afventer eller mislykkedes. Også denne iPhones netværksadresse, som Mixpanel kan bruge til at anslå en omtrentlig placering. Ingen pris, produktidentifikator, transaktion, Apple-konto, spørgsmål, svar eller data fra Sundhed, Kalender eller Påmindelser."
+            "value" : "%@ slags hændelser, herunder hvordan hvert svar under Spørg gik og om et køb af Pocketd Pro blev startet, gennemført, annulleret, afventer eller mislykkedes. Også denne iPhones netværksadresse, som Mixpanel kan bruge til at anslå en omtrentlig placering. Ingen pris, produktidentifikator, transaktion, Apple-konto, spørgsmål, svar eller data fra Sundhed, Kalender eller Påmindelser."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ Arten von Ereignissen, darunter wie jede Antwort unter „Fragen“ verlaufen ist, Absturzberichte und ob ein Kauf von Pocketd Pro begonnen, abgeschlossen, abgebrochen wurde, aussteht oder fehlgeschlagen ist. Außerdem die Netzwerkadresse dieses iPhone, mit der Mixpanel einen ungefähren Standort schätzen kann. Kein Preis, keine Produktkennung, keine Transaktion, kein Apple Account, keine Frage, keine Antwort und keine Daten aus Health, Kalender oder Erinnerungen."
+            "value" : "%@ Arten von Ereignissen, darunter wie jede Antwort unter „Fragen“ verlaufen ist und ob ein Kauf von Pocketd Pro begonnen, abgeschlossen, abgebrochen wurde, aussteht oder fehlgeschlagen ist. Außerdem die Netzwerkadresse dieses iPhone, mit der Mixpanel einen ungefähren Standort schätzen kann. Kein Preis, keine Produktkennung, keine Transaktion, kein Apple Account, keine Frage, keine Antwort und keine Daten aus Health, Kalender oder Erinnerungen."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ είδη συμβάντων, μεταξύ άλλων πώς πήγε κάθε απάντηση στο «Ρωτήστε», αναφορές κατάρρευσης και αν μια αγορά του Pocketd Pro ξεκίνησε, ολοκληρώθηκε, ακυρώθηκε, εκκρεμεί ή απέτυχε. Επίσης η διεύθυνση δικτύου αυτού του iPhone, την οποία το Mixpanel μπορεί να χρησιμοποιήσει για να εκτιμήσει μια κατά προσέγγιση τοποθεσία. Δεν περιλαμβάνονται τιμή, αναγνωριστικό προϊόντος, συναλλαγή, Λογαριασμός Apple, ερώτηση, απάντηση ή δεδομένα από την Υγεία, το Ημερολόγιο ή τις Υπομνήσεις."
+            "value" : "%@ είδη συμβάντων, μεταξύ άλλων πώς πήγε κάθε απάντηση στο «Ρωτήστε» και αν μια αγορά του Pocketd Pro ξεκίνησε, ολοκληρώθηκε, ακυρώθηκε, εκκρεμεί ή απέτυχε. Επίσης η διεύθυνση δικτύου αυτού του iPhone, την οποία το Mixpanel μπορεί να χρησιμοποιήσει για να εκτιμήσει μια κατά προσέγγιση τοποθεσία. Δεν περιλαμβάνονται τιμή, αναγνωριστικό προϊόντος, συναλλαγή, Λογαριασμός Apple, ερώτηση, απάντηση ή δεδομένα από την Υγεία, το Ημερολόγιο ή τις Υπομνήσεις."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ tipos de evento, entre ellos cómo fue cada respuesta en Preguntar, los informes de fallos y si una compra de Pocketd Pro se inició, se completó, se canceló, está pendiente o falló. También la dirección de red de este iPhone, que Mixpanel puede usar para estimar una ubicación aproximada. No incluye precio, identificador de producto, transacción, Cuenta de Apple, pregunta, respuesta ni datos de Salud, Calendario o Recordatorios."
+            "value" : "%@ tipos de evento, entre ellos cómo fue cada respuesta en Preguntar y si una compra de Pocketd Pro se inició, se completó, se canceló, está pendiente o falló. También la dirección de red de este iPhone, que Mixpanel puede usar para estimar una ubicación aproximada. No incluye precio, identificador de producto, transacción, Cuenta de Apple, pregunta, respuesta ni datos de Salud, Calendario o Recordatorios."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ tapahtumatyyppiä, mukaan lukien se, miten kukin vastaus Kysy-välilehdellä meni, kaatumisraportit sekä se, alkoiko Pocketd Pro -osto, valmistuiko se, peruutettiinko se, odottaako se vai epäonnistuiko se. Lisäksi tämän iPhonen verkko-osoite, jonka perusteella Mixpanel voi arvioida likimääräisen sijainnin. Ei hintaa, tuotetunnistetta, ostotapahtumaa, Apple-tiliä, kysymystä, vastausta eikä tietoja Terveys-, Kalenteri- tai Muistutukset-sovelluksista."
+            "value" : "%@ tapahtumatyyppiä, mukaan lukien se, miten kukin vastaus Kysy-välilehdellä meni sekä se, alkoiko Pocketd Pro -osto, valmistuiko se, peruutettiinko se, odottaako se vai epäonnistuiko se. Lisäksi tämän iPhonen verkko-osoite, jonka perusteella Mixpanel voi arvioida likimääräisen sijainnin. Ei hintaa, tuotetunnistetta, ostotapahtumaa, Apple-tiliä, kysymystä, vastausta eikä tietoja Terveys-, Kalenteri- tai Muistutukset-sovelluksista."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ types d’événements, dont le déroulement de chaque réponse dans Demander, les rapports de plantage et le fait qu’un achat de Pocketd Pro ait démarré, abouti, été annulé, soit en attente ou ait échoué. S’y ajoute l’adresse réseau de cet iPhone, que Mixpanel peut utiliser pour estimer un emplacement approximatif. Ni prix, ni identifiant de produit, ni transaction, ni compte Apple, ni question, ni réponse, ni donnée de Santé, de Calendrier ou de Rappels."
+            "value" : "%@ types d’événements, dont le déroulement de chaque réponse dans Demander et le fait qu’un achat de Pocketd Pro ait démarré, abouti, été annulé, soit en attente ou ait échoué. S’y ajoute l’adresse réseau de cet iPhone, que Mixpanel peut utiliser pour estimer un emplacement approximatif. Ni prix, ni identifiant de produit, ni transaction, ni compte Apple, ni question, ni réponse, ni donnée de Santé, de Calendrier ou de Rappels."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "‏%@ סוגי אירועים, כולל איך עברה כל תשובה ב״שאלה״, דו״חות קריסה, והאם רכישה של Pocketd Pro החלה, הושלמה, בוטלה, ממתינה לאישור או נכשלה. וגם כתובת הרשת של ה-iPhone הזה, שבעזרתה Mixpanel יכול להעריך מיקום משוער. ללא מחיר, מזהה מוצר, עסקה, חשבון Apple, שאלה, תשובה או נתונים מ״בריאות״, מ״לוח שנה״ או מ״תזכורות״."
+            "value" : "‏%@ סוגי אירועים, כולל איך עברה כל תשובה ב״שאלה״ והאם רכישה של Pocketd Pro החלה, הושלמה, בוטלה, ממתינה לאישור או נכשלה. וגם כתובת הרשת של ה-iPhone הזה, שבעזרתה Mixpanel יכול להעריך מיקום משוער. ללא מחיר, מזהה מוצר, עסקה, חשבון Apple, שאלה, תשובה או נתונים מ״בריאות״, מ״לוח שנה״ או מ״תזכורות״."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ तरह की घटनाएँ, जिनमें ‘पूछें’ में हर जवाब कैसा रहा, क्रैश रिपोर्ट, और यह भी शामिल है कि Pocketd Pro की ख़रीदारी शुरू हुई, पूरी हुई, रद्द हुई, लंबित है या विफल रही। साथ में इस iPhone का नेटवर्क पता, जिसका इस्तेमाल Mixpanel मोटे तौर पर स्थान का अनुमान लगाने में कर सकता है। कोई क़ीमत, प्रोडक्ट आइडेंटिफ़ायर, लेन-देन, Apple खाता, सवाल, जवाब, या सेहत, कैलेंडर या रिमाइंडर का डेटा नहीं।"
+            "value" : "%@ तरह की घटनाएँ, जिनमें ‘पूछें’ में हर जवाब कैसा रहा और यह भी शामिल है कि Pocketd Pro की ख़रीदारी शुरू हुई, पूरी हुई, रद्द हुई, लंबित है या विफल रही। साथ में इस iPhone का नेटवर्क पता, जिसका इस्तेमाल Mixpanel मोटे तौर पर स्थान का अनुमान लगाने में कर सकता है। कोई क़ीमत, प्रोडक्ट आइडेंटिफ़ायर, लेन-देन, Apple खाता, सवाल, जवाब, या सेहत, कैलेंडर या रिमाइंडर का डेटा नहीं।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ vrsta događaja, uključujući kako je prošao svaki odgovor u kartici Pitaj, izvješća o rušenju te je li kupnja Pocketd Pro započeta, dovršena, otkazana, na čekanju ili neuspjela. Također mrežna adresa ovog iPhonea, koju Mixpanel može upotrijebiti za procjenu približne lokacije. Bez cijene, identifikatora proizvoda, transakcije, Apple računa, pitanja, odgovora ili podataka iz aplikacija Zdravlje, Kalendar ili Podsjetnici."
+            "value" : "%@ vrsta događaja, uključujući kako je prošao svaki odgovor u kartici Pitaj te je li kupnja Pocketd Pro započeta, dovršena, otkazana, na čekanju ili neuspjela. Također mrežna adresa ovog iPhonea, koju Mixpanel može upotrijebiti za procjenu približne lokacije. Bez cijene, identifikatora proizvoda, transakcije, Apple računa, pitanja, odgovora ili podataka iz aplikacija Zdravlje, Kalendar ili Podsjetnici."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ eseménytípus, köztük az, hogyan sikerült az egyes válaszok a Kérdés oldalon, az összeomlási jelentések, valamint hogy egy Pocketd Pro vásárlás elindult, befejeződött, megszakadt, függőben van vagy sikertelen volt. Ezen kívül ennek az iPhone-nak a hálózati címe, amelyből a Mixpanel hozzávetőleges tartózkodási helyet becsülhet. Nincs benne ár, termékazonosító, tranzakció, Apple-fiók, kérdés, válasz, sem az Egészség, a Naptár vagy az Emlékeztetők adatai."
+            "value" : "%@ eseménytípus, köztük az, hogyan sikerült az egyes válaszok a Kérdés oldalon, valamint hogy egy Pocketd Pro vásárlás elindult, befejeződött, megszakadt, függőben van vagy sikertelen volt. Ezen kívül ennek az iPhone-nak a hálózati címe, amelyből a Mixpanel hozzávetőleges tartózkodási helyet becsülhet. Nincs benne ár, termékazonosító, tranzakció, Apple-fiók, kérdés, válasz, sem az Egészség, a Naptár vagy az Emlékeztetők adatai."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ jenis peristiwa, termasuk bagaimana setiap balasan di Tanya berlangsung, laporan crash, dan apakah pembelian Pocketd Pro dimulai, selesai, dibatalkan, tertunda, atau gagal. Juga alamat jaringan iPhone ini, yang dapat digunakan Mixpanel untuk memperkirakan lokasi kasar. Tidak termasuk harga, pengenal produk, transaksi, Akun Apple, pertanyaan, jawaban, atau data dari Kesehatan, Kalender, atau Pengingat."
+            "value" : "%@ jenis peristiwa, termasuk bagaimana setiap balasan di Tanya berlangsung dan apakah pembelian Pocketd Pro dimulai, selesai, dibatalkan, tertunda, atau gagal. Juga alamat jaringan iPhone ini, yang dapat digunakan Mixpanel untuk memperkirakan lokasi kasar. Tidak termasuk harga, pengenal produk, transaksi, Akun Apple, pertanyaan, jawaban, atau data dari Kesehatan, Kalender, atau Pengingat."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ tipi di evento, tra cui l’esito di ogni risposta in Chiedi, i report dei crash e se un acquisto di Pocketd Pro è iniziato, completato, annullato, in sospeso o non riuscito. Anche l’indirizzo di rete di questo iPhone, che Mixpanel può usare per stimare una posizione approssimativa. Nessun prezzo, identificatore del prodotto, transazione, Apple Account, domanda, risposta o dato di Salute, Calendario o Promemoria."
+            "value" : "%@ tipi di evento, tra cui l’esito di ogni risposta in Chiedi e se un acquisto di Pocketd Pro è iniziato, completato, annullato, in sospeso o non riuscito. Anche l’indirizzo di rete di questo iPhone, che Mixpanel può usare per stimare una posizione approssimativa. Nessun prezzo, identificatore del prodotto, transazione, Apple Account, domanda, risposta o dato di Salute, Calendario o Promemoria."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@種類のイベント。「質問」での各返信の経過、クラッシュレポート、Pocketd Proの購入が開始、完了、キャンセル、保留、失敗のどれになったかを含みます。また、このiPhoneのネットワークアドレスも含まれ、Mixpanelはこれを使って大まかな位置を推定することがあります。価格、製品識別子、トランザクション、Apple Account、質問、回答、ヘルスケア、カレンダー、リマインダーのデータは含まれません。"
+            "value" : "%@種類のイベント。「質問」での各返信の経過、Pocketd Proの購入が開始、完了、キャンセル、保留、失敗のどれになったかを含みます。また、このiPhoneのネットワークアドレスも含まれ、Mixpanelはこれを使って大まかな位置を推定することがあります。価格、製品識別子、トランザクション、Apple Account、質問、回答、ヘルスケア、カレンダー、リマインダーのデータは含まれません。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이벤트 %@가지: 질문 탭에서 각 답변이 어떻게 진행됐는지, 충돌 보고서, Pocketd Pro 구입이 시작됐는지·완료됐는지·취소됐는지·보류 중인지·실패했는지. 이 iPhone의 네트워크 주소도 함께 전송되며, Mixpanel은 이를 대략적인 위치를 추정하는 데 쓸 수 있어요. 가격, 제품 식별자, 거래 내역, Apple 계정, 질문, 답변, 건강·캘린더·미리 알림의 데이터는 포함되지 않아요."
+            "value" : "이벤트 %@가지: 질문 탭에서 각 답변이 어떻게 진행됐는지, Pocketd Pro 구입이 시작됐는지·완료됐는지·취소됐는지·보류 중인지·실패했는지. 이 iPhone의 네트워크 주소도 함께 전송되며, Mixpanel은 이를 대략적인 위치를 추정하는 데 쓸 수 있어요. 가격, 제품 식별자, 거래 내역, Apple 계정, 질문, 답변, 건강·캘린더·미리 알림의 데이터는 포함되지 않아요."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ jenis peristiwa, termasuk bagaimana setiap balasan dalam Tanya berjalan, laporan ranap, dan sama ada pembelian Pocketd Pro bermula, selesai, dibatalkan, sedang menunggu atau gagal. Juga alamat rangkaian iPhone ini, yang boleh digunakan Mixpanel untuk menganggarkan lokasi kasar. Tiada harga, pengecam produk, transaksi, Akaun Apple, soalan, jawapan atau data daripada Kesihatan, Kalendar atau Peringatan."
+            "value" : "%@ jenis peristiwa, termasuk bagaimana setiap balasan dalam Tanya berjalan dan sama ada pembelian Pocketd Pro bermula, selesai, dibatalkan, sedang menunggu atau gagal. Juga alamat rangkaian iPhone ini, yang boleh digunakan Mixpanel untuk menganggarkan lokasi kasar. Tiada harga, pengecam produk, transaksi, Akaun Apple, soalan, jawapan atau data daripada Kesihatan, Kalendar atau Peringatan."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ typer hendelser, blant annet hvordan hvert svar i «Spør» gikk, krasjrapporter, og om et kjøp av Pocketd Pro startet, ble fullført, ble avbrutt, venter eller mislyktes. Også nettverksadressen til denne iPhone, som Mixpanel kan bruke til å anslå en omtrentlig posisjon. Ingen pris, produktidentifikator, transaksjon, Apple-konto, spørsmål, svar eller data fra Helse, Kalender eller Påminnelser."
+            "value" : "%@ typer hendelser, blant annet hvordan hvert svar i «Spør» gikk og om et kjøp av Pocketd Pro startet, ble fullført, ble avbrutt, venter eller mislyktes. Også nettverksadressen til denne iPhone, som Mixpanel kan bruke til å anslå en omtrentlig posisjon. Ingen pris, produktidentifikator, transaksjon, Apple-konto, spørsmål, svar eller data fra Helse, Kalender eller Påminnelser."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ soorten gebeurtenissen, waaronder hoe elk antwoord in Vraag is verlopen, crashrapporten, en of een aankoop van Pocketd Pro is gestart, voltooid, geannuleerd, in behandeling of mislukt. Ook het netwerkadres van deze iPhone, waarmee Mixpanel een globale locatie kan schatten. Geen prijs, productidentificatie, transactie, Apple Account, vraag, antwoord of gegevens uit Gezondheid, Agenda of Herinneringen."
+            "value" : "%@ soorten gebeurtenissen, waaronder hoe elk antwoord in Vraag is verlopen en of een aankoop van Pocketd Pro is gestart, voltooid, geannuleerd, in behandeling of mislukt. Ook het netwerkadres van deze iPhone, waarmee Mixpanel een globale locatie kan schatten. Geen prijs, productidentificatie, transactie, Apple Account, vraag, antwoord of gegevens uit Gezondheid, Agenda of Herinneringen."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ rodzajów zdarzeń, w tym przebieg każdej odpowiedzi w zakładce Zapytaj, raporty o awariach oraz stan zakupu Pocketd Pro: rozpoczęty, ukończony, anulowany, oczekujący lub nieudany. Także adres sieciowy tego iPhone’a, na podstawie którego Mixpanel może oszacować przybliżoną lokalizację. Nie obejmuje ceny, identyfikatora produktu, transakcji, konta Apple, pytania, odpowiedzi ani danych z aplikacji Zdrowie, Kalendarz czy Przypomnienia."
+            "value" : "%@ rodzajów zdarzeń, w tym przebieg każdej odpowiedzi w zakładce Zapytaj oraz stan zakupu Pocketd Pro: rozpoczęty, ukończony, anulowany, oczekujący lub nieudany. Także adres sieciowy tego iPhone’a, na podstawie którego Mixpanel może oszacować przybliżoną lokalizację. Nie obejmuje ceny, identyfikatora produktu, transakcji, konta Apple, pytania, odpowiedzi ani danych z aplikacji Zdrowie, Kalendarz czy Przypomnienia."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ tipos de evento, incluindo como foi cada resposta em Perguntar, relatórios de falhas e se uma compra do Pocketd Pro foi iniciada, concluída, cancelada, está pendente ou falhou. Também o endereço de rede deste iPhone, que o Mixpanel pode usar para estimar uma localização aproximada. Sem preço, identificador de produto, transação, Conta Apple, pergunta, resposta nem dados do app Saúde, do Calendário ou dos Lembretes."
+            "value" : "%@ tipos de evento, incluindo como foi cada resposta em Perguntar e se uma compra do Pocketd Pro foi iniciada, concluída, cancelada, está pendente ou falhou. Também o endereço de rede deste iPhone, que o Mixpanel pode usar para estimar uma localização aproximada. Sem preço, identificador de produto, transação, Conta Apple, pergunta, resposta nem dados do app Saúde, do Calendário ou dos Lembretes."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ tipos de evento, incluindo como correu cada resposta em Perguntar, relatórios de falhas e se uma compra do Pocketd Pro foi iniciada, concluída, cancelada, está pendente ou falhou. Também o endereço de rede deste iPhone, que o Mixpanel pode usar para estimar uma localização aproximada. Nenhum preço, identificador de produto, transação, Conta Apple, pergunta, resposta, nem dados da Saúde, do Calendário ou dos Lembretes."
+            "value" : "%@ tipos de evento, incluindo como correu cada resposta em Perguntar e se uma compra do Pocketd Pro foi iniciada, concluída, cancelada, está pendente ou falhou. Também o endereço de rede deste iPhone, que o Mixpanel pode usar para estimar uma localização aproximada. Nenhum preço, identificador de produto, transação, Conta Apple, pergunta, resposta, nem dados da Saúde, do Calendário ou dos Lembretes."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ tipuri de evenimente, printre care modul în care a decurs fiecare răspuns la o întrebare, rapoartele de blocare și dacă o achiziție Pocketd Pro a început, s-a finalizat, a fost anulată, este în așteptare sau a eșuat. Plus adresa de rețea a acestui iPhone, pe care Mixpanel o poate folosi pentru a estima o locație aproximativă. Fără preț, identificator de produs, tranzacție, cont Apple, întrebare, răspuns sau date din Sănătate, Calendar ori Mementouri."
+            "value" : "%@ tipuri de evenimente, printre care modul în care a decurs fiecare răspuns la o întrebare și dacă o achiziție Pocketd Pro a început, s-a finalizat, a fost anulată, este în așteptare sau a eșuat. Plus adresa de rețea a acestui iPhone, pe care Mixpanel o poate folosi pentru a estima o locație aproximativă. Fără preț, identificator de produs, tranzacție, cont Apple, întrebare, răspuns sau date din Sănătate, Calendar ori Mementouri."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ видов событий, включая то, как прошёл каждый ответ в разделе «Спросить», отчёты о сбоях и то, была ли покупка Pocketd Pro начата, завершена, отменена, ожидает подтверждения или не удалась. Также сетевой адрес этого iPhone, по которому Mixpanel может примерно определить местоположение. Не включает цену, идентификатор продукта, транзакцию, аккаунт Apple, вопрос, ответ и данные из «Здоровья», «Календаря» или «Напоминаний»."
+            "value" : "%@ видов событий, включая то, как прошёл каждый ответ в разделе «Спросить» и то, была ли покупка Pocketd Pro начата, завершена, отменена, ожидает подтверждения или не удалась. Также сетевой адрес этого iPhone, по которому Mixpanel может примерно определить местоположение. Не включает цену, идентификатор продукта, транзакцию, аккаунт Apple, вопрос, ответ и данные из «Здоровья», «Календаря» или «Напоминаний»."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ druhov udalostí vrátane toho, ako dopadla každá odpoveď v časti Spýtať sa, správ o pádoch a toho, či sa nákup Pocketd Pro začal, dokončil, zrušil, čaká na vybavenie alebo zlyhal. Tiež sieťová adresa tohto iPhone, z ktorej Mixpanel dokáže odhadnúť približnú polohu. Bez ceny, identifikátora produktu, transakcie, Apple účtu, otázky, odpovede ani údajov z aplikácií Zdravie, Kalendár či Pripomienky."
+            "value" : "%@ druhov udalostí vrátane toho, ako dopadla každá odpoveď v časti Spýtať sa a toho, či sa nákup Pocketd Pro začal, dokončil, zrušil, čaká na vybavenie alebo zlyhal. Tiež sieťová adresa tohto iPhone, z ktorej Mixpanel dokáže odhadnúť približnú polohu. Bez ceny, identifikátora produktu, transakcie, Apple účtu, otázky, odpovede ani údajov z aplikácií Zdravie, Kalendár či Pripomienky."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ typer av händelser, bland annat hur varje svar i Fråga gick, kraschrapporter och om ett köp av Pocketd Pro startade, slutfördes, avbröts, väntar eller misslyckades. Dessutom nätverksadressen för den här iPhone, som Mixpanel kan använda för att uppskatta en ungefärlig plats. Inget pris, ingen produktidentifierare, ingen transaktion, inget Apple-konto, ingen fråga, inget svar och inga uppgifter från Hälsa, Kalender eller Påminnelser."
+            "value" : "%@ typer av händelser, bland annat hur varje svar i Fråga gick och om ett köp av Pocketd Pro startade, slutfördes, avbröts, väntar eller misslyckades. Dessutom nätverksadressen för den här iPhone, som Mixpanel kan använda för att uppskatta en ungefärlig plats. Inget pris, ingen produktidentifierare, ingen transaktion, inget Apple-konto, ingen fråga, inget svar och inga uppgifter från Hälsa, Kalender eller Påminnelser."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เหตุการณ์ %@ ประเภท รวมถึงผลของแต่ละคำตอบใน “ถาม” รายงานข้อขัดข้อง และสถานะการซื้อ Pocketd Pro ว่าเริ่มแล้ว เสร็จสมบูรณ์ ถูกยกเลิก รอดำเนินการ หรือล้มเหลว รวมถึงที่อยู่เครือข่ายของ iPhone เครื่องนี้ ซึ่ง Mixpanel ใช้ประมาณตำแหน่งคร่าวๆ ได้ ไม่มีราคา ตัวระบุผลิตภัณฑ์ ธุรกรรม บัญชี Apple คำถาม คำตอบ หรือข้อมูลจากสุขภาพ ปฏิทิน หรือเตือนความจำ"
+            "value" : "เหตุการณ์ %@ ประเภท รวมถึงผลของแต่ละคำตอบใน “ถาม” และสถานะการซื้อ Pocketd Pro ว่าเริ่มแล้ว เสร็จสมบูรณ์ ถูกยกเลิก รอดำเนินการ หรือล้มเหลว รวมถึงที่อยู่เครือข่ายของ iPhone เครื่องนี้ ซึ่ง Mixpanel ใช้ประมาณตำแหน่งคร่าวๆ ได้ ไม่มีราคา ตัวระบุผลิตภัณฑ์ ธุรกรรม บัญชี Apple คำถาม คำตอบ หรือข้อมูลจากสุขภาพ ปฏิทิน หรือเตือนความจำ"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ türde olay: Sor sekmesindeki her yanıtın nasıl geçtiği, çökme raporları ve bir Pocketd Pro satın alımının başlayıp başlamadığı, tamamlanıp tamamlanmadığı, iptal edilip edilmediği, bekleyip beklemediği veya başarısız olup olmadığı dahil. Ayrıca Mixpanel’in yaklaşık bir konumu tahmin etmek için kullanabileceği bu iPhone’un ağ adresi. Fiyat, ürün tanımlayıcısı, işlem, Apple Hesabı, soru, yanıt ya da Sağlık, Takvim veya Anımsatıcılar’dan gelen veriler dahil değildir."
+            "value" : "%@ türde olay: Sor sekmesindeki her yanıtın nasıl geçtiği ve bir Pocketd Pro satın alımının başlayıp başlamadığı, tamamlanıp tamamlanmadığı, iptal edilip edilmediği, bekleyip beklemediği veya başarısız olup olmadığı dahil. Ayrıca Mixpanel’in yaklaşık bir konumu tahmin etmek için kullanabileceği bu iPhone’un ağ adresi. Fiyat, ürün tanımlayıcısı, işlem, Apple Hesabı, soru, yanıt ya da Sağlık, Takvim veya Anımsatıcılar’dan gelen veriler dahil değildir."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ типів подій, зокрема те, як минула кожна відповідь у розділі «Запитати», звіти про збої та чи розпочато покупку Pocketd Pro, чи її завершено, скасовано, чи вона очікує, чи не вдалася. Також мережева адреса цього iPhone, за якою Mixpanel може приблизно визначити місцезнаходження. Без ціни, ідентифікатора товару, транзакції, облікового запису Apple, запитань, відповідей і даних із «Здоровʼя», «Календаря» чи «Нагадувань»."
+            "value" : "%@ типів подій, зокрема те, як минула кожна відповідь у розділі «Запитати» та чи розпочато покупку Pocketd Pro, чи її завершено, скасовано, чи вона очікує, чи не вдалася. Також мережева адреса цього iPhone, за якою Mixpanel може приблизно визначити місцезнаходження. Без ціни, ідентифікатора товару, транзакції, облікового запису Apple, запитань, відповідей і даних із «Здоровʼя», «Календаря» чи «Нагадувань»."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ loại sự kiện, gồm diễn biến của từng câu trả lời trong Hỏi, báo cáo sự cố, và việc một giao dịch mua Pocketd Pro đã bắt đầu, hoàn tất, bị hủy, đang chờ hay thất bại. Cùng với địa chỉ mạng của iPhone này, mà Mixpanel có thể dùng để ước tính vị trí gần đúng. Không có giá, mã sản phẩm, giao dịch, Tài khoản Apple, câu hỏi, câu trả lời, hay dữ liệu từ Sức khỏe, Lịch hoặc Lời nhắc."
+            "value" : "%@ loại sự kiện, gồm diễn biến của từng câu trả lời trong Hỏi và việc một giao dịch mua Pocketd Pro đã bắt đầu, hoàn tất, bị hủy, đang chờ hay thất bại. Cùng với địa chỉ mạng của iPhone này, mà Mixpanel có thể dùng để ước tính vị trí gần đúng. Không có giá, mã sản phẩm, giao dịch, Tài khoản Apple, câu hỏi, câu trả lời, hay dữ liệu từ Sức khỏe, Lịch hoặc Lời nhắc."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ 种事件，包括“提问”中每条回复的进展情况、崩溃报告，以及 Pocketd Pro 的购买是已开始、已完成、已取消、待处理，还是失败。还包括此 iPhone 的网络地址，Mixpanel 可以据此估算大致位置。不包含价格、产品标识符、交易、Apple账户、问题、回答，也不包含“健康”“日历”或“提醒事项”中的数据。"
+            "value" : "%@ 种事件，包括“提问”中每条回复的进展情况，以及 Pocketd Pro 的购买是已开始、已完成、已取消、待处理，还是失败。还包括此 iPhone 的网络地址，Mixpanel 可以据此估算大致位置。不包含价格、产品标识符、交易、Apple账户、问题、回答，也不包含“健康”“日历”或“提醒事项”中的数据。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ 種事件，包括「詢問」中每則回覆的進行情況、當機報告，以及 Pocketd Pro 的購買是已開始、已完成、已取消、處理中還是失敗。還有這支 iPhone 的網路位址，Mixpanel 可用它來估計大致位置。不包含價格、產品識別碼、交易、Apple 帳號、問題、回答，或來自「健康」、「行事曆」或「提醒事項」的資料。"
+            "value" : "%@ 種事件，包括「詢問」中每則回覆的進行情況，以及 Pocketd Pro 的購買是已開始、已完成、已取消、處理中還是失敗。還有這支 iPhone 的網路位址，Mixpanel 可用它來估計大致位置。不包含價格、產品識別碼、交易、Apple 帳號、問題、回答，或來自「健康」、「行事曆」或「提醒事項」的資料。"
           }
         }
       }
@@ -49105,205 +49105,205 @@
         }
       }
     },
-    "Every event carries a random ID for this install, how long ago Pocketd was installed, your plan, the iPhone model, the iOS and Pocketd versions, the kind of network, and whether you use dark mode, larger text and notifications. An event can add a brain's name, a size, a time, a rough length, or a reason something failed. Purchase events add the outcome and whether the purchase began in Pocketd or on its App Store page, never the price, product, transaction or Apple Account. A crash report adds where in Pocketd's or iOS's code it stopped, and why. Never your name or anything you typed." : {
+    "Every event carries a random ID for this install, how long ago Pocketd was installed, your plan, the iPhone model, the iOS and Pocketd versions, the kind of network, and whether you use dark mode, larger text and notifications. An event can add a brain's name, a size, a time, a rough length, or a reason something failed. Purchase events add the outcome and whether the purchase began in Pocketd or on its App Store page, never the price, product, transaction or Apple Account. Never your name or anything you typed." : {
       "comment" : "StoredDataAudit",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يحمل كل حدث معرّفًا عشوائيًا لهذا التثبيت، ومنذ متى ثُبّت Pocketd، وخطتك، وطراز iPhone، وإصدار iOS وإصدار Pocketd، ونوع الشبكة، وما إذا كنت تستخدم الوضع الداكن والنص الأكبر والإشعارات. وقد يضيف الحدث اسم عقل أو حجمًا أو وقتًا أو طولًا تقريبيًا أو سبب فشل أمر ما. وتضيف أحداث الشراء النتيجة وما إذا كان الشراء قد بدأ في Pocketd أو من صفحته في App Store، ولا تضيف أبدًا السعر أو المنتج أو المعاملة أو حساب Apple. ويضيف تقرير العطل المكان في شيفرة Pocketd أو iOS الذي توقف عنده، والسبب. ولا يتضمن أبدًا اسمك أو أي شيء كتبته."
+            "value" : "يحمل كل حدث معرّفًا عشوائيًا لهذا التثبيت، ومنذ متى ثُبّت Pocketd، وخطتك، وطراز iPhone، وإصدار iOS وإصدار Pocketd، ونوع الشبكة، وما إذا كنت تستخدم الوضع الداكن والنص الأكبر والإشعارات. وقد يضيف الحدث اسم عقل أو حجمًا أو وقتًا أو طولًا تقريبيًا أو سبب فشل أمر ما. وتضيف أحداث الشراء النتيجة وما إذا كان الشراء قد بدأ في Pocketd أو من صفحته في App Store، ولا تضيف أبدًا السعر أو المنتج أو المعاملة أو حساب Apple. ولا يتضمن أبدًا اسمك أو أي شيء كتبته."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cada esdeveniment inclou un identificador aleatori d’aquesta instal·lació, fa quant de temps que s’ha instal·lat Pocketd, el teu pla, el model d’iPhone, les versions d’iOS i de Pocketd, el tipus de xarxa i si fas servir el mode fosc, el text més gran i les notificacions. Un esdeveniment pot afegir el nom d’un cervell, una mida, una hora, una durada aproximada o el motiu d’una fallada. Els esdeveniments de compra afegeixen el resultat i si la compra ha començat a Pocketd o a la seva pàgina de l’App Store, però mai el preu, el producte, la transacció ni el compte d’Apple. Un informe de fallada afegeix en quin punt del codi de Pocketd o d’iOS s’ha aturat i per què. Mai el teu nom ni res del que has escrit."
+            "value" : "Cada esdeveniment inclou un identificador aleatori d’aquesta instal·lació, fa quant de temps que s’ha instal·lat Pocketd, el teu pla, el model d’iPhone, les versions d’iOS i de Pocketd, el tipus de xarxa i si fas servir el mode fosc, el text més gran i les notificacions. Un esdeveniment pot afegir el nom d’un cervell, una mida, una hora, una durada aproximada o el motiu d’una fallada. Els esdeveniments de compra afegeixen el resultat i si la compra ha començat a Pocketd o a la seva pàgina de l’App Store, però mai el preu, el producte, la transacció ni el compte d’Apple. Mai el teu nom ni res del que has escrit."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Každá událost nese náhodné ID této instalace, údaj o tom, jak dlouho je Pocketd nainstalován, váš plán, model iPhonu, verze iOS a Pocketd, druh sítě a informaci, zda používáte tmavý režim, větší text a oznámení. Událost může přidat název mozku, velikost, čas, přibližnou délku nebo důvod selhání. Události nákupu přidávají výsledek a to, zda nákup začal v Pocketd, nebo na stránce aplikace v App Store, nikdy však cenu, produkt, transakci ani Účet Apple. Hlášení o pádu přidává místo v kódu Pocketd nebo iOS, kde se zastavil, a proč. Nikdy vaše jméno ani nic, co jste napsali."
+            "value" : "Každá událost nese náhodné ID této instalace, údaj o tom, jak dlouho je Pocketd nainstalován, váš plán, model iPhonu, verze iOS a Pocketd, druh sítě a informaci, zda používáte tmavý režim, větší text a oznámení. Událost může přidat název mozku, velikost, čas, přibližnou délku nebo důvod selhání. Události nákupu přidávají výsledek a to, zda nákup začal v Pocketd, nebo na stránce aplikace v App Store, nikdy však cenu, produkt, transakci ani Účet Apple. Nikdy vaše jméno ani nic, co jste napsali."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hver hændelse indeholder et tilfældigt ID for denne installation, hvor længe siden Pocketd blev installeret, din plan, iPhone-modellen, versionerne af iOS og Pocketd, typen af netværk og om du bruger mørk tilstand, større tekst og notifikationer. En hændelse kan tilføje navnet på en hjerne, en størrelse, et tidspunkt, en omtrentlig længde eller en årsag til, at noget fejlede. Købshændelser tilføjer udfaldet og om købet startede i Pocketd eller på appens App Store-side, aldrig prisen, produktet, transaktionen eller Apple-kontoen. En nedbrudsrapport tilføjer, hvor i Pocketds eller iOS’ kode det stoppede, og hvorfor. Aldrig dit navn eller noget, du har skrevet."
+            "value" : "Hver hændelse indeholder et tilfældigt ID for denne installation, hvor længe siden Pocketd blev installeret, din plan, iPhone-modellen, versionerne af iOS og Pocketd, typen af netværk og om du bruger mørk tilstand, større tekst og notifikationer. En hændelse kan tilføje navnet på en hjerne, en størrelse, et tidspunkt, en omtrentlig længde eller en årsag til, at noget fejlede. Købshændelser tilføjer udfaldet og om købet startede i Pocketd eller på appens App Store-side, aldrig prisen, produktet, transaktionen eller Apple-kontoen. Aldrig dit navn eller noget, du har skrevet."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jedes Ereignis enthält eine zufällige ID für diese Installation, wie lange Pocketd schon installiert ist, deinen Tarif, das iPhone-Modell, die iOS- und Pocketd-Versionen, die Art des Netzwerks und ob du den Dunkelmodus, größeren Text und Mitteilungen verwendest. Ein Ereignis kann den Namen eines Gehirns, eine Größe, eine Zeit, eine ungefähre Länge oder einen Fehlergrund ergänzen. Kaufereignisse ergänzen das Ergebnis und ob der Kauf in Pocketd oder auf der App-Store-Seite begonnen wurde – nie den Preis, das Produkt, die Transaktion oder den Apple Account. Ein Absturzbericht ergänzt, wo im Code von Pocketd oder iOS der Absturz passiert ist und warum. Nie dein Name oder etwas, das du eingetippt hast."
+            "value" : "Jedes Ereignis enthält eine zufällige ID für diese Installation, wie lange Pocketd schon installiert ist, deinen Tarif, das iPhone-Modell, die iOS- und Pocketd-Versionen, die Art des Netzwerks und ob du den Dunkelmodus, größeren Text und Mitteilungen verwendest. Ein Ereignis kann den Namen eines Gehirns, eine Größe, eine Zeit, eine ungefähre Länge oder einen Fehlergrund ergänzen. Kaufereignisse ergänzen das Ergebnis und ob der Kauf in Pocketd oder auf der App-Store-Seite begonnen wurde – nie den Preis, das Produkt, die Transaktion oder den Apple Account. Nie dein Name oder etwas, das du eingetippt hast."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Κάθε συμβάν φέρει ένα τυχαίο αναγνωριστικό για αυτήν την εγκατάσταση, πριν από πόσο καιρό εγκαταστάθηκε το Pocketd, το πλάνο σας, το μοντέλο του iPhone, τις εκδόσεις του iOS και του Pocketd, το είδος του δικτύου και αν χρησιμοποιείτε σκούρα εμφάνιση, μεγαλύτερο κείμενο και γνωστοποιήσεις. Ένα συμβάν μπορεί να προσθέσει το όνομα ενός εγκεφάλου, ένα μέγεθος, μια ώρα, ένα κατά προσέγγιση μήκος ή τον λόγο για τον οποίο κάτι απέτυχε. Τα συμβάντα αγοράς προσθέτουν το αποτέλεσμα και αν η αγορά ξεκίνησε μέσα στο Pocketd ή στη σελίδα του στο App Store, ποτέ την τιμή, το προϊόν, τη συναλλαγή ή τον Λογαριασμό Apple. Μια αναφορά κατάρρευσης προσθέτει σε ποιο σημείο του κώδικα του Pocketd ή του iOS σταμάτησε και γιατί. Ποτέ το όνομά σας ή οτιδήποτε πληκτρολογήσατε."
+            "value" : "Κάθε συμβάν φέρει ένα τυχαίο αναγνωριστικό για αυτήν την εγκατάσταση, πριν από πόσο καιρό εγκαταστάθηκε το Pocketd, το πλάνο σας, το μοντέλο του iPhone, τις εκδόσεις του iOS και του Pocketd, το είδος του δικτύου και αν χρησιμοποιείτε σκούρα εμφάνιση, μεγαλύτερο κείμενο και γνωστοποιήσεις. Ένα συμβάν μπορεί να προσθέσει το όνομα ενός εγκεφάλου, ένα μέγεθος, μια ώρα, ένα κατά προσέγγιση μήκος ή τον λόγο για τον οποίο κάτι απέτυχε. Τα συμβάντα αγοράς προσθέτουν το αποτέλεσμα και αν η αγορά ξεκίνησε μέσα στο Pocketd ή στη σελίδα του στο App Store, ποτέ την τιμή, το προϊόν, τη συναλλαγή ή τον Λογαριασμό Apple. Ποτέ το όνομά σας ή οτιδήποτε πληκτρολογήσατε."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cada evento incluye un ID aleatorio de esta instalación, hace cuánto tiempo se instaló Pocketd, tu plan, el modelo de iPhone, las versiones de iOS y de Pocketd, el tipo de red y si usas el modo oscuro, el texto más grande y las notificaciones. Un evento puede añadir el nombre de un cerebro, un tamaño, una hora, una duración aproximada o el motivo de un fallo. Los eventos de compra añaden el resultado y si la compra empezó en Pocketd o en su página de la App Store, nunca el precio, el producto, la transacción ni la Cuenta de Apple. Un informe de fallos añade en qué punto del código de Pocketd o de iOS se detuvo, y por qué. Nunca tu nombre ni nada de lo que escribiste."
+            "value" : "Cada evento incluye un ID aleatorio de esta instalación, hace cuánto tiempo se instaló Pocketd, tu plan, el modelo de iPhone, las versiones de iOS y de Pocketd, el tipo de red y si usas el modo oscuro, el texto más grande y las notificaciones. Un evento puede añadir el nombre de un cerebro, un tamaño, una hora, una duración aproximada o el motivo de un fallo. Los eventos de compra añaden el resultado y si la compra empezó en Pocketd o en su página de la App Store, nunca el precio, el producto, la transacción ni la Cuenta de Apple. Nunca tu nombre ni nada de lo que escribiste."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jokaisessa tapahtumassa on tämän asennuksen satunnainen tunniste, aika siitä, kun Pocketd asennettiin, pakettisi, iPhone-malli, iOS- ja Pocketd-versiot, verkon tyyppi sekä tieto siitä, käytätkö tummaa tilaa, suurempaa tekstiä ja ilmoituksia. Tapahtumaan voi lisätä aivojen nimen, koon, ajan, likimääräisen keston tai syyn siihen, miksi jokin epäonnistui. Ostotapahtumat lisäävät lopputuloksen ja sen, alkoiko osto Pocketdissa vai sen App Store -sivulla, mutta eivät koskaan hintaa, tuotetta, ostotapahtumaa tai Apple-tiliä. Kaatumisraportti lisää, missä kohtaa Pocketdin tai iOS:n koodia suoritus pysähtyi ja miksi. Ei koskaan nimeäsi tai mitään, mitä olet kirjoittanut."
+            "value" : "Jokaisessa tapahtumassa on tämän asennuksen satunnainen tunniste, aika siitä, kun Pocketd asennettiin, pakettisi, iPhone-malli, iOS- ja Pocketd-versiot, verkon tyyppi sekä tieto siitä, käytätkö tummaa tilaa, suurempaa tekstiä ja ilmoituksia. Tapahtumaan voi lisätä aivojen nimen, koon, ajan, likimääräisen keston tai syyn siihen, miksi jokin epäonnistui. Ostotapahtumat lisäävät lopputuloksen ja sen, alkoiko osto Pocketdissa vai sen App Store -sivulla, mutta eivät koskaan hintaa, tuotetta, ostotapahtumaa tai Apple-tiliä. Ei koskaan nimeäsi tai mitään, mitä olet kirjoittanut."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chaque événement comporte un identifiant aléatoire propre à cette installation, depuis combien de temps Pocketd est installé, votre formule, le modèle d’iPhone, les versions d’iOS et de Pocketd, le type de réseau, et si vous utilisez le mode sombre, un texte plus grand et les notifications. Un événement peut y ajouter le nom d’un cerveau, une taille, une heure, une longueur approximative ou la raison d’un échec. Les événements d’achat ajoutent le résultat et si l’achat a commencé dans Pocketd ou sur sa page de l’App Store, jamais le prix, le produit, la transaction ni le compte Apple. Un rapport de plantage ajoute l’endroit du code de Pocketd ou d’iOS où l’exécution s’est arrêtée, et pourquoi. Jamais votre nom ni rien de ce que vous avez saisi."
+            "value" : "Chaque événement comporte un identifiant aléatoire propre à cette installation, depuis combien de temps Pocketd est installé, votre formule, le modèle d’iPhone, les versions d’iOS et de Pocketd, le type de réseau, et si vous utilisez le mode sombre, un texte plus grand et les notifications. Un événement peut y ajouter le nom d’un cerveau, une taille, une heure, une longueur approximative ou la raison d’un échec. Les événements d’achat ajoutent le résultat et si l’achat a commencé dans Pocketd ou sur sa page de l’App Store, jamais le prix, le produit, la transaction ni le compte Apple. Jamais votre nom ni rien de ce que vous avez saisi."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "כל אירוע כולל מזהה אקראי של ההתקנה הזו, כמה זמן עבר מאז ש-Pocketd הותקן, התוכנית שלך, דגם ה-iPhone, גרסאות iOS ו-Pocketd, סוג הרשת, והאם נעשה שימוש בתצוגה כהה, בטקסט גדול יותר ובעדכונים. אירוע יכול להוסיף שם של מוח, גודל, זמן, אורך משוער או סיבה לכשל. אירועי רכישה מוסיפים את התוצאה ואת המקום שבו הרכישה התחילה — ב-Pocketd או בדף שלו ב-App Store — אך לעולם לא את המחיר, המוצר, העסקה או חשבון Apple. דו״ח קריסה מוסיף היכן בקוד של Pocketd או של iOS הפעולה נעצרה, ומדוע. לעולם לא את השם שלך או משהו שהוקלד."
+            "value" : "כל אירוע כולל מזהה אקראי של ההתקנה הזו, כמה זמן עבר מאז ש-Pocketd הותקן, התוכנית שלך, דגם ה-iPhone, גרסאות iOS ו-Pocketd, סוג הרשת, והאם נעשה שימוש בתצוגה כהה, בטקסט גדול יותר ובעדכונים. אירוע יכול להוסיף שם של מוח, גודל, זמן, אורך משוער או סיבה לכשל. אירועי רכישה מוסיפים את התוצאה ואת המקום שבו הרכישה התחילה — ב-Pocketd או בדף שלו ב-App Store — אך לעולם לא את המחיר, המוצר, העסקה או חשבון Apple. לעולם לא את השם שלך או משהו שהוקלד."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "हर घटना में इस इंस्टॉल की एक रैंडम आईडी, Pocketd को इंस्टॉल हुए कितना समय हुआ, आपका प्लान, iPhone का मॉडल, iOS और Pocketd के वर्शन, नेटवर्क की क़िस्म, और यह होता है कि आप डार्क मोड, बड़े टेक्स्ट और सूचनाओं का इस्तेमाल करते हैं या नहीं। किसी घटना में दिमाग़ का नाम, कोई आकार, कोई समय, मोटे तौर पर कोई अवधि, या किसी चीज़ के विफल होने की वजह भी जुड़ सकती है। ख़रीदारी की घटनाओं में नतीजा और यह जुड़ता है कि ख़रीदारी Pocketd में शुरू हुई या उसके App Store पेज पर, कभी क़ीमत, प्रोडक्ट, लेन-देन या Apple खाता नहीं। क्रैश रिपोर्ट में यह जुड़ता है कि Pocketd या iOS के कोड में कहाँ और क्यों रुका। आपका नाम या आपने जो कुछ टाइप किया, वह कभी नहीं।"
+            "value" : "हर घटना में इस इंस्टॉल की एक रैंडम आईडी, Pocketd को इंस्टॉल हुए कितना समय हुआ, आपका प्लान, iPhone का मॉडल, iOS और Pocketd के वर्शन, नेटवर्क की क़िस्म, और यह होता है कि आप डार्क मोड, बड़े टेक्स्ट और सूचनाओं का इस्तेमाल करते हैं या नहीं। किसी घटना में दिमाग़ का नाम, कोई आकार, कोई समय, मोटे तौर पर कोई अवधि, या किसी चीज़ के विफल होने की वजह भी जुड़ सकती है। ख़रीदारी की घटनाओं में नतीजा और यह जुड़ता है कि ख़रीदारी Pocketd में शुरू हुई या उसके App Store पेज पर, कभी क़ीमत, प्रोडक्ट, लेन-देन या Apple खाता नहीं। आपका नाम या आपने जो कुछ टाइप किया, वह कभी नहीं।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Svaki događaj sadrži nasumični ID ove instalacije, koliko je prošlo od instalacije aplikacije Pocketd, vaš plan, model iPhonea, verzije sustava iOS i aplikacije Pocketd, vrstu mreže te koristite li tamni način rada, veći tekst i obavijesti. Događaj može dodati naziv mozga, veličinu, vrijeme, približno trajanje ili razlog neuspjeha. Događaji kupnje dodaju ishod i je li kupnja započela u aplikaciji Pocketd ili na njezinoj stranici u trgovini App Store, nikada cijenu, proizvod, transakciju ili Apple račun. Izvješće o rušenju dodaje gdje je izvršavanje u kodu aplikacije Pocketd ili sustava iOS stalo i zašto. Nikada vaše ime ni ništa što ste upisali."
+            "value" : "Svaki događaj sadrži nasumični ID ove instalacije, koliko je prošlo od instalacije aplikacije Pocketd, vaš plan, model iPhonea, verzije sustava iOS i aplikacije Pocketd, vrstu mreže te koristite li tamni način rada, veći tekst i obavijesti. Događaj može dodati naziv mozga, veličinu, vrijeme, približno trajanje ili razlog neuspjeha. Događaji kupnje dodaju ishod i je li kupnja započela u aplikaciji Pocketd ili na njezinoj stranici u trgovini App Store, nikada cijenu, proizvod, transakciju ili Apple račun. Nikada vaše ime ni ništa što ste upisali."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Minden esemény tartalmaz egy véletlenszerű azonosítót ehhez a telepítéshez, azt, hogy mennyi ideje telepítette a Pocketd-et, az Ön csomagját, az iPhone modelljét, az iOS és a Pocketd verzióját, a hálózat típusát, valamint azt, hogy használ-e sötét módot, nagyobb betűméretet és értesítéseket. Egy esemény kiegészülhet egy agy nevével, egy mérettel, egy idővel, egy hozzávetőleges hosszal vagy a hiba okával. A vásárlási események az eredményt és azt is tartalmazzák, hogy a vásárlás a Pocketd-ben vagy annak App Store-oldalán indult, az árat, a terméket, a tranzakciót vagy az Apple-fiókot soha. Az összeomlási jelentés azt rögzíti, hogy a Pocketd vagy az iOS kódjának mely pontján állt le, és miért. Az Ön nevét vagy bármit, amit begépelt, soha."
+            "value" : "Minden esemény tartalmaz egy véletlenszerű azonosítót ehhez a telepítéshez, azt, hogy mennyi ideje telepítette a Pocketd-et, az Ön csomagját, az iPhone modelljét, az iOS és a Pocketd verzióját, a hálózat típusát, valamint azt, hogy használ-e sötét módot, nagyobb betűméretet és értesítéseket. Egy esemény kiegészülhet egy agy nevével, egy mérettel, egy idővel, egy hozzávetőleges hosszal vagy a hiba okával. A vásárlási események az eredményt és azt is tartalmazzák, hogy a vásárlás a Pocketd-ben vagy annak App Store-oldalán indult, az árat, a terméket, a tranzakciót vagy az Apple-fiókot soha. Az Ön nevét vagy bármit, amit begépelt, soha."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Setiap peristiwa membawa ID acak untuk instalasi ini, sudah berapa lama Pocketd terpasang, paket Anda, model iPhone, versi iOS dan Pocketd, jenis jaringan, serta apakah Anda memakai mode gelap, teks lebih besar, dan notifikasi. Sebuah peristiwa dapat menambahkan nama otak, ukuran, waktu, perkiraan durasi, atau alasan sesuatu gagal. Peristiwa pembelian menambahkan hasilnya dan apakah pembelian dimulai di Pocketd atau di halaman App Store-nya, tidak pernah harga, produk, transaksi, atau Akun Apple. Laporan crash menambahkan bagian kode Pocketd atau iOS tempat app berhenti, dan penyebabnya. Tidak pernah nama Anda atau apa pun yang Anda ketik."
+            "value" : "Setiap peristiwa membawa ID acak untuk instalasi ini, sudah berapa lama Pocketd terpasang, paket Anda, model iPhone, versi iOS dan Pocketd, jenis jaringan, serta apakah Anda memakai mode gelap, teks lebih besar, dan notifikasi. Sebuah peristiwa dapat menambahkan nama otak, ukuran, waktu, perkiraan durasi, atau alasan sesuatu gagal. Peristiwa pembelian menambahkan hasilnya dan apakah pembelian dimulai di Pocketd atau di halaman App Store-nya, tidak pernah harga, produk, transaksi, atau Akun Apple. Tidak pernah nama Anda atau apa pun yang Anda ketik."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ogni evento include un ID casuale di questa installazione, da quanto tempo Pocketd è installato, il tuo piano, il modello di iPhone, le versioni di iOS e di Pocketd, il tipo di rete e se usi l’aspetto scuro, il testo più grande e le notifiche. Un evento può aggiungere il nome di un cervello, una dimensione, un’ora, una durata approssimativa o il motivo di un errore. Gli eventi di acquisto aggiungono l’esito e se l’acquisto è iniziato in Pocketd o dalla sua pagina dell’App Store, mai il prezzo, il prodotto, la transazione o l’Apple Account. Un report di crash aggiunge il punto del codice di Pocketd o di iOS in cui si è fermato e il motivo. Mai il tuo nome né nulla di ciò che hai digitato."
+            "value" : "Ogni evento include un ID casuale di questa installazione, da quanto tempo Pocketd è installato, il tuo piano, il modello di iPhone, le versioni di iOS e di Pocketd, il tipo di rete e se usi l’aspetto scuro, il testo più grande e le notifiche. Un evento può aggiungere il nome di un cervello, una dimensione, un’ora, una durata approssimativa o il motivo di un errore. Gli eventi di acquisto aggiungono l’esito e se l’acquisto è iniziato in Pocketd o dalla sua pagina dell’App Store, mai il prezzo, il prodotto, la transazione o l’Apple Account. Mai il tuo nome né nulla di ciò che hai digitato."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "すべてのイベントには、このインストール用のランダムなID、Pocketdをインストールしてからの経過時間、プラン、iPhoneのモデル、iOSとPocketdのバージョン、ネットワークの種類、そしてダークモード、大きな文字、通知を使っているかどうかが含まれます。イベントには、ブレインの名前、サイズ、時間、おおよその長さ、または何かが失敗した理由が追加されることがあります。購入イベントには、結果と、購入がPocketd内で始まったかApp Storeのページで始まったかが追加されますが、価格、製品、トランザクション、Apple Accountが含まれることはありません。クラッシュレポートには、PocketdまたはiOSのコードのどこで停止したか、その理由が追加されます。あなたの名前や入力した内容が含まれることはありません。"
+            "value" : "すべてのイベントには、このインストール用のランダムなID、Pocketdをインストールしてからの経過時間、プラン、iPhoneのモデル、iOSとPocketdのバージョン、ネットワークの種類、そしてダークモード、大きな文字、通知を使っているかどうかが含まれます。イベントには、ブレインの名前、サイズ、時間、おおよその長さ、または何かが失敗した理由が追加されることがあります。購入イベントには、結果と、購入がPocketd内で始まったかApp Storeのページで始まったかが追加されますが、価格、製品、トランザクション、Apple Accountが含まれることはありません。あなたの名前や入力した内容が含まれることはありません。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "모든 이벤트에는 이 설치의 임의 ID, Pocketd를 설치한 지 얼마나 됐는지, 요금제, iPhone 모델, iOS 및 Pocketd 버전, 네트워크 종류, 다크 모드·큰 텍스트·알림 사용 여부가 포함돼요. 이벤트에는 브레인 이름, 크기, 시간, 대략적인 길이, 또는 실패 이유가 추가될 수 있어요. 구입 이벤트에는 결과와 구입이 Pocketd에서 시작됐는지 App Store 페이지에서 시작됐는지가 추가되며, 가격, 제품, 거래, Apple 계정은 절대 포함되지 않아요. 충돌 보고서에는 Pocketd 또는 iOS 코드의 어디에서 왜 멈췄는지가 추가돼요. 이름이나 입력한 내용은 절대 포함되지 않아요."
+            "value" : "모든 이벤트에는 이 설치의 임의 ID, Pocketd를 설치한 지 얼마나 됐는지, 요금제, iPhone 모델, iOS 및 Pocketd 버전, 네트워크 종류, 다크 모드·큰 텍스트·알림 사용 여부가 포함돼요. 이벤트에는 브레인 이름, 크기, 시간, 대략적인 길이, 또는 실패 이유가 추가될 수 있어요. 구입 이벤트에는 결과와 구입이 Pocketd에서 시작됐는지 App Store 페이지에서 시작됐는지가 추가되며, 가격, 제품, 거래, Apple 계정은 절대 포함되지 않아요. 이름이나 입력한 내용은 절대 포함되지 않아요."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Setiap peristiwa membawa ID rawak untuk pemasangan ini, sudah berapa lama Pocketd dipasang, pelan anda, model iPhone, versi iOS dan Pocketd, jenis rangkaian, dan sama ada anda menggunakan mod gelap, teks lebih besar dan pemberitahuan. Sesuatu peristiwa boleh menambah nama otak, saiz, masa, panjang kasar, atau sebab sesuatu gagal. Peristiwa pembelian menambah hasilnya dan sama ada pembelian bermula dalam Pocketd atau pada halaman App Store-nya, tidak pernah harga, produk, transaksi atau Akaun Apple. Laporan ranap menambah di mana dalam kod Pocketd atau iOS ia berhenti, dan mengapa. Tidak pernah merangkumi nama anda atau apa-apa yang anda taip."
+            "value" : "Setiap peristiwa membawa ID rawak untuk pemasangan ini, sudah berapa lama Pocketd dipasang, pelan anda, model iPhone, versi iOS dan Pocketd, jenis rangkaian, dan sama ada anda menggunakan mod gelap, teks lebih besar dan pemberitahuan. Sesuatu peristiwa boleh menambah nama otak, saiz, masa, panjang kasar, atau sebab sesuatu gagal. Peristiwa pembelian menambah hasilnya dan sama ada pembelian bermula dalam Pocketd atau pada halaman App Store-nya, tidak pernah harga, produk, transaksi atau Akaun Apple. Tidak pernah merangkumi nama anda atau apa-apa yang anda taip."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hver hendelse inneholder en tilfeldig ID for denne installasjonen, hvor lenge det er siden Pocketd ble installert, planen din, iPhone-modellen, iOS- og Pocketd-versjonene, typen nettverk, og om du bruker mørk modus, større tekst og varsler. En hendelse kan i tillegg ha med navnet på en hjerne, en størrelse, et tidspunkt, en omtrentlig lengde eller en årsak til at noe mislyktes. Kjøpshendelser har i tillegg med utfallet og om kjøpet startet i Pocketd eller på appens App Store-side, aldri prisen, produktet, transaksjonen eller Apple-kontoen. En krasjrapport har i tillegg med hvor i koden til Pocketd eller iOS den stoppet, og hvorfor. Aldri navnet ditt eller noe du har skrevet."
+            "value" : "Hver hendelse inneholder en tilfeldig ID for denne installasjonen, hvor lenge det er siden Pocketd ble installert, planen din, iPhone-modellen, iOS- og Pocketd-versjonene, typen nettverk, og om du bruker mørk modus, større tekst og varsler. En hendelse kan i tillegg ha med navnet på en hjerne, en størrelse, et tidspunkt, en omtrentlig lengde eller en årsak til at noe mislyktes. Kjøpshendelser har i tillegg med utfallet og om kjøpet startet i Pocketd eller på appens App Store-side, aldri prisen, produktet, transaksjonen eller Apple-kontoen. Aldri navnet ditt eller noe du har skrevet."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elke gebeurtenis bevat een willekeurige ID voor deze installatie, hoe lang geleden Pocketd is geïnstalleerd, je pakket, het iPhone-model, de versies van iOS en Pocketd, het soort netwerk en of je de donkere modus, grotere tekst en meldingen gebruikt. Een gebeurtenis kan de naam van een brein, een grootte, een tijd, een globale lengte of de reden van een mislukking toevoegen. Aankoopgebeurtenissen voegen de uitkomst toe en of de aankoop in Pocketd of op de App Store-pagina is begonnen, nooit de prijs, het product, de transactie of het Apple Account. Een crashrapport voegt toe waar in de code van Pocketd of iOS het is gestopt, en waarom. Nooit je naam of iets wat je hebt getypt."
+            "value" : "Elke gebeurtenis bevat een willekeurige ID voor deze installatie, hoe lang geleden Pocketd is geïnstalleerd, je pakket, het iPhone-model, de versies van iOS en Pocketd, het soort netwerk en of je de donkere modus, grotere tekst en meldingen gebruikt. Een gebeurtenis kan de naam van een brein, een grootte, een tijd, een globale lengte of de reden van een mislukking toevoegen. Aankoopgebeurtenissen voegen de uitkomst toe en of de aankoop in Pocketd of op de App Store-pagina is begonnen, nooit de prijs, het product, de transactie of het Apple Account. Nooit je naam of iets wat je hebt getypt."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Każde zdarzenie zawiera losowy identyfikator tej instalacji, czas, jaki minął od instalacji Pocketd, Twój plan, model iPhone’a, wersje iOS i Pocketd, rodzaj sieci oraz informację, czy używasz trybu ciemnego, większego tekstu i powiadomień. Zdarzenie może dodawać nazwę mózgu, rozmiar, czas, przybliżoną długość lub przyczynę niepowodzenia. Zdarzenia zakupu dodają wynik oraz to, czy zakup rozpoczął się w Pocketd, czy na jego stronie w App Store — nigdy ceny, produktu, transakcji ani konta Apple. Raport o awarii dodaje, w którym miejscu kodu Pocketd lub iOS nastąpiło zatrzymanie, i dlaczego. Nigdy nie zawiera Twojego imienia ani niczego, co wpisano."
+            "value" : "Każde zdarzenie zawiera losowy identyfikator tej instalacji, czas, jaki minął od instalacji Pocketd, Twój plan, model iPhone’a, wersje iOS i Pocketd, rodzaj sieci oraz informację, czy używasz trybu ciemnego, większego tekstu i powiadomień. Zdarzenie może dodawać nazwę mózgu, rozmiar, czas, przybliżoną długość lub przyczynę niepowodzenia. Zdarzenia zakupu dodają wynik oraz to, czy zakup rozpoczął się w Pocketd, czy na jego stronie w App Store — nigdy ceny, produktu, transakcji ani konta Apple. Nigdy nie zawiera Twojego imienia ani niczego, co wpisano."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cada evento leva um ID aleatório desta instalação, há quanto tempo o Pocketd foi instalado, seu plano, o modelo do iPhone, as versões do iOS e do Pocketd, o tipo de rede e se você usa modo escuro, texto maior e notificações. Um evento pode acrescentar o nome de um cérebro, um tamanho, um tempo, uma duração aproximada ou o motivo de uma falha. Os eventos de compra acrescentam o resultado e se a compra começou no Pocketd ou na página dele na App Store, nunca o preço, o produto, a transação nem a Conta Apple. Um relatório de falha acrescenta em que ponto do código do Pocketd ou do iOS ele parou, e por quê. Nunca seu nome nem nada que você digitou."
+            "value" : "Cada evento leva um ID aleatório desta instalação, há quanto tempo o Pocketd foi instalado, seu plano, o modelo do iPhone, as versões do iOS e do Pocketd, o tipo de rede e se você usa modo escuro, texto maior e notificações. Um evento pode acrescentar o nome de um cérebro, um tamanho, um tempo, uma duração aproximada ou o motivo de uma falha. Os eventos de compra acrescentam o resultado e se a compra começou no Pocketd ou na página dele na App Store, nunca o preço, o produto, a transação nem a Conta Apple. Nunca seu nome nem nada que você digitou."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cada evento inclui um ID aleatório desta instalação, há quanto tempo o Pocketd foi instalado, o seu plano, o modelo do iPhone, as versões do iOS e do Pocketd, o tipo de rede e se usa o modo escuro, texto maior e notificações. Um evento pode acrescentar o nome de um cérebro, um tamanho, uma hora, uma duração aproximada ou o motivo de uma falha. Os eventos de compra acrescentam o resultado e se a compra começou no Pocketd ou na sua página da App Store, nunca o preço, o produto, a transação ou a Conta Apple. Um relatório de falhas acrescenta onde, no código do Pocketd ou do iOS, parou e porquê. Nunca o seu nome nem nada do que escreveu."
+            "value" : "Cada evento inclui um ID aleatório desta instalação, há quanto tempo o Pocketd foi instalado, o seu plano, o modelo do iPhone, as versões do iOS e do Pocketd, o tipo de rede e se usa o modo escuro, texto maior e notificações. Um evento pode acrescentar o nome de um cérebro, um tamanho, uma hora, uma duração aproximada ou o motivo de uma falha. Os eventos de compra acrescentam o resultado e se a compra começou no Pocketd ou na sua página da App Store, nunca o preço, o produto, a transação ou a Conta Apple. Nunca o seu nome nem nada do que escreveu."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fiecare eveniment conține un ID aleatoriu al acestei instalări, de cât timp este instalat Pocketd, planul dvs., modelul de iPhone, versiunile iOS și Pocketd, tipul de rețea și dacă folosiți modul întunecat, textul mai mare și notificările. Un eveniment poate adăuga numele unui creier, o dimensiune, un moment, o durată aproximativă sau motivul pentru care ceva a eșuat. Evenimentele de achiziție adaugă rezultatul și dacă achiziția a început în Pocketd sau pe pagina sa din App Store, niciodată prețul, produsul, tranzacția sau contul Apple. Un raport de blocare adaugă locul din codul Pocketd sau iOS în care s-a oprit aplicația și motivul. Niciodată numele dvs. sau ceva ce ați scris."
+            "value" : "Fiecare eveniment conține un ID aleatoriu al acestei instalări, de cât timp este instalat Pocketd, planul dvs., modelul de iPhone, versiunile iOS și Pocketd, tipul de rețea și dacă folosiți modul întunecat, textul mai mare și notificările. Un eveniment poate adăuga numele unui creier, o dimensiune, un moment, o durată aproximativă sau motivul pentru care ceva a eșuat. Evenimentele de achiziție adaugă rezultatul și dacă achiziția a început în Pocketd sau pe pagina sa din App Store, niciodată prețul, produsul, tranzacția sau contul Apple. Niciodată numele dvs. sau ceva ce ați scris."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Каждое событие содержит случайный идентификатор этой установки, как давно установлен Pocketd, ваш тарифный план, модель iPhone, версии iOS и Pocketd, тип сети и то, используете ли вы тёмную тему, увеличенный текст и уведомления. К событию могут добавляться название мозга, размер, время, примерная длительность или причина сбоя. События покупки добавляют результат и то, началась ли покупка в Pocketd или на странице в App Store, но никогда — цену, продукт, транзакцию или аккаунт Apple. Отчёт о сбое добавляет, в каком месте кода Pocketd или iOS произошла остановка, и почему. Никогда — ваше имя и всё, что вы вводили."
+            "value" : "Каждое событие содержит случайный идентификатор этой установки, как давно установлен Pocketd, ваш тарифный план, модель iPhone, версии iOS и Pocketd, тип сети и то, используете ли вы тёмную тему, увеличенный текст и уведомления. К событию могут добавляться название мозга, размер, время, примерная длительность или причина сбоя. События покупки добавляют результат и то, началась ли покупка в Pocketd или на странице в App Store, но никогда — цену, продукт, транзакцию или аккаунт Apple. Никогда — ваше имя и всё, что вы вводили."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Každá udalosť obsahuje náhodné ID tejto inštalácie, ako dávno sa Pocketd nainštaloval, váš plán, model iPhone, verzie iOS a Pocketd, druh siete a to, či používate tmavý režim, väčší text a hlásenia. K udalosti sa môže pridať názov mozgu, veľkosť, čas, približná dĺžka alebo dôvod, prečo niečo zlyhalo. Udalosti nákupu pridávajú výsledok a to, či nákup začal v aplikácii Pocketd alebo na jej stránke v App Store, nikdy však cenu, produkt, transakciu ani Apple účet. Správa o páde pridáva miesto v kóde Pocketd alebo iOS, kde sa aplikácia zastavila, a dôvod. Nikdy vaše meno ani nič, čo ste napísali."
+            "value" : "Každá udalosť obsahuje náhodné ID tejto inštalácie, ako dávno sa Pocketd nainštaloval, váš plán, model iPhone, verzie iOS a Pocketd, druh siete a to, či používate tmavý režim, väčší text a hlásenia. K udalosti sa môže pridať názov mozgu, veľkosť, čas, približná dĺžka alebo dôvod, prečo niečo zlyhalo. Udalosti nákupu pridávajú výsledok a to, či nákup začal v aplikácii Pocketd alebo na jej stránke v App Store, nikdy však cenu, produkt, transakciu ani Apple účet. Nikdy vaše meno ani nič, čo ste napísali."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Varje händelse innehåller ett slumpmässigt ID för den här installationen, hur länge sedan Pocketd installerades, din plan, iPhone-modellen, iOS- och Pocketd-versionerna, typen av nätverk och om du använder mörkt läge, större text och notiser. En händelse kan även innehålla namnet på en hjärna, en storlek, en tid, en ungefärlig längd eller en orsak till att något misslyckades. Köphändelser lägger till utfallet och om köpet började i Pocketd eller på dess sida i App Store, aldrig priset, produkten, transaktionen eller Apple-kontot. En kraschrapport lägger till var i koden för Pocketd eller iOS den stannade, och varför. Aldrig ditt namn eller något du har skrivit."
+            "value" : "Varje händelse innehåller ett slumpmässigt ID för den här installationen, hur länge sedan Pocketd installerades, din plan, iPhone-modellen, iOS- och Pocketd-versionerna, typen av nätverk och om du använder mörkt läge, större text och notiser. En händelse kan även innehålla namnet på en hjärna, en storlek, en tid, en ungefärlig längd eller en orsak till att något misslyckades. Köphändelser lägger till utfallet och om köpet började i Pocketd eller på dess sida i App Store, aldrig priset, produkten, transaktionen eller Apple-kontot. Aldrig ditt namn eller något du har skrivit."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ทุกเหตุการณ์มีรหัสสุ่มของการติดตั้งนี้ ระยะเวลาที่ติดตั้ง Pocketd มาแล้ว แผนการใช้งานของคุณ รุ่น iPhone เวอร์ชัน iOS และ Pocketd ประเภทของเครือข่าย และว่าคุณใช้โหมดมืด ข้อความขนาดใหญ่ และการแจ้งเตือนหรือไม่ บางเหตุการณ์อาจเพิ่มชื่อสมอง ขนาด เวลา ความยาวโดยประมาณ หรือเหตุผลที่บางอย่างล้มเหลว เหตุการณ์การซื้อจะเพิ่มผลลัพธ์และว่าการซื้อเริ่มใน Pocketd หรือบนหน้า App Store แต่ไม่เคยมีราคา ผลิตภัณฑ์ ธุรกรรม หรือบัญชี Apple รายงานข้อขัดข้องจะเพิ่มตำแหน่งในโค้ดของ Pocketd หรือ iOS ที่หยุดทำงาน และสาเหตุ ไม่เคยมีชื่อของคุณหรือสิ่งที่คุณพิมพ์"
+            "value" : "ทุกเหตุการณ์มีรหัสสุ่มของการติดตั้งนี้ ระยะเวลาที่ติดตั้ง Pocketd มาแล้ว แผนการใช้งานของคุณ รุ่น iPhone เวอร์ชัน iOS และ Pocketd ประเภทของเครือข่าย และว่าคุณใช้โหมดมืด ข้อความขนาดใหญ่ และการแจ้งเตือนหรือไม่ บางเหตุการณ์อาจเพิ่มชื่อสมอง ขนาด เวลา ความยาวโดยประมาณ หรือเหตุผลที่บางอย่างล้มเหลว เหตุการณ์การซื้อจะเพิ่มผลลัพธ์และว่าการซื้อเริ่มใน Pocketd หรือบนหน้า App Store แต่ไม่เคยมีราคา ผลิตภัณฑ์ ธุรกรรม หรือบัญชี Apple ไม่เคยมีชื่อของคุณหรือสิ่งที่คุณพิมพ์"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Her olay; bu kurulum için rastgele bir kimlik, Pocketd’in ne kadar önce kurulduğu, planınız, iPhone modeli, iOS ve Pocketd sürümleri, ağ türü ve koyu mod, daha büyük metin ve bildirimleri kullanıp kullanmadığınız bilgilerini taşır. Bir olay; bir beynin adını, bir boyutu, bir zamanı, yaklaşık bir uzunluğu veya bir şeyin neden başarısız olduğunu ekleyebilir. Satın alma olayları sonucu ve satın almanın Pocketd’de mi yoksa App Store sayfasında mı başladığını ekler; fiyatı, ürünü, işlemi veya Apple Hesabı’nı asla. Bir çökme raporu, Pocketd’in veya iOS’in kodunda nerede ve neden durduğunu ekler. Adınızı veya yazdığınız hiçbir şeyi asla içermez."
+            "value" : "Her olay; bu kurulum için rastgele bir kimlik, Pocketd’in ne kadar önce kurulduğu, planınız, iPhone modeli, iOS ve Pocketd sürümleri, ağ türü ve koyu mod, daha büyük metin ve bildirimleri kullanıp kullanmadığınız bilgilerini taşır. Bir olay; bir beynin adını, bir boyutu, bir zamanı, yaklaşık bir uzunluğu veya bir şeyin neden başarısız olduğunu ekleyebilir. Satın alma olayları sonucu ve satın almanın Pocketd’de mi yoksa App Store sayfasında mı başladığını ekler; fiyatı, ürünü, işlemi veya Apple Hesabı’nı asla. Adınızı veya yazdığınız hiçbir şeyi asla içermez."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Кожна подія містить випадковий ідентифікатор цього встановлення, час, що минув від встановлення Pocketd, ваш план, модель iPhone, версії iOS і Pocketd, тип мережі та те, чи ви користуєтеся темним режимом, більшим текстом і сповіщеннями. Подія може додавати назву мозку, розмір, час, приблизну тривалість або причину збою. Події покупок додають результат і те, чи покупку розпочато в Pocketd, чи на її сторінці в App Store, але ніколи ціну, товар, транзакцію чи обліковий запис Apple. Звіт про збій додає, де саме в коді Pocketd або iOS сталася зупинка, і чому. Ніколи — ваше імʼя чи будь-що, що ви вводили."
+            "value" : "Кожна подія містить випадковий ідентифікатор цього встановлення, час, що минув від встановлення Pocketd, ваш план, модель iPhone, версії iOS і Pocketd, тип мережі та те, чи ви користуєтеся темним режимом, більшим текстом і сповіщеннями. Подія може додавати назву мозку, розмір, час, приблизну тривалість або причину збою. Події покупок додають результат і те, чи покупку розпочато в Pocketd, чи на її сторінці в App Store, але ніколи ціну, товар, транзакцію чи обліковий запис Apple. Ніколи — ваше імʼя чи будь-що, що ви вводили."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mỗi sự kiện đều kèm một mã ngẫu nhiên của bản cài đặt này, thời gian đã cài Pocketd, gói của bạn, kiểu iPhone, phiên bản iOS và Pocketd, loại mạng, và việc bạn có dùng chế độ tối, cỡ chữ lớn hơn và thông báo hay không. Một sự kiện có thể thêm tên của một bộ não, một kích thước, một thời điểm, một độ dài ước chừng, hoặc lý do có việc bị lỗi. Các sự kiện mua hàng thêm kết quả và việc giao dịch bắt đầu trong Pocketd hay trên trang App Store của nó, không bao giờ có giá, sản phẩm, giao dịch hay Tài khoản Apple. Báo cáo sự cố thêm vị trí trong mã của Pocketd hoặc iOS nơi nó dừng, và lý do. Không bao giờ có tên của bạn hay bất cứ thứ gì bạn đã nhập."
+            "value" : "Mỗi sự kiện đều kèm một mã ngẫu nhiên của bản cài đặt này, thời gian đã cài Pocketd, gói của bạn, kiểu iPhone, phiên bản iOS và Pocketd, loại mạng, và việc bạn có dùng chế độ tối, cỡ chữ lớn hơn và thông báo hay không. Một sự kiện có thể thêm tên của một bộ não, một kích thước, một thời điểm, một độ dài ước chừng, hoặc lý do có việc bị lỗi. Các sự kiện mua hàng thêm kết quả và việc giao dịch bắt đầu trong Pocketd hay trên trang App Store của nó, không bao giờ có giá, sản phẩm, giao dịch hay Tài khoản Apple. Không bao giờ có tên của bạn hay bất cứ thứ gì bạn đã nhập."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "每个事件都带有此安装的随机 ID、Pocketd 已安装多久、你的方案、iPhone 型号、iOS 和 Pocketd 的版本、网络类型，以及你是否使用深色模式、较大字体和通知。事件还可能附带大脑的名称、大小、时间、大致时长，或某件事失败的原因。购买事件会附带结果，以及购买是在 Pocketd 内还是在其 App Store 页面发起的，但绝不包含价格、产品、交易或 Apple账户。崩溃报告会附带它在 Pocketd 或 iOS 代码中的停止位置及原因。绝不包含你的名字或你输入的任何内容。"
+            "value" : "每个事件都带有此安装的随机 ID、Pocketd 已安装多久、你的方案、iPhone 型号、iOS 和 Pocketd 的版本、网络类型，以及你是否使用深色模式、较大字体和通知。事件还可能附带大脑的名称、大小、时间、大致时长，或某件事失败的原因。购买事件会附带结果，以及购买是在 Pocketd 内还是在其 App Store 页面发起的，但绝不包含价格、产品、交易或 Apple账户。绝不包含你的名字或你输入的任何内容。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "每個事件都帶有這次安裝的隨機 ID、Pocketd 安裝了多久、你的方案、iPhone 機型、iOS 與 Pocketd 的版本、網路類型，以及你是否使用深色模式、放大文字與通知。事件還可能附上大腦的名稱、大小、時間、大致長度，或某項操作失敗的原因。購買事件會附上結果，以及購買是從 Pocketd 還是從其 App Store 頁面開始，絕不包含價格、產品、交易或 Apple 帳號。當機報告會附上它在 Pocketd 或 iOS 程式碼中的哪個位置停止，以及原因。絕不包含你的姓名或你輸入的任何內容。"
+            "value" : "每個事件都帶有這次安裝的隨機 ID、Pocketd 安裝了多久、你的方案、iPhone 機型、iOS 與 Pocketd 的版本、網路類型，以及你是否使用深色模式、放大文字與通知。事件還可能附上大腦的名稱、大小、時間、大致長度，或某項操作失敗的原因。購買事件會附上結果，以及購買是從 Pocketd 還是從其 App Store 頁面開始，絕不包含價格、產品、交易或 Apple 帳號。絕不包含你的姓名或你輸入的任何內容。"
           }
         }
       }
@@ -127838,205 +127838,205 @@
         }
       }
     },
-    "There's no Pocketd account or sign-in, and Pocketd doesn't run its own cloud service. If Pocketd crashes, a report is sent with the usage data, unless you've turned that off." : {
+    "There's no Pocketd account or sign-in, and Pocketd doesn't run its own cloud service." : {
       "comment" : "Status, keep short · StoredDataAudit",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لا يوجد حساب Pocketd ولا تسجيل دخول، ولا يشغّل Pocketd خدمة سحابية خاصة به. وإذا تعطل Pocketd، يُرسل تقرير مع بيانات الاستخدام، ما لم تكن قد أوقفت ذلك."
+            "value" : "لا يوجد حساب Pocketd ولا تسجيل دخول، ولا يشغّل Pocketd خدمة سحابية خاصة به."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No hi ha cap compte ni inici de sessió de Pocketd, i Pocketd no té el seu propi servei al núvol. Si Pocketd falla, s’envia un informe amb les dades d’ús, tret que ho hagis desactivat."
+            "value" : "No hi ha cap compte ni inici de sessió de Pocketd, i Pocketd no té el seu propi servei al núvol."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Neexistuje žádný účet Pocketd ani přihlášení a Pocketd neprovozuje vlastní cloudovou službu. Pokud Pocketd spadne, odešle se hlášení spolu s údaji o používání – ledaže jste to vypnuli."
+            "value" : "Neexistuje žádný účet Pocketd ani přihlášení a Pocketd neprovozuje vlastní cloudovou službu."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der er ingen Pocketd-konto eller login, og Pocketd driver ikke sin egen cloudtjeneste. Hvis Pocketd går ned, sendes en rapport sammen med brugsdata, medmindre du har slået det fra."
+            "value" : "Der er ingen Pocketd-konto eller login, og Pocketd driver ikke sin egen cloudtjeneste."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Es gibt kein Pocketd-Konto und keine Anmeldung, und Pocketd betreibt keinen eigenen Cloud-Dienst. Wenn Pocketd abstürzt, wird ein Bericht zusammen mit den Nutzungsdaten gesendet, sofern du das nicht ausgeschaltet hast."
+            "value" : "Es gibt kein Pocketd-Konto und keine Anmeldung, und Pocketd betreibt keinen eigenen Cloud-Dienst."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Δεν υπάρχει λογαριασμός ή σύνδεση στο Pocketd και το Pocketd δεν διαθέτει δική του υπηρεσία cloud. Αν το Pocketd καταρρεύσει, στέλνεται μια αναφορά μαζί με τα δεδομένα χρήσης, εκτός αν το έχετε απενεργοποιήσει."
+            "value" : "Δεν υπάρχει λογαριασμός ή σύνδεση στο Pocketd και το Pocketd δεν διαθέτει δική του υπηρεσία cloud."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No hay cuenta de Pocketd ni inicio de sesión, y Pocketd no opera su propio servicio en la nube. Si Pocketd se cierra inesperadamente, se envía un informe junto con los datos de uso, a menos que lo hayas desactivado."
+            "value" : "No hay cuenta de Pocketd ni inicio de sesión, y Pocketd no opera su propio servicio en la nube."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd-tiliä tai kirjautumista ei ole, eikä Pocketd ylläpidä omaa pilvipalvelua. Jos Pocketd kaatuu, raportti lähetetään käyttötietojen mukana, ellet ole kytkenyt niitä pois päältä."
+            "value" : "Pocketd-tiliä tai kirjautumista ei ole, eikä Pocketd ylläpidä omaa pilvipalvelua."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il n’y a ni compte Pocketd ni connexion, et Pocketd n’exploite pas son propre service cloud. Si Pocketd plante, un rapport est envoyé avec les données d’utilisation, sauf si vous avez désactivé cette option."
+            "value" : "Il n’y a ni compte Pocketd ni connexion, et Pocketd n’exploite pas son propre service cloud."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "אין חשבון או התחברות ל-Pocketd, ו-Pocketd אינו מפעיל שירות ענן משלו. אם Pocketd קורס, נשלח דו״ח יחד עם נתוני השימוש, אלא אם כיבית זאת."
+            "value" : "אין חשבון או התחברות ל-Pocketd, ו-Pocketd אינו מפעיל שירות ענן משלו."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "कोई Pocketd खाता या साइन-इन नहीं है, और Pocketd अपनी कोई क्लाउड सेवा नहीं चलाता। अगर Pocketd क्रैश होता है, तो इस्तेमाल के डेटा के साथ एक रिपोर्ट भेजी जाती है, जब तक कि आपने इसे बंद न किया हो।"
+            "value" : "कोई Pocketd खाता या साइन-इन नहीं है, और Pocketd अपनी कोई क्लाउड सेवा नहीं चलाता।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ne postoji račun za Pocketd ni prijava, a Pocketd ne vodi vlastitu uslugu u oblaku. Ako Pocketd prestane raditi, izvješće se šalje zajedno s podacima o korištenju, osim ako ste to isključili."
+            "value" : "Ne postoji račun za Pocketd ni prijava, a Pocketd ne vodi vlastitu uslugu u oblaku."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nincs Pocketd-fiók vagy bejelentkezés, és a Pocketd nem üzemeltet saját felhőszolgáltatást. Ha a Pocketd összeomlik, jelentés kerül elküldésre a használati adatokkal együtt, hacsak ki nem kapcsolta."
+            "value" : "Nincs Pocketd-fiók vagy bejelentkezés, és a Pocketd nem üzemeltet saját felhőszolgáltatást."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tidak ada akun atau proses masuk Pocketd, dan Pocketd tidak menjalankan layanan cloud sendiri. Jika Pocketd mengalami crash, laporan dikirim bersama data penggunaan, kecuali Anda telah menonaktifkannya."
+            "value" : "Tidak ada akun atau proses masuk Pocketd, dan Pocketd tidak menjalankan layanan cloud sendiri."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Non esiste alcun account o accesso a Pocketd, e Pocketd non gestisce un proprio servizio cloud. Se Pocketd va in crash, viene inviato un report insieme ai dati di utilizzo, a meno che tu non abbia disattivato questa opzione."
+            "value" : "Non esiste alcun account o accesso a Pocketd, e Pocketd non gestisce un proprio servizio cloud."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketdのアカウントやサインインはなく、Pocketdが独自のクラウドサービスを運営することもありません。Pocketdがクラッシュした場合は、オフにしていない限り、利用データとともにレポートが送信されます。"
+            "value" : "Pocketdのアカウントやサインインはなく、Pocketdが独自のクラウドサービスを運営することもありません。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd에는 계정이나 로그인이 없고, Pocketd가 자체 클라우드 서비스를 운영하지도 않아요. Pocketd가 충돌하면 사용 데이터와 함께 보고서가 전송돼요. 단, 사용 데이터 공유를 꺼 둔 경우는 제외예요."
+            "value" : "Pocketd에는 계정이나 로그인이 없고, Pocketd가 자체 클라우드 서비스를 운영하지도 않아요."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tiada akaun atau log masuk Pocketd, dan Pocketd tidak menjalankan perkhidmatan awannya sendiri. Jika Pocketd ranap, laporan dihantar bersama data penggunaan, kecuali anda telah mematikannya."
+            "value" : "Tiada akaun atau log masuk Pocketd, dan Pocketd tidak menjalankan perkhidmatan awannya sendiri."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Det finnes ingen Pocketd-konto eller pålogging, og Pocketd driver ikke sin egen skytjeneste. Hvis Pocketd krasjer, sendes en rapport sammen med bruksdataene, med mindre du har slått det av."
+            "value" : "Det finnes ingen Pocketd-konto eller pålogging, og Pocketd driver ikke sin egen skytjeneste."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Er is geen Pocketd-account of aanmelding, en Pocketd draait geen eigen cloudservice. Als Pocketd crasht, wordt een rapport meegestuurd met de gebruiksgegevens, tenzij je dat hebt uitgezet."
+            "value" : "Er is geen Pocketd-account of aanmelding, en Pocketd draait geen eigen cloudservice."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nie ma konta Pocketd ani logowania, a Pocketd nie prowadzi własnej usługi w chmurze. Jeśli Pocketd ulegnie awarii, raport jest wysyłany razem z danymi o użytkowaniu, chyba że to wyłączysz."
+            "value" : "Nie ma konta Pocketd ani logowania, a Pocketd nie prowadzi własnej usługi w chmurze."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Não há conta nem login no Pocketd, e o Pocketd não opera um serviço de nuvem próprio. Se o Pocketd falhar, um relatório é enviado junto com os dados de uso, a menos que você tenha desativado isso."
+            "value" : "Não há conta nem login no Pocketd, e o Pocketd não opera um serviço de nuvem próprio."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Não existe conta nem início de sessão no Pocketd, e o Pocketd não tem um serviço próprio na nuvem. Se o Pocketd falhar, é enviado um relatório com os dados de utilização, a menos que o tenha desativado."
+            "value" : "Não existe conta nem início de sessão no Pocketd, e o Pocketd não tem um serviço próprio na nuvem."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nu există cont Pocketd sau autentificare, iar Pocketd nu rulează propriul serviciu cloud. Dacă Pocketd se blochează, se trimite un raport împreună cu datele de utilizare, cu excepția cazului în care ați dezactivat această opțiune."
+            "value" : "Nu există cont Pocketd sau autentificare, iar Pocketd nu rulează propriul serviciu cloud."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "В Pocketd нет аккаунта и входа, и у Pocketd нет собственного облачного сервиса. Если в Pocketd происходит сбой, отчёт отправляется вместе с данными об использовании, если вы не отключили это."
+            "value" : "В Pocketd нет аккаунта и входа, и у Pocketd нет собственного облачного сервиса."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Neexistuje žiadny účet ani prihlásenie v Pocketd a Pocketd neprevádzkuje vlastnú cloudovú službu. Ak Pocketd spadne, odošle sa správa o páde spolu s údajmi o používaní, ak ste zdieľanie nevypli."
+            "value" : "Neexistuje žiadny účet ani prihlásenie v Pocketd a Pocketd neprevádzkuje vlastnú cloudovú službu."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Det finns inget Pocketd-konto eller någon inloggning, och Pocketd driver ingen egen molntjänst. Om Pocketd kraschar skickas en rapport tillsammans med användningsdata, om du inte har stängt av det."
+            "value" : "Det finns inget Pocketd-konto eller någon inloggning, och Pocketd driver ingen egen molntjänst."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ไม่มีบัญชีหรือการลงชื่อเข้าใช้ Pocketd และ Pocketd ไม่ได้ให้บริการคลาวด์ของตัวเอง หาก Pocketd ขัดข้อง จะมีการส่งรายงานพร้อมข้อมูลการใช้งาน เว้นแต่คุณจะปิดไว้"
+            "value" : "ไม่มีบัญชีหรือการลงชื่อเข้าใช้ Pocketd และ Pocketd ไม่ได้ให้บริการคลาวด์ของตัวเอง"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd hesabı veya oturum açma yoktur ve Pocketd kendi bulut hizmetini çalıştırmaz. Pocketd çökerse, bunu kapatmadıysanız kullanım verileriyle birlikte bir rapor gönderilir."
+            "value" : "Pocketd hesabı veya oturum açma yoktur ve Pocketd kendi bulut hizmetini çalıştırmaz."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "У Pocketd немає облікового запису чи входу, і Pocketd не має власної хмарної служби. Якщо Pocketd зазнає збою, звіт надсилається разом із даними про використання — крім випадків, коли ви це вимкнули."
+            "value" : "У Pocketd немає облікового запису чи входу, і Pocketd не має власної хмарної служби."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Không có tài khoản hay đăng nhập Pocketd, và Pocketd không vận hành dịch vụ đám mây riêng. Nếu Pocketd gặp sự cố, một báo cáo sẽ được gửi kèm dữ liệu sử dụng, trừ khi bạn đã tắt việc đó."
+            "value" : "Không có tài khoản hay đăng nhập Pocketd, và Pocketd không vận hành dịch vụ đám mây riêng."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "没有 Pocketd 账户或登录，Pocketd 也不运行自己的云服务。如果 Pocketd 崩溃，除非你已关闭，否则会随使用数据一起发送崩溃报告。"
+            "value" : "没有 Pocketd 账户或登录，Pocketd 也不运行自己的云服务。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "沒有 Pocketd 帳號或登入，Pocketd 也沒有自己的雲端服務。如果 Pocketd 當機，除非你已將其關閉，否則會連同使用資料一起傳送報告。"
+            "value" : "沒有 Pocketd 帳號或登入，Pocketd 也沒有自己的雲端服務。"
           }
         }
       }
@@ -145300,205 +145300,205 @@
         }
       }
     },
-    "Which features get used, how replies went, and crash reports. Never what you ask or what Pocketd reads." : {
+    "Which features get used and how replies went. Never what you ask or what Pocketd reads." : {
       "comment" : "Explanatory text · StoredDataAudit",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الميزات التي تُستخدم، وكيف سارت الردود، وتقارير الأعطال. ولا يتضمن أبدًا ما تسأل عنه أو ما يقرأه Pocketd."
+            "value" : "الميزات التي تُستخدم وكيف سارت الردود. ولا يتضمن أبدًا ما تسأل عنه أو ما يقرأه Pocketd."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quines funcions s’utilitzen, com han anat les respostes i els informes de fallades. Mai el que preguntes ni el que llegeix Pocketd."
+            "value" : "Quines funcions s’utilitzen i com han anat les respostes. Mai el que preguntes ni el que llegeix Pocketd."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Které funkce se používají, jak dopadly odpovědi a hlášení o pádech. Nikdy to, na co se ptáte nebo co Pocketd čte."
+            "value" : "Které funkce se používají a jak dopadly odpovědi. Nikdy to, na co se ptáte nebo co Pocketd čte."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hvilke funktioner der bruges, hvordan svarene gik, og nedbrudsrapporter. Aldrig det, du spørger om, eller det, Pocketd læser."
+            "value" : "Hvilke funktioner der bruges og hvordan svarene gik. Aldrig det, du spørger om, eller det, Pocketd læser."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Welche Funktionen genutzt werden, wie Antworten verlaufen sind, und Absturzberichte. Nie, was du fragst oder was Pocketd liest."
+            "value" : "Welche Funktionen genutzt werden und wie Antworten verlaufen sind. Nie, was du fragst oder was Pocketd liest."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ποιες λειτουργίες χρησιμοποιούνται, πώς πήγαν οι απαντήσεις και αναφορές κατάρρευσης. Ποτέ όσα ρωτάτε ή όσα διαβάζει το Pocketd."
+            "value" : "Ποιες λειτουργίες χρησιμοποιούνται και πώς πήγαν οι απαντήσεις. Ποτέ όσα ρωτάτε ή όσα διαβάζει το Pocketd."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Qué funciones se usan, cómo fueron las respuestas y los informes de fallos. Nunca lo que preguntas ni lo que lee Pocketd."
+            "value" : "Qué funciones se usan y cómo fueron las respuestas. Nunca lo que preguntas ni lo que lee Pocketd."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mitä ominaisuuksia käytetään, miten vastaukset menivät ja kaatumisraportit. Ei koskaan sitä, mitä kysyt tai mitä Pocketd lukee."
+            "value" : "Mitä ominaisuuksia käytetään ja miten vastaukset menivät. Ei koskaan sitä, mitä kysyt tai mitä Pocketd lukee."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quelles fonctionnalités sont utilisées, comment se sont passées les réponses, et les rapports de plantage. Jamais ce que vous demandez ni ce que Pocketd lit."
+            "value" : "Quelles fonctionnalités sont utilisées et comment se sont passées les réponses. Jamais ce que vous demandez ni ce que Pocketd lit."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "אילו תכונות נמצאות בשימוש, איך עברו התשובות, ודו״חות קריסה. לעולם לא מה ששואלים או מה ש-Pocketd קורא."
+            "value" : "אילו תכונות נמצאות בשימוש ואיך עברו התשובות. לעולם לא מה ששואלים או מה ש-Pocketd קורא."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "कौन-सी सुविधाएँ इस्तेमाल हुईं, जवाब कैसे रहे, और क्रैश रिपोर्ट। आप जो पूछते हैं या Pocketd जो पढ़ता है, वह कभी नहीं।"
+            "value" : "कौन-सी सुविधाएँ इस्तेमाल हुईं और जवाब कैसे रहे। आप जो पूछते हैं या Pocketd जो पढ़ता है, वह कभी नहीं।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Koje se značajke koriste, kako su prošli odgovori i izvješća o rušenju aplikacije. Nikada ono što pitate ni ono što Pocketd čita."
+            "value" : "Koje se značajke koriste i kako su prošli odgovori. Nikada ono što pitate ni ono što Pocketd čita."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mely funkciókat használja, hogyan sikerültek a válaszok, és az összeomlási jelentések. Soha nem az, amit kérdez, vagy amit a Pocketd olvas."
+            "value" : "Mely funkciókat használja és hogyan sikerültek a válaszok. Soha nem az, amit kérdez, vagy amit a Pocketd olvas."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fitur mana yang digunakan, bagaimana balasan berlangsung, dan laporan crash. Tidak pernah apa yang Anda tanyakan atau yang dibaca Pocketd."
+            "value" : "Fitur mana yang digunakan dan bagaimana balasan berlangsung. Tidak pernah apa yang Anda tanyakan atau yang dibaca Pocketd."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quali funzioni vengono usate, come sono andate le risposte e i report dei crash. Mai ciò che chiedi o ciò che Pocketd legge."
+            "value" : "Quali funzioni vengono usate e come sono andate le risposte. Mai ciò che chiedi o ciò che Pocketd legge."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "どの機能が使われたか、返信の経過、クラッシュレポート。あなたの質問やPocketdが読み取った内容が含まれることはありません。"
+            "value" : "どの機能が使われたか、返信の経過。あなたの質問やPocketdが読み取った内容が含まれることはありません。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "어떤 기능을 사용했는지, 답변이 어떻게 진행됐는지, 충돌 보고서. 질문한 내용이나 Pocketd가 읽은 내용은 절대 포함되지 않아요."
+            "value" : "어떤 기능을 사용했는지, 답변이 어떻게 진행됐는지. 질문한 내용이나 Pocketd가 읽은 내용은 절대 포함되지 않아요."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ciri mana yang digunakan, bagaimana balasan berjalan, dan laporan ranap. Tidak pernah merangkumi apa yang anda tanya atau apa yang dibaca Pocketd."
+            "value" : "Ciri mana yang digunakan dan bagaimana balasan berjalan. Tidak pernah merangkumi apa yang anda tanya atau apa yang dibaca Pocketd."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hvilke funksjoner som brukes, hvordan svar gikk, og krasjrapporter. Aldri det du spør om eller det Pocketd leser."
+            "value" : "Hvilke funksjoner som brukes og hvordan svar gikk. Aldri det du spør om eller det Pocketd leser."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Welke functies worden gebruikt, hoe antwoorden verliepen en crashrapporten. Nooit wat je vraagt of wat Pocketd leest."
+            "value" : "Welke functies worden gebruikt en hoe antwoorden verliepen. Nooit wat je vraagt of wat Pocketd leest."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Z jakich funkcji korzystasz, jak przebiegały odpowiedzi i raporty o awariach. Nigdy nie obejmuje tego, o co pytasz, ani tego, co czyta Pocketd."
+            "value" : "Z jakich funkcji korzystasz i jak przebiegały odpowiedzi. Nigdy nie obejmuje tego, o co pytasz, ani tego, co czyta Pocketd."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quais recursos são usados, como foram as respostas e relatórios de falhas. Nunca o que você pergunta nem o que o Pocketd lê."
+            "value" : "Quais recursos são usados e como foram as respostas. Nunca o que você pergunta nem o que o Pocketd lê."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Que funcionalidades são usadas, como correram as respostas e relatórios de falhas. Nunca o que pergunta nem o que o Pocketd lê."
+            "value" : "Que funcionalidades são usadas e como correram as respostas. Nunca o que pergunta nem o que o Pocketd lê."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ce funcții se folosesc, cum au decurs răspunsurile și rapoartele de blocare. Niciodată ce întrebați sau ce citește Pocketd."
+            "value" : "Ce funcții se folosesc și cum au decurs răspunsurile. Niciodată ce întrebați sau ce citește Pocketd."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Какие функции используются, как прошли ответы и отчёты о сбоях. Никогда — то, что вы спрашиваете или что читает Pocketd."
+            "value" : "Какие функции используются и как прошли ответы. Никогда — то, что вы спрашиваете или что читает Pocketd."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ktoré funkcie sa používajú, ako dopadli odpovede a správy o pádoch. Nikdy to, na čo sa pýtate, ani to, čo Pocketd číta."
+            "value" : "Ktoré funkcie sa používajú a ako dopadli odpovede. Nikdy to, na čo sa pýtate, ani to, čo Pocketd číta."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vilka funktioner som används, hur svaren gick och kraschrapporter. Aldrig vad du frågar eller vad Pocketd läser."
+            "value" : "Vilka funktioner som används och hur svaren gick. Aldrig vad du frågar eller vad Pocketd läser."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ฟีเจอร์ที่ใช้งาน ผลของคำตอบ และรายงานข้อขัดข้อง ไม่เคยมีสิ่งที่คุณถามหรือสิ่งที่ Pocketd อ่าน"
+            "value" : "ฟีเจอร์ที่ใช้งานและผลของคำตอบ ไม่เคยมีสิ่งที่คุณถามหรือสิ่งที่ Pocketd อ่าน"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hangi özelliklerin kullanıldığı, yanıtların nasıl geçtiği ve çökme raporları. Sorduklarınız veya Pocketd’in okudukları asla dahil değildir."
+            "value" : "Hangi özelliklerin kullanıldığı ve yanıtların nasıl geçtiği. Sorduklarınız veya Pocketd’in okudukları asla dahil değildir."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Які функції використовуються, як минули відповіді та звіти про збої. Ніколи не те, що ви запитуєте чи що читає Pocketd."
+            "value" : "Які функції використовуються та як минули відповіді. Ніколи не те, що ви запитуєте чи що читає Pocketd."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Những tính năng được dùng, diễn biến các câu trả lời, và báo cáo sự cố. Không bao giờ có những gì bạn hỏi hay những gì Pocketd đọc."
+            "value" : "Những tính năng được dùng và diễn biến các câu trả lời. Không bao giờ có những gì bạn hỏi hay những gì Pocketd đọc."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "哪些功能被使用、回复进展如何，以及崩溃报告。绝不包含你问了什么，也不包含 Pocketd 读取了什么。"
+            "value" : "哪些功能被使用、回复进展如何。绝不包含你问了什么，也不包含 Pocketd 读取了什么。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用了哪些功能、回覆的進行情況，以及當機報告。絕不包含你問了什麼，或 Pocketd 讀取了什麼。"
+            "value" : "使用了哪些功能、回覆的進行情況。絕不包含你問了什麼，或 Pocketd 讀取了什麼。"
           }
         }
       }

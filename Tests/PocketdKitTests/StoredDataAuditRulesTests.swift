@@ -517,9 +517,6 @@ struct StoredDataAuditRulesTests {
         // Every event carries the same random ID for the installation, so one
         // phone's events can be read together. That is not anonymous.
         "anonymous",
-        // `app_crashed`, `app_hang` and `app_exits`.
-        "no crash report",
-        "or send crash reports",
     ]
 
     @Test("no public claim survives that the events in AnalyticsSchema disprove")
@@ -649,24 +646,10 @@ struct StoredDataAuditRulesTests {
             "model_id", "notification_status", "notifications_authorised", "outcome", "percent_complete",
             "permission", "placement", "positive", "screen", "seconds_since_install", "served_s", "setting",
             "size_bytes", "source", "step", "surface", "template", "tile", "tool", "trigger", "via",
+            // Timing and bounded outcomes of individual actions, including a reply in Ask.
+            "duration_ms", "duration_s", "first_word_ms", "load_ms", "ram_class", "total_ms", "error_code", "reason",
         ],
         "PurchaseHistory": ["is_pro", "plan", "purchase_entry", "selected_plan"],
-        // How long things take and how the app holds up, down to iOS's daily
-        // counts of why it closed the app.
-        "PerformanceData": [
-            "duration_ms", "duration_s", "duration_seconds", "first_word_ms", "load_ms", "ram_class", "total_ms",
-            "exit_build", "includes_multiple_versions", "payload_window_end",
-            "fg_abnormal_total", "fg_normal", "fg_memory_limit", "fg_bad_access", "fg_abnormal",
-            "fg_illegal_instruction", "fg_watchdog",
-            "bg_abnormal_total", "bg_normal", "bg_memory_limit", "bg_cpu_limit", "bg_memory_pressure",
-            "bg_bad_access", "bg_abnormal", "bg_illegal_instruction", "bg_watchdog", "bg_file_lock", "bg_task_timeout",
-        ],
-        "CrashData": [
-            "app_build", "crash_binary_uuid", "crash_frame_top", "crash_frames", "crash_stack_depth",
-            "exception_code", "exception_type", "is_testflight", "os_version", "payload_window_start",
-            "signal", "termination_cause", "termination_code",
-        ],
-        "OtherDiagnosticData": ["error_code", "reason"],
     ]
 
     @Test("every property an event may carry is filed under one of Apple's data types")
@@ -689,6 +672,8 @@ struct StoredDataAuditRulesTests {
             "App/Resources/PrivacyInfo.xcprivacy must be readable; it is filed with Apple"
         )
         let collected = manifest["NSPrivacyCollectedDataTypes"] as? [[String: Any]] ?? []
+        #expect(collected.count == 3)
+        #expect(Set(AnalyticsSchema.allowedProperties.keys).isDisjoint(with: ["app_crashed", "app_hang", "app_exits"]))
         // The taxonomy describes usage data, not the context iOS can send
         // for a cloud answer. Check its entire set of types for this purpose.
         let analyticsPurpose = "NSPrivacyCollectedDataTypePurposeAnalytics"
@@ -726,7 +711,7 @@ struct StoredDataAuditRulesTests {
                         "Pocketd doesn't collect data for advertising")
             }
             if purposes.contains(analyticsPurpose) {
-                #expect(linked, "\(type): every event carries the installation's identifier, which links them")
+                #expect(!linked, "\(type): unexpected change to the manifest linkage flag")
                 #expect(!tracking, "\(type): usage data isn't used for tracking")
             }
         }

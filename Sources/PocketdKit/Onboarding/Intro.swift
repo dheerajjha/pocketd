@@ -543,7 +543,7 @@ public extension Intro {
             ("wifi.slash", String(localized: "Local brains work with no signal", bundle: .module, comment: "Intro")),
         ]
         public static let usageData =
-            String(localized: "Pocketd shares usage data and crash reports — never what you ask or read. You can turn this off in You › Privacy.", bundle: .module, comment: "Intro")
+            String(localized: "Pocketd shares usage data — never what you ask or read. You can turn this off in You › Privacy.", bundle: .module, comment: "Intro")
         public static let getStarted = String(localized: "Get started", bundle: .module, comment: "Intro")
 
         // 2 · Choose how Pocketd thinks

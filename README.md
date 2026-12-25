@@ -605,19 +605,14 @@ travel over your local network and aren't forwarded to Apple.
 opened, a model downloaded or loaded, a message sent, the brief written, a
 routine run, the server started, a client answered, an ability switched on, or
 a Pocketd Pro purchase flow started, completed, was cancelled, remained pending
-or failed. Versions after 1.1.4 also send two more things:
-
-- **How each reply in Ask went**: whether it succeeded, failed or was stopped and
+or failed. Versions after 1.1.4 also report how each reply in Ask went:
+whether it succeeded, failed or was stopped and
   why, the time to its first word and to its end, its length as a range, the
   model, and whether it used Calendar, Reminders or Health.
-- **Crash reports** made by iOS: where in the code a crash stopped, how long a
-  hang lasted, and how many times in a day Pocketd was closed and why, such as
-  iOS ending it for using too much memory.
 
 Every event carries a random ID for the installation, your plan, how long ago
 Pocketd was installed, and the phone's model and iOS version. Events are on by
-default, and "Share Usage Data" in You › Privacy turns all of them off, crash
-reports included. The full list is in `AnalyticsEvent.swift`; the
+default, and "Share Usage Data" in You › Privacy turns all of them off. The full list is in `AnalyticsEvent.swift`; the
 [analytics guide](docs/ANALYTICS.md) describes each event and its bounded
 values. Purchase-flow events add the outcome and whether the flow began in
 Pocketd or on its App Store page — never the price, product identifier,
@@ -649,8 +644,7 @@ completion button and Undo doesn't depend on how you phrase a chat message.
 Usage events cannot carry
 those details either: `AnalyticsSchema` is an allow-list of property names beside a list of
 banned ones, and a test fails the build when an event names a prompt, a file, an
-address or a health figure. A crash report holds positions in code, never what
-the app was working on. There is no Pocketd account.
+address or a health figure. There is no Pocketd account.
 
 The page also spells out the parts that are less tidy: the Bonjour broadcast,
 the hand-offs to Safari and Maps, and the system pasteboard. The app's own

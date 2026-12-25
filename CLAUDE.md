@@ -132,8 +132,3 @@ Every event carries an ID for the installation, so never call the data anonymous
 property goes in `AnalyticsSchema` by hand, is filed under one of Apple's data types in
 `StoredDataAuditRulesTests`, and is declared in the same release: the manifest, the App Store
 privacy label and `docs/index.html`.
-
-Crash, hang and exit reports are iOS's own (MetricKit). Their rules are in
-`SystemReports.swift` and the app's `CrashReporting.swift` only copies values across. Never
-send Apple's sentences (`terminationReason`, an exception's message): they can name a file.
-`scripts/check-crash-reporting.sh` runs the checks, and `--mutate` proves they can fail.

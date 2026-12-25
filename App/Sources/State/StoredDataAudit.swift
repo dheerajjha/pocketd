@@ -189,7 +189,7 @@ final class StoredDataAudit {
         ),
         Destination(
             host: String(localized: "Mixpanel, for usage data", comment: "Privacy details: who receives data · StoredDataAudit"),
-            sends: String(localized: "\(StoredDataAudit.analyticsEventCount) kinds of event, including how each reply in Ask went, crash reports, and whether a Pocketd Pro purchase started, completed, was cancelled, is pending or failed. Also this iPhone's network address, which Mixpanel can use to estimate a rough location. No price, product identifier, transaction, Apple Account, question, answer, or data from Health, Calendar or Reminders.", comment: "Privacy details: what is sent · StoredDataAudit"),
+            sends: String(localized: "\(StoredDataAudit.analyticsEventCount) kinds of event, including how each reply in Ask went and whether a Pocketd Pro purchase started, completed, was cancelled, is pending or failed. Also this iPhone's network address, which Mixpanel can use to estimate a rough location. No price, product identifier, transaction, Apple Account, question, answer, or data from Health, Calendar or Reminders.", comment: "Privacy details: what is sent · StoredDataAudit"),
             when: String(localized: "While you use Pocketd, unless you turn off Share Usage Data. It is on at first.", comment: "Privacy details: when it is sent · StoredDataAudit"),
             carriesUsageData: true
         ),
@@ -205,9 +205,9 @@ final class StoredDataAudit {
     /// Pocketd's code lists every field an event may carry, and a test fails
     /// the build if one is ever named after a prompt, a message or an answer
     /// (`AnalyticsSchema`). This is that list in words. What every event
-    /// carries comes first: a purchase or a crash is an event like the rest, so
+    /// carries comes first: a purchase is an event like the rest, so
     /// saying only what it adds would leave most of it out.
-    let usageDataFields = String(localized: "Every event carries a random ID for this install, how long ago Pocketd was installed, your plan, the iPhone model, the iOS and Pocketd versions, the kind of network, and whether you use dark mode, larger text and notifications. An event can add a brain's name, a size, a time, a rough length, or a reason something failed. Purchase events add the outcome and whether the purchase began in Pocketd or on its App Store page, never the price, product, transaction or Apple Account. A crash report adds where in Pocketd's or iOS's code it stopped, and why. Never your name or anything you typed.", comment: "StoredDataAudit")
+    let usageDataFields = String(localized: "Every event carries a random ID for this install, how long ago Pocketd was installed, your plan, the iPhone model, the iOS and Pocketd versions, the kind of network, and whether you use dark mode, larger text and notifications. An event can add a brain's name, a size, a time, a rough length, or a reason something failed. Purchase events add the outcome and whether the purchase began in Pocketd or on its App Store page, never the price, product, transaction or Apple Account. Never your name or anything you typed.", comment: "StoredDataAudit")
 
     /// The awkward corners, which belong on a page like this more than the
     /// reassurances do. Trimmed to the ones a person can act on or would
@@ -253,7 +253,7 @@ final class StoredDataAudit {
         var statement: String? {
             switch self {
             case .account:
-                String(localized: "There's no Pocketd account or sign-in, and Pocketd doesn't run its own cloud service. If Pocketd crashes, a report is sent with the usage data, unless you've turned that off.", comment: "Status, keep short · StoredDataAudit")
+                String(localized: "There's no Pocketd account or sign-in, and Pocketd doesn't run its own cloud service.", comment: "Status, keep short · StoredDataAudit")
             case .asking:
                 String(localized: "Built into iPhone and downloaded brains process prompts here. Apple processes prompts on its private servers only if you choose Apple Private Cloud Compute. For replies, briefs and routines that use it, iOS can include relevant conversation history or details from Calendar, Reminders and Health that you've connected. With any brain, Pocketd's mic turns speech into text on this iPhone. The audio stays here.", comment: "StoredDataAudit")
             case .otherDevices:
@@ -298,7 +298,7 @@ final class StoredDataAudit {
     )
 
     /// Under the Share Usage Data switch: what it shares, in one line.
-    static let usageDataDetail = String(localized: "Which features get used, how replies went, and crash reports. Never what you ask or what Pocketd reads.", comment: "Explanatory text · StoredDataAudit")
+    static let usageDataDetail = String(localized: "Which features get used and how replies went. Never what you ask or what Pocketd reads.", comment: "Explanatory text · StoredDataAudit")
 
     // MARK: - Measuring
 

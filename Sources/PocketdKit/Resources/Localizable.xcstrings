@@ -78235,205 +78235,205 @@
         }
       }
     },
-    "Pocketd shares usage data and crash reports — never what you ask or read. You can turn this off in You › Privacy." : {
+    "Pocketd shares usage data — never what you ask or read. You can turn this off in You › Privacy." : {
       "comment" : "Intro",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يشارك Pocketd بيانات الاستخدام وتقارير الأعطال — ولا يشارك أبدًا ما تسأل عنه أو تقرأه. يمكنك إيقاف ذلك من أنت › الخصوصية."
+            "value" : "يشارك Pocketd بيانات الاستخدام — ولا يشارك أبدًا ما تسأل عنه أو تقرأه. يمكنك إيقاف ذلك من أنت › الخصوصية."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd comparteix dades d’ús i informes de fallades, mai el que preguntes o llegeixes. Ho pots desactivar a Tu › Privacitat."
+            "value" : "Pocketd comparteix dades d’ús, mai el que preguntes o llegeixes. Ho pots desactivar a Tu › Privacitat."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd sdílí údaje o používání a hlášení o pádech – nikdy to, na co se ptáte nebo co čtete. Můžete to vypnout v části Vy › Soukromí."
+            "value" : "Pocketd sdílí údaje o používání – nikdy to, na co se ptáte nebo co čtete. Můžete to vypnout v části Vy › Soukromí."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd deler brugsdata og nedbrudsrapporter – aldrig det, du spørger om eller læser. Du kan slå dette fra under Dig › Privatliv."
+            "value" : "Pocketd deler brugsdata – aldrig det, du spørger om eller læser. Du kan slå dette fra under Dig › Privatliv."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd teilt Nutzungsdaten und Absturzberichte – nie, was du fragst oder liest. Du kannst das unter Du › Datenschutz ausschalten."
+            "value" : "Pocketd teilt Nutzungsdaten – nie, was du fragst oder liest. Du kannst das unter Du › Datenschutz ausschalten."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Το Pocketd κοινοποιεί δεδομένα χρήσης και αναφορές κατάρρευσης — ποτέ όσα ρωτάτε ή διαβάζετε. Μπορείτε να το απενεργοποιήσετε στο Εσείς › Απόρρητο."
+            "value" : "Το Pocketd κοινοποιεί δεδομένα χρήσης — ποτέ όσα ρωτάτε ή διαβάζετε. Μπορείτε να το απενεργοποιήσετε στο Εσείς › Απόρρητο."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd comparte datos de uso e informes de fallos — nunca lo que preguntas ni lo que lees. Puedes desactivarlo en Tú › Privacidad."
+            "value" : "Pocketd comparte datos de uso — nunca lo que preguntas ni lo que lees. Puedes desactivarlo en Tú › Privacidad."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd jakaa käyttötietoja ja kaatumisraportteja – ei koskaan sitä, mitä kysyt tai luet. Voit laittaa tämän pois päältä kohdassa Sinä › Tietosuoja."
+            "value" : "Pocketd jakaa käyttötietoja – ei koskaan sitä, mitä kysyt tai luet. Voit laittaa tämän pois päältä kohdassa Sinä › Tietosuoja."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd partage des données d’utilisation et des rapports de plantage — jamais ce que vous demandez ou lisez. Vous pouvez le désactiver dans Vous › Confidentialité."
+            "value" : "Pocketd partage des données d’utilisation — jamais ce que vous demandez ou lisez. Vous pouvez le désactiver dans Vous › Confidentialité."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "‏Pocketd משתף נתוני שימוש ודו״חות קריסה — לעולם לא את מה ששואלים או קוראים. אפשר לכבות זאת בפרופיל › פרטיות."
+            "value" : "‏Pocketd משתף נתוני שימוש — לעולם לא את מה ששואלים או קוראים. אפשר לכבות זאת בפרופיל › פרטיות."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd इस्तेमाल का डेटा और क्रैश रिपोर्ट साझा करता है — आप जो पूछते या पढ़ते हैं, वह कभी नहीं। इसे “आप › गोपनीयता” में बंद किया जा सकता है।"
+            "value" : "Pocketd इस्तेमाल का डेटा साझा करता है — आप जो पूछते या पढ़ते हैं, वह कभी नहीं। इसे “आप › गोपनीयता” में बंद किया जा सकता है।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd dijeli podatke o korištenju i izvješća o rušenju aplikacije – nikada ono što pitate ili čitate. To možete isključiti u Vi › Privatnost."
+            "value" : "Pocketd dijeli podatke o korištenju – nikada ono što pitate ili čitate. To možete isključiti u Vi › Privatnost."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A Pocketd használati adatokat és összeomlási jelentéseket oszt meg – soha nem azt, amit kérdez vagy olvas. Ezt kikapcsolhatja itt: Profil › Adatvédelem."
+            "value" : "A Pocketd használati adatokat oszt meg – soha nem azt, amit kérdez vagy olvas. Ezt kikapcsolhatja itt: Profil › Adatvédelem."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd membagikan data penggunaan dan laporan crash — tidak pernah apa yang Anda tanyakan atau baca. Anda dapat menonaktifkannya di tab “Anda” › Privasi."
+            "value" : "Pocketd membagikan data penggunaan — tidak pernah apa yang Anda tanyakan atau baca. Anda dapat menonaktifkannya di tab “Anda” › Privasi."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd condivide dati di utilizzo e report dei crash – mai ciò che chiedi o leggi. Puoi disattivarlo in Tu › Privacy."
+            "value" : "Pocketd condivide dati di utilizzo – mai ciò che chiedi o leggi. Puoi disattivarlo in Tu › Privacy."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketdは利用データとクラッシュレポートを共有しますが、質問した内容や読み取った内容を共有することはありません。マイページ › プライバシーでオフにできます。"
+            "value" : "Pocketdは利用データを共有しますが、質問した内容や読み取った内容を共有することはありません。マイページ › プライバシーでオフにできます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd는 사용 데이터와 충돌 보고서를 공유해요. 질문하거나 읽은 내용은 절대 공유하지 않아요. 나 › 개인정보 보호에서 끌 수 있어요."
+            "value" : "Pocketd는 사용 데이터를 공유해요. 질문하거나 읽은 내용은 절대 공유하지 않아요. 나 › 개인정보 보호에서 끌 수 있어요."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd berkongsi data penggunaan dan laporan ranap — tetapi tidak pernah apa yang anda tanya atau baca. Anda boleh mematikannya dalam Anda › Privasi."
+            "value" : "Pocketd berkongsi data penggunaan — tetapi tidak pernah apa yang anda tanya atau baca. Anda boleh mematikannya dalam Anda › Privasi."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd deler bruksdata og krasjrapporter – aldri det du spør om eller leser. Du kan slå dette av under Deg › Personvern."
+            "value" : "Pocketd deler bruksdata – aldri det du spør om eller leser. Du kan slå dette av under Deg › Personvern."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd deelt gebruiksgegevens en crashrapporten – nooit wat je vraagt of leest. Je kunt dit uitschakelen via Jij › Privacy."
+            "value" : "Pocketd deelt gebruiksgegevens – nooit wat je vraagt of leest. Je kunt dit uitschakelen via Jij › Privacy."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd udostępnia dane o użytkowaniu i raporty o awariach — nigdy tego, o co pytasz ani co czytasz. Możesz to wyłączyć w: Ty › Prywatność."
+            "value" : "Pocketd udostępnia dane o użytkowaniu — nigdy tego, o co pytasz ani co czytasz. Możesz to wyłączyć w: Ty › Prywatność."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Pocketd compartilha dados de uso e relatórios de falhas — nunca o que você pergunta ou lê. Você pode desativar isso em Você › Privacidade."
+            "value" : "O Pocketd compartilha dados de uso — nunca o que você pergunta ou lê. Você pode desativar isso em Você › Privacidade."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Pocketd partilha dados de utilização e relatórios de falhas — nunca o que pergunta ou lê. Pode desativar isto em Perfil › Privacidade."
+            "value" : "O Pocketd partilha dados de utilização — nunca o que pergunta ou lê. Pode desativar isto em Perfil › Privacidade."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd partajează date de utilizare și rapoarte de blocare — niciodată ce întrebați sau citiți. Puteți dezactiva acest lucru în Profil › Confidențialitate."
+            "value" : "Pocketd partajează date de utilizare — niciodată ce întrebați sau citiți. Puteți dezactiva acest lucru în Profil › Confidențialitate."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd передаёт данные об использовании и отчёты о сбоях, но никогда — то, что вы спрашиваете или читаете. Это можно отключить в разделе Вы › Конфиденциальность."
+            "value" : "Pocketd передаёт данные об использовании, но никогда — то, что вы спрашиваете или читаете. Это можно отключить в разделе Вы › Конфиденциальность."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd zdieľa údaje o používaní a správy o pádoch — nikdy to, na čo sa pýtate alebo čo čítate. Vypnúť to môžete v časti Vy › Súkromie."
+            "value" : "Pocketd zdieľa údaje o používaní — nikdy to, na čo sa pýtate alebo čo čítate. Vypnúť to môžete v časti Vy › Súkromie."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd delar användningsdata och kraschrapporter – aldrig vad du frågar eller läser. Du kan stänga av det här under Du › Integritet."
+            "value" : "Pocketd delar användningsdata – aldrig vad du frågar eller läser. Du kan stänga av det här under Du › Integritet."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd แชร์ข้อมูลการใช้งานและรายงานข้อขัดข้อง แต่ไม่เคยแชร์สิ่งที่คุณถามหรืออ่าน คุณปิดการแชร์นี้ได้ในแท็บ “คุณ” › “ความเป็นส่วนตัว”"
+            "value" : "Pocketd แชร์ข้อมูลการใช้งาน แต่ไม่เคยแชร์สิ่งที่คุณถามหรืออ่าน คุณปิดการแชร์นี้ได้ในแท็บ “คุณ” › “ความเป็นส่วนตัว”"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd kullanım verilerini ve çökme raporlarını paylaşır — sorduklarınızı veya okuduklarınızı asla paylaşmaz. Bunu Siz › Gizlilik bölümünden kapatabilirsiniz."
+            "value" : "Pocketd kullanım verilerini paylaşır — sorduklarınızı veya okuduklarınızı asla paylaşmaz. Bunu Siz › Gizlilik bölümünden kapatabilirsiniz."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd передає дані про використання та звіти про збої — ніколи не те, що ви запитуєте чи читаєте. Це можна вимкнути в розділі Ви › Приватність."
+            "value" : "Pocketd передає дані про використання — ніколи не те, що ви запитуєте чи читаєте. Це можна вимкнути в розділі Ви › Приватність."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd chia sẻ dữ liệu sử dụng và báo cáo sự cố — không bao giờ chia sẻ những gì bạn hỏi hoặc đọc. Bạn có thể tắt việc này trong Bạn › Quyền riêng tư."
+            "value" : "Pocketd chia sẻ dữ liệu sử dụng — không bao giờ chia sẻ những gì bạn hỏi hoặc đọc. Bạn có thể tắt việc này trong Bạn › Quyền riêng tư."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd 会共享使用数据和崩溃报告，绝不包含你问了什么或读取了什么。你可以在“我 › 隐私”中关闭。"
+            "value" : "Pocketd 会共享使用数据，绝不包含你问了什么或读取了什么。你可以在“我 › 隐私”中关闭。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pocketd 會分享使用資料與當機報告，但絕不會分享你問了什麼或讀了什麼。你可以在「我 › 隱私權」中將它關閉。"
+            "value" : "Pocketd 會分享使用資料，但絕不會分享你問了什麼或讀了什麼。你可以在「我 › 隱私權」中將它關閉。"
           }
         }
       }
