@@ -161,6 +161,9 @@ public extension AnswerCard {
         /// Same contract as `Fact.accent`.
         public var accent: String?
         public var symbol: String?
+        /// An event's day and times. Nil in English, on every other row, and on
+        /// cards saved before there was one: those are read out of `detail`.
+        public internal(set) var when: When?
 
         /// Only a live native read can authorize a tap. Saved cards remain readable, but
         /// decoding a transcript (even one containing a made-up ID) cannot mint a target.
@@ -173,7 +176,7 @@ public extension AnswerCard {
             get { liveReminder?.row }
             set { liveReminder = newValue.map { LiveReminder(row: $0) } }
         }
-        private enum CodingKeys: String, CodingKey { case text, detail, accent, symbol }
+        private enum CodingKeys: String, CodingKey { case text, detail, accent, symbol, when }
 
         public init(text: String, detail: String? = nil, accent: String? = nil, symbol: String? = nil) {
             self.text = text

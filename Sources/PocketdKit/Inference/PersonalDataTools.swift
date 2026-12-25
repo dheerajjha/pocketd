@@ -196,6 +196,7 @@ public enum PersonalDataTools {
             guard !rows.isEmpty else {
                 return ["text": range.emptyText]
             }
+            await EventTimes.current?.record(rows)
             var data: [String: any Sendable] = ["events": rows.map(describe)]
             if truncated {
                 data["note"] = "Only the first \(rowLimit) events are listed; there are more."

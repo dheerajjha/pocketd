@@ -589,6 +589,12 @@ enum EventRow {
         guard let when else {
             return Row(title: item.text, time: item.accent, location: location)
         }
+        if let event = item.when {
+            return Row(
+                title: item.text, time: item.accent ?? event.starts, endClause: event.ends.map(until),
+                datePrefix: event.day, when: when, location: location
+            )
+        }
 
         let clocks = clockRanges(in: when)
         guard let first = clocks.first else {
@@ -601,11 +607,15 @@ enum EventRow {
             time: item.accent ?? start,
             // Plain words rather than a dash, because a dash on its own line
             // under a title reads as a bullet that lost its text.
-            endClause: finish.flatMap { $0 == start ? nil : String(localized: "until \($0)", comment: "AnswerCardView · FRAGMENT: joined with other words at runtime") },
+            endClause: finish.flatMap { $0 == start ? nil : until($0) },
             datePrefix: String(when[when.startIndex..<first.lowerBound]),
             when: when,
             location: location
         )
+    }
+
+    private static func until(_ time: String) -> String {
+        String(localized: "until \(time)", comment: "AnswerCardView · FRAGMENT: joined with other words at runtime")
     }
 
     /// The date every clocked row starts with, when they all start with the same
@@ -644,11 +654,16 @@ enum EventRow {
     static func width(of items: [TimelineItem]) -> CGFloat {
         let longest = items
             .flatMap { $0.time.components(separatedBy: "\n") }
-            .map(\.count)
+            .map(columns)
             .max() ?? 5
         // 9.7pt per character at the 16pt monospaced face `TimelineList` uses,
         // clamped so one odd string cannot eat the row.
-        return CGFloat(min(max(longest, 5), 9)) * 9.7 + 4
+        return CGFloat(min(max(longest, 5), 10)) * 9.7 + 4
+    }
+
+    /// Two for each of the wide characters in "오후 6:30" and "下午6:30".
+    private static func columns(_ time: String) -> Int {
+        time.count + time.unicodeScalars.filter { $0.value >= 0x2E80 }.count
     }
 
     // MARK: Finding a clock

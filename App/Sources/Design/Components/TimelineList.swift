@@ -51,6 +51,9 @@ struct TimelineList: View {
                 Text(item.time)
                     .font(Font.pd.monoValue)
                     .foregroundStyle(Color.pd.inkSecondary)
+                    // "All day" is sixteen letters in French.
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
                     .frame(width: timeWidth * timeScale, alignment: .trailing)
             }
 

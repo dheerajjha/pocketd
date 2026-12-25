@@ -24,13 +24,17 @@ public extension ToolResult {
                          _ body: @Sendable () async throws -> [String: any Sendable]) async rethrows -> CardOutput {
         let capture = tool == PersonalDataToolNames.reminders ? NativeReminderCard(arguments: arguments) : nil
         let readings = tool == PersonalDataToolNames.health && !AppLanguage.isEnglish ? HealthReadings() : nil
+        let times = tool == PersonalDataToolNames.calendar && !AppLanguage.isEnglish ? EventTimes() : nil
         let data = try await HealthReadings.$current.withValue(readings) {
-            try await NativeReminderCard.$current.withValue(capture) { try await body() }
+            try await EventTimes.$current.withValue(times) {
+                try await NativeReminderCard.$current.withValue(capture) { try await body() }
+            }
         }
         if let rows = await readings?.rows, let card = AnswerCardBuilders.healthCard(rows, arguments: arguments, data: data) {
             return (data, card.identified(arguments: arguments, data: data))
         }
         let card = await capture?.card ?? AnswerCardCatalogue.standard.card(for: tool, arguments: arguments, data: data)
+        if let rows = await times?.rows { return (data, card?.timed(rows)) }
         return (data, card)
     }
 }

@@ -107,6 +107,53 @@ struct AskLanguageSentenceTests {
         #expect(Format.closed("Wait...") == "Wait..." && Format.closed("Done.") == "Done.")
     }
 
+    @Test("an event's row has its time whole, as each country writes one", arguments: [
+        ("ar_AE", "6:30م"), ("el_GR", "6:30μμ"), ("fi_FI", "18.30"), ("hi_IN", "शाम6:30"), ("ko_KR", "오후6:30"),
+        ("ms_MY", "6:30PTG"), ("zh_TW", "下午6:30"), ("de_DE", "18:30"), ("en_US", "6:30PM")
+    ])
+    func eventTimes(_ identifier: String, _ expected: String) throws {
+        let locale = Locale(identifier: identifier)
+        func when(_ start: Double, _ end: Double, isAllDay: Bool = false) -> AnswerCard.Item.When? {
+            .of(CalendarEventRow(title: "Yoga", start: Self.at(start), end: Self.at(end), isAllDay: isAllDay), calendar: Self.calendar, locale: locale)
+        }
+        // Spaces apart, which differ in kind between systems.
+        let evening = try #require(when(18.5, 20))
+        #expect(evening.starts.filter { !$0.isWhitespace } == expected)
+        #expect(!evening.day.isEmpty && !evening.day.contains(evening.starts))
+        #expect(evening.ends.map { !$0.contains(evening.day) } == true)
+        // Midnight closes the evening; one o'clock is another day, and says so.
+        #expect(when(22, 24)?.ends == Format.time(Self.at(24), calendar: Self.calendar, locale: locale))
+        let overnight = try #require(when(22, 25)?.ends)
+        #expect(overnight != Format.time(Self.at(25), calendar: Self.calendar, locale: locale), "\(overnight)")
+        #expect(when(0, 24, isAllDay: true) == nil && when(9, 9)?.ends == nil)
+    }
+
+    @Test("those times reach the card and not the brain, and no English card")
+    func eventTimesOutOfBand() async throws {
+        let rows = [
+            CalendarEventRow(title: "Yoga", start: Self.at(18.5), end: Self.at(20)),
+            CalendarEventRow(title: "Holiday", start: Self.at(0), end: Self.at(24), isAllDay: true)
+        ]
+        func ask() async -> ToolResult.CardOutput {
+            await ToolResult.withCard(from: PersonalDataToolNames.calendar, arguments: #"{"range":"today"}"#) {
+                await PersonalDataTools.calendarPayload(range: .today, origin: .onDeviceChat) { _ in .rows(rows, truncated: false) }
+            }
+        }
+        func items(_ card: AnswerCard?) -> [AnswerCard.Item] {
+            card?.sections.compactMap { if case .list(let list) = $0 { list.items } else { nil } }.first ?? []
+        }
+        let english = await ask()
+        let korean = await AppLanguage.$pretend.withValue("ko") { await ask() }
+        #expect(items(korean.card).map { $0.when != nil } == [true, false])
+        #expect(items(english.card).map { $0.when != nil } == [false, false])
+        #expect(ToolResult.encode(korean.data) == ToolResult.encode(english.data))
+        // Kept with the conversation; and a card from before has none.
+        let saved = try JSONEncoder().encode(try #require(korean.card))
+        #expect(items(try JSONDecoder().decode(AnswerCard.self, from: saved)) == items(korean.card))
+        let old = try JSONDecoder().decode(AnswerCard.Item.self, from: Data(#"{"text":"Yoga","detail":"Sat, Dec 26 at 6:30 PM"}"#.utf8))
+        #expect(old.when == nil)
+    }
+
     @Test("the widget's first sentence ends where the language ends one")
     func widgetSentence() {
         #expect(WidgetBrief.firstSentence(of: "おはようございます、Sam。次は13:00のYogaです。") == "おはようございます、Sam。")
