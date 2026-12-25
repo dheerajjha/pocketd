@@ -32,7 +32,7 @@ struct AskLanguageSentenceTests {
         }
     }
 
-    @Test("three clauses are joined the way the catalogue joins two", arguments: ShippedLanguage.codes)
+    @Test("three clauses are joined the way the catalogue joins two", .needsCompiledCatalogs, arguments: ShippedLanguage.codes)
     func clauses(_ code: String) throws {
         let pair = try ShippedLanguage.text("%@, and %@", in: code)
         let sentence = AppLanguage.$pretend.withValue(code) {
@@ -108,7 +108,7 @@ struct AskLanguageSentenceTests {
     }
 
     @Test("an event's row has its time whole, as each country writes one", arguments: [
-        ("ar_AE", "6:30م"), ("el_GR", "6:30μμ"), ("fi_FI", "18.30"), ("hi_IN", "शाम6:30"), ("ko_KR", "오후6:30"),
+        ("ar_AE", "6:30م"), ("el_GR", "6:30μμ"), ("fi_FI", "18.30"), ("hi_IN", "शाम6:30|अ6:30"), ("ko_KR", "오후6:30"),
         ("ms_MY", "6:30PTG"), ("zh_TW", "下午6:30"), ("de_DE", "18:30"), ("en_US", "6:30PM")
     ])
     func eventTimes(_ identifier: String, _ expected: String) throws {
@@ -118,7 +118,8 @@ struct AskLanguageSentenceTests {
         }
         // Spaces apart, which differ in kind between systems.
         let evening = try #require(when(18.5, 20))
-        #expect(evening.starts.filter { !$0.isWhitespace } == expected)
+        // Older systems write Hindi evenings as अ; either form is whole.
+        #expect(expected.split(separator: "|").map(String.init).contains(evening.starts.filter { !$0.isWhitespace }))
         #expect(!evening.day.isEmpty && !evening.day.contains(evening.starts))
         #expect(evening.ends.map { !$0.contains(evening.day) } == true)
         // Midnight closes the evening; one o'clock is another day, and says so.
@@ -168,7 +169,7 @@ struct AskLanguageSentenceTests {
         #expect(BriefPrompt.capitalisingFirst("in") == "In")
     }
 
-    @Test("the minutes left are a phrase from the catalogue", arguments: ShippedLanguage.codes)
+    @Test("the minutes left are a phrase from the catalogue", .needsCompiledCatalogs, arguments: ShippedLanguage.codes)
     func minutes(_ code: String) throws {
         let folder = try #require(Bundle.pocketdKit.path(forResource: code, ofType: "lproj"))
         for number in [1, 5] {

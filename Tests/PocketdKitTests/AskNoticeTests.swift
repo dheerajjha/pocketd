@@ -37,10 +37,13 @@ struct AskNoticeTests {
         #expect(AskNotice.decide(.init(brain: .loading)) == .gettingReady(minutesLeft: nil, questionWaiting: false))
         #expect(AskNotice.decide(.init(brain: .none(hasDownloaded: false))) == .chooseBrain(questionWaiting: false))
         #expect(AskNotice.decide(.init(brain: .failed(reason: "x"))) == .brainFailed(questionWaiting: false))
-        #expect(AskNotice.gettingReady(minutesLeft: 2, questionWaiting: false).sentence
-            == "Pocketd is getting ready — about 2 minutes.")
-        #expect(AskNotice.gettingReady(minutesLeft: 1, questionWaiting: false).sentence
-            == "Pocketd is getting ready — about 1 minute.")
+        // English plurals live in the catalogue too, which toolchains before Swift 6.4 don't compile.
+        if ShippedLanguage.compiledIn {
+            #expect(AskNotice.gettingReady(minutesLeft: 2, questionWaiting: false).sentence
+                == "Pocketd is getting ready — about 2 minutes.")
+            #expect(AskNotice.gettingReady(minutesLeft: 1, questionWaiting: false).sentence
+                == "Pocketd is getting ready — about 1 minute.")
+        }
         #expect(AskNotice.chooseBrain(questionWaiting: false).sentence == "Choose how Pocketd thinks to start asking.")
         #expect(AskNotice.chooseBrain(questionWaiting: false).action == .chooseBrain)
     }

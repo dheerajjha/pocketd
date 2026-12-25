@@ -57,7 +57,7 @@ struct AskLanguageIdentityTests {
         }
     }
 
-    @Test("a routine made in one language is the same routine in another")
+    @Test("a routine made in one language is the same routine in another", .needsCompiledCatalogs)
     func madeInGerman() throws {
         var made = RoutineTemplate.morningBrief.task(now: Self.now, calendar: Self.calendar)
         made = ScheduledTask(id: made.id, title: try ShippedLanguage.text("Morning brief", in: "de"), template: made.template,
@@ -97,7 +97,7 @@ struct AskLanguageIdentityTests {
         #expect(task.title == "Abend" && task.template == nil)
     }
 
-    @Test("Weekly review keeps its English question on disk, however it is shown", arguments: ShippedLanguage.codes)
+    @Test("Weekly review keeps its English question on disk, however it is shown", .needsCompiledCatalogs, arguments: ShippedLanguage.codes)
     func weeklyReview(_ code: String) throws {
         let review = RoutineTemplate.weeklyReview.task(now: Self.now, calendar: Self.calendar)
         guard case .prompt(let question) = review.body else { Issue.record("no question"); return }
@@ -180,7 +180,7 @@ struct AskLanguageIdentityTests {
         #expect(ReplyMarker.isMarkedStopped("Heute\n\nStopped."))
     }
 
-    @Test("a failure is known by the sentence it carries and shown by another", arguments: ShippedLanguage.codes)
+    @Test("a failure is known by the sentence it carries and shown by another", .needsCompiledCatalogs, arguments: ShippedLanguage.codes)
     func failures(_ code: String) throws {
         for failure in SystemModelFailure.allCases where failure != .contextExceeded {
             #expect(SystemModelFailure.failure(for: failure.error)?.sentence == failure.sentence)
@@ -192,7 +192,7 @@ struct AskLanguageIdentityTests {
 
     // MARK: - Put together outside English
 
-    @Test("a count is one phrase from the catalogue, in each language's own forms")
+    @Test("a count is one phrase from the catalogue, in each language's own forms", .needsCompiledCatalogs)
     func counts() throws {
         func bundle(_ code: String) throws -> Bundle {
             try #require(Bundle.pocketdKit.path(forResource: code, ofType: "lproj").flatMap(Bundle.init(path:)))

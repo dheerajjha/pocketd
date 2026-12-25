@@ -6,6 +6,10 @@ import Testing
 enum ShippedLanguage {
     static let codes = AppLanguage.names.keys.filter { $0 != "en" }.sorted()
 
+    /// Whether the build compiled the String Catalogs. `swift build` before Swift 6.4 only copies them, so on
+    /// older toolchains the package has no language but English. The app is built by Xcode, which compiles them.
+    static let compiledIn = Bundle.pocketdKit.path(forResource: "de", ofType: "lproj") != nil
+
     /// A string as the built app says it in `code`.
     static func text(_ key: String, in code: String) throws -> String {
         let folder = try #require(Bundle.pocketdKit.path(forResource: code, ofType: "lproj"), "PocketdKit has no \(code)")
@@ -24,6 +28,12 @@ enum ShippedLanguage {
             question.id, words, english: question.text, prompt: question.prompt,
             stem: try question.stem.map { try text($0, in: code) }
         )
+    }
+}
+
+extension Trait where Self == ConditionTrait {
+    static var needsCompiledCatalogs: Self {
+        .enabled(if: ShippedLanguage.compiledIn, "This toolchain copies String Catalogs instead of compiling them")
     }
 }
 
@@ -56,7 +66,7 @@ struct AskLanguageOfferedTests {
         )
     }
 
-    @Test("a tapped chip reads what the English one read, for both kinds of brain", arguments: ShippedLanguage.codes)
+    @Test("a tapped chip reads what the English one read, for both kinds of brain", .needsCompiledCatalogs, arguments: ShippedLanguage.codes)
     func tapped(_ code: String) async throws {
         for question in OfferedQuestion.all where question.sends {
             let chip = try ShippedLanguage.offered(question, in: code)
@@ -81,7 +91,7 @@ struct AskLanguageOfferedTests {
         }
     }
 
-    @Test("typed by hand, the same words reach the same tool", arguments: ShippedLanguage.codes)
+    @Test("typed by hand, the same words reach the same tool", .needsCompiledCatalogs, arguments: ShippedLanguage.codes)
     func typed(_ code: String) throws {
         for question in OfferedQuestion.all where question.sends && question.id != .dueBefore {
             let text = try ShippedLanguage.offered(question, in: code).text
@@ -91,7 +101,7 @@ struct AskLanguageOfferedTests {
         }
     }
 
-    @Test("the start of a reminder, finished, is a reminder", arguments: ShippedLanguage.codes)
+    @Test("the start of a reminder, finished, is a reminder", .needsCompiledCatalogs, arguments: ShippedLanguage.codes)
     func stem(_ code: String) throws {
         let stem = try #require(ShippedLanguage.offered(.remind, in: code).stem)
         let reading = try #require(AskReading.of(stem + "Zürich 7000 XK", languages: [code]))
