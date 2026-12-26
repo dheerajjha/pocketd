@@ -5084,7 +5084,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "на %@ выше"
+            "value" : "на %@ больше, чем обычно"
           }
         },
         "sk" : {
@@ -6517,7 +6517,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "на %@ ниже"
+            "value" : "на %@ меньше, чем обычно"
           }
         },
         "sk" : {
@@ -6642,7 +6642,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ %2$@ पूरा करना था।"
+            "value" : "“%1$@” की समय सीमा %2$@ थी।"
           }
         },
         "hr" : {
@@ -6726,7 +6726,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Срок «%1$@» был %2$@."
+            "value" : "«%1$@» — срок истёк %2$@."
           }
         },
         "sk" : {
@@ -7060,7 +7060,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ — आपके सामान्य स्तर के मुक़ाबले %2$@।"
+            "value" : "%1$@ — सामान्य से %2$@।"
           }
         },
         "hr" : {
@@ -7144,7 +7144,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ — %2$@ вашего обычного уровня."
+            "value" : "%1$@ — %2$@."
           }
         },
         "sk" : {
@@ -7478,7 +7478,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ — %2$@ तक करना है"
+            "value" : "%1$@ — समय सीमा: %2$@"
           }
         },
         "hr" : {
@@ -8308,7 +8308,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@, आपके सामान्य स्तर के मुक़ाबले %2$@"
+            "value" : "%1$@, यानी सामान्य से %2$@"
           }
         },
         "hr" : {
@@ -8392,7 +8392,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@, %2$@ вашего обычного уровня"
+            "value" : "%1$@, %2$@"
           }
         },
         "sk" : {
@@ -115289,7 +115289,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "इस हफ़्ते आपका औसत हर रात %@ रहा।"
+            "value" : "इस हफ़्ते आपने हर रात औसतन %@ की नींद ली।"
           }
         },
         "hr" : {
@@ -121469,7 +121469,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "около"
+            "value" : "примерно как обычно"
           }
         },
         "sk" : {
@@ -131635,7 +131635,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "बीता कल"
+            "value" : "कल"
           }
         },
         "hr" : {
@@ -131993,7 +131993,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "máte %@ s termínem dnes"
+            "value" : "na dnešek: %@"
           }
         },
         "da" : {
@@ -132005,7 +132005,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "du hast heute %@ fällig"
+            "value" : "du hast %@ für heute"
           }
         },
         "el" : {
@@ -132196,7 +132196,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "máte %1$@ s termínem dnes a %2$@ po termínu"
+            "value" : "na dnešek: %1$@, po termínu: %2$@"
           }
         },
         "da" : {
@@ -132208,7 +132208,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "für heute hast du %1$@, überfällig: %2$@"
+            "value" : "du hast %1$@ für heute und %2$@ überfällige"
           }
         },
         "el" : {
@@ -132250,7 +132250,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "आज के लिए %1$@, समय सीमा पार कर चुके रिमाइंडर: %2$@"
+            "value" : "आज के लिए %1$@ के अलावा %2$@ की समय सीमा बीत चुकी है"
           }
         },
         "hr" : {
@@ -132304,7 +132304,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "je hebt %1$@ voor vandaag en nog %2$@ van eerder"
+            "value" : "je hebt %1$@ voor vandaag en nog %2$@ met een verstreken deadline"
           }
         },
         "pl" : {
@@ -132334,7 +132334,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "на сегодня у вас %1$@, и просрочено %2$@"
+            "value" : "у вас %1$@ на сегодня, ещё %2$@ — с истёкшим сроком"
           }
         },
         "sk" : {
@@ -132453,7 +132453,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "आपकी नींद %@ रही"
+            "value" : "आपने %@ की नींद ली"
           }
         },
         "hr" : {

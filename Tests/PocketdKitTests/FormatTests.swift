@@ -39,6 +39,7 @@ struct FormatTests {
         #expect(Format.minutesText(396, padded: false, locale: ja) == "6時間36分")
         #expect(Format.minutesText(29, padded: false, locale: ja) == "29分")
         #expect(Format.minutesText(420, padded: false, locale: ja) == "7時間")
+        #expect(Format.minutesText(425, padded: false, locale: Locale(identifier: "zh_TW")).contains("小時"))
         #expect(Format.minutesText(396, padded: false, locale: Locale(identifier: "ru_RU")).contains("мин"))
         #expect(HealthFormat.duration(396 * 60) == "6h 36m")
     }

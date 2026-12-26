@@ -50,8 +50,10 @@ public enum Format {
         guard locale.language.languageCode?.identifier == "en" else {
             // Keep the units short enough for two side-by-side sleep tiles.
             // Standalone minutes need the less ambiguous abbreviation (e.g. min, not m).
-            let spaced = ["ar", "th"].contains(locale.language.languageCode?.identifier ?? "")
-            let width: Duration.UnitsFormatStyle.UnitWidth = minutes < 60 || spaced ? .abbreviated : .narrow
+            // In Traditional Chinese 7時5分 looks like a time of day. Use
+            // explicit duration units there and spaced units in Arabic and Thai.
+            let prefersAbbreviated = ["ar", "th", "zh"].contains(locale.language.languageCode?.identifier ?? "")
+            let width: Duration.UnitsFormatStyle.UnitWidth = minutes < 60 || prefersAbbreviated ? .abbreviated : .narrow
             return Duration.seconds(max(0, minutes) * 60).formatted(
                 .units(allowed: [.hours, .minutes], width: width).locale(locale)
             )

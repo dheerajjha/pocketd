@@ -265,7 +265,7 @@ extension Font {
         /// and right-aligned values in a list (`monoValue`). Never a title, a
         /// hero number, or a word in a sentence.
         // Give joined letters and combining marks their natural advance.
-        static let naturalLabels = ["ar", "hi", "th"].contains(AppLanguage.current)
+        static let naturalLabels = ["ar", "he", "hi", "th"].contains(AppLanguage.current)
         static let label = naturalLabels ? Font.system(.caption, weight: .medium) : Font.system(.caption2, design: .monospaced)
         /// An eyebrow inside a card or tile. The same style as `label` — text
         /// styles stop at `.caption2` — and set apart by `MiniLabel`'s tighter
