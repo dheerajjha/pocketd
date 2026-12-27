@@ -55,6 +55,8 @@ public struct ReviewMoment: Sendable, Equatable {
         public var firstLaunch: Date?
         public var toolBackedAnswers: Int
         public var lastAsked: Date?
+        public var lastVersion: String?
+        public var lastInterruption: Date?
 
         public init(firstLaunch: Date? = nil, toolBackedAnswers: Int = 0, lastAsked: Date? = nil) {
             self.firstLaunch = firstLaunch
@@ -69,9 +71,12 @@ public struct ReviewMoment: Sendable, Equatable {
     /// tested without a simulator, a store, or waiting two days.
     public static func shouldAsk(
         _ state: State,
+        version: String? = nil,
         now: Date = Date(),
         calendar: Calendar = .current
     ) -> Bool {
+        if let version, state.lastVersion == version { return false }
+        if let last = state.lastInterruption, now.timeIntervalSince(last) < 600 { return false }
         guard state.toolBackedAnswers >= answersBeforeAsking else { return false }
 
         // No first launch recorded means an install that predates this code.

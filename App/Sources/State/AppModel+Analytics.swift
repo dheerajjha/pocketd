@@ -66,7 +66,7 @@ extension AppModel {
         var state = reviewState
         state.toolBackedAnswers += 1
         reviewState = state
-        guard ReviewMoment.shouldAsk(state, now: now) else { return }
+        guard ReviewMoment.shouldAsk(state, version: reviewVersion, now: now) else { return }
         wantsReviewPrompt = true
     }
 
@@ -78,6 +78,7 @@ extension AppModel {
     func reviewPromptShown(now: Date = Date()) {
         wantsReviewPrompt = false
         var state = reviewState
+        state.lastVersion = reviewVersion
         state.lastAsked = now
         reviewState = state
     }
@@ -87,7 +88,17 @@ extension AppModel {
     /// `analytics` stays private to this type so the taxonomy has one door: a
     /// view holding the sink could call `record` with anything, and the whole
     /// guarantee here is that the set of transmittable facts is the enum.
+    private var reviewVersion: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "unknown"
+    }
+
     func record(_ event: AnalyticsEvent) {
+        switch event {
+        case .paywallViewed, .errorShown, .purchaseFailed:
+            wantsReviewPrompt = false
+            reviewState.lastInterruption = Date()
+        default: break
+        }
         productAnalytics.record(event, consent: analyticsConsent)
     }
 

@@ -31,6 +31,9 @@ struct ProSheet: View {
     /// listener closes the sheet once.
     @State private var finished = false
     @State private var analyticsViewed = false
+    @State private var closed = false
+    @State private var exited = false
+    @State private var retried = false
 
     var body: some View {
         ScrollView {
@@ -51,6 +54,7 @@ struct ProSheet: View {
                         benefitRow(feature)
                     }
                 }
+                actions
             }
             .padding(.horizontal, PDSpacing.heroGutter)
             .padding(.top, PDSpacing.xxl)
@@ -58,8 +62,20 @@ struct ProSheet: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .scrollBounceBehavior(.basedOnSize)
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            actions
+        .safeAreaInset(edge: .top, spacing: 0) {
+            HStack {
+                Spacer()
+                CircleIconButton(symbol: "xmark", label: String(localized: "Close")) {
+                    closed = true
+                    dismiss()
+                }
+                .accessibilityIdentifier("pro.close")
+            }.padding(.horizontal, PDSpacing.m).padding(.top, PDSpacing.s).background(Color.pd.canvas)
+        }
+        .onDisappear {
+            guard !exited, !pro.isPro, !finished else { return }
+            exited = true
+            model?.record(.offer(closed ? .closed : .swiped, trigger))
         }
         .pdCanvas()
         .presentationDragIndicator(.visible)
@@ -81,6 +97,13 @@ struct ProSheet: View {
             await pro.refreshIfNeeded()
             #endif
             await pro.loadOffer()
+        }
+        .onChange(of: pro.offer, initial: true) { _, offer in
+            switch offer {
+            case .ready: model?.record(.offer(retried ? .recovered : .ready, trigger))
+            case .unavailable: model?.record(.offer(.unavailable, trigger))
+            case .loading: break
+            }
         }
         .onChange(of: pro.isPro) { _, isPro in
             if isPro { finish() }
@@ -137,6 +160,13 @@ struct ProSheet: View {
                 isEnabled: canBuy || isWorking,
                 action: buy
             )
+            if pro.offer == .unavailable {
+                SecondaryLink(String(localized: "Try again")) {
+                    retried = true
+                    model?.record(.offer(.retry, trigger))
+                    Task { await pro.loadOffer() }
+                }
+            }
             secondaryLinks
             legalLinks
         }
@@ -156,7 +186,7 @@ struct ProSheet: View {
         return layout {
             SecondaryLink(pro.isRestoring ? ProCopy.restoring : ProCopy.restore, action: restore)
                 .disabled(pro.isRestoring || pro.purchase == .purchasing)
-            SecondaryLink(ProCopy.notNow) { dismiss() }
+            SecondaryLink(ProCopy.notNow) { closed = true; dismiss() }
         }
     }
 
@@ -233,6 +263,7 @@ struct ProSheet: View {
     // MARK: - Actions
 
     private func buy() {
+        model?.record(.offer(.cta, trigger))
         note = nil
         noteErrorCode = nil
         Task {

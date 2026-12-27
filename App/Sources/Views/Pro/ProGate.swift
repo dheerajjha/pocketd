@@ -132,6 +132,7 @@ struct ProGateButton<Label: View>: View {
 
 /// Where a gate's sheet comes from, and what happens once Pro is on.
 private struct ProGateHost: ViewModifier {
+    @Environment(AppModel.self) private var model: AppModel?
     /// Optional so a screen's preview without a store still draws; the app
     /// always has one (`PocketdApp`). Without one a gate runs its action.
     @Environment(ProStore.self) private var pro: ProStore?
@@ -187,6 +188,10 @@ private struct ProGateHost: ViewModifier {
             if pro.isPro {
                 action()
             } else {
+                guard offer == nil else { return }
+                let trigger = feature.flatMap { AnalyticsPaywallTrigger(rawValue: $0.rawValue) } ?? .pro
+                if feature != nil { model?.record(.offer(.blocked, trigger)) }
+                model?.record(.offer(.requested, trigger))
                 offer = Offer(feature: feature, action: action)
             }
         }

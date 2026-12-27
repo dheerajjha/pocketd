@@ -34,7 +34,48 @@ public enum AnalyticsFeature: String, Sendable, CaseIterable {
     case deepLink = "deep_link"
 }
 public enum AnalyticsSurface: String, Sendable, CaseIterable { case app, intent, control, notification, link }
-public enum AnalyticsPaywallTrigger: String, Sendable, CaseIterable { case pro, laptop, routines, brains }
+public enum AnalyticsPaywallTrigger: String, Sendable, CaseIterable { case pro, laptop, routines, brains, onboarding }
+
+public enum OfferAction: Sendable {
+    case requested, blocked, ready, recovered, unavailable, retry, closed, swiped, cta, missing
+
+    var name: String {
+        switch self {
+        case .requested: "paywall_requested"
+        case .blocked: "pro_feature_blocked"
+        case .ready, .recovered: "paywall_offer_ready"
+        case .unavailable: "paywall_unavailable_shown"
+        case .retry: "paywall_products_retried"
+        case .closed, .swiped: "paywall_dismissed"
+        case .cta: "purchase_cta_tapped"
+        case .missing: "checkout_blocked"
+        }
+    }
+
+    func properties(_ trigger: AnalyticsPaywallTrigger) -> [String: AnalyticsValue] {
+        var values: [String: AnalyticsValue] = ["trigger": .string(trigger.rawValue),
+            "placement": .string(trigger == .onboarding ? "onboarding" : "sheet"),
+            "surface": .string("phone"), "flow_version": .int(1), "variant": .string("baseline")]
+        switch self {
+        case .blocked:
+            values["gate"] = .string(trigger.rawValue)
+            values["kind"] = .string("feature")
+            values["period"] = .string("none")
+            values["action"] = .string("denied")
+        case .ready, .recovered:
+            values["catalog_state"] = .string("ready")
+            values["option_count"] = .int(1)
+            values["retry"] = .bool(self == .recovered)
+            values["selected_plan"] = .string("lifetime")
+        case .unavailable: values["catalog_state"] = .string("empty")
+        case .closed, .swiped: values["exit"] = .string(self == .closed ? "close" : "swipe")
+        case .cta: values["selection_method"] = .string("fixed")
+        case .missing: values["reason"] = .string("unavailable")
+        case .requested, .retry: break
+        }
+        return values
+    }
+}
 public enum AnalyticsRestoreOutcome: String, Sendable, CaseIterable { case restored, empty, cancelled, failed }
 public enum AnalyticsPermission: String, Sendable, CaseIterable { case calendar, reminders, health, notifications }
 public enum AnalyticsPermissionOutcome: String, Sendable, CaseIterable {

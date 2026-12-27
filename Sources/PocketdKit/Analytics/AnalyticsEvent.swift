@@ -216,6 +216,7 @@ public enum AnalyticsEvent: Sendable, Equatable {
     case firstValueReached(secondsSinceInstall: Double)
     case featureUsed(feature: AnalyticsFeature, surface: AnalyticsSurface)
     case paywallViewed(trigger: AnalyticsPaywallTrigger)
+    case offer(OfferAction, AnalyticsPaywallTrigger)
     case planSelected
     case restoreStarted
     case restoreCompleted(outcome: AnalyticsRestoreOutcome, errorCode: Int)
@@ -363,6 +364,7 @@ public enum AnalyticsEvent: Sendable, Equatable {
         case .firstValueReached: "first_value_reached"
         case .featureUsed: "feature_used"
         case .paywallViewed: "paywall_viewed"
+        case let .offer(action, _): action.name
         case .planSelected: "plan_selected"
         case .restoreStarted: "restore_started"
         case .restoreCompleted: "restore_completed"
@@ -416,8 +418,9 @@ public enum AnalyticsEvent: Sendable, Equatable {
             ["action": .string("external_client"), "seconds_since_install": .double(seconds)]
         case let .featureUsed(feature, surface):
             ["feature": .string(feature.rawValue), "surface": .string(surface.rawValue)]
-        case let .paywallViewed(trigger): ["trigger": .string(trigger.rawValue), "placement": .string("sheet")]
-        case .planSelected: ["selected_plan": .string("lifetime")]
+        case let .paywallViewed(trigger): OfferAction.requested.properties(trigger)
+        case let .offer(action, trigger): action.properties(trigger)
+        case .planSelected: ["selected_plan": .string("lifetime"), "selection_method": .string("fixed")]
         case let .restoreCompleted(outcome, code): ["outcome": .string(outcome.rawValue), "error_code": .int(code)]
         case let .permissionPrompted(permission): ["permission": .string(permission.rawValue)]
         case let .permissionResult(permission, outcome):
@@ -518,8 +521,16 @@ public enum AnalyticsSchema {
         "screen_viewed": ["screen"],
         "first_value_reached": ["action", "seconds_since_install"],
         "feature_used": ["feature", "surface"],
-        "paywall_viewed": ["trigger", "placement"],
-        "plan_selected": ["selected_plan"],
+        "paywall_requested": ["trigger", "placement", "surface", "flow_version", "variant"],
+        "pro_feature_blocked": ["trigger", "placement", "surface", "flow_version", "variant", "gate", "kind", "period", "action"],
+        "paywall_offer_ready": ["trigger", "placement", "surface", "flow_version", "variant", "catalog_state", "option_count", "retry", "selected_plan"],
+        "paywall_unavailable_shown": ["trigger", "placement", "surface", "flow_version", "variant", "catalog_state"],
+        "paywall_products_retried": ["trigger", "placement", "surface", "flow_version", "variant"],
+        "paywall_dismissed": ["trigger", "placement", "surface", "flow_version", "variant", "exit"],
+        "purchase_cta_tapped": ["trigger", "placement", "surface", "flow_version", "variant", "selection_method"],
+        "checkout_blocked": ["trigger", "placement", "surface", "flow_version", "variant", "reason"],
+        "paywall_viewed": ["trigger", "placement", "surface", "flow_version", "variant"],
+        "plan_selected": ["selected_plan", "selection_method"],
         "restore_started": [],
         "restore_completed": ["outcome", "error_code"],
         "permission_prompted": ["permission"],

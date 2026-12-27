@@ -19,6 +19,14 @@ struct AnalyticsTaxonomyTests {
         .firstValueReached(secondsSinceInstall: 12),
         .featureUsed(feature: .deskMode, surface: .app),
         .paywallViewed(trigger: .laptop),
+        .offer(.requested, .laptop),
+        .offer(.blocked, .laptop),
+        .offer(.ready, .laptop),
+        .offer(.unavailable, .laptop),
+        .offer(.retry, .laptop),
+        .offer(.closed, .laptop),
+        .offer(.cta, .laptop),
+        .offer(.missing, .laptop),
         .planSelected,
         .restoreStarted,
         .restoreCompleted(outcome: .failed, errorCode: 7),
@@ -137,7 +145,7 @@ struct AnalyticsTaxonomyTests {
         // other test in this file silently stops covering it. The count is
         // hand-maintained on purpose: bumping it is the moment you notice you
         // must also add a sample.
-        #expect(Self.sample.count == 47)
+        #expect(Self.sample.count == 55)
         #expect(Set(Self.sample.map(\.name)).count == Self.sample.count, "duplicate event in sample")
         #expect(Set(Self.sample.map(\.name)) == Set(AnalyticsSchema.allowedProperties.keys),
                 "sample and schema disagree about which events exist")

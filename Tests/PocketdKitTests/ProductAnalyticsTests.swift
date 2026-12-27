@@ -100,6 +100,22 @@ struct ProductAnalyticsTests {
         #expect(defaults.bool(forKey: ProductAnalytics.firstValueKey))
     }
 
+    @Test("offer actions are dropped while reporting is off and retain fixed pricing context after opt-in")
+    func offerReporting() {
+        let defaults = isolatedDefaults()
+        let sink = RecordingAnalytics()
+        let tracker = ProductAnalytics(sink: sink, defaults: defaults)
+        tracker.record(.offer(.requested, .onboarding), consent: .refused)
+        tracker.record(.offer(.ready, .onboarding), consent: .refused)
+        tracker.record(.offer(.recovered, .laptop), consent: .granted)
+        #expect(sink.events.count == 1)
+        let fields = sink.events.first?.properties(installEnvironment: .appStore)
+        #expect(fields?["retry"] == .bool(true))
+        #expect(fields?["option_count"] == .int(1))
+        #expect(fields?["selected_plan"] == .string("lifetime"))
+        #expect(fields?["trigger"] == .string("laptop"))
+    }
+
     @Test("refusal and NoAnalytics neither send nor consume first value")
     func consentBoundary() {
         let defaults = isolatedDefaults()

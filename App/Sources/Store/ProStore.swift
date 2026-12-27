@@ -354,9 +354,8 @@ final class ProStore {
         #endif
         guard let product else {
             analyticsPlan.invalidate()
-            recordAnalytics(.purchaseStarted(entry: entry))
             purchaseAnalyticsErrorCode = -1
-            recordAnalytics(.purchaseFailed(entry: entry))
+            recordAnalytics(.offer(.missing, .pro))
             purchase = .failed(.unavailable)
             return false
         }
@@ -367,7 +366,7 @@ final class ProStore {
         purchase = .purchasing
         pendingPurchaseEntry = entry
         analyticsPlan.invalidate()
-        recordAnalytics(.planSelected)
+        if entry == .inApp { recordAnalytics(.planSelected) }
         recordAnalytics(.purchaseStarted(entry: entry))
         do {
             switch try await product.purchase(options: options) {
@@ -379,7 +378,7 @@ final class ProStore {
                 analyticsOwnership = ownership
                 decide()
                 analyticsPlan.accept(.lifetime)
-                recordAnalytics(.purchaseCompleted(entry: entry))
+                if pendingPurchaseEntry != nil { recordAnalytics(.purchaseCompleted(entry: entry)) }
                 pendingPurchaseEntry = nil
                 purchase = .idle
                 await transaction.finish()

@@ -641,6 +641,7 @@ struct StoredDataAuditRulesTests {
     /// ours. The analytics SDK adds it, and it is counted in separately.
     private static let propertiesByType: [String: Set<String>] = [
         "ProductInteraction": [
+            "gate", "period", "selection_method", "catalog_state", "option_count", "exit", "retry", "flow_version", "variant",
             "ability", "action", "appearance", "area", "context", "destination", "dialect", "dynamic_type",
             "enabled", "feature", "install_age_days", "install_env", "is_first_launch", "kind", "length",
             "model_id", "notification_status", "notifications_authorised", "outcome", "percent_complete",

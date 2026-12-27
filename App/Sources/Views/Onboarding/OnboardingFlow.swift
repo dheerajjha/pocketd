@@ -39,6 +39,9 @@ struct OnboardingFlow: View {
     @State private var screen: Intro.Screen = .meet
     /// Which way the next transition travels. Held rather than derived,
     /// because by the time the transition runs `screen` is already the new one.
+    @Environment(ProStore.self) private var pro: ProStore?
+    @AppStorage("pocketd.introOfferSeen") private var offered = false
+    @State private var showOffer = false
     @State private var goingBack = false
 
     // The decisions, held here rather than on the screens that collect them.
@@ -82,6 +85,9 @@ struct OnboardingFlow: View {
             .ignoresSafeArea()
         }
         .animation(reduceMotion ? PDMotion.gentle : PDMotion.standard, value: screen)
+        .sheet(isPresented: $showOffer, onDismiss: complete) {
+            ProSheet(trigger: .onboarding)
+        }
         .onAppear {
             model.record(.onboardingStepViewed(step: screen.analyticsStep))
             // A replay starts from what is already true: the name somebody
@@ -185,6 +191,19 @@ struct OnboardingFlow: View {
     /// The way out of a first run. Saves the name, records the funnel's last
     /// event, flips the flag and lands on Today.
     private func open() {
+        guard !showOffer else { return }
+        guard !model.introIsReplay, !offered, let pro, !pro.isPro, pro.hasChecked,
+              !pro.isRestoring, pro.purchase == .idle,
+              IntentInbox.questions.awaitingPresentation(in: model.currentConversationID) == nil else {
+            complete()
+            return
+        }
+        offered = true
+        model.record(.offer(.requested, .onboarding))
+        showOffer = true
+    }
+
+    private func complete() {
         Haptics.success()
         brainDraft = nil
         model.finishIntro(name: name)

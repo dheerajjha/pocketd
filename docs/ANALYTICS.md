@@ -203,3 +203,7 @@ revision-guarded plan publication. `AnalyticsTaxonomyTests` samples all 47 cases
 `AnswerReportTests` checks how Ask records a reply.
 Package tests require no simulator or inference SDK; the separate generic app
 build verifies SwiftUI, StoreKit, notification and Mixpanel wiring compiles.
+
+## Lifetime offer
+
+The setup, laptop, routines, brains and Pro entry points use the same optional sheet. `paywall_requested` records navigation; `paywall_viewed` records appearance. `paywall_offer_ready` requires the single StoreKit price. `paywall_unavailable_shown` and `paywall_products_retried` separate a failed lookup from checkout. `purchase_cta_tapped` precedes the store guard; `checkout_blocked` is a missing product. `plan_selected` is fixed. All use the existing reporting choice.
