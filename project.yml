@@ -297,7 +297,7 @@ targets:
         # The build number, overridden at archive time with a unix timestamp.
         # See CFBundleVersion above, which is what makes that override reach
         # the bundle at all.
-        CURRENT_PROJECT_VERSION: "1798379554"
+        CURRENT_PROJECT_VERSION: "1798381906"
         SWIFT_VERSION: "6.0"
         # iPhone only for 1.0, and that is a retreat from a claim the app was
         # making without evidence. "1,2" shipped iPad support that nobody has
@@ -390,7 +390,7 @@ targets:
         # Nested under the host, and moving with it. See POCKETD_BUNDLE_ID.
         PRODUCT_BUNDLE_IDENTIFIER: $(POCKETD_BUNDLE_ID).Widgets
         MARKETING_VERSION: "1.1.5"
-        CURRENT_PROJECT_VERSION: "1798379554"
+        CURRENT_PROJECT_VERSION: "1798381906"
         SWIFT_VERSION: "6.0"
         TARGETED_DEVICE_FAMILY: "1"
         DEVELOPMENT_TEAM: 83C822A4J3
