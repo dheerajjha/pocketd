@@ -45,6 +45,7 @@ struct AskPocketdIntent: AppIntent {
 ///
 /// Every phrase has to contain `\(.applicationName)` — Apple's rule, not a
 /// style choice — so they all read "ask Pocketd ...".
+#if !os(macOS)
 struct PocketdShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(
@@ -62,3 +63,4 @@ struct PocketdShortcuts: AppShortcutsProvider {
         )
     }
 }
+#endif

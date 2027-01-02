@@ -1,6 +1,8 @@
 import PocketdKit
 import SwiftUI
+#if canImport(UIKit)
 import UIKit
+#endif
 
 // MARK: - Colour
 
@@ -40,6 +42,32 @@ extension Color {
     // Lowercase on purpose: `Color.pd.canvas` reads as a namespace and not as
     // a type anyone is meant to construct.
     enum pd { // swiftlint:disable:this type_name
+        #if os(macOS)
+        // The desktop uses the icon's cyan, with a deeper ink for small text on white.
+        static let canvas = dual(light: 0xF5F7F9, dark: 0x0C0F13)
+        static let canvasTop = dual(light: 0xE5F3F6, dark: 0x0B1D24)
+        static let card = dual(light: 0xFFFFFF, dark: 0x181C21)
+        static let cardStroke = dual(light: 0xDEE4E8, dark: 0x303840)
+        static let chip = dual(light: 0xF1F4F6, dark: 0x232B32)
+        static let fillTile = dual(light: 0xE8EDF1, dark: 0x2B353C)
+        static let ink = dual(light: 0x10151A, dark: 0xF2F6F9)
+        static let inkSecondary = dual(light: 0x53616C, dark: 0xA6B4BE)
+        static let inkTertiary = dual(light: 0x77838B, dark: 0x85949F)
+        static let accent = dual(light: 0x006E7D, dark: 0x4DE7F6)
+        static let accentSoft = dual(light: 0xDDF6F9, dark: 0x12343B)
+        static let primaryButton = ink
+        static let onPrimary = card
+        static let positive = accent, positiveSoft = accentSoft
+        static let caution = dual(light: 0x865011, dark: 0xFFC986)
+        static let cautionSoft = dual(light: 0xFFF3E3, dark: 0x32291D)
+        static let danger = dual(light: 0xA63032, dark: 0xFFA098)
+        static let dangerSoft = dual(light: 0xFFECEB, dark: 0x3C2529)
+        static let progressStart = fixed(0x008D9D), progressEnd = fixed(0x00D9F3)
+        static let progressTrack = fillTile, divider = cardStroke, fillFloat = chip, floatSurface = card
+        static let canvasWarm = canvas, canvasTopWarm = canvasTop, cardWarm = card, cardStrokeWarm = cardStroke
+        static let fillWarm = chip, fillPill = chip, accentWarm = accent, accentTile = accentSoft
+        static let inkSecondaryWarm = inkSecondary, avatar = accent, onAvatar = onPrimary
+        #else
         // MARK: Surfaces
 
         /// The true base. Not white — near-white with a trace of warmth, which
@@ -143,6 +171,7 @@ extension Color {
         static let progressStart = fixed(0x12AFFB)
         static let progressEnd = fixed(0x5A73CA)
         static let progressTrack = dual(light: 0xDEE0DB, dark: 0x34312C)
+        #endif
 
         // MARK: Construction
 

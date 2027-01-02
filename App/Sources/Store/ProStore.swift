@@ -121,6 +121,9 @@ final class ProStore {
         // listener and not in the sheet: when the tap is what opened the app,
         // the intent arrives before any view exists.
         Task { [weak self] in
+            #if os(macOS)
+            guard #available(macOS 14.4, *) else { return }
+            #endif
             for await intent in PurchaseIntent.intents {
                 await self?.receive(intent)
             }
@@ -288,6 +291,7 @@ final class ProStore {
     /// still loading, and deciding without them would charge an early
     /// supporter, or somebody who bought Pro on another phone, for what they
     /// already have.
+    @available(macOS 14.4, *)
     private func receive(_ intent: PurchaseIntent) async {
         await refresh()
         let response = ProAccess.response(toStoreIntentFor: intent.product.id, entitlement: entitlement)
@@ -295,7 +299,7 @@ final class ProStore {
         guard response == .purchase else { return }
         product = intent.product
         offer = .ready(displayPrice: intent.product.displayPrice)
-        if #available(iOS 18.0, *) {
+        if #available(iOS 18.0, macOS 15.0, *) {
             await buy(offer: intent.offer, entry: .appStore)
         } else {
             await buy(entry: .appStore)
@@ -360,7 +364,7 @@ final class ProStore {
             return false
         }
         var options: Set<Product.PurchaseOption> = []
-        if #available(iOS 18.0, *), let intentOffer, intentOffer.type == .winBack {
+        if #available(iOS 18.0, macOS 15.0, *), let intentOffer, intentOffer.type == .winBack {
             options.insert(.winBackOffer(intentOffer))
         }
         purchase = .purchasing

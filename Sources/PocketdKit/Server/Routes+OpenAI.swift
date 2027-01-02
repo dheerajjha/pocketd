@@ -223,6 +223,9 @@ extension InferenceServer {
                     case .token(let text):
                         if let frame = try? ServerSentEvents.frame(json: chunk(delta: OpenAI.Delta(content: text)), encoder: encoder) {
                             continuation.yield(frame)
+                            #if os(macOS)
+                            if !text.isEmpty { log.delivered(logID, model: model.id) }
+                            #endif
                         }
                     case .toolCallStarted, .answerCard:
                         // Server-side detail. The tool runs here and its

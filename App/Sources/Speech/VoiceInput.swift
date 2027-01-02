@@ -182,10 +182,15 @@ final class VoiceInput {
     }
 
     private nonisolated static func activateSession() throws -> () -> Void {
+        #if os(macOS)
+        // The Mac owns only the engine and its input tap. There is no system audio session.
+        return {}
+        #else
         let session = AVAudioSession.sharedInstance()
         try session.setCategory(.record, mode: .measurement, options: [])
         try session.setActive(true)
         return { try? session.setActive(false, options: [.notifyOthersOnDeactivation]) }
+        #endif
     }
 
     private enum CaptureError: Error { case noInput }
@@ -385,6 +390,9 @@ final class VoiceInput {
     /// to find is either Microphone or Speech Recognition, and saying both
     /// sends them looking for one that is already on.
     static var refusedSentence: String {
+        #if os(macOS)
+        return mac("Check Microphone and Speech Recognition in System Settings › Privacy & Security.")
+        #else
         let speech = SFSpeechRecognizer.authorizationStatus()
         if speech == .denied || speech == .restricted {
             return String(localized: "Speech Recognition is off for Pocketd in iOS Settings.", comment: "Explanatory text · VoiceInput")
@@ -393,9 +401,14 @@ final class VoiceInput {
             return String(localized: "Microphone is off for Pocketd in iOS Settings.", comment: "Explanatory text · VoiceInput")
         }
         return String(localized: "Pocketd can't listen right now. Try again.", comment: "Explanatory text · VoiceInput")
+        #endif
     }
 
+    #if os(macOS)
+    static let unavailableSentence = String(localized: "On-device speech recognition isn't available on this device.")
+    #else
     static let unavailableSentence = String(localized: "Speech recognition isn't available on this iPhone right now.", comment: "Explanatory text · VoiceInput")
+    #endif
 }
 
 /// The audio thread appends each buffer to exactly one Apple request. Requests

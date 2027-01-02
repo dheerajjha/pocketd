@@ -1,0 +1,218 @@
+# Pocketd for the Mac. Its own project, so nothing here can change the iPhone app's.
+# The .xcodeproj is generated and ignored by git, as at the root: run `xcodegen generate` here.
+name: PocketdMac
+
+options:
+  bundleIdPrefix: dev.pocketd
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+packages:
+  PocketdKit:
+    path: ..
+  # The same pins as ../project.yml, for the reasons written there: LocalLLMClient passes unsafe
+  # linker flags, which SwiftPM only allows from a revision.
+  LocalLLMClient:
+    url: https://github.com/tattn/LocalLLMClient.git
+    revision: edc39ef2ffc1cef9cf856b0788de8d331f776c2e
+  Mixpanel:
+    url: https://github.com/mixpanel/mixpanel-swift.git
+    exactVersion: 4.4.0
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    DEVELOPMENT_TEAM: 83C822A4J3
+    MARKETING_VERSION: "1.1.6"
+    CURRENT_PROJECT_VERSION: "1798406430"
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    ENABLE_HARDENED_RUNTIME: YES
+    # Apple silicon only. What fits is worked out from one memory shared by the CPU and the GPU,
+    # which is not how an Intel Mac works.
+    ARCHS: arm64
+
+targets:
+  PocketdMac:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+      - path: Assets.xcassets
+      - path: Support/PrivacyInfo.xcprivacy
+        buildPhase: resources
+      - path: Support/AppShortcuts.xcstrings
+        buildPhase: resources
+      - path: Support/Mac.xcstrings
+        buildPhase: resources
+      - path: Support/InfoPlist.xcstrings
+        buildPhase: resources
+      # The iPhone app's own files, compiled here as they are.
+      - path: ../App/Sources/Inference/LlamaEngine.swift
+        group: Shared
+      - path: ../App/Sources/Inference/DecodeAbort.swift
+        group: Shared
+      - path: ../App/Sources/Inference/BonjourAdvertiser.swift
+        group: Shared
+      - path: ../App/Sources/Inference/System/AppleCloudTransport.swift
+        group: Shared
+      - path: ../App/Sources/Inference/System/AppleCloudTransportProbe.swift
+        group: Shared
+      - path: ../App/Sources/Inference/System/FoundationTools.swift
+        group: Shared
+      - path: ../App/Sources/Inference/System/SystemModelEngine.swift
+        group: Shared
+      - path: ../App/Sources/Inference/System/SystemReads.swift
+        group: Shared
+      - path: ../App/Sources/Inference/System/PhoneBrain.swift
+        group: Shared
+      - path: ../App/Sources/Speech/ReadAloud.swift
+        group: Shared
+      - path: ../App/Sources/Speech/VoiceInput.swift
+        group: Shared
+      - path: ../App/Sources/Tools/EventAccess.swift
+        group: Shared
+      - path: ../App/Sources/Tools/CalendarTools.swift
+        group: Shared
+      - path: ../App/Sources/Tools/ReminderTools.swift
+        group: Shared
+      - path: ../App/Sources/Tools/ToolBodies.swift
+        group: Shared
+      - path: ../App/Sources/Schedule/ScheduleRunner.swift
+        group: Shared
+      - path: ../App/Sources/Schedule/NotificationCentre.swift
+        group: Shared
+      - path: ../App/Sources/Diagnostics/NotificationDiagnostics.swift
+        group: Shared
+      - path: ../App/Sources/Intents/AskIntent.swift
+        group: Shared
+      - path: ../App/Sources/Intents/IntentInbox.swift
+        group: Shared
+      - path: ../App/Sources/Views/Routines/ScheduleWords.swift
+        group: Shared
+      - path: ../App/Sources/Store/ProStore.swift
+        group: Shared
+      - path: ../App/Sources/Store/ProOwnershipScan.swift
+        group: Shared
+      - path: ../App/Sources/Analytics/MixpanelAnalytics.swift
+        group: Shared
+      - path: ../App/Sources/Analytics/FirstLaunch.swift
+        group: Shared
+      - path: ../App/Resources/Localizable.xcstrings
+        buildPhase: resources
+        group: Shared
+      - path: ../App/Sources/Design/Theme.swift
+        group: Shared
+      - path: ../App/Sources/Design/Motion.swift
+        group: Shared
+      - path: ../App/Sources/Design/Components/PDCard.swift
+        group: Shared
+      - path: ../App/Sources/Design/Components/SectionLabel.swift
+        group: Shared
+      - path: ../App/Sources/Design/Components/IconTile.swift
+        group: Shared
+      - path: ../App/Sources/Design/Components/ProgressStripe.swift
+        group: Shared
+      - path: ../App/Sources/Design/Components/ThinkingOrb.swift
+        group: Shared
+      - path: ../App/Sources/Views/MessageMarkdown.swift
+        group: Shared
+    info:
+      path: Support/Info.plist
+      properties:
+        CFBundleDisplayName: Pocketd
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.productivity
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        NSHumanReadableCopyright: MIT License
+        NSPrincipalClass: NSApplication
+        # TLS through URLSession only, as on the iPhone.
+        ITSAppUsesNonExemptEncryption: false
+        # Without the exact types, publishing over Bonjour fails and says nothing.
+        NSBonjourServices:
+          - _pocketd._tcp
+          - _ollama._tcp
+        NSLocalNetworkUsageDescription: >-
+          When you let other devices connect, Pocketd shows this Mac on your
+          network and answers them with a brain that runs on this Mac.
+        NSCalendarsFullAccessUsageDescription: >-
+          Pocketd reads your calendar for your brief and adds events when you ask. If you choose Private Cloud Compute, Apple processes relevant event details.
+        NSRemindersFullAccessUsageDescription: >-
+          Pocketd reads, adds and completes reminders when you ask. If you choose Private Cloud Compute, Apple processes relevant reminder details.
+        NSMicrophoneUsageDescription: >-
+          Pocketd listens while you dictate a question. Audio stays on this Mac.
+        NSSpeechRecognitionUsageDescription: >-
+          Pocketd turns your voice into text on this Mac. Audio stays on this Mac.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.pocketd.app
+        PRODUCT_NAME: Pocketd
+        PRODUCT_MODULE_NAME: Pocketd
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # LocalLLMClientLlama is C++ underneath, and a target that links it has to agree.
+        SWIFT_OBJC_INTEROP_MODE: objcxx
+      configs:
+        # Signed locally under its own identifier, so a test run never opens the real app's data.
+        Debug:
+          PRODUCT_BUNDLE_IDENTIFIER: dev.pocketd.app.debug
+          CODE_SIGN_IDENTITY: "-"
+          CODE_SIGN_STYLE: Manual
+          CODE_SIGN_ENTITLEMENTS: Support/Debug.entitlements
+        Release:
+          CODE_SIGN_STYLE: Automatic
+          CODE_SIGN_ENTITLEMENTS: Support/Release.entitlements
+    dependencies:
+      - package: PocketdKit
+        product: PocketdKit
+      - package: LocalLLMClient
+        product: LocalLLMClient
+      - package: LocalLLMClient
+        product: LocalLLMClientLlama
+      - package: Mixpanel
+        product: Mixpanel
+
+  # No host app: the tests compile the sources they cover, so running them never opens a window.
+  # Everything in Sources/Model is free of llama.cpp and FoundationModels for that reason.
+  PocketdMacTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+      - path: Sources/Model
+      - path: Sources/Engine/ImageDecoder.c
+      - path: ../App/Sources/Schedule/ScheduleRunner.swift
+        group: Shared
+      - path: ../App/Sources/Views/MessageMarkdown.swift
+        group: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.pocketd.mac.tests
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        TEST_HOST: ""
+        BUNDLE_LOADER: ""
+        SWIFT_OBJC_BRIDGING_HEADER: Sources/Engine/ImageDecoder.h
+    dependencies:
+      - package: PocketdKit
+        product: PocketdKit
+
+schemes:
+  PocketdMac:
+    build:
+      targets:
+        PocketdMac: all
+        PocketdMacTests: [test]
+    run:
+      config: Debug
+      # Pocketd Pro's test product, so buying and restoring can be tried from Xcode.
+      storeKitConfiguration: ../App/Resources/Pocketd.storekit
+    test:
+      config: Debug
+      targets:
+        - PocketdMacTests
+    archive:
+      config: Release

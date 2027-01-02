@@ -911,6 +911,12 @@ public enum AnswerCardBuilders {
         return object[field] as? String
     }
 
+    #if os(macOS)
+    // The routine editor offers precisely the ranges named on an answer card.
+    public static func rangeTitle(_ range: CalendarRange) -> String { name(for: range) }
+    public static func filterTitle(_ filter: ReminderFilter) -> String { name(for: filter) }
+    #endif
+
     static func name(for range: CalendarRange) -> String {
         switch range {
         case .today: String(localized: "Today", bundle: .module, comment: "Title · AnswerCard")

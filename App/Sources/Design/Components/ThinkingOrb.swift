@@ -66,7 +66,7 @@ struct ThinkingOrb: View {
 
     @ViewBuilder
     private func mesh(at time: TimeInterval) -> some View {
-        if #available(iOS 18.0, *) {
+        if #available(iOS 18.0, macOS 15.0, *) {
             MeshGradient(width: 3, height: 3, points: meshPoints(at: time), colors: meshColours)
         } else {
             legacyMesh(points: meshPoints(at: time))
@@ -96,7 +96,7 @@ struct ThinkingOrb: View {
             SIMD2(0, 0.5), SIMD2(0.5, 0.5), SIMD2(1, 0.5),
             SIMD2(0, 1), SIMD2(0.5, 1), SIMD2(1, 1),
         ]
-        if #available(iOS 18.0, *) {
+        if #available(iOS 18.0, macOS 15.0, *) {
             MeshGradient(width: 3, height: 3, points: points, colors: meshColours)
         } else {
             legacyMesh(points: points)

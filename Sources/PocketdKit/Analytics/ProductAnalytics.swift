@@ -56,6 +56,9 @@ public enum OfferAction: Sendable {
         var values: [String: AnalyticsValue] = ["trigger": .string(trigger.rawValue),
             "placement": .string(trigger == .onboarding ? "onboarding" : "sheet"),
             "surface": .string("phone"), "flow_version": .int(1), "variant": .string("baseline")]
+        #if os(macOS)
+        values["surface"] = .string("mac")
+        #endif
         switch self {
         case .blocked:
             values["gate"] = .string(trigger.rawValue)

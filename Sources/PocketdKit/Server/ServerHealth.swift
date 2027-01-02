@@ -21,8 +21,13 @@ public enum ServeCondition: String, Sendable, Codable, Equatable {
     public var message: String {
         switch self {
         case .ok: String(localized: "Serving.", bundle: .module, comment: "Explanatory text · ServerHealth")
+        #if os(macOS)
+        case .thermal: "This Mac is too hot to generate right now. It will resume when it cools."
+        case .battery: "This Mac's battery is below the level set for serving. Plug it in, or lower the floor in Pocketd's settings."
+        #else
         case .thermal: String(localized: "The phone is too hot to generate right now. It will resume when it cools.", bundle: .module, comment: "ServerHealth")
         case .battery: String(localized: "The phone's battery is below the level set for serving. Charge it, or lower the floor in Pocketd's Server settings.", bundle: .module, comment: "ServerHealth")
+        #endif
         }
     }
 

@@ -32,6 +32,7 @@ enum NotificationDiagnostics {
 
     /// Creates one real, one-shot prompt routine through the normal store and
     /// notification arming path. Invoke with -pocketd.notificationTest warm|cold.
+    #if !os(macOS)
     @MainActor
     static func scheduleIfRequested(_ model: AppModel) async {
         let arguments = ProcessInfo.processInfo.arguments
@@ -58,5 +59,6 @@ enum NotificationDiagnostics {
         await NotificationCentre.shared.reconcile(model.scheduledTasks)
         record("probe armed mode=\(mode) task=\(id)")
     }
+    #endif
 }
 #endif

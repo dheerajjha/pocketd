@@ -93,7 +93,7 @@ actor SystemModelEngine: InferenceEngine {
     /// to tell the user.
     nonisolated static var availability: BuiltInBrainAvailability {
         #if canImport(FoundationModels)
-        if #available(iOS 26.0, *) {
+        if #available(iOS 26.0, macOS 26.0, *) {
             let model = SystemLanguageModel.default
             let reported: BuiltInBrainAvailability = switch model.availability {
             case .available: .available
@@ -117,7 +117,7 @@ actor SystemModelEngine: InferenceEngine {
     /// 1,024 is taken as "not known yet" and the documented 4,096 stands in.
     nonisolated static var contextTokens: Int {
         #if canImport(FoundationModels)
-        if #available(iOS 26.0, *) {
+        if #available(iOS 26.0, macOS 26.0, *) {
             let size = SystemLanguageModel.default.contextSize
             return size >= 1024 ? size : 4096
         }
@@ -129,7 +129,7 @@ actor SystemModelEngine: InferenceEngine {
     /// Diagnostics only. Never shown in the app: a model name is machinery.
     nonisolated static var variantName: String? {
         #if canImport(FoundationModels)
-        if #available(iOS 27.0, *) { return SystemLanguageModel.default.variant.displayName }
+        if #available(iOS 27.0, macOS 27.0, *) { return SystemLanguageModel.default.variant.displayName }
         #endif
         return nil
     }
@@ -205,7 +205,7 @@ actor SystemModelEngine: InferenceEngine {
         resident = true
         let started = ContinuousClock.now
         #if canImport(FoundationModels)
-        if #available(iOS 26.0, *), availability == .available, warm == nil {
+        if #available(iOS 26.0, macOS 26.0, *), availability == .available, warm == nil {
             let session = LanguageModelSession(instructions: SystemModelPlan.toolPreamble)
             session.prewarm()
             warm = session
@@ -369,10 +369,10 @@ actor SystemModelEngine: InferenceEngine {
         }
 
         #if canImport(FoundationModels)
-        if #available(iOS 26.0, *) {
+        if #available(iOS 26.0, macOS 26.0, *) {
             let model: AppleRequestModel
             if privateCloudCompute {
-                guard #available(iOS 27.0, *) else {
+                guard #available(iOS 27.0, macOS 27.0, *) else {
                     continuation.finish(throwing: InferenceError.privateCloud(.unavailable))
                     return
                 }
@@ -453,7 +453,7 @@ actor SystemModelEngine: InferenceEngine {
 
 /// Everything that names a FoundationModels type, kept out of the actor so the
 /// actor's stored properties never have to.
-@available(iOS 26.0, *)
+@available(iOS 26.0, macOS 26.0, *)
 struct SystemModelAnswer {
     let model: AppleRequestModel
     typealias Continuation = AsyncThrowingStream<GenerationEvent, any Error>.Continuation
@@ -476,7 +476,9 @@ struct SystemModelAnswer {
         // Apple's filter trips unpredictably — the same question passed three
         // runs out of four on the simulator — so the probe proves the decline
         // path by asking for one, once, here.
+        #if !os(macOS)
         if !model.isCloud, SystemModelProbe.takeForcedDecline() { return .declined(.guardrail) }
+        #endif
         #endif
         let started = ContinuousClock.now
         // A change runs on its own: no replayed history to imitate, only the
@@ -629,7 +631,7 @@ struct SystemModelAnswer {
                         if Task.isCancelled { break }
                         // PCC can produce a reasoning entry before its answer.
                         // Only response content ever reaches a token or write screen.
-                        if model.isCloud, #available(iOS 27.0, *) {
+                        if model.isCloud, #available(iOS 27.0, macOS 27.0, *) {
                             measuredUsage = TokenUsage(promptTokens: snapshot.usage.input.totalTokenCount,
                                                        completionTokens: snapshot.usage.output.totalTokenCount)
                             guard Self.isAnswerEntry(snapshot.transcriptEntries.last) else { continue }
@@ -645,7 +647,7 @@ struct SystemModelAnswer {
                                 usage: measuredUsage, screening: screensChange ? (request, run.anyWriteMade) : nil)
                     return .done
                 }
-                if model.isCloud, #available(iOS 27.0, *) {
+                if model.isCloud, #available(iOS 27.0, macOS 27.0, *) {
                     // No retry, no fallback. Cards and any writes already made
                     // are real even when their narration failed or was refused.
                     request.modelWriteTurn?.revoke()
@@ -714,7 +716,7 @@ struct SystemModelAnswer {
         }
     }
 
-    @available(iOS 27.0, *)
+    @available(iOS 27.0, macOS 27.0, *)
     static func isAnswerEntry(_ entry: Transcript.Entry?) -> Bool {
         if case .response? = entry { return true }
         return false
@@ -769,7 +771,7 @@ struct SystemModelAnswer {
         budget: SystemModelBudget,
         model: SystemLanguageModel?
     ) async throws -> SystemModelPlan {
-        if #available(iOS 26.4, *), let model {
+        if #available(iOS 26.4, macOS 26.4, *), let model {
             let optimistic = try SystemModelPlan.make(
                 for: request, enabled: enabled, budget: budget, estimate: optimisticEstimate
             )
@@ -783,7 +785,7 @@ struct SystemModelAnswer {
     /// trims it, rather than starting mean and never growing.
     static func optimisticEstimate(_ text: String) -> Int { (text.utf8.count + 3) / 4 }
 
-    @available(iOS 26.4, *)
+    @available(iOS 26.4, macOS 26.4, *)
     private static func fitted(
         _ plan: SystemModelPlan,
         budget: SystemModelBudget,
@@ -873,7 +875,7 @@ struct SystemModelAnswer {
 
 /// The cards one attempt drew, so a declined answer knows whether a card is
 /// already standing in for it.
-@available(iOS 26.0, *)
+@available(iOS 26.0, macOS 26.0, *)
 final class CardsShown: @unchecked Sendable {
     private let lock = NSLock()
     private var cards: [AnswerCard] = []
@@ -942,9 +944,9 @@ extension SystemModelEngine {
     /// the iOS 27 SDK receives there — measured on macOS 27, where an
     /// overflow arrives as `LanguageModelError.contextSizeExceeded`. A phone
     /// still on iOS 26 sends the old type, so both are read, newest first.
-    @available(iOS 26.0, *)
+    @available(iOS 26.0, macOS 26.0, *)
     nonisolated static func failure(for error: any Error) -> SystemModelFailure {
-        if #available(iOS 27.0, *) {
+        if #available(iOS 27.0, macOS 27.0, *) {
             if let error = error as? LanguageModelError {
                 switch error {
                 case .contextSizeExceeded: return .contextExceeded

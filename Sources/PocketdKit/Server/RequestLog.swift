@@ -62,6 +62,21 @@ public actor RequestLog {
     private let capacity: Int
     private var observers: [UUID: AsyncStream<[RequestLogEntry]>.Continuation] = [:]
 
+    #if os(macOS)
+    /// Independent of the log: an animation may skip frames, the log may never skip a result.
+    /// Only timing crosses this boundary. No words, keys or prompts enter the menu bar.
+    public struct Delivery: Sendable {
+        public let request: UUID
+        public let date: Date
+        public let model: String
+    }
+    private nonisolated let deliveries = AsyncStream<Delivery>.makeStream(bufferingPolicy: .bufferingNewest(128))
+    public nonisolated var deliveryStream: AsyncStream<Delivery> { deliveries.stream }
+    nonisolated func delivered(_ request: UUID, model: String) {
+        deliveries.continuation.yield(Delivery(request: request, date: Date(), model: model))
+    }
+    #endif
+
     public init(capacity: Int = RequestLog.defaultCapacity) {
         self.capacity = capacity
     }

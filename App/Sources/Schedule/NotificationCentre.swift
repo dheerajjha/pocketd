@@ -148,7 +148,9 @@ final class NotificationCentre {
             case .denied: .denied
             case .authorized: .authorized
             case .provisional: .provisional
+            #if !os(macOS)
             case .ephemeral: .ephemeral
+            #endif
             @unknown default: .unknown
             }
             analyticsStatus?(analytics)
@@ -280,7 +282,11 @@ final class NotificationCentre {
         switch task.body {
         case .watcher:
             content.title = bannerTitle(for: task)
+            #if os(macOS)
+            content.body = mac("Open Pocketd to see the result.")
+            #else
             content.body = String(localized: "Due now. Tap to see it.", comment: "NotificationCentre")
+            #endif
         case .prompt:
             // Not "Pocketd can only think while it is open", which is what
             // this said in v2: a sentence about the engine on the lock screen,
@@ -411,7 +417,11 @@ final class NotificationCentre {
     }
 
     /// The line under a routine that asks Pocketd a question.
+    #if os(macOS)
+    private static let questionBody = mac("Open Pocketd to see the result.")
+    #else
     private static let questionBody = String(localized: "Tap to read it.", comment: "NotificationCentre")
+    #endif
 
     /// Announces a brief routine whose day a background refresh managed to
     /// read.

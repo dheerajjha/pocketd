@@ -7,7 +7,7 @@ import FoundationModels
 extension SystemModelEngine {
     nonisolated static var cloudStatus: AppleCloudStatus {
         #if canImport(FoundationModels)
-        if #available(iOS 27.0, *), let model = AppleCloudTransport.permittedModel {
+        if #available(iOS 27.0, macOS 27.0, *), let model = AppleCloudTransport.permittedModel {
             return AppleCloudTransport.nativeStatus(of: model)
         }
         #endif
@@ -18,7 +18,7 @@ extension SystemModelEngine {
     /// does not answer that question. Metadata checks never send chat content.
     nonisolated static func checkedCloudStatus() async -> AppleCloudStatus {
         #if canImport(FoundationModels)
-        if #available(iOS 27.0, *), let model = AppleCloudTransport.permittedModel {
+        if #available(iOS 27.0, macOS 27.0, *), let model = AppleCloudTransport.permittedModel {
             let status = AppleCloudTransport.nativeStatus(of: model)
             guard status.canChoose else { return status }
             do {
@@ -35,7 +35,7 @@ extension SystemModelEngine {
 }
 
 #if canImport(FoundationModels)
-@available(iOS 27.0, *)
+@available(iOS 27.0, macOS 27.0, *)
 enum AppleCloudTransport {
     // Read the signed capability BEFORE touching this lazy instance. Apple's
     // native availability can be .available in a build that would trap on its
@@ -132,7 +132,7 @@ enum AppleCloudTransport {
 
 /// The model selected for this request owns both its budget and its session
 /// initializer. Neither the read-first path nor the tool path picks a model.
-@available(iOS 26.0, *)
+@available(iOS 26.0, macOS 26.0, *)
 struct AppleRequestModel: Sendable {
     typealias BoundSession = (session: LanguageModelSession, modelType: ObjectIdentifier)
     let onDevice: SystemLanguageModel?
@@ -146,7 +146,7 @@ struct AppleRequestModel: Sendable {
         makeSession = Self.bind(model, LanguageModelSession.init(model:tools:transcript:))
     }
 
-    @available(iOS 27.0, *)
+    @available(iOS 27.0, macOS 27.0, *)
     fileprivate init(cloud model: PrivateCloudComputeLanguageModel, contextSize: Int) {
         onDevice = nil
         // PCC has no tokenCount API. Use the Kit's UTF-8 estimate, keep the

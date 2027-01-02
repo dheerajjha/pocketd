@@ -106,9 +106,14 @@ enum ToolBodies {
         focus: HealthFocus,
         origin: RequestOrigin = ToolContext.origin
     ) async -> [String: any Sendable] {
+        #if os(macOS)
+        // No HealthKit on Mac. This group is never registered there.
+        ["error": "unavailable"]
+        #else
         await HealthSummary.payload(focus: focus, origin: origin) { focus, window in
             await HealthAccess.shared.readout(for: focus, in: window)
         }
+        #endif
     }
 
     // MARK: - As text

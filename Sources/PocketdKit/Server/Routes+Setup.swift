@@ -28,18 +28,26 @@ extension InferenceServer {
         var headers = corsHeaders()
         headers[.contentType] = "text/html; charset=utf-8"
         headers[.cacheControl] = "no-store"
+        #if os(macOS)
+        return HTTPResponse(statusCode: .ok, headers: headers, body: Data(hostWords(ChatPage.html).utf8))
+        #else
         return HTTPResponse(statusCode: .ok, headers: headers, body: Data(ChatPage.html.utf8))
+        #endif
     }
 
     func handleSetupPage() async -> HTTPResponse {
         var headers = corsHeaders()
         headers[.contentType] = "text/html; charset=utf-8"
         headers[.cacheControl] = "no-store"
+        #if os(macOS)
+        return HTTPResponse(statusCode: .ok, headers: headers, body: Data(hostWords(SetupPage.html(serverName: "Pocketd")).utf8))
+        #else
         return HTTPResponse(
             statusCode: .ok,
             headers: headers,
             body: Data(SetupPage.html(serverName: "Pocketd").utf8)
         )
+        #endif
     }
 
     struct PairRequest: Codable, Sendable {
@@ -130,6 +138,15 @@ extension InferenceServer {
             )
 
         case .expired:
+            #if os(macOS)
+            return HTTPResponse(
+                statusCode: HTTPStatusCode(403, phrase: "Forbidden"), headers: headers,
+                body: (try? JSONEncoder().encode(PairFailure(
+                    error: .init(message: "That code has expired. Click New code on the Mac.", type: "pairing_expired"),
+                    attemptsRemaining: 0
+                ))) ?? Data()
+            )
+            #else
             return HTTPResponse(
                 statusCode: HTTPStatusCode(403, phrase: "Forbidden"),
                 headers: headers,
@@ -138,6 +155,7 @@ extension InferenceServer {
                     attemptsRemaining: 0
                 ))) ?? Data()
             )
+            #endif
         }
     }
 
@@ -146,3 +164,37 @@ extension InferenceServer {
         return NetworkInterface.localIPv4Address() ?? "127.0.0.1"
     }
 }
+
+// MARK: - Naming the machine that is serving
+
+#if os(macOS)
+/// The pages and the pairing message were written for a phone. Served by a Mac, they say Mac.
+func hostWords(_ text: String) -> String {
+    MacWording.phrases.reduce(text) { $0.replacingOccurrences(of: $1.phone, with: $1.mac) }
+}
+
+enum MacWording {
+    /// Whole phrases, longest first where one contains another, so that nothing is half replaced.
+    static let phrases: [(phone: String, mac: String)] = [
+        // Chat page
+        ("Your phone is the server", "Your Mac is the server"),
+        ("Keep Pocketd open on your iPhone while you chat.", "Keep Pocketd running on your Mac while you chat."),
+        ("Pair with the phone again", "Pair with the Mac again"),
+        ("Connect to your phone", "Connect to your Mac"),
+        ("Enter the six digits Pocketd shows on your phone, under You › Use from your laptop.",
+         "Enter the six digits Pocketd shows on your Mac, under Server."),
+        ("No code on the phone? In Pocketd, open You › Use from your laptop and", "No code on the Mac? In Pocketd, open Server and"),
+        ("tap <b>New code</b>.", "click <b>New code</b>."),
+        ("phone unreachable", "Mac unreachable"),
+        ("Reply interrupted. Reopen Pocketd on your iPhone, then retry.", "Reply interrupted. Check that Pocketd is running on your Mac, then retry."),
+        ("raise the limit in Settings on the phone.", "raise the limit in Pocketd's settings on the Mac."),
+        ("This phone's API key changed. Tap Connect to pair again.", "This Mac's API key changed. Click Connect to pair again."),
+        // Setup page
+        ("This page is served by the phone itself. Enter the six digits it is showing.",
+         "This page is served by the Mac itself. Enter the six digits Pocketd is showing."),
+        ("Could not reach the phone. Is it still on screen?", "Could not reach the Mac. Is Pocketd still running?"),
+        // An expired pairing code
+        ("Tap New code on the phone.", "Click New code on the Mac.")
+    ]
+}
+#endif

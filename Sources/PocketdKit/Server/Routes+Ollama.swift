@@ -249,6 +249,9 @@ extension InferenceServer {
                     case .token(let text):
                         emit(ollamaBody(shape: shape, model: model.id, text: text, done: false,
                                         reason: nil, usage: nil, elapsed: nil))
+                        #if os(macOS)
+                        if !text.isEmpty { log.delivered(logID, model: model.id) }
+                        #endif
                     case .toolCallStarted, .answerCard:
                         // Not on the wire, for the same reason as the
                         // OpenAI route: the tool ran here, Ollama's

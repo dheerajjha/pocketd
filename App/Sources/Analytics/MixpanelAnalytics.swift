@@ -55,6 +55,10 @@ struct MixpanelAnalytics: AnalyticsSink {
     /// concurrency checking: the SDK's instance is not `Sendable`, and this
     /// sink has to be.
     private static let configured: Void = {
+        #if os(macOS)
+        // The SDK has no automatic events on the Mac, so there is no switch here to turn them off.
+        Mixpanel.initialize(token: Self.token, optOutTrackingByDefault: false)
+        #else
         let instance = Mixpanel.initialize(
             token: Self.token,
             // No automatic events, and both halves of that are deliberate.
@@ -78,6 +82,7 @@ struct MixpanelAnalytics: AnalyticsSink {
             // `ProductAnalytics` drops the event before it gets this far.
             optOutTrackingByDefault: false
         )
+        #endif
         // One argument above is missing on purpose, and it is worth naming
         // because the parameter reads backwards. `useUniqueDistinctId`
         // defaults to false, which yields a random UUID per install; passing

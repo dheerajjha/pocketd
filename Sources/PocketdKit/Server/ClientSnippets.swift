@@ -29,7 +29,11 @@ public struct ClientSnippet: Sendable, Identifiable, Equatable {
         self.language = language
         self.body = body
         self.filename = filename
+        #if os(macOS)
+        self.note = id == "open-webui" ? "For Docker on this Mac, use host.docker.internal in place of the address." : note
+        #else
         self.note = note
+        #endif
     }
 }
 

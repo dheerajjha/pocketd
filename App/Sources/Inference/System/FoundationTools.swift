@@ -25,7 +25,7 @@ import PocketdKit
 /// concurrently (measured on the Mac: a calendar and a reminders lookup in one
 /// round started in the same millisecond). A lock rather than an actor so the
 /// tools can read it without a hop in the middle of a call.
-@available(iOS 26.0, *)
+@available(iOS 26.0, macOS 26.0, *)
 final class SystemToolRun: @unchecked Sendable {
     let origin: RequestOrigin
     /// Prompt context, distinct from the independently submitted write turn.
@@ -259,7 +259,7 @@ final class SystemToolRun: @unchecked Sendable {
 
 // MARK: - Calendar
 
-@available(iOS 26.0, *)
+@available(iOS 26.0, macOS 26.0, *)
 struct SystemCalendarTool: Tool {
     let name = PersonalDataToolNames.calendar
     let description = "List events from the user's calendar, or add a new one."
@@ -320,7 +320,7 @@ struct SystemCalendarTool: Tool {
 
 // MARK: - Reminders
 
-@available(iOS 26.0, *)
+@available(iOS 26.0, macOS 26.0, *)
 struct SystemRemindersTool: Tool {
     let name = PersonalDataToolNames.reminders
     let description = "List the user's reminders, add a new one, or tick one off."
@@ -381,7 +381,7 @@ struct SystemRemindersTool: Tool {
 
 // MARK: - Health
 
-@available(iOS 26.0, *)
+@available(iOS 26.0, macOS 26.0, *)
 struct SystemHealthTool: Tool {
     let name = PersonalDataToolNames.health
     let description = "Read the user's health data from this iPhone, already compared against their own long-term baseline."

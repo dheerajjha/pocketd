@@ -52,6 +52,7 @@ final class ReadAloud: NSObject, AVSpeechSynthesizerDelegate {
         let cleaned = Self.cleaned(text)
         guard !cleaned.isEmpty else { return }
 
+        #if !os(macOS)
         do {
             try AVAudioSession.sharedInstance().setCategory(.playback, options: [.duckOthers])
             try AVAudioSession.sharedInstance().setActive(true)
@@ -63,6 +64,7 @@ final class ReadAloud: NSObject, AVSpeechSynthesizerDelegate {
             return
         }
 
+        #endif
         let utterance = AVSpeechUtterance(string: cleaned)
         utterance.voice = Self.bestVoice()
         utterance.rate = AVSpeechUtteranceDefaultSpeechRate * 0.95
@@ -126,7 +128,9 @@ final class ReadAloud: NSObject, AVSpeechSynthesizerDelegate {
         guard id == currentUtteranceID else { return } // an old utterance winding down after `speak` replaced it
         isSpeaking = false
         spokenRange = nil
+        #if !os(macOS)
         try? AVAudioSession.sharedInstance().setActive(false, options: [.notifyOthersOnDeactivation])
+        #endif
     }
 
     // MARK: - Voice
