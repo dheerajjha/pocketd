@@ -35,6 +35,13 @@ struct AppCommands: Commands {
             Divider()
         }
         CommandMenu(mac("Chat")) {
+            Button(mac("Larger Text")) { app.chat.setTextSize(app.chat.textSize + 1) }
+                .keyboardShortcut("+").disabled(app.chat.textSize == ChatModel.sizes.upperBound)
+            Button(mac("Smaller Text")) { app.chat.setTextSize(app.chat.textSize - 1) }
+                .keyboardShortcut("-").disabled(app.chat.textSize == ChatModel.sizes.lowerBound)
+            Button(mac("Default Text Size")) { app.chat.setTextSize(ChatModel.usualSize) }
+                .keyboardShortcut("0").disabled(app.chat.textSize == ChatModel.usualSize)
+            Divider()
             Button(String(localized: "Stop")) { app.chat.stop() }
                 .keyboardShortcut(".")
                 .disabled(!app.chat.isReplying)
@@ -47,9 +54,10 @@ struct AppCommands: Commands {
                 .disabled(app.brains.residentID == nil || app.chat.isReplying || app.server.isAnswering)
         }
         CommandMenu(mac("Server")) {
-            Button(app.server.isWanted ? mac("Turn Server Off") : mac("Turn Server On")) {
+            let turnOn = !app.server.isWanted || app.server.problem != nil
+            Button(turnOn ? mac("Turn Server On") : mac("Turn Server Off")) {
                 if !app.server.isWanted, !app.isPro { show(.server) }
-                app.setServer(!app.server.isWanted)
+                app.setServer(turnOn)
             }
             .keyboardShortcut("s", modifiers: [.command, .option])
             Divider()
@@ -60,12 +68,14 @@ struct AppCommands: Commands {
             .keyboardShortcut("c", modifiers: [.command, .option])
             Button(String(localized: "Copy the key")) { copy(app.server.configuration.apiKey) }
                 .disabled(!app.server.configuration.requiresAuth)
-            Button(mac("Open chat")) { openURL(app.server.localURL.appendingPathComponent("chat")) }
+            Button(mac("Web chat")) { openURL(app.server.localURL.appendingPathComponent("chat")) }
+                .keyboardShortcut("b", modifiers: [.command, .option])
                 .disabled(!app.server.isRunning)
             Button(String(localized: "New code")) {
                 Task { await app.server.newPairingCode() }
                 show(.server)
             }
+            .keyboardShortcut("p", modifiers: [.command, .option])
             .disabled(!app.server.isRunning || !app.server.configuration.requiresAuth)
         }
         CommandGroup(replacing: .help) {

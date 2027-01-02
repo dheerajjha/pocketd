@@ -11,25 +11,39 @@ struct MenuBarPanel: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             if server.isRunning {
-                ArcLight(level: 1, flight: server.traffic.flight).frame(height: 83)
-                    .background { NightSurface() }
-                    .clipShape(RoundedRectangle(cornerRadius: 13)).padding([.top, .horizontal], 6)
+                Button { show(.server) } label: {
+                    ArcLight(level: server.condition == .ok ? 1 : 0, flight: server.traffic.flight).frame(height: 83)
+                        .overlay(alignment: .bottom) {
+                            if let answering = server.requests.first(where: { $0.isQuestion && $0.statusCode == 0 && (server.traffic.request == nil || $0.id == server.traffic.request) }) {
+                                Text(answering.wire + (server.traffic.count > 0 ? " · " + Format.count(server.traffic.count) : ""))
+                                    .font(.callout.monospacedDigit().weight(.medium)).foregroundStyle(.white).padding(.bottom, 10)
+                            }
+                        }
+                        .background { NightSurface(lit: server.condition == .ok) }
+                        .clipShape(RoundedRectangle(cornerRadius: 13)).padding([.top, .horizontal], 6)
+                }.buttonStyle(PressStyle()).help(mac("Go to Server")).accessibilityLabel(mac("Go to Server"))
             }
             HStack(spacing: PDSpacing.s) {
-                VStack(alignment: .leading, spacing: 2) {
-                    HStack(spacing: PDSpacing.xs) {
-                        Text(mac("Pocketd server")).font(.system(size: 13, weight: .semibold))
-                        if !app.isPro { ProTag() }
-                    }
-                    Text(server.summary)
-                        .font(Font.pd.secondary)
-                        .foregroundStyle(server.dot == .trouble ? Color.pd.caution : .secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
+                Button { show(.server) } label: {
+                    HStack(spacing: 9) {
+                        if !server.isRunning { BrandMark(size: 32) }
+                        VStack(alignment: .leading, spacing: 2) {
+                            HStack(spacing: PDSpacing.xs) {
+                                Text(mac("Pocketd server")).font(.system(size: 13, weight: .semibold))
+                                if !app.isPro { ProTag() }
+                            }
+                            Text(server.summary)
+                                .font(Font.pd.secondary)
+                                .foregroundStyle(server.dot == .trouble ? Color.pd.caution : .secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }.multilineTextAlignment(.leading)
+                    }.contentShape(Rectangle())
+                }.buttonStyle(.plain).help(mac("Go to Server") + "  ⌘1")
                 Spacer(minLength: 0)
-                Toggle(mac("Server"), isOn: Binding(get: { server.isWanted }, set: setServer))
+                Toggle(mac("Server"), isOn: Binding(get: { server.isWanted && server.problem == nil }, set: setServer))
                     .toggleStyle(.switch)
                     .labelsHidden()
+                    .help(mac("Server") + "  ⌥⌘S")
             }
             .padding(PDSpacing.s)
 
@@ -48,7 +62,7 @@ struct MenuBarPanel: View {
                     HStack(spacing: PDSpacing.xs) {
                         Text(server.mainURL.absoluteString)
                             .environment(\.layoutDirection, .leftToRight)
-                            .font(.system(size: 12, design: .monospaced))
+                            .font(.system(size: 13, weight: .medium, design: .rounded)).monospacedDigit()
                             .lineLimit(1)
                             .minimumScaleFactor(0.8)
                         Spacer(minLength: 0)
@@ -56,11 +70,15 @@ struct MenuBarPanel: View {
                             app.usage.record(.shareUsed(kind: .address))
                         }
                         .buttonStyle(.borderless)
-                        Button(mac("Open chat"), systemImage: "safari") { openURL(server.localURL.appendingPathComponent("chat")) }
+                        if server.configuration.requiresAuth {
+                            CopyButton(help: String(localized: "Copy the key"), symbol: "key.horizontal") { server.configuration.apiKey }
+                                .buttonStyle(.borderless)
+                        }
+                        Button(mac("Web chat"), systemImage: "safari") { openURL(server.localURL.appendingPathComponent("chat")) }
                             .labelStyle(.iconOnly)
                             .buttonStyle(.borderless)
                             .foregroundStyle(Color.pd.inkSecondary)
-                            .help(mac("Open chat"))
+                            .help(mac("Web chat") + "  ⌥⌘B")
                     }
                     if server.configuration.requiresAuth {
                         TimelineView(.periodic(from: .now, by: 1)) { tick in
@@ -76,13 +94,15 @@ struct MenuBarPanel: View {
                             }.font(Font.pd.body)
                         }
                     }
-                    if let last = server.requests.first(where: \.isQuestion) {
-                        HStack {
-                            Text(mac("Last asked")).foregroundStyle(.secondary)
-                            Spacer()
-                            Text(last.source).lineLimit(1)
-                        }
-                        .font(Font.pd.body)
+                    if let last = server.requests.first(where: { $0.isQuestion && ($0.statusCode == 200 || $0.statusCode == 0) }) {
+                        Button { server.selectedRequest = last.id; show(.requests) } label: {
+                            HStack {
+                                Text(last.statusCode == 0 ? last.outcomeText : mac("Last asked")).foregroundStyle(.secondary)
+                                Spacer()
+                                Text(last.source).monospacedDigit().lineLimit(1).truncationMode(.middle)
+                                Image(systemName: "chevron.forward").font(.caption).foregroundStyle(.secondary)
+                            }.font(Font.pd.body).contentShape(Rectangle())
+                        }.buttonStyle(.plain).help(mac("Requests") + "  ⌘3")
                     }
                 }
                 .padding(.horizontal, PDSpacing.s)
@@ -91,10 +111,19 @@ struct MenuBarPanel: View {
 
             Divider()
             HStack(spacing: PDSpacing.xs) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(brain.title).font(Font.pd.body.weight(.medium)).lineLimit(1)
-                    Text(brain.detail).font(Font.pd.secondary).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-                }
+                Button { show(.brains) } label: {
+                    HStack(spacing: 9) {
+                        if let id = app.brains.loadingID ?? app.brains.residentID ?? app.brains.preferredDownload?.id {
+                            BrainPortrait(id: id, size: 32)
+                        } else if let transfer = app.brains.transfers.values.first(where: \.isActive) {
+                            BrainPortrait(id: transfer.id, size: 28, progress: transfer.fraction)
+                        }
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(brain.title).font(Font.pd.body.weight(.medium)).lineLimit(2).truncationMode(.middle)
+                            Text(brain.detail).font(Font.pd.secondary).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                        }.multilineTextAlignment(.leading)
+                    }.contentShape(Rectangle())
+                }.buttonStyle(.plain).help(mac("Brains") + "  ⌘2")
                 Spacer(minLength: 0)
                 if app.brains.residentID != nil {
                     Button(mac("Free Memory")) { Task { await app.brains.freeMemory() } }
@@ -106,14 +135,14 @@ struct MenuBarPanel: View {
             Divider()
 
             VStack(spacing: 0) {
-                PanelRow(title: mac("New Chat"), symbol: "square.and.pencil") {
+                PanelRow(title: mac("New Chat"), symbol: "square.and.pencil", shortcut: "⌘N") {
                     app.chat.startNew()
                     show(.chat)
                 }
-                PanelRow(title: String(localized: "Today"), symbol: "sun.max") { show(.today) }
+                PanelRow(title: String(localized: "Today"), symbol: "sun.max", shortcut: "⌘5") { show(.today) }
                 PanelRow(title: mac("Open Pocketd"), symbol: "macwindow") { show(app.place) }
-                SettingsLink { PanelLabel(title: mac("Settings…"), symbol: "gearshape") }.buttonStyle(PanelStyle())
-                PanelRow(title: mac("Quit Pocketd"), symbol: "power") { NSApp.terminate(nil) }
+                SettingsLink { PanelLabel(title: mac("Settings…"), symbol: "gearshape", shortcut: "⌘,") }.buttonStyle(PanelStyle())
+                PanelRow(title: mac("Quit Pocketd"), symbol: "power", shortcut: "⌘Q") { NSApp.terminate(nil) }
             }
             .padding(5)
         }
@@ -154,22 +183,25 @@ struct MenuBarPanel: View {
 private struct PanelRow: View {
     let title: String
     let symbol: String
+    var shortcut: String?
     let action: () -> Void
 
     var body: some View {
-        Button(action: action) { PanelLabel(title: title, symbol: symbol) }.buttonStyle(PanelStyle())
+        Button(action: action) { PanelLabel(title: title, symbol: symbol, shortcut: shortcut) }.buttonStyle(PanelStyle())
     }
 }
 
 private struct PanelLabel: View {
     let title: String
     let symbol: String
+    var shortcut: String?
 
     var body: some View {
         HStack(spacing: PDSpacing.xs) {
             Image(systemName: symbol).frame(width: 18).foregroundStyle(.secondary)
             Text(title)
             Spacer(minLength: 0)
+            if let shortcut { Text(verbatim: shortcut).font(.callout).foregroundStyle(.secondary).environment(\.layoutDirection, .leftToRight) }
         }
         .font(Font.pd.body)
         .padding(.horizontal, 7)

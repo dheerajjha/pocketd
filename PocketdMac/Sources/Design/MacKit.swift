@@ -9,7 +9,7 @@ enum MacMetric {
     /// How wide a page of cards gets before the lines are too long to read.
     static let page: CGFloat = 960
     /// The same for a conversation.
-    static let transcript: CGFloat = 720
+    static let transcript: CGFloat = 886
     static let cardRadius: CGFloat = 14
     static let cardPadding: CGFloat = 18
     /// One height for the labels of buttons side by side, whose symbols are of different heights.
@@ -20,6 +20,7 @@ enum MacMetric {
 struct Page<Accessory: View, Content: View>: View {
     let title: String
     var subtitle: String?
+    var maxWidth: CGFloat = MacMetric.page
     @ViewBuilder var accessory: Accessory
     @ViewBuilder var content: Content
 
@@ -45,7 +46,7 @@ struct Page<Accessory: View, Content: View>: View {
                 .padding(.bottom, PDSpacing.xxs)
                 content
             }
-            .frame(maxWidth: MacMetric.page, alignment: .leading)
+            .frame(maxWidth: maxWidth, alignment: .leading)
             .padding(.horizontal, PDSpacing.xl)
             .padding(.vertical, PDSpacing.xl)
             .frame(maxWidth: .infinity)
@@ -195,34 +196,40 @@ struct StatusDot: View {
 struct CopyButton: View {
     var title: String?
     var help = String(localized: "Copy")
+    var symbol = "doc.on.doc"
     let text: () -> String
     var copied: () -> Void = {}
 
     @State private var didCopy = false
+    @State private var reset: Task<Void, Never>?
+    @Environment(\.accessibilityReduceMotion) private var reduced
 
     var body: some View {
         Button {
             NSPasteboard.general.clearContents()
-            NSPasteboard.general.setString(text(), forType: .string)
+            guard NSPasteboard.general.setString(text(), forType: .string) else { return }
             copied()
             didCopy = true
-            Task {
-                try? await Task.sleep(for: .seconds(1.4))
+            reset?.cancel()
+            reset = Task {
+                guard (try? await Task.sleep(for: .seconds(1.4))) != nil else { return }
                 didCopy = false
             }
         } label: {
             if let title {
-                Label(didCopy ? String(localized: "Copied") : title, systemImage: didCopy ? "checkmark" : "doc.on.doc")
-                    // As wide as the longer of its two words, so nothing beside it moves, and no taller than its words.
-                    .frame(minWidth: 58)
-                    .frame(height: MacMetric.buttonLabel)
+                ZStack {
+                    Label(title, systemImage: symbol).opacity(didCopy ? 0 : 1)
+                    Label(String(localized: "Copied"), systemImage: "checkmark").opacity(didCopy ? 1 : 0)
+                }.frame(minHeight: MacMetric.buttonLabel)
             } else {
-                Image(systemName: didCopy ? "checkmark" : "doc.on.doc")
+                Image(systemName: didCopy ? "checkmark" : symbol)
                     .foregroundStyle(didCopy ? Color.pd.positive : Color.pd.inkSecondary)
                     .frame(width: 16, height: 16)
                     .contentShape(Rectangle())
             }
         }
+        .animation(reduced ? nil : .spring(duration: 0.27), value: didCopy)
+        .onDisappear { reset?.cancel(); didCopy = false }
         .help(help)
         .accessibilityLabel(didCopy ? String(localized: "Copied") : title ?? help)
     }

@@ -38,6 +38,11 @@ final class ServerModel {
     private(set) var isWanted: Bool
     private(set) var problem: Problem?
     private(set) var requests: [RequestLogEntry] = []
+    var selectedRequest: UUID?
+    private(set) var canUndoClear = false
+    @ObservationIgnored private var cleared: [RequestLogEntry] = []
+    @ObservationIgnored private var restored: [RequestLogEntry] = []
+    @ObservationIgnored private var forgetClear: Task<Void, Never>?
     private(set) var pairing = PairingSession.Snapshot()
     private(set) var condition: ServeCondition = .ok
     private(set) var isPluggedIn = true
@@ -54,7 +59,7 @@ final class ServerModel {
     @ObservationIgnored private let freePort: @Sendable (UInt16) async -> UInt16?
     @ObservationIgnored private let localAddress: @Sendable () -> String?
     @ObservationIgnored private var power = PowerWatch.Reading()
-    @ObservationIgnored private var servingSince: Date?
+    @ObservationIgnored private(set) var servingSince: Date?
     @ObservationIgnored private var observers: [Task<Void, Never>] = []
     @ObservationIgnored private var advertised: Advertisement?
     @ObservationIgnored private var hasMoved = false
@@ -131,13 +136,16 @@ final class ServerModel {
         observers.removeAll()
         advertiser.stop()
         traffic.clear()
+        forgetUndo()
     }
 
     private func received(_ entries: [RequestLogEntry]) async {
-        if let entry = entries.first(where: { $0.isQuestion && $0.statusCode == 0 }), !requests.contains(where: { $0.id == entry.id }) {
-            traffic.begin(entry)
-        }
-        requests = entries
+        traffic.observe(entries)
+        // An Undo restores only the visible history. Never replay requests through
+        // the server, the delivery clock or usage accounting.
+        restored = Array(restored.prefix(max(0, RequestLog.defaultCapacity - entries.count)))
+        requests = entries + restored
+        if let selectedRequest, !requests.contains(where: { $0.id == selectedRequest }) { self.selectedRequest = nil }
         usage.observe(entries)
         await brains.syncResident()
         advertise()
@@ -258,9 +266,37 @@ final class ServerModel {
         pairing = await server.pairing.snapshot()
     }
 
-    func clearRequests() async {
+    func clearRequests(allowUndo: Bool = false) async {
+        if allowUndo && isAnswering { return }
+        forgetUndo()
+        if allowUndo, !requests.isEmpty {
+            cleared = requests
+            canUndoClear = true
+            forgetClear = Task { [weak self] in
+                guard (try? await Task.sleep(for: .seconds(12))) != nil else { return }
+                self?.forgetUndo()
+            }
+        }
+        restored = []
+        selectedRequest = nil
         traffic.clear()
+        requests = []
         await server.log.clear()
+    }
+
+    func undoClear() {
+        guard canUndoClear else { return }
+        let ids = Set(requests.map(\.id))
+        restored = Array(cleared.filter { !ids.contains($0.id) }.prefix(max(0, RequestLog.defaultCapacity - requests.count)))
+        requests += restored
+        forgetUndo()
+    }
+
+    private func forgetUndo() {
+        forgetClear?.cancel()
+        forgetClear = nil
+        canUndoClear = false
+        cleared.removeAll()
     }
 
     // MARK: Addresses
@@ -326,6 +362,13 @@ final class ServerModel {
     }
 
     // MARK: Requests
+
+    /// The log knows the model at completion. While an answer is being
+    /// written, its first delivery supplies the model that actually served it.
+    func modelID(for entry: RequestLogEntry) -> String? {
+        if entry.statusCode == 0, entry.id == traffic.request { return traffic.model ?? entry.model }
+        return entry.model
+    }
 
     /// Whether an answer is on its way to someone.
     var isAnswering: Bool { requests.contains { $0.statusCode == 0 } }

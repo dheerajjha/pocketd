@@ -352,6 +352,13 @@ final class BackgroundDownloadSession: NSObject, @unchecked Sendable {
     /// taken the other branch cannot check that by inspecting the session it
     /// was given.
     static func configuration(identifier: String, canBeRelaunched: Bool) -> URLSessionConfiguration {
+        #if os(macOS)
+        // Pocketd's menu bar host stays alive when its window closes and saves
+        // resume data at Quit. It has no background relaunch handler. A download
+        // someone has just started can otherwise sit in the daemon for minutes
+        // before even its first request. Other hosts retain their own policy.
+        if Bundle.main.object(forInfoDictionaryKey: "PocketdDownloadsInProcess") as? Bool == true { return .ephemeral }
+        #endif
         guard canBeRelaunched else {
             // Ephemeral rather than `.default`: nothing here should outlive the
             // process that made it, which is the whole premise of this branch.

@@ -13,6 +13,7 @@ struct WelcomeView: View {
     @State private var offer = false
     @State private var name = ""
     @State private var backwards = false
+    @State private var startInChat = false
     private var brains: BrainLibrary { app.brains }
 
     private var plan: Intro.BrainPlan {
@@ -27,13 +28,13 @@ struct WelcomeView: View {
         case .brain: Intro.Copy.brainTitle
         case .connect: Intro.Copy.connectTitle
         case .everyMorning: Intro.Copy.morningTitle
-        case .allSet: Intro.Copy.allSetTitle
+        case .allSet: transferProblem == nil ? Intro.Copy.allSetTitle : Intro.Copy.getBrainTitle
         }
     }
 
     var body: some View {
         HStack(spacing: 0) {
-            Cover(step: screen.rawValue)
+            Cover(step: screen.rawValue, brain: illustrationID, morning: time)
             VStack(alignment: .leading, spacing: 15) {
                 HStack(spacing: 6) {
                     ForEach(Intro.Screen.allCases, id: \.rawValue) { step in
@@ -84,7 +85,10 @@ struct WelcomeView: View {
             VStack(alignment: .leading, spacing: 12) {
                 line("lock", mac("Local answers stay on this Mac."))
                 line("person.crop.circle", String(localized: "No Pocketd account or sign-in"))
-                line("network", mac("Share a downloaded model with your devices."))
+                HStack(spacing: 6) {
+                    line("network", mac("Share a downloaded model with your devices."))
+                    if !app.isPro { ProTag() }
+                }
             }
             Hairline()
             VStack(alignment: .leading, spacing: 5) {
@@ -103,14 +107,14 @@ struct WelcomeView: View {
                     if let download = plan.download {
                         let record = download.record
                         option(.download, id: record.id, title: record.displayName,
-                               line: brains.isInstalled(record.id) ? mac("On this Mac") : byteText(record.totalDownloadBytes) + "  ·  " + record.dayAccess().label)
+                                line: record.specialty + "\n" + (brains.isInstalled(record.id) ? mac("On this Mac") : byteText(record.totalDownloadBytes) + "  ·  " + brains.fit(record).words))
                     }
                     if plan.canSelect(.privateCloudCompute) {
                         option(.privateCloudCompute, id: ModelRecord.privateCloudComputeID, title: AppleCloudStatus.title, line: AppleCloudStatus.detail)
                     }
                     if plan.layout == .nothingFits { Text(Intro.Copy.nothingFitsTitle) }
                 }
-                Text(pick == .download ? Intro.Copy.downloadInBackground : mac("Only downloaded models can answer other devices."))
+                Text(prompt)
                     .foregroundStyle(Color.pd.inkSecondary).font(.callout)
             }
         case .connect:
@@ -159,6 +163,20 @@ struct WelcomeView: View {
         }
     }
 
+    private var illustrationID: String? {
+        switch pick {
+        case .builtIn: ModelRecord.builtInID
+        case .download: plan.download?.record.id
+        case .privateCloudCompute: ModelRecord.privateCloudComputeID
+        case nil: nil
+        }
+    }
+
+    private var prompt: String {
+        if case .download = plan.action(for: pick) { return Intro.Copy.downloadInBackground }
+        return mac("Only downloaded models can answer other devices.")
+    }
+
     private var transferProblem: String? {
         guard let id = plan.download?.record.id else { return nil }
         switch brains.transfers[id]?.state {
@@ -196,15 +214,23 @@ struct WelcomeView: View {
     private var actions: some View {
         HStack(spacing: 12) {
             if screen != .meet {
-                Button { backwards = true; screen = Intro.Screen(rawValue: screen.rawValue - 1) ?? .meet } label: {
+                Button {
+                    backwards = true
+                    screen = screen == .allSet && app.day.connected.isEmpty ? .connect : Intro.Screen(rawValue: screen.rawValue - 1) ?? .meet
+                } label: {
                     Image(systemName: "chevron.backward").padding(6)
                 }.help(String(localized: "Back")).accessibilityLabel(String(localized: "Back"))
+            }
+            if screen == .connect && app.day.connected.isEmpty && !app.replaying && !app.hasShortcut {
+                Button(String(localized: "Ask Pocketd")) { startInChat = true; finish() }
+                    .buttonStyle(.borderless).accessibilityIdentifier("intro.chat")
             }
             if screen == .everyMorning { Button(Intro.Copy.notNow) { advance() }.buttonStyle(.borderless).accessibilityIdentifier("intro.later") }
             Button(action: next) {
                 if saving { ProgressView().controlSize(.small) }
                 else { Text(actionLabel).multilineTextAlignment(.center) }
             }.buttonStyle(CommitStyle()).keyboardShortcut(.defaultAction).accessibilityIdentifier("intro.next")
+            .disabled(screen == .brain && plan.action(for: pick) == nil)
         }.disabled(saving || app.day.requesting != nil || (screen == .brain && !brains.hasLoaded))
     }
 
@@ -227,7 +253,10 @@ struct WelcomeView: View {
 
     private func next() {
         switch screen {
-        case .meet, .connect: advance()
+        case .meet: advance()
+        case .connect:
+            if app.day.connected.isEmpty { backwards = false; screen = .allSet }
+            else { advance() }
         case .brain:
             guard let action = plan.action(for: pick) else { return }
             switch action {
@@ -241,17 +270,20 @@ struct WelcomeView: View {
         case .everyMorning:
             saving = true
             Task { if await app.routines.setMorning(time: time, weekdays: weekdays) { advance() }; saving = false }
-        case .allSet:
-            guard !offer else { return }
-            if let pro, !pro.isPro, app.claimIntroOffer(checked: pro.hasChecked, idle: !pro.isRestoring && pro.purchase == .idle) {
-                offer = true
-            } else { complete() }
+        case .allSet: finish()
         }
+    }
+
+    private func finish() {
+        guard !offer else { return }
+        if let pro, !pro.isPro, app.claimIntroOffer(checked: pro.hasChecked, idle: !pro.isRestoring && pro.purchase == .idle) {
+            offer = true
+        } else { complete() }
     }
 
     private func complete() {
         app.day.name = String(name.trimmingCharacters(in: .whitespacesAndNewlines).prefix(60))
         app.defaults.removeObject(forKey: Intro.BrainPlan.draftKey)
-        app.finishWelcome()
+        app.finishWelcome(startInChat: startInChat)
     }
 }

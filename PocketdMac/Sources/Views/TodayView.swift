@@ -9,7 +9,7 @@ struct TodayView: View {
 
     var body: some View {
         @Bindable var day = day
-        Page(title: String(localized: "Today")) {
+        Page(title: String(localized: "Today"), maxWidth: 1190) {
             HStack {
                 Button { sources.toggle() } label: { Label(String(localized: "Access"), systemImage: "lock.open") }
                     .popover(isPresented: $sources) {
@@ -64,7 +64,7 @@ struct TodayView: View {
                     Text(day.greeting).font(.system(size: 30, weight: .semibold)).fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 12)
-                ArcLight(level: 1).frame(width: 168, height: 73)
+                DayHorizon(date: day.snapshot.generatedAt).frame(minWidth: 112, idealWidth: 182, maxWidth: 216, minHeight: 92, maxHeight: 104)
             }
             Text(day.brief).font(.system(size: 16)).lineSpacing(4).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
             HStack(spacing: 12) {
@@ -86,7 +86,7 @@ struct TodayView: View {
         return DayPanel(ability: .calendar, summary: agenda.summary, question: agenda.suggestion) {
             ForEach(agenda.sections) { section in
                 SectionLabel(section.group.title).padding(.top, 4)
-                ForEach(section.events) { event in EventRow(event: event) }
+                ForEach(section.events) { event in EventRow(event: event, now: day.snapshot.generatedAt) }
             }
         }
     }
@@ -178,12 +178,16 @@ struct SourceRow: View {
 
 private struct EventRow: View {
     let event: DayEvent
+    let now: Date
     @Environment(\.openURL) private var openURL
 
     var body: some View {
         HStack(alignment: .top, spacing: 10) {
             Text(event.timeText()).font(.callout.monospacedDigit().weight(.medium)).foregroundStyle(Color.pd.accent)
                 .frame(minWidth: 62, alignment: .leading).fixedSize()
+            let current = event.start <= now && now < event.end
+            RoundedRectangle(cornerRadius: 2).fill(Color.pd.accent.opacity(current ? 0.98 : 0.26))
+                .frame(width: 3).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
                 Text(event.title).fontWeight(.medium).fixedSize(horizontal: false, vertical: true)
                 Text(event.detailText()).font(.callout).foregroundStyle(Color.pd.inkSecondary).fixedSize(horizontal: false, vertical: true)
@@ -196,7 +200,7 @@ private struct EventRow: View {
                 if let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.apple.iCal") { NSWorkspace.shared.openApplication(at: url, configuration: .init()) }
             } label: { Label(String(localized: "Open in Calendar"), systemImage: "arrow.up.forward.square") }
                 .labelStyle(.iconOnly).buttonStyle(.borderless).help(String(localized: "Open in Calendar"))
-        }.padding(.vertical, 3)
+        }.fixedSize(horizontal: false, vertical: true).padding(.vertical, 3)
     }
 }
 
@@ -225,8 +229,61 @@ struct TickRow: View {
                     }
                 }
             } else if let time = row.dueText(now: day.snapshot.generatedAt) {
-                Text(time).monospacedDigit().font(.callout).foregroundStyle(row.isOverdue(now: .now) ? Color.pd.caution : .pd.inkSecondary)
+                Text(time).monospacedDigit().font(.callout).foregroundStyle(row.isOverdue(now: day.snapshot.generatedAt) ? Color.pd.caution : .pd.inkSecondary)
             }
         }.padding(.vertical, 2).animation(reduced ? nil : .spring(duration: 0.3), value: phase)
+    }
+}
+
+/// The marker crosses the sky twice a day, switching to a crescent at six.
+/// A local clock illustration independent of location or weather access.
+struct DayHorizon: View {
+    let date: Date
+
+    var body: some View {
+        Canvas { ctx, size in
+            let hour = Calendar.current.component(.hour, from: date)
+            let minute = Calendar.current.component(.minute, from: date)
+            let daytime = (6..<18).contains(hour)
+            let f = (CGFloat((hour + 6) % 12) + CGFloat(minute) / 60) / 12
+            let w = size.width, h = size.height, k = min(w / 240, h / 120)
+            func sky(_ t: CGFloat) -> CGPoint {
+                .init(x: w * (0.13 + 0.74 * t), y: h * (0.63 - 0.43 * sin(.pi * t)))
+            }
+            let point = sky(f)
+            let glow = Gradient(stops: [.init(color: .current.opacity(0.78), location: 0),
+                                        .init(color: .current.opacity(0.12), location: 0.43),
+                                        .init(color: .clear, location: 1)])
+            ctx.fill(Path(CGRect(origin: .zero, size: size)), with: .radialGradient(glow, center: point, startRadius: 0, endRadius: 68 * k))
+            for n in 0...48 {
+                let dot = sky(CGFloat(n) / 48)
+                let r = (n.isMultiple(of: 4) ? 1.45 : 0.7) * k
+                ctx.fill(Path(ellipseIn: CGRect(x: dot.x-r, y: dot.y-r, width: r*2, height: r*2)), with: .color(.white.opacity(0.47)))
+            }
+            let disc = CGRect(x: point.x - 15*k, y: point.y - 15*k, width: 30*k, height: 30*k)
+            ctx.fill(Path(ellipseIn: disc), with: .linearGradient(Gradient(colors: [.white, .current]),
+                startPoint: disc.origin, endPoint: .init(x: point.x, y: disc.maxY)))
+            if !daytime { ctx.fill(Path(ellipseIn: disc.offsetBy(dx: 8*k, dy: -5*k)), with: .color(.obsidian)) }
+            for i in 0...21 {
+                var ridge = Path()
+                let depth = CGFloat(i) / 21
+                for j in 0...96 {
+                    let t = CGFloat(j) / 96
+                    let y = 0.66 + depth * 0.36 + sin(8*t + 3*depth) * 0.062 + sin(14*t - 6*depth) * 0.042
+                    let p = CGPoint(x: t * w, y: h * y)
+                    if j == 0 { ridge.move(to: p) } else { ridge.addLine(to: p) }
+                }
+                var bank = ridge
+                bank.addLine(to: CGPoint(x: w, y: h)); bank.addLine(to: CGPoint(x: 0, y: h)); bank.closeSubpath()
+                ctx.fill(bank, with: .color(.obsidian))
+                ctx.stroke(ridge, with: .color(Color.current.opacity(0.82 - 0.7 * depth)), lineWidth: k * 0.85)
+            }
+        }.mask(LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.105),
+                                     .init(color: .black, location: 0.895), .init(color: .clear, location: 1)],
+                              startPoint: .leading, endPoint: .trailing))
+            .mask(LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.09),
+                                         .init(color: .black, location: 0.81), .init(color: .clear, location: 1)],
+                                  startPoint: .top, endPoint: .bottom))
+            .clipped().accessibilityHidden(true)
     }
 }

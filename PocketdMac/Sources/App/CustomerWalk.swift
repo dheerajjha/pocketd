@@ -41,11 +41,11 @@ import SwiftUI
             if NSApp.responds(to: method) { NSApp.perform(method, with: NSNumber(value: true), with: "AXEnhancedUserInterface" as NSString) }
             await app.start(isFirstLaunch: true)
             let id = "smollm2-360m"
+            let extended = args.contains("-extended")
             try check(app.brains.isInstalled(id), "verified SmolLM2 on disk")
             try await press("intro.next", window)
             try await press("intro.next", window)
             try await press("intro.next", window)
-            try await press("intro.later", window)
             try await press("intro.next", window)
             try await press("pro.close", window)
             try check(!app.needsWelcome && app.place == .server && !app.server.isRunning, "skip optional access and dismiss offer")
@@ -54,19 +54,34 @@ import SwiftUI
             try check(!app.server.isWanted, "decline server upgrade")
             app.proChecked(isPro: true)
             app.brains.use(.downloaded(id: id))
-            try await press("server.power", window)
+            if extended {
+                try Snapshots.switchSounds()
+                try Snapshots.recordFrame(window, name: "switch-off")
+                try await press("server.power", window, settle: .milliseconds(28))
+                try await Snapshots.burst(window, name: "switch", count: 7, every: .milliseconds(50))
+            } else { try await press("server.power", window) }
             try await wait("loopback listener") { app.server.isRunning && app.server.mainURL.host == "127.0.0.1" }
             let code = app.server.pairing.code
             try await press("server.code", window)
             try check(app.server.pairing.code != nil && app.server.pairing.code != code, "new pairing code")
             try await stream(app, in: window)
+            if extended, let request = app.server.requests.first {
+                try await press("request." + request.id.uuidString, window)
+                try check(app.place == .requests && app.server.selectedRequest == request.id, "open the exact request")
+                try Snapshots.recordFrame(window, name: "selected")
+                try await press("requests.clear", window)
+                try check(app.server.requests.isEmpty, "cleared request history")
+                try await press("requests.undo", window)
+                try check(app.server.requests.first?.id == request.id, "Undo restores the request")
+                app.place = .server
+            }
             try await press("server.power", window)
             try await wait("stop server") { !app.server.isRunning }
             try await press("server.openAsk", window)
             let text = "What is the capital of Japan? Answer in a short sentence."
             try type(text, in: window)
             try await wait("the text view updates the draft") { app.chat.draft == text && app.chat.canSend }
-            try await Task.sleep(for: .milliseconds(170))
+            try await Task.sleep(for: .milliseconds(370))
             try Snapshots.recordFrame(window, name: "editor")
             try await press("ask.send", window)
             try Snapshots.recordFrame(window, name: "after-send")
@@ -81,6 +96,7 @@ import SwiftUI
             try check(app.chat.isBlank && app.chat.currentID != thread, "new chat")
             app.chat.open(thread)
             try check(app.chat.draft == "Unfinished note", "reopen draft")
+            if extended { try await Self.conversations(app, in: window, returningTo: thread) }
             await app.finish()
             let relaunched = AppState(deps)
             await relaunched.start(isFirstLaunch: false)
@@ -104,6 +120,36 @@ import SwiftUI
         return screen
     }
 
+    private static func conversations(_ app: AppState, in window: NSWindow, returningTo original: UUID) async throws {
+        let questions = ["What is the capital of France?", "What is the largest planet?", "Name three fruits.",
+                         "Why is the sky blue?", "How many days are in a week?", "What is the opposite of cold?",
+                         "What is the sum of 7 and 4?", "What is the capital of Canada?", "Name two cities in Japan."]
+        for (index, question) in questions.enumerated() {
+            try await press("ask.new", window)
+            try type(question, in: window)
+            try await wait("draft \(index + 2)") { app.chat.draft == question && app.chat.canSend }
+            // The editor delegate updates the model synchronously; the Send
+            // button's enabled state reaches accessibility on the next draw.
+            try await Task.sleep(for: .milliseconds(270))
+            if index.isMultiple(of: 2) {
+                guard let field = find("ask.editor", in: window) as? NSTextView else { throw Failure(description: "no editor") }
+                field.doCommand(by: #selector(NSResponder.insertNewline(_:)))
+            } else {
+                try await press("ask.send", window)
+            }
+            try await wait("accepted question \(index + 2)") { app.chat.messages.first?.content == question }
+            try await wait("answer \(index + 2)", seconds: 60) { !app.chat.isReplying && app.chat.messages.count == 2 }
+            try check(app.chat.failure == nil && app.chat.messages.last?.content.isEmpty == false, "nonempty local answer \(index + 2)")
+        }
+        try check(app.chat.summaries.count == 10, "ten distinct conversations")
+        try Snapshots.recordFrame(window, name: "ten-chats")
+        await app.chat.delete(app.chat.currentID)
+        try await press("chat.undoDelete", window)
+        try check(app.chat.summaries.count == 10 && !app.chat.isBlank, "Undo restores a deleted conversation")
+        app.chat.open(original)
+        try check(app.chat.draft == "Unfinished note", "the first draft survived nine conversations")
+    }
+
     private static func stream(_ app: AppState, in window: NSWindow) async throws {
         let server = app.server
         var request = URLRequest(url: server.localURL.appendingPathComponent("api/chat"))
@@ -116,12 +162,11 @@ import SwiftUI
         ])
         let answer = Task { try await URLSession.shared.data(for: request) }
         try await wait("server received an Ollama question", seconds: 25) { !server.requests.isEmpty }
-        try Snapshots.recordFrame(window, name: "arrival")
+        if CommandLine.arguments.contains("-extended") {
+            try await Snapshots.burst(window, name: "inbound", count: 6, every: .milliseconds(60))
+        } else { try Snapshots.recordFrame(window, name: "arrival") }
         try await wait("first live chunk", seconds: 40) { server.traffic.count > 0 }
-        for i in 0..<6 {
-            try await Task.sleep(for: .milliseconds(95))
-            try Snapshots.recordFrame(window, name: "delivery-\(i)")
-        }
+        try await Snapshots.burst(window, name: "delivery", count: 6, every: .milliseconds(96))
         let (data, response) = try await answer.value
         let rows = data.split(separator: 10)
         let last = try JSONSerialization.jsonObject(with: Data(rows.last ?? Data.SubSequence())) as? [String: Any]
@@ -145,10 +190,10 @@ import SwiftUI
         try check(true, what)
     }
 
-    private static func press(_ id: String, _ window: NSWindow) async throws {
+    private static func press(_ id: String, _ window: NSWindow, settle: Duration = .milliseconds(520)) async throws {
         try await wait(id) { find(id, in: window) != nil }
         _ = find(id, in: window)?.accessibilityPerformPress?()
-        try await Task.sleep(for: .milliseconds(520))
+        try await Task.sleep(for: settle)
     }
 
     private static func type(_ words: String, in window: NSWindow) throws {

@@ -9,7 +9,7 @@ struct RoutinesView: View {
 
     var body: some View {
         @Bindable var list = list
-        Page(title: String(localized: "Routines")) {
+        Page(title: String(localized: "Routines"), maxWidth: 1190) {
             Menu {
                 ForEach(available, id: \.self) { template in
                     Button { open(template) } label: { Label(template.title, systemImage: template.symbolName) }
@@ -32,7 +32,7 @@ struct RoutinesView: View {
             }
             if let removed = list.removed {
                 Notice(kind: .info, symbol: "trash", text: removed.displayTitle) {
-                    Button(String(localized: "Undo")) { Task { await list.undoDelete() } }
+                    Button(String(localized: "Undo")) { Task { await list.undoDelete() } }.keyboardShortcut("z")
                 }
             }
             ForEach(list.items) { task in RoutineRow(task: task) }
@@ -74,7 +74,7 @@ struct RoutinesView: View {
         return HStack(spacing: 18) {
             VStack(alignment: .leading, spacing: 8) {
                 if let (item, date) = soonest {
-                    Text(item.displayTitle).font(.headline).foregroundStyle(Color.current)
+                    Text(item.displayTitle).font(.headline).foregroundStyle(Color.current).lineLimit(2).help(item.displayTitle)
                     Text(Format.time(date)).font(.system(size: 37, weight: .medium, design: .rounded)).monospacedDigit()
                     Text(Format.day(date, relativeTo: Date()) + "  ·  " + ScheduleWords.pattern(item.recurrence))
                         .foregroundStyle(.white.opacity(0.78))
@@ -85,7 +85,8 @@ struct RoutinesView: View {
                 }
             }
             Spacer(minLength: 4)
-            WeekDial()
+            if soonest == nil { DayHorizon(date: RoutineDraft.date(from: RoutineTemplate.morningBrief.defaultTime)).frame(width: 200, height: 114) }
+            else { WeekDial() }
         }.foregroundStyle(.white).padding(22).background { NightSurface() }
             .clipShape(RoundedRectangle(cornerRadius: 19, style: .continuous))
     }
@@ -115,8 +116,10 @@ private struct WeekDial: View {
                     Text(day, format: .dateTime.day()).font(.headline.monospacedDigit())
                     Circle().fill(count > 0 ? Color.current : .white.opacity(0.17)).frame(width: 6, height: 6)
                         .shadow(color: .current.opacity(count > 0 ? 0.7 : 0), radius: 4)
-                }.frame(width: 26, height: 78).background(.white.opacity(Calendar.current.isDateInToday(day) ? 0.17 : 0.05), in: Capsule())
-                    .accessibilityElement(children: .combine).accessibilityValue(String(count))
+                }.frame(width: 28, height: 78).background(.white.opacity(Calendar.current.isDateInToday(day) ? 0.17 : 0.05), in: Capsule())
+                    .help(day.formatted(date: .complete, time: .omitted) + " · " + Format.count(count))
+                    .accessibilityElement(children: .ignore).accessibilityLabel(day.formatted(date: .complete, time: .omitted))
+                    .accessibilityValue(String(localized: "Routines") + ": " + Format.count(count))
             }
         }.font(.caption)
     }
@@ -180,8 +183,17 @@ struct RoutineEditor: View {
     var body: some View {
         let problem = draft.problem()
         VStack(alignment: .leading, spacing: 0) {
-            Text(draft.taskID == nil ? String(localized: "New routine") : String(localized: "Edit routine"))
-                .font(.title2.bold()).padding([.top, .horizontal], 20)
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(draft.taskID == nil ? String(localized: "New routine") : String(localized: "Edit routine"))
+                        .font(.headline).foregroundStyle(Color.current)
+                    Text(Format.time(draft.repeats == .once ? draft.onceAt : draft.time))
+                        .font(.system(size: 26, weight: .medium, design: .rounded)).monospacedDigit().foregroundStyle(.white)
+                }
+                Spacer()
+                DayHorizon(date: draft.repeats == .once ? draft.onceAt : draft.time).frame(width: 162, height: 64)
+            }.padding(.horizontal, 17).padding(.vertical, 9).background { NightSurface() }
+                .clipShape(RoundedRectangle(cornerRadius: 14)).padding([.top, .horizontal], 16)
             Form {
                 Section {
                     TextField(String(localized: "Name"), text: $draft.title)
@@ -218,13 +230,13 @@ struct RoutineEditor: View {
                             }
                         }
                     }
-                    Toggle(String(localized: "On"), isOn: $draft.isEnabled)
                 }
-            }.formStyle(.grouped).frame(minHeight: 340, idealHeight: 400, maxHeight: 420)
+            }.formStyle(.grouped).frame(minHeight: 308, idealHeight: 371, maxHeight: 460)
             if let note = problem ?? app.routines.failure {
                 Text(note).font(.callout).foregroundStyle(Color.pd.caution).padding(.horizontal, 18)
             }
             HStack {
+                Toggle(String(localized: "On"), isOn: $draft.isEnabled).toggleStyle(.switch).controlSize(.small)
                 if app.routines.needsPro(draft) && !app.isPro { ProTag() }
                 Spacer()
                 Button(String(localized: "Cancel")) { dismiss() }.keyboardShortcut(.cancelAction)
@@ -275,7 +287,7 @@ struct RoutineResult: View {
                         Text(ScheduleWords.recurrence(task.recurrence)).foregroundStyle(Color.current).monospacedDigit()
                     }
                     Spacer()
-                    ArcLight(level: 1).frame(width: 128, height: 63)
+                    DayHorizon(date: RoutineDraft(task).time).frame(width: 128, height: 63)
                 }.foregroundStyle(.white).padding(15).background { NightSurface() }.clipShape(RoundedRectangle(cornerRadius: 15))
                 ScrollView {
                     VStack(alignment: .leading, spacing: 12) {

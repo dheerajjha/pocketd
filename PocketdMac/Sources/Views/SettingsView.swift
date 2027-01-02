@@ -72,6 +72,7 @@ struct SettingsView: View {
 private struct GeneralSettings: View {
     @Environment(AppState.self) private var app
     @AppStorage(Keys.showsMenuBarItem) private var showsMenuBarItem = true
+    @AppStorage(Keys.switchSound) private var switchSound = true
     @State private var opensAtLogin = false
     @State private var needsApproval = false
     @State private var loginFailed = false
@@ -89,6 +90,7 @@ private struct GeneralSettings: View {
                     }
                 }
                 Toggle(mac("Show Pocketd in the menu bar"), isOn: $showsMenuBarItem)
+                Toggle(mac("Server switch sound"), isOn: $switchSound)
                 ReplayButton()
             } footer: {
                 footer(mac("If the server was on when Pocketd closed, it comes back on by itself."))
@@ -127,7 +129,7 @@ private struct GeneralSettings: View {
 private struct ServerSettings: View {
     @Environment(AppState.self) private var app
     @State private var port = ""
-    @State private var isConfirmingDefaults = false
+    @State private var previousSampling: SamplingParameters?
     @State private var networkPrimer = false
     @FocusState private var isEditingPort: Bool
     private var server: ServerModel { app.server }
@@ -154,7 +156,7 @@ private struct ServerSettings: View {
                     Text(mac("Only this Mac")).tag(ServerConfiguration.Binding.loopback)
                     Text(mac("This Mac and local network")).tag(ServerConfiguration.Binding.localNetwork)
                 }
-                Toggle(String(localized: "Require a key"), isOn: binding(\.requiresAuth))
+                RequireKey()
                 Toggle(String(localized: "Allow browser requests (CORS)"), isOn: binding(\.allowCORS))
             } header: { Text(String(localized: "Network")) } footer: {
                 footer(mac("Most apps expect port 11434. Changing it disconnects the ones using it now."))
@@ -202,8 +204,18 @@ private struct ServerSettings: View {
                     TextField(String(localized: "Seed"), value: Binding(get: { seed }, set: { new in change { $0.sampling.seed = new } }), format: .number.grouping(.never))
                         .monospacedDigit()
                 }
-                Button(String(localized: "Put the defaults back")) { change { $0.sampling = Self.standardSampling } }
-                    .disabled(settings.sampling == Self.standardSampling)
+                HStack {
+                    Button(String(localized: "Put the defaults back")) {
+                        previousSampling = settings.sampling
+                        change { $0.sampling = Self.standardSampling }
+                    }.disabled(settings.sampling == Self.standardSampling)
+                    if let previousSampling, settings.sampling == Self.standardSampling {
+                        Button(String(localized: "Undo")) {
+                            change { $0.sampling = previousSampling }
+                            self.previousSampling = nil
+                        }.buttonStyle(.borderless)
+                    }
+                }
             } header: { Text(String(localized: "Sampling")) } footer: {
                 footer(mac("Clients can override these defaults."))
             }
@@ -214,7 +226,7 @@ private struct ServerSettings: View {
             Button(String(localized: "Continue")) { change { $0.binding = .localNetwork } }
             Button(String(localized: "Cancel"), role: .cancel) {}
         } message: {
-            Text(mac("Only share on a trusted network. HTTP is unencrypted. macOS may ask about your local network; any answer is fine."))
+            Text(NetworkWarning.message(requiresAuth: settings.requiresAuth))
         }
         .onAppear { port = String(settings.port) }
         .onChange(of: settings.port) { _, new in port = String(new) }
@@ -271,18 +283,39 @@ private struct ServerSettings: View {
 
 private struct ChatSettings: View {
     @Environment(AppState.self) private var app
+    @State private var custom: String?
 
     var body: some View {
         @Bindable var chat = app.chat
         Form {
             Section {
+                HStack(spacing: 12) {
+                    Text(mac("Chat")).font(.system(size: CGFloat(chat.textSize), weight: .medium))
+                    Spacer()
+                    Button(mac("Smaller Text"), systemImage: "textformat.size.smaller") { chat.setTextSize(chat.textSize - 1) }
+                        .labelStyle(.iconOnly).help(mac("Smaller Text") + "  ⌘−").disabled(chat.textSize == ChatModel.sizes.lowerBound)
+                    Button { chat.setTextSize(ChatModel.usualSize) } label: {
+                        Text(Format.count(chat.textSize)).monospacedDigit().frame(minWidth: 26)
+                    }.help(mac("Default Text Size") + "  ⌘0")
+                    Button(mac("Larger Text"), systemImage: "textformat.size.larger") { chat.setTextSize(chat.textSize + 1) }
+                        .labelStyle(.iconOnly).help(mac("Larger Text") + "  ⌘+").disabled(chat.textSize == ChatModel.sizes.upperBound)
+                }
+            }
+            Section {
                 TextEditor(text: $chat.instructions)
-                    .font(.body)
+                    .font(.system(size: CGFloat(chat.textSize)))
                     .scrollContentBackground(.hidden)
                     .frame(height: 130)
                     .accessibilityLabel(String(localized: "Assistant instructions"))
-                Button(String(localized: "Use the standard one")) { chat.instructions = ChatModel.standardInstructions }
-                    .disabled(chat.instructions == ChatModel.standardInstructions)
+                HStack {
+                    Button(String(localized: "Use the standard one")) {
+                        custom = chat.instructions
+                        chat.instructions = ChatModel.standardInstructions
+                    }.disabled(chat.instructions == ChatModel.standardInstructions)
+                    if let custom, chat.instructions == ChatModel.standardInstructions {
+                        Button(String(localized: "Undo")) { chat.instructions = custom; self.custom = nil }.buttonStyle(.borderless)
+                    }
+                }
             } header: { Text(String(localized: "Assistant instructions")) } footer: {
                 footer(mac("Used in every conversation. Other apps send their own instructions."))
             }
@@ -377,9 +410,13 @@ private struct ProSettings: View {
                         }
                     }
                 } label: {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(ProCopy.name)
-                        Text(status).font(.callout).foregroundStyle(.secondary)
+                    HStack(spacing: 14) {
+                        ArcLight(level: 1).frame(width: 104, height: 56).background { NightSurface() }
+                            .clipShape(RoundedRectangle(cornerRadius: 12))
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(ProCopy.name).font(.headline)
+                            Text(status).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                        }
                     }
                 }
                 if !app.isPro, let pro {

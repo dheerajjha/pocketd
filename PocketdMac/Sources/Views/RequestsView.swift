@@ -5,7 +5,6 @@ import SwiftUI
 struct RequestsView: View {
     @Environment(AppState.self) private var app
     @State private var filter = Filter.all
-    @State private var selection: UUID?
     @State private var order = [KeyPathComparator(\RequestLogEntry.date, order: .reverse)]
     @State private var columns = TableColumnCustomization<RequestLogEntry>()
     private static let speed = "speed"
@@ -38,6 +37,12 @@ struct RequestsView: View {
                 TrafficHeader().padding(16)
                 table
             }
+            if app.server.canUndoClear {
+                Notice(kind: .info, symbol: "checkmark.circle", text: String(localized: "Log cleared")) {
+                    Button(String(localized: "Undo")) { app.server.undoClear() }.keyboardShortcut("z")
+                        .accessibilityIdentifier("requests.undo")
+                }.padding(14)
+            }
         }
         .background(Color.pd.canvas)
         .navigationTitle(mac("Requests"))
@@ -48,21 +53,23 @@ struct RequestsView: View {
                     .disabled(app.server.requests.isEmpty)
             }
             ToolbarItem(placement: .primaryAction) {
-                Button(String(localized: "Clear"), systemImage: "trash") { Task { await app.server.clearRequests() } }
+                Button(String(localized: "Clear"), systemImage: "trash") { Task { await app.server.clearRequests(allowUndo: true) } }
                     .help(String(localized: "Clear the list"))
+                    .accessibilityIdentifier("requests.clear")
                     .disabled(app.server.requests.isEmpty || app.server.isAnswering)
             }
         }
     }
 
     private var table: some View {
-        VStack(spacing: 0) {
-            Table(rows, selection: $selection, sortOrder: $order, columnCustomization: $columns) {
+        @Bindable var server = app.server
+        return VStack(spacing: 0) {
+            Table(rows, selection: $server.selectedRequest, sortOrder: $order, columnCustomization: $columns) {
                 TableColumn(String(localized: "Time"), value: \.date) { entry in
                     Text(entry.date, format: .dateTime.hour().minute().second()).monospacedDigit()
                 }
                 .width(min: 60, ideal: 82, max: 120)
-                TableColumn(mac("Request"), value: \.requestKind) { Text($0.requestKind) }
+                TableColumn(mac("Request"), value: \.requestLabel) { Text($0.requestLabel).help($0.path) }
                     .width(min: 54, ideal: 60)
                 TableColumn(mac("Result"), value: \.outcomeText) { entry in
                     HStack(spacing: 5) {
@@ -73,7 +80,11 @@ struct RequestsView: View {
                 .width(min: 80, ideal: 114)
                 TableColumn(mac("From"), value: \.source) { Text($0.source).monospacedDigit() }
                     .width(min: 60, ideal: 88)
-                TableColumn(String(localized: "Brain")) { entry in Text(entry.model.map(app.brains.name) ?? "—").foregroundStyle(entry.model == nil ? .secondary : .primary) }
+                TableColumn(String(localized: "Brain")) { entry in
+                    let name = server.modelID(for: entry).map(app.brains.name)
+                    Text(name ?? "—").lineLimit(1).truncationMode(.middle)
+                        .foregroundStyle(name == nil ? .secondary : .primary).help(name ?? "")
+                }
                     .width(min: 60, ideal: 106)
                 TableColumn(mac("Tokens a second")) { entry in Text(entry.speedText ?? "—").monospacedDigit().foregroundStyle(entry.speedText == nil ? .secondary : .primary) }
                     .width(min: 60, ideal: 104)
@@ -82,6 +93,9 @@ struct RequestsView: View {
                     .width(min: 36, ideal: 42)
             }
             .scrollContentBackground(.hidden)
+            .onChange(of: filter) { _, filter in
+                if !rows.contains(where: { $0.id == server.selectedRequest }) { server.selectedRequest = nil }
+            }
             .alternatingRowBackgrounds(.disabled)
             .environment(\.defaultMinListRowHeight, 32)
             // The one column a narrow window can do without. The header's own menu still shows and hides it.
@@ -99,7 +113,7 @@ struct RequestsView: View {
     /// The wire's account of the row that is selected. The table says the same thing in words.
     private var detail: some View {
         HStack(spacing: PDSpacing.m) {
-            if let entry = app.server.requests.first(where: { $0.id == selection }) {
+            if let entry = app.server.requests.first(where: { $0.id == app.server.selectedRequest }) {
                 Text(verbatim: "\(entry.method) \(entry.path)")
                     .font(.system(size: 12, design: .monospaced))
                     .textSelection(.enabled)
@@ -129,14 +143,16 @@ struct RequestsView: View {
     private var empty: some View {
         CentredPage {
             ContentUnavailableView {
-                BrandMark(size: 98)
-                Text(String(localized: "Nothing has asked yet."))
+                ArcLight(level: app.server.isRunning ? 1 : 0).frame(width: 344, height: 122)
+                    .background { NightSurface(lit: app.server.isRunning) }.clipShape(RoundedRectangle(cornerRadius: 22))
+                Text(String(localized: "Nothing has asked yet.")).font(.title2.bold())
             } description: {
                 Text(app.server.isRunning
                      ? mac("Requests from your apps and devices show up here as they arrive.")
                      : mac("Turn on the server, and requests from your apps and devices show up here."))
             } actions: {
-                Button(app.server.isRunning ? mac("See How to Connect") : mac("Go to Server")) { app.place = .server }
+                if app.server.isRunning { ExamplesButton().buttonStyle(FilledButtonStyle()).controlSize(.large) }
+                else { Button(mac("Go to Server")) { app.place = .server }.buttonStyle(FilledButtonStyle()).controlSize(.large) }
             }
         }
     }
@@ -147,7 +163,7 @@ private struct TrafficHeader: View {
 
     var body: some View {
         let questions = app.server.requests.filter(\.isQuestion)
-        let latest = questions.first
+        let latest = questions.first(where: { $0.id == app.server.traffic.request && $0.statusCode == 0 }) ?? questions.first
         HStack(spacing: 18) {
             ArcLight(level: app.server.isRunning ? 1 : 0, flight: app.server.traffic.flight)
                 .frame(width: 148, height: 68)

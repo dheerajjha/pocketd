@@ -40,6 +40,7 @@ final class AppState {
     private(set) var replaying = false
     var showWelcome: Bool { needsWelcome || replaying }
     @ObservationIgnored var openMain: (() -> Void)?
+    @ObservationIgnored var powerFeedback: ((Bool) -> Void)?
     var hasShortcut = false
     var settingsTab: SettingsPage?
     private(set) var erasing = false
@@ -183,12 +184,12 @@ final class AppState {
 
     // MARK: Welcome
 
-    func finishWelcome() {
+    func finishWelcome(startInChat: Bool = false) {
         if replaying { replaying = false; return }
         needsWelcome = false
         defaults.set(true, forKey: Keys.completedWelcome)
         let personal = !day.connected.isEmpty
-        if !hasShortcut { place = personal ? .today : .server }
+        if !hasShortcut { place = startInChat ? .chat : personal ? .today : .server }
         usage.record(.onboardingCompleted(via: .finished, destination: place == .chat ? .chat : personal ? .today : .server))
     }
 
@@ -236,11 +237,15 @@ final class AppState {
 
     func setServer(_ on: Bool) {
         guard !erasing else { return }
-        if on {
-            withPro(.laptop) { [server] in Task { await server.start() } }
-        } else {
-            Task { await server.stop() }
+        let change: @MainActor () -> Void = { [weak self] in
+            Task { [weak self] in
+                guard let self else { return }
+                let before = self.server.isRunning
+                if on { await self.server.start() } else { await self.server.stop() }
+                if before != on && self.server.isRunning == on { self.powerFeedback?(on) }
+            }
         }
+        if on { withPro(.laptop, change) } else { change() }
     }
 
     func get(_ record: ModelRecord) {

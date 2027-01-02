@@ -16,14 +16,21 @@ struct ProSheet: View {
     let close: () -> Void
     var retry: () -> Void = {}
     var pending = false
+    var feature: ProFeature?
     @Environment(\.openURL) private var openURL
+
+    private var benefits: [ProFeature] {
+        let ordered: [ProFeature] = [.laptop, .brains, .routines]
+        guard let feature else { return ordered }
+        return [feature] + ordered.filter { $0 != feature }
+    }
 
     var body: some View {
         HStack(spacing: 0) {
             Cover(step: 1, pro: true)
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 9) {
                 HStack(alignment: .top) {
-                    Text(ProCopy.tagline).font(.system(size: 24, weight: .bold)).fixedSize(horizontal: false, vertical: true)
+                    Text(ProCopy.tagline).font(.system(size: 26, weight: .bold)).fixedSize(horizontal: false, vertical: true)
                         .accessibilityAddTraits(.isHeader)
                     Spacer(minLength: 5)
                     Button(action: close) { Image(systemName: "xmark").font(.system(size: 11, weight: .bold))
@@ -32,29 +39,31 @@ struct ProSheet: View {
                         .keyboardShortcut(.cancelAction).accessibilityIdentifier("pro.close")
                 }
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 12) {
-                        ForEach([ProFeature.laptop, .brains, .routines]) { feature in
-                            HStack(alignment: .center, spacing: 12) {
-                                IconTile(symbol: feature.symbolName, size: 36)
+                    VStack(alignment: .leading, spacing: 11) {
+                        ForEach(benefits) { feature in
+                            HStack(alignment: .center, spacing: 14) {
+                                emblem(feature)
                                 VStack(alignment: .leading, spacing: 3) {
-                                    Text(feature == .laptop ? mac("Your own server") : feature.title).font(.system(size: 14, weight: .semibold))
+                                    Text(feature == .laptop ? mac("Your own server") : feature.title).font(.system(size: 15, weight: .semibold))
                                     Text(feature == .laptop ? mac("Use your Mac's models from apps or a browser.") : feature.detail)
                                         .font(.system(size: 13)).foregroundStyle(Color.pd.inkSecondary)
                                         .fixedSize(horizontal: false, vertical: true)
                                 }
                             }.accessibilityElement(children: .combine)
                         }
-                        if price != .unavailable, !pending {
-                            Label(mac("Chat, Today and the morning brief are free."), systemImage: "checkmark.circle")
-                                .font(.callout).foregroundStyle(Color.pd.inkSecondary).fixedSize(horizontal: false, vertical: true)
-                        }
-                        if let note = note ?? (price == .unavailable ? ProFailure.unavailable.macSentence : nil) {
-                            Text(note).font(.callout).foregroundStyle(Color.pd.accent)
-                                .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isStaticText)
-                        }
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 6)
+                    .frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 4)
                 }.scrollBounceBehavior(.basedOnSize)
+                if price != .unavailable, !pending, note == nil {
+                    Label(mac("Chat, Today and the morning brief are free."), systemImage: "checkmark.circle")
+                        .font(.callout).foregroundStyle(Color.pd.accent).fixedSize(horizontal: false, vertical: true)
+                        .padding(.horizontal, 12).padding(.vertical, 8).frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Color.pd.accentSoft, in: RoundedRectangle(cornerRadius: 10))
+                }
+                if let note = note ?? (price == .unavailable ? ProFailure.unavailable.macSentence : nil) {
+                    Text(note).font(.callout).foregroundStyle(Color.pd.accent)
+                        .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isStaticText)
+                }
                 VStack(spacing: 9) {
                     if price == .unavailable {
                         Button(String(localized: "Try again"), action: retry).buttonStyle(CommitStyle()).disabled(isRestoring)
@@ -79,11 +88,28 @@ struct ProSheet: View {
                     link(String(localized: "Terms")) { openURL(Links.terms) }
                     link(String(localized: "Privacy")) { openURL(Links.privacy) }
                 }.font(.callout).frame(maxWidth: .infinity)
-            }.padding(.horizontal, 26).padding(.vertical, 20)
+            }.padding(.horizontal, 26).padding(.vertical, 17)
         }
         .frame(width: 752, height: 482)
         .background(Color.pd.card)
         .tint(Color.pd.accent)
+    }
+
+    @ViewBuilder private func emblem(_ item: ProFeature) -> some View {
+        ZStack {
+            switch item {
+            case .laptop:
+                ArcLight(level: 1).frame(width: 60, height: 38).scaleEffect(1.1)
+            case .brains:
+                BrainPortrait(id: "smollm2-360m", size: 24).offset(x: -14, y: -4)
+                BrainPortrait(id: "gemma-4-e2b", size: 24).offset(x: 14, y: -4)
+                BrainPortrait(id: "qwen3-1.7b", size: 31).offset(y: 4)
+            case .routines:
+                DayHorizon(date: RoutineDraft.date(from: RoutineTemplate.morningBrief.defaultTime)).frame(width: 77, height: 40)
+            }
+        }
+        .frame(width: 62, height: 46).background { NightSurface() }.clipShape(RoundedRectangle(cornerRadius: 12))
+        .accessibilityHidden(true)
     }
 
     private func link(_ title: String, action: @escaping () -> Void) -> some View {
@@ -120,7 +146,7 @@ struct ProSheetHost: View {
             buy: buy, restore: restore, close: { closed = true; finish() }, retry: {
                 note = nil; retried = true; pro.clearFailure(); app.usage.record(.offer(.retry, trigger))
                 Task { await pro.loadOffer() }
-            }, pending: pro.purchase == .pending
+            }, pending: pro.purchase == .pending, feature: feature
         )
         .interactiveDismissDisabled(pro.purchase == .purchasing)
         .task {

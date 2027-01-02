@@ -11,6 +11,7 @@ struct PocketdMacApp: App {
 
     init() {
         let app = AppState(Live.dependencies())
+        app.powerFeedback = ServerSwitch.feedback
         let pro = ProStore(
             recordAnalytics: { app.usage.record($0) },
             publishAnalyticsPlan: { app.usage.product.context.plan = $0 }
@@ -64,6 +65,23 @@ struct PocketdMacApp: App {
                 pulse: NSWorkspace.shared.accessibilityDisplayShouldReduceMotion ? nil : app.server.traffic.menuPosition))
         }
         .menuBarExtraStyle(.window)
+    }
+}
+
+/// Only a switch the user operated can make a sound. Login, network changes,
+/// thermal pauses and each arriving request are silent, including in Desk mode.
+@MainActor private enum ServerSwitch {
+    private static let on = NSSound(data: SwitchTone.wave(on: true))
+    private static let off = NSSound(data: SwitchTone.wave(on: false))
+
+    static func feedback(isOn: Bool) {
+        NSHapticFeedbackManager.defaultPerformer.perform(.levelChange, performanceTime: .now)
+        let defaults = UserDefaults.standard
+        guard defaults.object(forKey: Keys.switchSound) as? Bool != false,
+              defaults.object(forKey: "com.apple.sound.uiaudio.enabled") as? Bool != false else { return }
+        on?.stop()
+        off?.stop()
+        (isOn ? on : off)?.play()
     }
 }
 

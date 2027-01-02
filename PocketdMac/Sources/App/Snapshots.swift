@@ -91,7 +91,12 @@ enum Snapshots {
         window.isReleasedWhenClosed = false
         window.animationBehavior = .none
         window.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
-        window.contentViewController = NSHostingController(rootView: screen.view.desktopLayout())
+        let root = screen.view.desktopLayout()
+        if CommandLine.arguments.contains("-large") {
+            window.contentViewController = NSHostingController(rootView: root.dynamicTypeSize(.accessibility1))
+        } else {
+            window.contentViewController = NSHostingController(rootView: root)
+        }
         window.setContentSize(screen.size)
         window.setFrameOrigin(CGPoint(x: -30_000, y: -30_000))
         window.orderFrontRegardless()
@@ -107,6 +112,35 @@ enum Snapshots {
         guard let path = value("-snapshot") else { return }
         let folder = URL(fileURLWithPath: path, isDirectory: true)
         try png(window, name: name).write(to: folder.appendingPathComponent(name + ".png"))
+    }
+
+    /// Sample the moving glass before doing any PNG compression. Encoding on
+    /// the main thread between exposures would change the timing being observed.
+    static func burst(_ window: NSWindow, name: String, count: Int, every interval: Duration) async throws {
+        guard let path = value("-snapshot") else { return }
+        let folder = URL(fileURLWithPath: path, isDirectory: true)
+        var frames: [CGImage] = []
+        for index in 0..<count {
+            if index > 0 { try await Task.sleep(for: interval) }
+            guard let image = grab(CGWindowID(window.windowNumber)) else { throw Failure(description: name) }
+            frames.append(image)
+        }
+        for (index, frame) in frames.enumerated() {
+            guard let png = NSBitmapImageRep(cgImage: frame).representation(using: .png, properties: [:]) else {
+                throw Failure(description: name)
+            }
+            try png.write(to: folder.appendingPathComponent("\(name)-\(index).png"))
+        }
+    }
+
+    static func switchSounds() throws {
+        guard let path = value("-snapshot") else { return }
+        let folder = URL(fileURLWithPath: path, isDirectory: true)
+        for on in [true, false] {
+            let wave = SwitchTone.wave(on: on)
+            guard let sound = NSSound(data: wave), sound.duration > 0 else { throw Failure(description: "switch tone") }
+            try wave.write(to: folder.appendingPathComponent(on ? "on.wav" : "off.wav"))
+        }
     }
 
     private static func png(_ window: NSWindow, name: String) throws -> Data {

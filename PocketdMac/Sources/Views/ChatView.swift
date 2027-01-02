@@ -95,10 +95,11 @@ struct BrainPicker: View {
             Button(String(localized: "More brains")) { app.place = .brains }
         } label: {
             Text(brains.effective.map { brains.name(of: $0.modelID) } ?? String(localized: "No model"))
+                .lineLimit(1).truncationMode(.middle)
         }
         .menuIndicator(.visible)
-        .fixedSize()
-        .help(String(localized: "Selected brain"))
+        .frame(maxWidth: 210)
+        .help(brains.effective.map { brains.name(of: $0.modelID) } ?? String(localized: "Selected brain"))
         .accessibilityLabel(String(localized: "Brain"))
     }
 }
@@ -126,6 +127,15 @@ struct BrainChoices: View {
 
 private struct ChatStart: View {
     @Environment(AppState.self) private var app
+    @Environment(\.accessibilityReduceMotion) private var reduced
+    @State private var hovered: String?
+
+    private var transfer: ModelTransfer? {
+        app.brains.transfers.values.first { $0.isActive && $0.id == app.brains.choice?.modelID }
+            ?? app.brains.transfers.values.filter(\.isActive).min { $0.id < $1.id }
+    }
+
+    private var canSuggest: Bool { app.chat.draft.isEmpty && app.chat.pictures.isEmpty && !app.chat.isReplying }
 
     private static let starts: [(title: String, stem: String, symbol: String)] = [
         (mac("Make this shorter"), mac("Make this shorter and keep the meaning:") + "\n\n", "text.alignleft"),
@@ -136,12 +146,26 @@ private struct ChatStart: View {
     var body: some View {
         CentredPage {
             VStack(spacing: PDSpacing.l) {
-                BrainPortrait(id: app.brains.effective?.modelID ?? "qwen3-1.7b", size: 105)
-                    .shadow(color: Color.current.opacity(0.23), radius: 26)
+                let id = app.brains.effective?.modelID ?? transfer?.id ?? app.brains.recommended?.id
+                Button { app.place = .brains } label: {
+                    if let id {
+                        let art = BrainDesign(id)
+                        BrainPortrait(id: id, size: 110, progress: app.brains.effective == nil ? transfer?.fraction : nil)
+                            .shadow(color: art.light.opacity(0.33), radius: 26)
+                            .background {
+                                OrbitLines(tint: art.light, progress: app.brains.effective == nil ? transfer?.fraction ?? 1 : 1)
+                                    .frame(width: 372, height: 190).opacity(0.65)
+                            }.id(id).transition(reduced ? .identity : .scale.combined(with: .opacity))
+                    } else { BrandMark(size: 110) }
+                }.buttonStyle(PressStyle()).help(mac("Brains")).accessibilityLabel(mac("Choose a Brain"))
+                    .animation(reduced ? nil : .spring(duration: 0.48), value: id)
+                    .padding(.vertical, 18)
                 VStack(spacing: PDSpacing.xs) {
-                    Text(String(localized: "Ask Pocketd anything."))
-                        .font(.system(size: 27, weight: .semibold))
+                    Text(canSuggest ? String(localized: "Ask Pocketd anything.") : id.map(app.brains.name) ?? mac("Chat"))
+                        .font(.system(size: 29, weight: .semibold))
+                        .contentTransition(.identity)
                         .foregroundStyle(Color.pd.ink)
+                        .lineLimit(3).truncationMode(.middle).multilineTextAlignment(.center)
                         .accessibilityAddTraits(.isHeader)
                     Text(line)
                         .font(Font.pd.body)
@@ -151,7 +175,7 @@ private struct ChatStart: View {
                 }
                 if app.brains.readiness == .none {
                     FirstBrain().frame(maxWidth: 460)
-                } else {
+                } else if canSuggest {
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 155), spacing: 10)], spacing: 10) {
                         if app.brains.readsDay {
                             ForEach(OfferedQuestion.examples.filter { app.day.connected.contains($0.ability) }) { question in
@@ -161,23 +185,27 @@ private struct ChatStart: View {
                         ForEach(Self.starts, id: \.title) { start in
                             suggestion(start.title, symbol: start.symbol) { app.chat.draft = start.stem }
                         }
-                    }.frame(maxWidth: 530)
-                        .disabled(!app.chat.draft.isEmpty || !app.chat.pictures.isEmpty || app.chat.isReplying)
+                    }.frame(maxWidth: 570)
+                        .transition(reduced ? .identity : .scale(scale: 0.95, anchor: .bottom).combined(with: .opacity))
                 }
-            }
+            }.animation(reduced ? nil : .spring(duration: 0.25, bounce: 0.03), value: canSuggest)
         }
     }
 
     private func suggestion(_ title: String, symbol: String, run: @escaping () -> Void) -> some View {
         Button(action: run) {
             VStack(alignment: .leading, spacing: 10) {
-                Image(systemName: symbol).font(.system(size: 17)).foregroundStyle(Color.pd.accent)
-                Text(title).foregroundStyle(Color.pd.ink).font(.system(size: 13, weight: .medium))
+                HStack {
+                    Image(systemName: symbol).font(.system(size: 18))
+                    Spacer()
+                    Image(systemName: "arrow.up.forward").font(.callout).opacity(hovered == title ? 1 : 0.5)
+                }.foregroundStyle(Color.pd.accent)
+                Text(title).foregroundStyle(Color.pd.ink).font(.system(size: min(18, CGFloat(app.chat.textSize)), weight: .medium))
                     .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
             }.padding(14).frame(maxWidth: .infinity, minHeight: 88, alignment: .topLeading)
                 .background(Color.pd.card, in: RoundedRectangle(cornerRadius: 14))
-                .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Color.pd.cardStroke))
-        }.buttonStyle(PressStyle())
+                .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(hovered == title ? Color.pd.accent : Color.pd.cardStroke))
+        }.buttonStyle(PressStyle()).onHover { hovered = $0 ? title : nil }
     }
 
     private var line: String {
@@ -270,29 +298,60 @@ struct FirstBrain: View {
 
 struct TranscriptView: View {
     @Environment(AppState.self) private var app
+    @Environment(\.accessibilityReduceMotion) private var reduced
+    @State private var following = true
+    @State private var lastBounds: CGRect = .zero
     private var chat: ChatModel { app.chat }
 
     var body: some View {
         GeometryReader { proxy in
-            ScrollView {
-                VStack(alignment: .leading, spacing: PDSpacing.l) {
-                    ForEach(Array(chat.messages.enumerated()), id: \.offset) { index, message in
-                        if let reply = chat.reply, chat.isReplyingHere, reply.target.slot == index {
-                            ReplyRow(reply: reply)
-                        } else if message.role == .user {
-                            QuestionRow(message: message)
-                        } else {
-                            AnswerRow(message: message, index: index, isLast: index == chat.messages.count - 1)
+            let height = proxy.size.height
+            ScrollViewReader { reader in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 16) {
+                        ForEach(Array(chat.messages.enumerated()), id: \.offset) { index, message in
+                            if let reply = chat.reply, chat.isReplyingHere, reply.target.slot == index {
+                                ReplyRow(reply: reply)
+                            } else if message.role == .user {
+                                QuestionRow(message: message, pointSize: CGFloat(chat.textSize))
+                            } else {
+                                AnswerRow(message: message, index: index, isLast: index == chat.messages.count - 1)
+                            }
                         }
                     }
+                    .frame(maxWidth: MacMetric.transcript)
+                    .padding(.horizontal, PDSpacing.xl)
+                    .padding(.vertical, 15)
+                    .frame(maxWidth: .infinity, minHeight: max(0, height - 1), alignment: .top)
+                    .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("conversation")) } action: { new in
+                        let old = lastBounds
+                        lastBounds = new
+                        if new.maxY < height + 14 { following = true }
+                        else if new.minY > old.minY + 0.5, new.height == old.height, new.maxY > height + 24 { following = false }
+                        if following && new.height > height && old.height != new.height {
+                            reader.scrollTo("latest", anchor: .bottom)
+                        }
+                    }
+                    Color.clear.frame(height: 1).id("latest")
                 }
-                .frame(maxWidth: MacMetric.transcript)
-                .padding(.horizontal, PDSpacing.xl)
-                .padding(.vertical, PDSpacing.l)
-                // A short conversation starts at the top; a long one opens at its end and follows the reply.
-                .frame(maxWidth: .infinity, minHeight: proxy.size.height, alignment: .top)
+                .coordinateSpace(name: "conversation").defaultScrollAnchor(.bottom)
+                .onChange(of: chat.messages.count) { _, _ in
+                    if chat.isReplyingHere { following = true; reader.scrollTo("latest", anchor: .bottom) }
+                }
+                .onChange(of: chat.currentID, initial: true) { _, _ in following = true; lastBounds = .zero }
+                .onChange(of: height) { _, _ in if following { reader.scrollTo("latest", anchor: .bottom) } }
+                .overlay(alignment: .bottom) {
+                    if !following {
+                        Button {
+                            following = true
+                            withAnimation(reduced ? nil : .spring(duration: 0.35)) { reader.scrollTo("latest", anchor: .bottom) }
+                        } label: {
+                            Label(String(localized: "Most recent"), systemImage: "arrow.down")
+                                .padding(.horizontal, 14).padding(.vertical, 8).background(.regularMaterial, in: Capsule()).shadow(radius: 4)
+                        }.buttonStyle(PressStyle()).keyboardShortcut(.downArrow, modifiers: [.option, .command]).padding(8)
+                    }
+                }
             }
-            .defaultScrollAnchor(.bottom)
         }
         .clipped()
         .id(chat.currentID)
@@ -301,6 +360,7 @@ struct TranscriptView: View {
 
 private struct QuestionRow: View {
     let message: ChatMessage
+    let pointSize: CGFloat
 
     var body: some View {
         HStack(spacing: 0) {
@@ -308,19 +368,21 @@ private struct QuestionRow: View {
             VStack(alignment: .trailing, spacing: PDSpacing.xs) {
                 if !message.images.isEmpty {
                     HStack(spacing: PDSpacing.xs) {
-                        ForEach(Array(message.images.enumerated()), id: \.offset) { _, data in PictureView(data: data, side: 132) }
+                        ForEach(Array(message.images.enumerated()), id: \.offset) { _, data in
+                            PictureView(data: data, side: message.images.count > 2 ? 78 : 132)
+                        }
                     }
                 }
                 if !message.content.isEmpty {
                     // As typed: people write literal asterisks and mean them.
                     Text(message.content)
-                        .font(.system(size: 14))
+                        .font(.system(size: pointSize))
                         .foregroundStyle(Color.pd.onPrimary)
                         .lineSpacing(2)
                         .textSelection(.enabled)
                         .fixedSize(horizontal: false, vertical: true)
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 9)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 11)
                         .background(Color.pd.accent, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 }
             }
@@ -343,37 +405,39 @@ private struct AnswerRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: PDSpacing.xs) {
             HStack(spacing: 8) {
-                BrandMark(size: 19)
+                if let id = app.chat.speed(index)?.modelID { BrainPortrait(id: id, size: 25) }
+                else { BrandMark(size: 22) }
                 Text(verbatim: "Pocketd").font(.system(size: 13, weight: .semibold))
                 if let model = app.chat.speed(index)?.brain {
                     Text(model).font(.callout).foregroundStyle(Color.pd.inkSecondary).lineLimit(1).truncationMode(.middle)
                 }
             }.padding(.horizontal, 5)
             if !words.isEmpty || !message.cards.isEmpty {
-                Card {
-                    VStack(alignment: .leading, spacing: 13) {
-                        if !words.isEmpty { MessageBody(text: words) }
-                        ForEach(Array(message.cards.enumerated()), id: \.offset) { _, card in
-                            AnswerDetails(card: card, prose: words)
-                        }
+                VStack(alignment: .leading, spacing: 13) {
+                    if !words.isEmpty { MessageBody(text: words, size: CGFloat(app.chat.textSize)) }
+                    ForEach(Array(message.cards.enumerated()), id: \.offset) { _, card in
+                        AnswerDetails(card: card, prose: words).font(.system(size: CGFloat(app.chat.textSize)))
                     }
                 }
+                    .padding(16).pdCardSurface(radius: 16, fill: .pd.card, stroke: .pd.cardStroke)
                     .contextMenu { CopyMenuItem(text: words) }
             }
-            HStack(spacing: PDSpacing.s) {
-                if wasStopped {
-                    Label(ReplyMarker.label, systemImage: "stop.circle").foregroundStyle(Color.pd.inkSecondary)
+            if wasStopped || isLast {
+                HStack(spacing: PDSpacing.s) {
+                    if wasStopped {
+                        Label(ReplyMarker.label, systemImage: "stop.circle").foregroundStyle(Color.pd.inkSecondary)
+                    }
+                    if isLast { actions }
+                    Spacer(minLength: 0)
+                    if isLast, let speed = app.chat.speed(index) {
+                        Text(String(localized: "\(speed.tokensPerSecond.formatted(.number.precision(.fractionLength(0)))) tokens/s"))
+                            .foregroundStyle(Color.pd.inkSecondary)
+                            .help(mac("\(speed.seconds.formatted(.number.precision(.fractionLength(1)))) seconds from asking to the last word"))
+                    }
                 }
-                if isLast { actions }
-                Spacer(minLength: 0)
-                if isLast, let speed = app.chat.speed(index) {
-                    Text(String(localized: "\(speed.tokensPerSecond.formatted(.number.precision(.fractionLength(0)))) tokens/s"))
-                        .foregroundStyle(Color.pd.inkSecondary)
-                        .help(mac("\(speed.seconds.formatted(.number.precision(.fractionLength(1)))) seconds from asking to the last word"))
-                }
+                .font(Font.pd.secondary)
+                .padding(.leading, PDSpacing.xxs)
             }
-            .font(Font.pd.secondary)
-            .padding(.leading, PDSpacing.xxs)
             if isLast, let follow = OfferedQuestion.followUp(after: message.cards, lastQuestion: app.chat.messages.last { $0.role == .user }) {
                 Button(follow.text) { app.chat.suggest(follow) }.buttonStyle(.borderless).foregroundStyle(Color.pd.accent)
                     .disabled(!app.chat.draft.isEmpty || !app.chat.pictures.isEmpty || app.chat.isReplying)
@@ -412,20 +476,31 @@ private struct AnswerRow: View {
 
 /// The reply being written. Its own view on its own object, so a word arriving redraws this and nothing else.
 private struct ReplyRow: View {
+    @Environment(AppState.self) private var app
     let reply: ChatModel.Reply
 
     var body: some View {
         if reply.text.isEmpty {
             HStack(spacing: PDSpacing.xs) {
-                // Its breathing would otherwise animate its place in the row as well, and it drifts in from the side.
-                ThinkingOrb(size: 22, dotCount: 6).geometryGroup().accessibilityHidden(true)
-                Text(waiting).font(Font.pd.body).foregroundStyle(Color.pd.inkSecondary)
+                if !reply.modelID.isEmpty { BrainPortrait(id: reply.modelID, size: 32) }
+                ThinkingOrb(size: 24, dotCount: 6).geometryGroup().accessibilityHidden(true)
+                Text(waiting).font(.system(size: CGFloat(app.chat.textSize))).foregroundStyle(Color.pd.inkSecondary)
             }
-            .padding(.leading, PDSpacing.xxs)
+            .padding(.horizontal, 14).padding(.vertical, 12).background(Color.pd.card, in: RoundedRectangle(cornerRadius: 17))
             .accessibilityElement(children: .combine)
         } else {
-            Card { MessageBody(text: reply.text) }
-                .accessibilityLabel(mac("Pocketd is answering"))
+            VStack(alignment: .leading, spacing: PDSpacing.xs) {
+                HStack(spacing: 8) {
+                    if reply.modelID.isEmpty { BrandMark(size: 22) } else { BrainPortrait(id: reply.modelID, size: 25) }
+                    Text(verbatim: "Pocketd").font(.headline)
+                    if !reply.modelID.isEmpty {
+                        Text(app.brains.name(of: reply.modelID)).font(.callout).foregroundStyle(Color.pd.inkSecondary)
+                    }
+                }.padding(.horizontal, 5)
+                MessageBody(text: reply.text, size: CGFloat(app.chat.textSize))
+                    .padding(16).pdCardSurface(radius: 16, fill: .pd.card, stroke: .pd.cardStroke)
+                    .accessibilityLabel(mac("Pocketd is answering"))
+            }
         }
     }
 
@@ -471,7 +546,7 @@ private struct ChatNotice: View {
             Notice(kind: .caution, symbol: "exclamationmark.circle", text: failure.sentence) {
                 switch failure.remedy {
                 case .tryAgain?: Button(String(localized: "Try again")) { chat.askAgain() }
-                case .newChat?: Button(mac("New Chat")) { chat.startNew() }
+                case .newChat?: Button(mac("New Chat")) { chat.continueInNewChat() }
                 case .openSystemSettings?: Button(mac("System Settings")) { SystemSettings.open(.appleIntelligence) }
                 case .chooseBrain?: Button(mac("Choose a Brain")) { app.place = .brains }
                 case nil: EmptyView()

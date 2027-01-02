@@ -208,7 +208,7 @@ final class BrainLibrary {
     func fit(_ record: ModelRecord) -> DeviceBudget.Fit { budget.fit(for: record) }
 
     func memoryNeeded(_ record: ModelRecord) -> Int64 {
-        record.memoryEstimate(atContext: min(record.contextLength, budget.servedContextTokens)).totalBytes
+        MemoryFill(record, budget: budget).bytes
     }
 
     /// Whether getting it is part of Pocketd Pro: anything but the recommendation and what is already here, wholly or in part.

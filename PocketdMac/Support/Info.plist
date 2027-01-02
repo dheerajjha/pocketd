@@ -45,5 +45,7 @@
 	<string>Pocketd reads, adds and completes reminders when you ask. If you choose Private Cloud Compute, Apple processes relevant reminder details.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Pocketd turns your voice into text on this Mac. Audio stays on this Mac.</string>
+	<key>PocketdDownloadsInProcess</key>
+	<true/>
 </dict>
 </plist>

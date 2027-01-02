@@ -1,6 +1,6 @@
 # Pocketd for Mac
 
-Run a downloaded model on an Apple silicon Mac and use it from chat, a browser, or an Ollama or OpenAI client. The menu bar stays available after the window closes. The arc lights up on an incoming question; each returning light follows a burst of streamed output. It uses delivery times, without showing anyone’s words. Reduce Motion keeps the arc still.
+Run a downloaded model on an Apple silicon Mac and use it from chat, a browser, or an Ollama or OpenAI client. The menu bar stays available after the window closes. A question lights the arc; bursts of streamed output light the way back. The lights use delivery times. The window shows the current client and recent addresses that received an answer in the last five minutes. It never puts the words on the arc or in the request log. Reduce Motion keeps the arc still. The server switch has a short chime (Settings → General) and trackpad feedback on supported Macs.
 
 ## Build and run
 
@@ -17,7 +17,9 @@ make -C PocketdMac release   # compile Release without distribution signing
 
 ## First minute
 
-Choose a brain in setup. Calendar, Reminders and a morning notification are optional. With Apple Intelligence ready on macOS 26+, chat needs no download. For the **server**, get a model in Brains (⌘2). The memory estimate includes the context cache and any image projector. Server (⌘1, ⌥⌘S to switch) starts on this Mac alone, normally at `http://127.0.0.1:11434`. Copy its key and address; OpenAI clients use `/v1`, Ollama clients use the root. For other devices, select the local network and open the displayed address in a browser. Enter the one-use code there. Use a trusted network: HTTP is unencrypted. Requests (⌘3) shows up to 200 entries in memory. A client cannot use the Apple models, read your day, or change it.
+Choose a brain in setup. **Ask Pocketd** goes straight from the optional connections step to chat after the intro offer. With Apple Intelligence ready on macOS 26+, chat needs no download. Calendar, Reminders and a morning notification are optional. For the **Pro server**, get a model in Brains (⌘2). ⌘F filters the local catalogue. Hugging Face has a separate search field. The gauge estimates memory from file sizes (≈), including any image projector. Once the model header is available it accounts for the context cache. Download buttons show the file size. Transfers run in the Mac app, continue with the window closed, and pause on Quit. Resume picks up where the server permits.
+
+Server (⌘1, ⌥⌘S to switch) starts on this Mac alone, normally at `http://127.0.0.1:11434`. Copy its key and address. Right-click the address for OpenAI (`/v1`) or Ollama (root). To pair another device, select the local network, open the address in a browser and enter the one-use code. Use a trusted network: HTTP is unencrypted. ⌥⌘P gets a new code; ⌥⌘B opens web chat. Click a recent request for its details in Requests (⌘3, up to 200 entries in memory). Clients cannot use Apple models or access your day.
 
 **Local proof:** the Debug executable accepts `-serve /private/tmp/pocketd-demo -port 11534 -brain smollm2-360m -ask "Hello"`. This downloads the small catalogue model into that folder, starts loopback only, and prints a temporary key. Set `KEY` in a second shell to that value. Stop the executable with Control-C when done.
 
@@ -29,10 +31,10 @@ for route in api/chat v1/chat/completions; do
 done
 ```
 
-For reproducible UI checks, launch Debug with `-snapshot /private/tmp/pocketd-shots` (optionally `-only server,brains,chat -dark`). Add `-walk /private/tmp/pocketd-demo/Models -pocketd.proOverride off -pocketd.proOffer unavailable` **instead of `-only`** to exercise the real controls with that SmolLM2 download. The walk uses disposable preferences, a local StoreKit stand-in and no calendar access. It checks the live arc, native chat, draft restoration and model shutdown. The `/private/tmp` sandbox exception is Debug-only.
+For UI checks, launch Debug with `-snapshot /private/tmp/pocketd-shots` (optionally `-only server-room,brains-library,chat-long -large -dark`). For the live walkthrough, use `-snapshot /private/tmp/pocketd-walk -walk /private/tmp/pocketd-demo/Models -pocketd.proOverride off -pocketd.proOffer unavailable -extended`. It exercises the real controls with SmolLM2, disposable preferences and a local store fixture. It captures the switch and stream, checks ten chats, Undo, draft recovery and shutdown. The `/private/tmp` sandbox exception is Debug-only.
 
 ## Desktop differences and release
 
-⌘N starts a chat; ⌘4–6 open Chat, Today and Routines. Drag photos into a compatible chat. Use ⌘, for settings and ⌥⌘D for Desk mode on Server. On-device dictation requires a supported locale. The Mac keeps running in the menu bar, so a routine can run while the window is closed. It catches up after sleep or relaunch. HealthKit, widgets, Watch and phone controls are omitted. Private Cloud Compute requires explicit selection, macOS 27, authorized signing, availability and quota. Personal data relevant to the chosen request may then go to Apple. Release usage reporting is on by default and can be turned off in Privacy.
+⌘N starts a chat; ⌘4–6 open Chat, Today and Routines. Drag photos into a compatible chat. ⌘+, ⌘− and ⌘0 adjust chat text. Use ⌘, for settings and ⌥⌘D for Desk mode. Undo for a single deleted chat (15 seconds) or a cleared request log (12 seconds) lives in memory. Bulk erasure is permanent. Routines run with the window closed and catch up after sleep. HealthKit, widgets and Watch controls are omitted. Dictation needs a supported locale. Private Cloud Compute requires explicit selection, macOS 27, authorized signing, availability and quota. Relevant personal data may then go to Apple. Release usage reporting defaults to on; change it in Privacy.
 
 Before shipping, add the Mac platform to the existing App Store record (`dev.pocketd.app`), verify the shared non-consumable and restore/early-supporter paths, and provision the managed cloud entitlement. Use a fresh build number. Verify the signed build on hardware for permissions, notifications, local speech, login, Shortcuts, network discovery and cloud readiness. Check App Intent metadata in every language, review localized copy and confirm the privacy label matches the shipped manifest.

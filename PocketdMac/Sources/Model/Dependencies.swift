@@ -65,6 +65,8 @@ enum Keys {
     static let builtInAvailability = "pocketd.builtInAvailability"
     static let releaseAfter = "pocketd.idleOffloadSeconds"
     static let showsMenuBarItem = "pocketd.mac.showsMenuBarItem"
+    static let switchSound = "pocketd.mac.switchSound"
+    static let chatTextSize = "pocketd.mac.chatTextSize"
     static let calendar = "pocketd.calendarTools"
     static let reminders = "pocketd.reminderTools"
     static let name = "pocketd.firstName"

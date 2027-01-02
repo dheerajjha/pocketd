@@ -47,6 +47,7 @@ final class ChatModel {
         var brain: String
         var tokensPerSecond: Double
         var seconds: Double
+        var modelID: String?
     }
 
     /// Offer the missing source before a personal question goes to a model.
@@ -98,6 +99,18 @@ final class ChatModel {
     private(set) var isPersonalReply = false
     private(set) var speeds: [GenerationSlot: Speed] = [:]
     private(set) var rated: [GenerationSlot: Bool] = [:]
+    private(set) var deleted: Conversation?
+    private(set) var undoFailed = false
+    @ObservationIgnored private var replacement: UUID?
+    @ObservationIgnored private var forgetDeleted: Task<Void, Never>?
+    static let usualSize = 15
+    static let sizes = 13...24
+    private(set) var textSize: Int
+
+    func setTextSize(_ points: Int) {
+        textSize = min(Self.sizes.upperBound, max(points, Self.sizes.lowerBound))
+        defaults.set(textSize, forKey: Keys.chatTextSize)
+    }
     var instructions: String {
         didSet { defaults.set(instructions, forKey: Keys.instructions) }
     }
@@ -140,6 +153,8 @@ final class ChatModel {
         self.brains = brains
         self.usage = usage
         self.defaults = defaults
+        let size = defaults.integer(forKey: Keys.chatTextSize)
+        textSize = Self.sizes.contains(size) ? size : Self.usualSize
         main = defaults.string(forKey: Keys.currentConversation).flatMap(UUID.init(uuidString:))
         instructions = defaults.string(forKey: Keys.instructions) ?? Self.standardInstructions
         if main == nil { main = currentID }
@@ -177,6 +192,17 @@ final class ChatModel {
         guard !current.isEmpty || current.topic != nil else { rememberMain(currentID); return }
         guard leave() else { return }
         display(Conversation())
+    }
+
+    /// On context exhaustion, let the person edit the last question in a
+    /// fresh thread. Never send it as a retry or replace a newer draft.
+    func continueInNewChat() {
+        let question = current.hasDraft || !canRepeat ? nil : messages.last(where: { $0.role == .user })
+        let before = currentID
+        startNew()
+        guard before != currentID, let question, current.isEmpty else { return }
+        draft = question.content
+        for image in question.images { attach(image) }
     }
 
     /// A supplied question never inherits another draft or a previous reply's authority.
@@ -256,20 +282,57 @@ final class ChatModel {
     }
 
     func delete(_ id: UUID) async {
+        guard threads[id] != nil || id == currentID else { return }
         if reply?.target.conversation == id { stop(.conversationClosed) }
-        if waitingID == id { waitingID = nil }
+        if waitingID == id { stopWaiting() }
+        let removed = snapshot(id)
         do { try store.delete(id) } catch { failedSaves.insert(id); return }
+        discardUndo()
+        deleted = removed
+        forgetDeleted = Task { [weak self] in
+            guard (try? await Task.sleep(for: .seconds(15))) != nil else { return }
+            self?.discardUndo()
+        }
         versions[id] = nil
         failedSaves.remove(id)
         threads[id] = nil
         refreshSummaries()
-        if id == currentID { display(Conversation(), explicit: id == main) }
+        if id == currentID {
+            display(Conversation(), explicit: id == main)
+            replacement = currentID
+        }
         if id == main { rememberMain(currentID) }
         speeds = speeds.filter { $0.key.conversation != id }
         rated = rated.filter { $0.key.conversation != id }
     }
 
+    /// The file was actually deleted. One short-lived in-memory copy can
+    /// restore it; never keep deleted text in a system undo stack or on disk.
+    func undoDelete() {
+        guard let deleted, threads[deleted.id] == nil else { return }
+        do { try store.saveBeforeLeaving(deleted) } catch {
+            undoFailed = true
+            forgetDeleted?.cancel()
+            return
+        }
+        threads[deleted.id] = deleted
+        refreshSummaries()
+        if currentID == replacement, current.isEmpty, !isReplyingHere {
+            display(deleted, explicit: currentID == main)
+        }
+        discardUndo()
+    }
+
+    func discardUndo() {
+        forgetDeleted?.cancel()
+        forgetDeleted = nil
+        replacement = nil
+        deleted = nil
+        undoFailed = false
+    }
+
     func deleteAll() async {
+        discardUndo()
         stop(.conversationClosed)
         waitingID = nil
         draftSave?.cancel()
@@ -299,8 +362,9 @@ final class ChatModel {
         let term = search.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !term.isEmpty else { return summaries }
         return summaries.filter { summary in
-            summary.title.localizedCaseInsensitiveContains(term)
-                || threads[summary.id]?.messages.contains { $0.content.localizedCaseInsensitiveContains(term) } == true
+            summary.title.localizedStandardContains(term)
+                || threads[summary.id]?.draft.localizedStandardContains(term) == true
+                || threads[summary.id]?.messages.contains { $0.content.localizedStandardContains(term) } == true
         }
     }
 
@@ -505,7 +569,7 @@ final class ChatModel {
             speeds[GenerationSlot(conversation: reply.target.conversation, index: reply.target.slot)] = Speed(
                 brain: brains.name(of: reply.modelID),
                 tokensPerSecond: Double(tokens) / max(writing, 0.05),
-                seconds: clock.duration(to: .now) / .seconds(1)
+                seconds: clock.duration(to: .now) / .seconds(1), modelID: reply.modelID
             )
         }
         finish(reply, prompt: request.messages, error: nil, stopped: false)

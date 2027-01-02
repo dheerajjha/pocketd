@@ -5,15 +5,25 @@ extension Color {
     static let obsidian = Color(red: 0.026, green: 0.043, blue: 0.066)
 }
 
-/// A shallow version of the icon. The two feet are always at the same relative
-/// positions, even when the window gets very wide. Parameterised by angle so a
+/// A shallow version of the icon. Parameterised by angle so a
 /// light starts gently, accelerates over the crown, then settles at its destination.
-private struct Span {
+struct Span {
     let size: CGSize
-    var radius: CGFloat { size.width * 0.345 }
+    var reach: CGFloat = 0.345
+    var radius: CGFloat { size.width * reach }
     var rise: CGFloat { size.height * 0.59 }
     var base: CGFloat { size.height * 0.825 }
-    var unit: CGFloat { min(size.height / 170, 1.4) }
+    var unit: CGFloat { min(size.height / 170, 1.65) }
+
+    static func reach(width: CGFloat, neighbours: Int) -> CGFloat {
+        let edge = min(0.16, max(0.095, 0.065 + 56 / max(1, width)))
+        return 0.5 - edge + CGFloat(neighbours) * 0.009
+    }
+
+    static func gap(width: CGFloat, index: Int) -> CGFloat {
+        let step = min(54, max(35, width * 0.05))
+        return index < 1 ? 0 : 12 + step * CGFloat(index)
+    }
 
     func point(_ t: CGFloat, offset: CGFloat = 0) -> CGPoint {
         let theta = t * .pi
@@ -30,6 +40,19 @@ private struct Span {
             path.addLine(to: point(a + (b - a) * CGFloat(i) / CGFloat(steps), offset: offset))
         }
         return path
+    }
+
+    /// A separate, fainter strand for each recent address. All strands leave
+    /// the lens on the same tangent and meet their own endpoint vertically.
+    func branch(_ index: Int) -> Path {
+        let gap = Span.gap(width: size.width, index: index)
+        let start = point(0.5), end = CGPoint(x: size.width / 2 + radius - gap, y: base)
+        let bend = CGFloat(0.54) - CGFloat(index) * 0.085
+        var p = Path()
+        p.move(to: start)
+        p.addCurve(to: end, control1: CGPoint(x: start.x + (end.x - start.x) * bend, y: start.y),
+                   control2: CGPoint(x: end.x, y: end.y - rise * bend))
+        return p
     }
 }
 
@@ -54,36 +77,54 @@ struct ArcLight: View, Animatable {
     nonisolated var level: CGFloat
     var flight = Flight()
     var endpoints = true
+    nonisolated var reach: CGFloat = 0.345
+    var neighbours = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    nonisolated var animatableData: CGFloat {
-        get { level }
-        set { level = newValue }
+    nonisolated var animatableData: AnimatablePair<CGFloat, CGFloat> {
+        get { .init(level, reach) }
+        set { level = newValue.first; reach = newValue.second }
     }
 
     var body: some View {
         Canvas { context, size in
-            let span = Span(size: size)
+            let span = Span(size: size, reach: reach)
             let intensity = min(1, max(0, level))
             drawGlass(&context, along: span, level: intensity)
-            guard !reduceMotion, intensity > 0 else { return }
-            if let t = flight.incoming {
-                let pt = span.point(t)
-                context.radiance(pt, 50 * span.unit, .current.opacity(0.95))
-                context.stroke(span.path(from: t, to: min(t + 0.135, 1)),
-                               with: .linearGradient(Gradient(colors: [.white, .clear]), startPoint: pt,
-                                                     endPoint: span.point(min(t + 0.135, 1))),
-                               style: StrokeStyle(lineWidth: 5 * span.unit, lineCap: .round))
-                context.disc(pt, 6 * span.unit, .white)
+            if !reduceMotion && intensity > 0 {
+                drawTraffic(&context, along: span)
             }
-            for t in flight.outgoing {
-                let pt = span.point(t)
-                context.radiance(pt, 14 * span.unit, .current.opacity(0.82))
-                context.stroke(span.path(from: max(0, t - 0.012), to: t), with: .color(.white),
-                               style: StrokeStyle(lineWidth: 3.9 * span.unit, lineCap: .round))
-            }
+            drawLens(&context, along: span, level: intensity)
         }
         .allowsHitTesting(false)
         .accessibilityHidden(true)
+    }
+
+    private func drawTraffic(_ context: inout GraphicsContext, along span: Span) {
+            let k = span.unit
+            if let t = flight.incoming {
+                let pt = span.point(t)
+                let tail = min(1, t + 0.16)
+                context.radiance(pt, 65 * k, .current.opacity(0.95))
+                if tail > t {
+                    let wake = GraphicsContext.Shading.linearGradient(Gradient(colors: [.white, .current.opacity(0.82), .clear]),
+                                                                     startPoint: pt, endPoint: span.point(tail))
+                    context.stroke(span.path(from: t, to: tail), with: wake, style: StrokeStyle(lineWidth: 5 * k, lineCap: .round))
+                }
+                context.disc(pt, 8 * k, .current.opacity(0.7))
+                context.disc(pt, 5.8 * k, .white)
+            }
+            for t in flight.outgoing {
+                let pt = span.point(t)
+                let end = max(0, t - 0.023)
+                context.radiance(pt, 19 * k, .current.opacity(0.9))
+                if end < t {
+                    context.stroke(span.path(from: end, to: t),
+                                   with: .linearGradient(Gradient(colors: [.clear, .white.opacity(0.85), .white]),
+                                                         startPoint: span.point(end), endPoint: pt),
+                                   style: StrokeStyle(lineWidth: 3.3 * k, lineCap: .round))
+                }
+                context.disc(pt, 2.3 * k, .white)
+            }
     }
 
     private func drawGlass(_ context: inout GraphicsContext, along s: Span, level: CGFloat) {
@@ -94,11 +135,16 @@ struct ArcLight: View, Animatable {
                 let lit = Double(level)
                 let core = s.path()
                 ctx.radiance(top, 42 * k, cyan.opacity(lit * 0.25))
+                for i in 0..<neighbours {
+                    let branch = s.branch(i + 1)
+                    ctx.stroke(branch, with: .color(cyan.opacity(lit * 0.06)), lineWidth: 8 * k)
+                    ctx.stroke(branch, with: .color(cyan.opacity(lit * 0.42)), lineWidth: 1.1 * k)
+                }
                 // Fine parallel threads meet at the terminals. Each catches a different amount of light.
                 for i in -15...15 where i != 0 {
                     let f = CGFloat(i) / 15
                     let offset = (f * (15 + abs(f) * 27)) * k
-                    let opacity = (1 - abs(f)) * (0.08 + 0.28 * level)
+                    let opacity = (1 - abs(f)) * (0.08 + 0.33 * level)
                     ctx.stroke(s.path(offset: offset), with: .color(cyan.opacity(opacity)), lineWidth: 0.65)
                 }
                 for (width, alpha) in [(36.0, 0.024), (22, 0.055), (12, 0.09), (7.5, 0.16)] {
@@ -124,11 +170,23 @@ struct ArcLight: View, Animatable {
                         ctx.disc(foot, 5 * k, .white.opacity(0.65 + lit * 0.35))
                     }
                 }
-                ctx.radiance(top, 39 * k, cyan.opacity(0.16 + lit * 0.72))
-                ctx.disc(top, 17 * k, .white.opacity(0.12 + lit * 0.18))
-                ctx.disc(top, 16.2 * k, .obsidian.opacity(0.82))
-                ctx.disc(top, (6 + 5 * level) * k, cyan.opacity(0.38 + lit * 0.62))
-                ctx.radiance(CGPoint(x: top.x - 2 * k, y: top.y - 3 * k), 10 * k, .white.opacity(lit * 0.86))
+        }
+    }
+
+    private func drawLens(_ ctx: inout GraphicsContext, along s: Span, level: CGFloat) {
+        let top = s.point(0.5), k = s.unit
+        let energy = reduceMotion ? 0 : flight.energy(at: 0.5) * level
+        let light = Color.current
+        ctx.radiance(top, (38 + 24 * energy) * k, light.opacity(0.16 + level * 0.72))
+        ctx.disc(top, 17 * k, .white.opacity(0.12 + level * 0.24))
+        ctx.disc(top, 16.2 * k, .obsidian)
+        ctx.disc(top, (6 + 5 * level + 1.8 * energy) * k, light.opacity(0.38 + level * 0.62))
+        ctx.radiance(CGPoint(x: top.x - 2 * k, y: top.y - 3 * k), (10 + energy * 6) * k, .white.opacity(level * 0.86))
+        if level > 0 && level < 1 && !reduceMotion {
+            for t in [0.5 - level / 2, 0.5 + level / 2] {
+                ctx.radiance(s.point(t), 32 * k, .current.opacity(0.82))
+                ctx.disc(s.point(t), 4 * k, .white.opacity(0.9))
+            }
         }
     }
 }

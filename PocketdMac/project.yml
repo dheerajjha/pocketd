@@ -129,6 +129,8 @@ targets:
         LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
         NSHumanReadableCopyright: MIT License
         NSPrincipalClass: NSApplication
+        # The Mac stays running in the menu bar and saves transfer progress at Quit.
+        PocketdDownloadsInProcess: true
         # TLS through URLSession only, as on the iPhone.
         ITSAppUsesNonExemptEncryption: false
         # Without the exact types, publishing over Bonjour fails and says nothing.

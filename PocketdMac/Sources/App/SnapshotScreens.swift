@@ -15,6 +15,14 @@ enum SnapshotScreens {
             },
             screen("server-min", MainWindow.smallest.width, MainWindow.smallest.height) { serving($0) },
             screen("server-wide", 1760, 1000) { serving($0) },
+            screen("server-room", 1460, 890) { app in
+                serving(app)
+                let others = ["192.168.1.12", "192.168.1.67"].map {
+                    RequestLogEntry(date: Date().addingTimeInterval(-33), method: "POST", path: "/api/chat", clientAddress: $0,
+                                    statusCode: 200, model: "qwen3-1.7b", completionTokens: 165, duration: 2.5, streamed: true)
+                }
+                app.server.stage(state: app.server.state, requests: [Demo.requests[0]] + others + Demo.requests.dropFirst(), pairing: app.server.pairing)
+            },
             screen("desk", 1160, 765) { app in serving(app); app.desk = true },
             screen("server-off") { app in
                 app.place = .server
@@ -32,9 +40,48 @@ enum SnapshotScreens {
                 app.brains.stage()
                 app.server.stage(state: .running(host: "127.0.0.1", port: 11434))
             },
+            screen("server-cooling") { app in
+                serving(app)
+                app.server.stage(state: app.server.state, pairing: app.server.pairing, condition: .thermal)
+                app.server.traffic.clear()
+            },
 
             screen("brains") { library($0) },
             screen("brains-min", MainWindow.smallest.width, MainWindow.smallest.height) { library($0) },
+            screen("brains-wide", 1430, 952) { library($0) },
+            screen("brains-shelf", 1420, 876) { app in
+                app.place = .brains
+                app.isPro = true
+                app.brains.stage(installed: Demo.installed, transfers: [Demo.arrivingLarge], resident: "qwen3-1.7b",
+                                 choice: .downloaded(id: "qwen3-1.7b"))
+                app.chat.stage(Demo.conversations, showing: nil)
+            },
+            screen("brains-library", 1510, 986) { Demo.bigLibrary($0) },
+            screen("brains-long", 860, 622) { Demo.bigLibrary($0) },
+            .init("brains-small-memory", width: 1120, height: 1040) {
+                MainWindow().environment(Demo.app(memoryGB: 4) { $0.place = .brains; $0.brains.stage() })
+            },
+            .init("brains-filter", width: 1120, height: 720) {
+                NavigationSplitView { Sidebar().navigationSplitViewColumnWidth(min: 200, ideal: 228, max: 320) } detail: { BrainsView(localSearch: "024") }
+                    .environment(Demo.app { Demo.bigLibrary($0) })
+            },
+            screen("brains-paused") { app in
+                app.place = .brains
+                var pick = Demo.arriving
+                pick.advance(to: .paused(DownloadInterruption.offline.sentence))
+                app.brains.stage(transfers: [pick])
+            },
+            .init("portraits", width: 920, height: 480) {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 5), spacing: 30) {
+                    ForEach([ModelRecord.builtInID, ModelRecord.privateCloudComputeID] + ModelCatalog.all.map(\.id), id: \.self) { id in
+                        VStack(spacing: 10) {
+                            BrainPortrait(id: id, size: 115)
+                            BrainPortrait(id: id, size: 32)
+                            Text(verbatim: id).font(.caption)
+                        }
+                    }
+                }.padding(20).frame(maxWidth: .infinity, maxHeight: .infinity).background(Color.pd.canvas)
+            },
             screen("brains-empty") { app in
                 app.place = .brains
                 app.brains.stage()
@@ -53,6 +100,17 @@ enum SnapshotScreens {
                 serving(app)
                 app.place = .requests
             },
+            screen("requests-full", 1210, 768) { app in
+                serving(app)
+                app.place = .requests
+                let more = (0..<192).map { index in
+                    RequestLogEntry(date: .now.addingTimeInterval(-900 - Double(index * 4)), method: "POST", path: "/api/chat",
+                                    clientAddress: "192.168.1.\(1 + index % 9)", statusCode: 200, model: "smollm2-360m",
+                                    completionTokens: index + 3, duration: 2.5, streamed: true)
+                }
+                app.server.stage(state: app.server.state, requests: Demo.requests + more)
+                app.server.selectedRequest = Demo.requests[1].id
+            },
             screen("requests-empty") { app in
                 app.place = .requests
                 app.server.stage(state: .running(host: "127.0.0.1", port: 11434))
@@ -61,6 +119,15 @@ enum SnapshotScreens {
             screen("chat") { talking($0) },
             screen("chat-min", MainWindow.smallest.width, MainWindow.smallest.height) { talking($0) },
             screen("chat-wide", 1760, 1000) { talking($0) },
+            screen("chat-reading", 1190, 850) { talking($0) },
+            screen("chat-long", 860, 598) { app in
+                Demo.bigLibrary(app)
+                app.place = .chat
+                let thread = Conversation(messages: [.user(String(repeating: "كلمة طويلة في هذا السؤال · ", count: 18)),
+                    .assistant(String(repeating: "The first draft has an exceptionally long name. ", count: 6) + "\n\n```swift\nlet project = \"" + String(repeating: "abcdef", count: 44) + "\"\n```")])
+                app.chat.stage([thread] + Demo.conversations, showing: thread.id)
+                app.chat.draft = String(repeating: "كيف يمكنني اختصار هذا النص؟ ", count: 12)
+            },
             screen("chat-new") { app in
                 app.brains.stage(installed: Demo.installed, choice: .downloaded(id: "qwen3-1.7b"))
                 app.chat.stage(Demo.conversations, showing: nil)
@@ -104,27 +171,32 @@ enum SnapshotScreens {
                 app.chat.stage([discussion] + Demo.conversations, showing: discussion.id)
             },
 
-            settings("settings-general", .general, 470),
+            settings("settings-general", .general, 514),
             settings("settings-server", .server, 600),
             settings("settings-server-end", .server, 600, anchor: .bottom),
-            settings("settings-chat", .chat, 410),
+            settings("settings-chat", .chat, 476),
             settings("settings-privacy", .privacy, 610),
             settings("settings-privacy-end", .privacy, 610, anchor: .bottom),
-            settings("settings-pro", .pro, 320),
+            settings("settings-pro", .pro, 356),
 
-            panel("menubar-on", 455) { serving($0) },
-            panel("menubar-off", 287) { $0.brains.stage(installed: Demo.installed, choice: .downloaded(id: "qwen3-1.7b")) },
-            panel("menubar-trouble", 359) { app in
+            panel("menubar-on", 480) { serving($0) },
+            panel("menubar-off", 315) { $0.brains.stage(installed: Demo.installed, choice: .downloaded(id: "qwen3-1.7b")) },
+            panel("menubar-trouble", 395) { app in
                 app.isPro = true
                 app.brains.stage(transfers: [Demo.arriving])
                 app.server.stage(wanted: true, problem: .portTaken(11434, free: 11435))
             },
             .init("menubar-icon", width: 300, height: 90) { MenuBarIcons() },
+            .init("menubar-motion", width: 840, height: 194) { MenuBarFrames() },
 
             intro("welcome", .meet), intro("welcome-choices", .brain), intro("welcome-connect", .connect),
             intro("welcome-morning", .everyMorning), intro("welcome-ready", .allSet),
             screen("today") { day($0) }, screen("today-empty") { $0.place = .today },
             screen("today-min", 860, 540) { day($0) },
+            screen("today-long", 860, 700) { app in
+                day(app)
+                app.day.name = String(repeating: "نورالهدى ", count: 6)
+            },
             screen("routines") { day($0); $0.place = .routines },
             screen("routines-empty") { $0.place = .routines },
             .init("routine-editor", width: 490, height: 542) {
@@ -245,7 +317,7 @@ enum SnapshotScreens {
 
     private static func talking(_ app: AppState) {
         app.brains.stage(installed: Demo.installed, resident: "qwen3-1.7b", choice: .downloaded(id: "qwen3-1.7b"))
-        app.chat.stage(Demo.conversations, showing: Demo.long.id, speed: .init(brain: "Qwen3 1.7B", tokensPerSecond: 112, seconds: 3.1))
+        app.chat.stage(Demo.conversations, showing: Demo.long.id, speed: .init(brain: "Qwen3 1.7B", tokensPerSecond: 112, seconds: 3.1, modelID: "qwen3-1.7b"))
     }
 
     /// A reply longer than the window, arriving, to see that the window follows it down.
@@ -280,17 +352,38 @@ enum SnapshotScreens {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
     }
+
+    /// At menu-bar resolution the clearing around a pulse matters as much as
+    /// the point itself. Show the frames at 1x and enlarged on the same surface.
+    private struct MenuBarFrames: View {
+        var body: some View {
+            let origin = Date(timeIntervalSince1970: 10)
+            HStack(spacing: 18) {
+                ForEach(0...10, id: \.self) { frame in
+                    let at = origin.addingTimeInterval(Double(frame) * 0.13)
+                    let pulse = Flight.positions(at: at, received: origin, sent: [origin.addingTimeInterval(0.5)])
+                    let icon = MenuBarIcon.image(isOn: true, pulse: pulse.incoming ?? pulse.outgoing.first)
+                    VStack(spacing: 17) {
+                        Image(nsImage: icon)
+                        Image(nsImage: icon).resizable().frame(width: 56, height: 45)
+                        Text(verbatim: String(frame * 130)).monospacedDigit().font(.caption)
+                    }
+                }
+            }.frame(maxWidth: .infinity, maxHeight: .infinity).background(.regularMaterial)
+        }
+    }
 }
 
 @MainActor
 private enum Demo {
-    static func app(_ stage: (AppState) -> Void) -> AppState {
+    static func app(memoryGB: Int64 = 24, _ stage: (AppState) -> Void) -> AppState {
         let suite = "pocketd.snapshots.\(ProcessInfo.processInfo.processIdentifier)"
         let defaults = UserDefaults(suiteName: suite)!
         defaults.removePersistentDomain(forName: suite)
         defaults.set(true, forKey: Keys.completedWelcome)
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent("snapshots-\(UUID().uuidString)")
-        let app = AppState(.standIns(folder: folder, defaults: defaults))
+        let app = AppState(.standIns(folder: folder, defaults: defaults, memory: memoryGB * 1_073_741_824))
+        if CommandLine.arguments.contains("-large") { app.chat.setTextSize(ChatModel.sizes.upperBound) }
         app.place = .chat
         stage(app)
         return app
@@ -301,6 +394,23 @@ private enum Demo {
     // MARK: Brains
 
     static let installed = ["qwen3-1.7b", "smolvlm-500m", "smollm2-360m"].compactMap(ModelCatalog.model)
+
+    static func bigLibrary(_ app: AppState) {
+        app.place = .brains
+        var records = [ModelRecord]()
+        for n in 0..<96 {
+            var record = ModelCatalog.all[n % ModelCatalog.all.count]
+            let suffix = String(format: "%03d", n)
+            record.id = "collection-" + suffix
+            record.displayName = n.isMultiple(of: 4) ? "تصنيف مجموعة الصور والمنشورات-Extended-Multilingual-Edition-Q4_K_M-" + suffix : "Local edition " + suffix
+            records.append(record)
+        }
+        app.brains.stage(installed: records, choice: .downloaded(id: records[0].id))
+        let history = (0..<400).map { n in
+            Conversation(updatedAt: ago(Double(n * 45)), messages: [.user("Notes for the next launch: feedback from the long review, item \(n)")])
+        }
+        app.chat.stage(history, showing: nil)
+    }
 
     private static func transfer(_ id: String, _ fraction: Double, rate: Double) -> ModelTransfer {
         let record = ModelCatalog.model(withID: id)!

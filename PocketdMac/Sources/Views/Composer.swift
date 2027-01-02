@@ -38,13 +38,14 @@ struct Composer: View {
                     .opacity(canAddPicture ? 1 : 0.4)
                     .disabled(!canAddPicture)
                     .help(app.brains.seesPictures ? String(localized: "Add a photo") : mac("Choose a model that supports images."))
-                MessageField(text: $chat.draft, height: $height, isFocused: $isFocused, onSubmit: { mic.cancel(); chat.send() }, onPicture: add)
+                MessageField(text: $chat.draft, height: $height, isFocused: $isFocused, pointSize: CGFloat(chat.textSize),
+                             onSubmit: { mic.cancel(); chat.send() }, onPicture: add)
                     .id(chat.currentID)
-                    .frame(height: min(max(height, 20), 168))
+                    .frame(height: min(max(height, CGFloat(chat.textSize) * 1.34), 168))
                     .overlay(alignment: .topLeading) {
                         if chat.draft.isEmpty {
                             Text(String(localized: "Ask anything"))
-                                .font(.system(size: 14))
+                                .font(.system(size: CGFloat(chat.textSize)))
                                 .foregroundStyle(Color.pd.inkSecondary)
                                 .allowsHitTesting(false)
                                 .accessibilityHidden(true)
@@ -59,17 +60,16 @@ struct Composer: View {
                     round(String(localized: "Send"), "arrow.up") { mic.cancel(); chat.send() }
                         .accessibilityIdentifier("ask.send")
                         .disabled(!chat.canSend || mic.active)
-                        .opacity(chat.canSend && !mic.active ? 1 : 0.35)
                         .help(mac("Send (Return)"))
                 }
             }
         }
         .padding(.horizontal, PDSpacing.s)
-        .padding(.vertical, 9)
+        .padding(.vertical, 12)
         .background(Color.pd.card, in: RoundedRectangle(cornerRadius: 15, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 15, style: .continuous)
-                .strokeBorder(isFocused ? Color.pd.accent.opacity(0.55) : Color.pd.cardStroke, lineWidth: 1)
+                .strokeBorder(isFocused ? Color.pd.accent.opacity(0.7) : Color.pd.cardStroke, lineWidth: 1)
         )
         .pdCardShadow()
         .onDisappear { mic.cancel() }
@@ -119,10 +119,11 @@ struct Composer: View {
             Image(systemName: symbol)
                 .font(.system(size: 12, weight: .bold))
                 .foregroundStyle(Color.pd.onPrimary)
-                .frame(width: 26, height: 26)
-                .background(Color.pd.primaryButton, in: Circle())
+                .frame(width: 29, height: 29)
+                .background(Color.pd.accent, in: Circle())
         }
         .buttonStyle(.plain)
+        .opacity(chat.isReplying || chat.canSend && !mic.active ? 1 : 0.5)
         .accessibilityLabel(title)
     }
 }
@@ -159,17 +160,16 @@ struct MessageField: NSViewRepresentable {
     @Binding var text: String
     @Binding var height: CGFloat
     @Binding var isFocused: Bool
+    let pointSize: CGFloat
     let onSubmit: () -> Void
     let onPicture: (Data) -> Void
-
-    static let font = NSFont.systemFont(ofSize: 14)
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
 
     func makeNSView(context: Context) -> NSScrollView {
         let view = Field(frame: .zero)
         view.delegate = context.coordinator
-        view.font = Self.font
+        view.font = NSFont.systemFont(ofSize: pointSize)
         view.textColor = NSColor(Color.pd.ink)
         view.insertionPointColor = NSColor(Color.pd.accent)
         view.drawsBackground = false
@@ -205,6 +205,7 @@ struct MessageField: NSViewRepresentable {
     func updateNSView(_ scroll: NSScrollView, context: Context) {
         context.coordinator.parent = self
         guard let view = scroll.documentView as? Field else { return }
+        if view.font?.pointSize != pointSize { view.font = NSFont.systemFont(ofSize: pointSize) }
         if view.string != text {
             view.string = text
             // A draft put here by the app is there to be finished, so the cursor goes after it.
@@ -247,8 +248,8 @@ struct MessageField: NSViewRepresentable {
         func measure(_ view: NSTextView) {
             guard let container = view.textContainer, let layout = view.layoutManager else { return }
             layout.ensureLayout(for: container)
-            let line = layout.defaultLineHeight(for: MessageField.font)
-            let new = max(line, layout.usedRect(for: container).height).rounded(.up)
+            let line = layout.defaultLineHeight(for: view.font ?? .systemFont(ofSize: parent.pointSize))
+            let new = max(line, layout.usedRect(for: container).height, layout.extraLineFragmentRect.maxY).rounded(.up)
             guard abs(new - parent.height) > 0.5 else { return }
             DispatchQueue.main.async { [weak self] in self?.parent.height = new }
         }

@@ -24,6 +24,13 @@ struct MainWindow: View {
         } detail: {
             detail
                 .navigationSplitViewColumnWidth(min: 520, ideal: 820)
+                .safeAreaInset(edge: .bottom) {
+                    if app.chat.deleted != nil {
+                        undoDeletion
+                            .transition(reduced ? .identity : .move(edge: .bottom).combined(with: .opacity))
+                    }
+                }
+                .animation(reduced ? nil : .spring(duration: 0.33), value: app.chat.deleted?.id)
         }
         .frame(minWidth: Self.smallest.width, minHeight: Self.smallest.height)
         .disabled(app.erasing)
@@ -47,6 +54,16 @@ struct MainWindow: View {
         .sheet(item: $app.proRequest, onDismiss: afterPro) { request in
             if let pro { ProSheetHost(pro: pro, feature: request.feature).onAppear { offered = request } }
         }
+    }
+
+    private var undoDeletion: some View {
+        HStack(spacing: 12) {
+            Image(systemName: "trash").foregroundStyle(Color.pd.accent)
+            Text(app.chat.undoFailed ? String(localized: "That didn't work.") : mac("Chat deleted."))
+            Button(String(localized: "Undo")) { app.chat.undoDelete() }.accessibilityIdentifier("chat.undoDelete")
+            Button(String(localized: "Dismiss"), systemImage: "xmark") { app.chat.discardUndo() }
+                .buttonStyle(.plain).labelStyle(.iconOnly)
+        }.padding(.vertical, 10).padding(.horizontal, 16).background(.regularMaterial, in: Capsule()).padding(.bottom, 12)
     }
 
     /// The sheet has gone, so what it was asked for can happen without racing it.
@@ -77,7 +94,6 @@ struct Sidebar: View {
     @State private var search = ""
     @State private var renaming: ChatModel.Summary?
     @State private var newTitle = ""
-    @State private var deleting: ChatModel.Summary?
 
     enum Row: Hashable {
         case server, brains, requests, newChat, today, routines
@@ -171,20 +187,12 @@ struct Sidebar: View {
         .listStyle(.sidebar)
         .searchable(text: $search, placement: .sidebar, prompt: Text(mac("Search chats")))
         .onDeleteCommand {
-            if case .chat(let id)? = selection.wrappedValue { deleting = app.chat.summaries.first { $0.id == id } }
+            if case .chat(let id)? = selection.wrappedValue { Task { await app.chat.delete(id) } }
         }
         .alert(mac("Rename Chat"), isPresented: Binding(get: { renaming != nil }, set: { if !$0 { renaming = nil } })) {
             TextField(String(localized: "Name"), text: $newTitle)
             Button(String(localized: "Cancel"), role: .cancel) {}
             Button(String(localized: "Rename")) { if let renaming { app.chat.rename(renaming.id, to: newTitle) } }
-        }
-        .confirmationDialog(
-            deleting.map { mac("Delete “\($0.title)”?") } ?? "", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
-            presenting: deleting
-        ) { chat in
-            Button(String(localized: "Delete"), role: .destructive) { Task { await app.chat.delete(chat.id) } }
-        } message: { _ in
-            Text(mac("This can't be undone."))
         }
     }
 
@@ -204,7 +212,7 @@ struct Sidebar: View {
             Button(mac("Rename…")) { newTitle = chat.title; renaming = chat }
             Button(mac("Copy as Markdown")) { copy(chat.id) }
             Divider()
-            Button(mac("Delete…"), role: .destructive) { deleting = chat }
+            Button(String(localized: "Delete"), role: .destructive) { Task { await app.chat.delete(chat.id) } }
         }
     }
 

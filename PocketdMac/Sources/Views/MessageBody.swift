@@ -6,6 +6,7 @@ import SwiftUI
 /// already on screen changes shape when the next word lands.
 struct MessageBody: View, Equatable {
     let text: String
+    var size: CGFloat = 15
 
     var body: some View {
         VStack(alignment: .leading, spacing: 11) {
@@ -13,11 +14,8 @@ struct MessageBody: View, Equatable {
                 view(for: block)
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
         .textSelection(.enabled)
     }
-
-    private static let size: CGFloat = 14
 
     @ViewBuilder
     private func view(for block: MessageBlock) -> some View {
@@ -40,7 +38,7 @@ struct MessageBody: View, Equatable {
                 ForEach(Array(items.enumerated()), id: \.offset) { _, item in
                     HStack(alignment: .firstTextBaseline, spacing: PDSpacing.xs) {
                         Text(item.marker)
-                            .font(.system(size: Self.size).monospacedDigit())
+                            .font(.system(size: size).monospacedDigit())
                             .foregroundStyle(Color.pd.inkTertiary)
                             .frame(minWidth: 16, alignment: .trailing)
                             .fixedSize()
@@ -50,15 +48,15 @@ struct MessageBody: View, Equatable {
                 }
             }
         case let .code(language, code):
-            CodeView(language: language, code: code)
+            CodeView(language: language, code: code, size: size)
         case .rule:
             Hairline()
         }
     }
 
     private func prose(_ text: String, tint: Color = .pd.ink) -> some View {
-        Text(Self.inline(text, size: Self.size))
-            .font(.system(size: Self.size))
+        Text(Self.inline(text, size: size))
+            .font(.system(size: size))
             .foregroundStyle(tint)
             .lineSpacing(3.5)
             .fixedSize(horizontal: false, vertical: true)
@@ -66,9 +64,9 @@ struct MessageBody: View, Equatable {
 
     private func headingSize(_ level: Int) -> CGFloat {
         switch level {
-        case 1: 19
-        case 2: 17
-        default: 15
+        case 1: size + 5
+        case 2: size + 3
+        default: size + 1
         }
     }
 
@@ -92,6 +90,7 @@ struct MessageBody: View, Equatable {
 private struct CodeView: View {
     let language: String?
     let code: String
+    let size: CGFloat
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -106,12 +105,12 @@ private struct CodeView: View {
             Hairline()
             ScrollView(.horizontal, showsIndicators: false) {
                 Text(code.isEmpty ? " " : code)
-                    .font(.system(size: 12.5, design: .monospaced))
+                    .font(.system(size: max(12, size - 1.5), design: .monospaced))
                     .foregroundStyle(Color.pd.ink)
                     .lineSpacing(3)
                     .fixedSize()
                     .padding(PDSpacing.s)
-            }
+            }.environment(\.layoutDirection, .leftToRight)
         }
         .background(Color.pd.chip, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).strokeBorder(Color.pd.cardStroke, lineWidth: 1))
