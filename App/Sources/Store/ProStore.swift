@@ -67,6 +67,10 @@ final class ProStore {
     var isPro: Bool { entitlement.isPro }
     /// Whether the first look at the App Store's records has finished.
     private(set) var hasChecked = false
+    var canOfferDuringSetup: Bool {
+        !isPro && !isRestoring && purchase == .idle && ownershipScan?.allowsIntroOffer(
+            environment: app?.environment, originalAppVersion: app?.originalAppVersion) == true
+    }
     private(set) var offer: Offer = .loading
     private(set) var purchase: Purchase = .idle
     private(set) var isRestoring = false
@@ -76,7 +80,7 @@ final class ProStore {
     /// The facts the Kit decides from. Kept so a purchase can be added to
     /// them without reading the app transaction again.
     @ObservationIgnored private var ownsPurchase = false
-    @ObservationIgnored private var analyticsOwnership: ProOwnershipScan?
+    @ObservationIgnored private var ownershipScan: ProOwnershipScan?
     @ObservationIgnored private var app: AppFacts?
     @ObservationIgnored private var product: Product?
     @ObservationIgnored private var transactionRevision = 0
@@ -143,11 +147,19 @@ final class ProStore {
 
     /// Reads the current entitlements and the app transaction, and decides.
     func refresh() async {
+        ownershipScan = nil
         let analyticsScan = analyticsPlan.invalidate()
         #if DEBUG
         if let facts = ProStage.facts {
             ownsPurchase = facts.purchased || stagedPurchase
+            var scan = ProOwnershipScan()
+            scan.observe(VerificationResult<Bool>.verified(ownsPurchase)) { $0 }
+            scan.complete()
+            ownershipScan = scan
             app = facts.environment.map { AppFacts(environment: $0, originalAppVersion: facts.originalAppVersion ?? "") }
+            if ProStage.offlineSupporter && (isRestoring || entitlement == .earlySupporter) {
+                app = AppFacts(environment: .production, originalAppVersion: "1789638888")
+            }
             decide()
             hasChecked = true
             publishCurrentAnalyticsPlan()
@@ -174,7 +186,7 @@ final class ProStore {
         ownsPurchase = purchased
         #endif
         self.app = app
-        analyticsOwnership = ownership
+        ownershipScan = Task.isCancelled ? nil : ownership
         decide()
         hasChecked = true
         publishCurrentAnalyticsPlan(revision: analyticsScan)
@@ -213,7 +225,7 @@ final class ProStore {
     private func publishCurrentAnalyticsPlan(revision: Int? = nil) {
         // The access verdict still follows ownsPurchase; only this telemetry
         // classification distinguishes unverified rows from verified absence.
-        let plan = analyticsOwnership?.analyticsPlan(environment: app?.environment,
+        let plan = ownershipScan?.analyticsPlan(environment: app?.environment,
             originalAppVersion: app?.originalAppVersion, cancelled: Task.isCancelled) ?? .unknown
         analyticsPlan.accept(plan, revision: revision)
     }
@@ -256,7 +268,7 @@ final class ProStore {
     private func receive(_ update: VerificationResult<Transaction>) async {
         guard case let .verified(transaction) = update else {
             analyticsPlan.invalidate()
-            analyticsOwnership = nil
+            ownershipScan = nil
             return
         }
         guard transaction.productID == ProAccess.productID else {
@@ -268,7 +280,7 @@ final class ProStore {
         ownsPurchase = transaction.revocationDate == nil
         var ownership = ProOwnershipScan()
         ownership.observe(update) { $0.revocationDate == nil }
-        analyticsOwnership = ownership
+        ownershipScan = ownership
         decide()
         publishCurrentAnalyticsPlan()
         if purchase == .pending {
@@ -379,7 +391,7 @@ final class ProStore {
                 ownsPurchase = true
                 var ownership = ProOwnershipScan()
                 ownership.observe(VerificationResult<Transaction>.verified(transaction)) { _ in true }
-                analyticsOwnership = ownership
+                ownershipScan = ownership
                 decide()
                 analyticsPlan.accept(.lifetime)
                 if pendingPurchaseEntry != nil { recordAnalytics(.purchaseCompleted(entry: entry)) }
@@ -583,6 +595,8 @@ enum ProStage {
             return Facts(purchased: true, environment: .production, originalAppVersion: "1792600000")
         case "off":
             return Facts(purchased: false, environment: .sandbox, originalAppVersion: "1.0")
+        case "offlineSupporter":
+            return Facts(purchased: false, environment: nil, originalAppVersion: nil)
         case "early":
             return Facts(purchased: false, environment: .production, originalAppVersion: "1789638888")
         default:
@@ -608,6 +622,7 @@ enum ProStage {
     }
 
     static var opensSheet: Bool { arguments.contains("-pocketd.proSheet") }
+    static var offlineSupporter: Bool { value(after: "-pocketd.proOverride") == "offlineSupporter" }
     static var manualRestore: Bool { arguments.contains("-pocketd.testManualRestore") }
 
     /// Whether anything here replaces StoreKit for this run.
