@@ -192,8 +192,7 @@ struct OnboardingFlow: View {
     /// event, flips the flag and lands on Today.
     private func open() {
         guard !showOffer else { return }
-        guard !model.introIsReplay, !offered, let pro, !pro.isPro, pro.hasChecked,
-              !pro.isRestoring, pro.purchase == .idle,
+        guard !model.introIsReplay, !offered, let pro, pro.canOfferDuringSetup,
               IntentInbox.questions.awaitingPresentation(in: model.currentConversationID) == nil else {
             complete()
             return

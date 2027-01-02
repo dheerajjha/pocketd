@@ -2,7 +2,7 @@ import PocketdKit
 #if canImport(StoreKit)
 import StoreKit
 
-/// Keeps the old access verdict separate from certainty for analytics. An
+/// Keeps the access verdict separate from certainty about ownership. An
 /// unverified row grants nothing, but cannot prove that the account is free.
 struct ProOwnershipScan {
     private(set) var ownsPurchase = false
@@ -19,6 +19,19 @@ struct ProOwnershipScan {
             if isCurrentPro(value) { ownsPurchase = true }
         case .unverified:
             hasUnverified = true
+        }
+    }
+
+    /// A missing app transaction could belong to an early supporter. Skip
+    /// the unsolicited offer without changing access or blocking setup.
+    func allowsIntroOffer(environment: ProAccess.StoreEnvironment?, originalAppVersion: String?) -> Bool {
+        guard isComplete, !hasUnverified, !ownsPurchase else { return false }
+        switch environment {
+        case .production:
+            guard let build = ProAccess.originalBuild(originalAppVersion) else { return false }
+            return build >= ProAccess.firstBuildAfterEarlySupporters
+        case .sandbox, .xcode: return true
+        case .other, nil: return false
         }
     }
 

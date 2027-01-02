@@ -66,8 +66,26 @@ struct ProOwnershipAnalyticsTests {
         let source = try String(contentsOf: root.appendingPathComponent("App/Sources/Store/ProStore.swift"), encoding: .utf8)
         #expect(source.contains("scan.observe(result)"))
         #expect(source.contains("let purchased = ownership.ownsPurchase"))
-        #expect(source.contains("analyticsOwnership?.analyticsPlan("))
+        #expect(source.contains("ownershipScan?.analyticsPlan("))
         #expect(!source.contains("private static func ownsPro() async -> Bool"))
+    }
+
+    @Test("Only a complete free scan with known acquisition history may offer Pro during setup")
+    func setupEligibility() {
+        var scan = ProOwnershipScan()
+        let current = String(ProAccess.firstBuildAfterEarlySupporters)
+        #expect(!scan.allowsIntroOffer(environment: .production, originalAppVersion: current))
+        scan.complete()
+        #expect(!scan.allowsIntroOffer(environment: nil, originalAppVersion: nil))
+        #expect(!scan.allowsIntroOffer(environment: .production, originalAppVersion: "1.0"))
+        #expect(!scan.allowsIntroOffer(environment: .production, originalAppVersion: "1789638888"))
+        #expect(scan.allowsIntroOffer(environment: .production, originalAppVersion: current))
+        #expect(scan.allowsIntroOffer(environment: .sandbox, originalAppVersion: "1.0"))
+        var paid = scan
+        paid.observe(VerificationResult<Int>.verified(1)) { $0 == 1 }
+        #expect(!paid.allowsIntroOffer(environment: .production, originalAppVersion: current))
+        scan.observe(VerificationResult<Int>.unverified(1, .invalidSignature)) { $0 == 1 }
+        #expect(!scan.allowsIntroOffer(environment: .production, originalAppVersion: current))
     }
 }
 #endif

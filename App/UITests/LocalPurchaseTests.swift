@@ -2,6 +2,49 @@ import StoreKitTest
 import XCTest
 
 final class LocalPurchaseTests: XCTestCase {
+    @MainActor
+    func testSetupOfferRequiresKnownOwnership() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        func finishSetup(_ mode: String) {
+            app.launchArguments = ["-pocketd.completedOnboarding", "NO", "-pocketd.introOfferSeen", "NO",
+                                   "-pocketd.testPCC", "available", "-pocketd.brainChoice", "", "-pocketd.loadedModel", "",
+                                   "-pocketd.analyticsConsent", "refused", "-pocketd.serverShouldRun", "NO",
+                                   "-pocketd.proOverride", mode, "-pocketd.proOffer", "$9.99"]
+            app.launch()
+            func tap(_ name: String) {
+                let button = app.buttons[name]
+                XCTAssertTrue(button.waitForExistence(timeout: 12))
+                XCTAssertTrue(button.wait(for: \.isHittable, toEqual: true, timeout: 12))
+                button.tap()
+            }
+            tap("intro.meet.start")
+            PCCPickerUI.selectCloudRow(in: app)
+            tap("intro.brain.continue")
+            tap("intro.connect.continue")
+            tap("Not now")
+            tap("Open Pocketd")
+        }
+        let restore = app.buttons["Restore purchase"]
+        finishSetup("production:1792600000")
+        XCTAssertTrue(restore.waitForExistence(timeout: 12))
+        attach(app, "Known free install sees the offer")
+        app.terminate()
+        finishSetup("offlineSupporter")
+        let you = app.buttons["You"]
+        XCTAssertTrue(you.waitForExistence(timeout: 12))
+        XCTAssertFalse(restore.exists)
+        attach(app, "Missing purchase history goes directly to Today")
+        you.tap()
+        for _ in 0..<6 where !restore.isHittable { app.swipeUp() }
+        XCTAssertTrue(restore.isHittable)
+        restore.tap()
+        let row = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "thanks for being early")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 12))
+        XCTAssertFalse(restore.exists)
+        attach(app, "Restore recognises the earlier install")
+    }
+
     func testVerifiedPurchaseAndRestoreUnlockPro() throws {
         var session = try SKTestSession(configurationFileNamed: "Pocketd")
         session.clearTransactions()
