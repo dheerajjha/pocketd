@@ -1,0 +1,30 @@
+cal=afspraak|afspraken|vergadering|vergaderingen|agenda|kalender|evenement|evenementen|meeting|meetings|schema|rooster|gepland|vrij|bezet|druk|planning|eventen|ingepland|agendapunten
+rem=herinnering|herinneringen|taak|taken|te doen|takenlijst|todo|to do|boodschappenlijst|deadline|deadlines|gedaan worden|verschuldigd|te betalen
+late=te laat|achterstallig|achterstallige|over tijd|verlopen
+sleep=geslapen|slaap|sliep|slapen; move=stap|stappen|gelopen|gewandeld|actief|activiteit|bewogen|staptelling|aantal stappen|stappenteller
+heart=hartslag|rusthartslag|polsslag; weight=gewicht|weeg|gewogen; gym=training|trainingen|workout|workouts|getraind|geoefend|gesport|gesportte|sportte|trainde
+myday=mijn dag; myweek=mijn week
+on=wat heb ik|heb ik iets|wat staat er|staat er iets|staat er|wat is er|wat ga ik doen|wat komt er
+mine=ik|mijn|me|mij|m n
+ask=wat|wanneer|wie|waar|hoe|waarom|welke|welk|hoeveel|hoe lang|hoe ver|hoe laat
+make=schrijf|schrijven|leg|vertaal|samenvatting|vat|gedicht|verhaal|grap|recept|mail|e mail|email|brief|code|ideeën|tips|raad|help|kind|kinderen|beginners|beter|volwassene|olifant|afvallen|gewicht verliezen
+recall=de|het|een|mijn|dat|die
+count=een|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf
+hours=een|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf
+coming=volgende|volgend|komende|aanstaande
+how=hoe
+done=herinnering … toegevoegd|herinnering … ingesteld|afspraak … toegevoegd
+fill=is|zijn|was|ben|heb|heeft|er|het|de|een|op|in|voor|van|aan|en|iets|goed|uur|uren|laat|zien|toon|zeg|lijst|moet|doen|gedaan|gezet|die|dit|deze|dat|mijn|te|uit|ziet|eruit|allemaal|nog|gehad|afgelopen|nog meer|meer|verder|anders|worden|vertel|vertel me
+today=vandaag|vanmorgen|vanochtend|vanmiddag; tonight=vanavond|vannacht; tomorrow=morgen; after=overmorgen; week=week|deze week|weekend|dit weekend; next=volgende week|komende week|volgende weekse
+past=gisteren|vannacht|afgelopen nacht|gisternacht|vorige nacht|gisteravond|vorige week
+sun=zondag|!zondagen; mon=maandag|!maandags; tue=dinsdag|!dinsdags; wed=woensdag|!woensdags; thu=donderdag|!donderdags; fri=vrijdag|!vrijdags; sat=zaterdag|!zaterdags
+at=om|rond; h24=uur; am=s ochtends|s morgens|in de ochtend|ochtend; pm=s middags|in de middag|middag; evening=s avonds|in de avond|avond; night=s nachts
+unsure=half|kwart|twaalf uur s middags|middernacht|later|straks|volgende maand
+every=elke|iedere|elk|ieder; daily=elke dag|iedere dag|dagelijks; workday=doordeweeks|elke werkdag|op werkdagen
+in=over|binnen; min=minuut|minuten|min; hr=uur|uren; dy=dag|dagen; wk=week|weken; one=een; half=over een half uur; pre=op|aan|voor
+remind=herinner me eraan om {}|herinner mij eraan om {}|herinner me eraan dat {}|herinner me eraan {}|herinner mij eraan {}|herinner me er {} aan om {}|herinner me {} eraan om {}|herinner me {} aan {}|herinner me om {}|voeg een herinnering toe {}|maak een herinnering {}|nieuwe herinnering {}|@herinner me {}|@herinner mij {}|~herinner me aan {}|~herinner mij aan {}
+event=zet {} in mijn agenda {}|zet {} in mijn agenda|zet {} in de agenda {}|zet {} in de agenda|zet {} in mijn kalender {}|voeg {} toe aan mijn agenda {}|voeg {} toe aan mijn agenda|voeg {} toe aan mijn kalender {}|voeg {} toe aan mijn kalender|voeg {} toe aan de agenda|voeg {} aan mijn agenda toe|voeg {} aan mijn kalender toe|nieuwe afspraak {}
+tick=vink {} af|markeer {} als voltooid|markeer {} als gedaan|markeer {} als klaar|{} afvinken
+cueRemind=herinner me|herinner mij|voeg een herinnering|maak een herinnering|nieuwe herinnering|me … herinneren|mij … herinneren; cueEvent=zet|voeg|toevoegen|nieuwe afspraak|plan een|plan mijn; cueTick=afvinken|als voltooid|als gedaan|vink … af|als klaar
+glue=eraan|om|dat|te; no=als|tenzij|maar|anders|in plaats; please=alsjeblieft|alstublieft|aub
+claim=ik heb … toegevoegd|ik heb … aangemaakt|ik heb … ingesteld|ik heb … gezet|ik heb … opgeslagen|ik heb … afgevinkt|!ik herinner je|!ik zal je … herinneren

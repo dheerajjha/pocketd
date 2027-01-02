@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The few the system draws with. The app's own palette is in ui/Theme.kt. -->
+    <color name="canvas">#F3F7F9</color>
+    <color name="accent">#006979</color>
+    <color name="mark">#060B14</color>
+    <color name="mark_dot">#00B4D8</color>
+    <color name="ink_quiet">#686868</color>
+</resources>

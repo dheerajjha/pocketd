@@ -1,0 +1,29 @@
+cal=stretnutie|stretnutia|stretnutí|udalosť|udalosti|udalostí|kalendár|kalendári|kalendára|schôdzka|schôdzku|schôdzky|naplánované|naplánovaného|plán|plány|pláne|rozvrh|program|programe|voľno|voľný|voľná|zaneprázdnený
+rem=pripomienka|pripomienku|pripomienky|pripomienok|úloha|úlohu|úlohy|úloh|na vybavenie|splniť|nákupný zoznam|zoznam úloh|má termín|termín|s termínom
+late=po termíne|oneskorené|omeškané|zmeškané|po splatnosti
+sleep=!spal som|!spala som|!som spal|!som spala|spánok|spánku|spať|!spalo|!sa mi spalo|vyspal|vyspala|spal|spala; move=krok|kroky|krokov|!prešiel som|!som prešiel|!som prešla|aktívny|aktívna|aktivita|počet krokov|prešiel|prešla|chodil|chodila
+heart=tep|pokojový tep|srdcová frekvencia|srdcový tep|pulz|tepová frekvencia; weight=!vážim|váha|váhu|hmotnosť|!vážim; gym=tréning|tréningy|tréningov|cvičenie|!cvičil som|!som cvičil|!som cvičila|cvičil|cvičila|trénoval|trénovala
+myday=môj deň; myweek=môj týždeň
+on=čo mám|mám niečo|čo sa deje|deje sa niečo|čo je|čo ma čaká|mám|je niečo
+mine=ja|môj|moja|moje|môjho|mojom|mojej|ma|mi|mne|mám|som|svoj|svojom
+ask=čo|kedy|kto|kde|ako|prečo|ktorý|ktorá|ktoré|aké|aký|aká|koľko|ako dlho|ako ďaleko|na čo
+make=napíš|napíšte|vysvetli|prelož|rozprávaj|zhrň|báseň|príbeh|poviedku|vtip|recept|mail|e mail|email|list|kód|nápady|tipy|odporuč|pomôž|dieťa|začiatočníkov|lepšie|dospelého|slon|schudnúť
+count=jeden/jednu/jedna|dva/dve|tri|štyri|päť|šesť|sedem|osem|deväť|desať|jedenásť|dvanásť
+hours=jednej|druhej|tretej|štvrtej|piatej|šiestej|siedmej|ôsmej|deviatej|desiatej|jedenástej|dvanástej
+coming=budúci|budúcu|najbližší|najbližšiu
+how=ako
+done=pripomienka … pridaná|pripomienka … nastavená|udalosť … pridaná
+fill=je|sú|bol|bola|bolo|som|mám|v|vo|na|s|so|sa|k|a|i|do|niečo|nejaké|nejaký|nejakú|dobre|hodín|hodiny|ukáž|zoznam|urobiť|urobil|urobila|pre|si|to|vyzerá|noci|minulej|z|o|ďalšie|ešte|iné|porovnaní|obvyklým|povedz|povedzte
+today=dnes|dnešné|dnešný|dnes ráno; tonight=dnes večer; tomorrow=zajtra|zajtrajšie|na zajtra; after=pozajtra; week=týždeň|tento týždeň|tohto týždňa|tomto týždni|víkend|cez víkend|tento víkend; next=budúci týždeň|budúcom týždni|ďalší týždeň|nasledujúci týždeň
+past=včera|minulú noc|dnes v noci|včera v noci|poslednú noc|minulej noci|minulý týždeň
+sun=nedeľa|nedeľu; mon=pondelok; tue=utorok; wed=streda|stredu; thu=štvrtok; fri=piatok; sat=sobota|sobotu
+at=o|okolo|od; h24=hodine|hodín|hod|h; am=ráno|doobeda|predpoludním; pm=popoludní|poobede; evening=večer; night=v noci
+unsure=poludnie|polnoc|pol|štvrť|trištvrte|neskôr|budúci mesiac
+every=každý|každú|každé; daily=každý deň|denne; workday=cez pracovné dni|každý pracovný deň|v pracovné dni
+in=o; min=minútu|minúty|minút|min; hr=hodinu|hodiny|hodín; dy=deň|dni|dní; wk=týždeň|týždne|týždňov; one=jednu|jeden; half=o pol hodiny; pre=v|vo|na
+remind=pripomeň mi aby som {}|pripomeň mi že {}|pripomeň mi {} aby som {}|pripomeň mi {}|pripomeňte mi aby som {}|pripomeňte mi {}|pridaj pripomienku {}|vytvor pripomienku {}|nová pripomienka {}
+event=pridaj {} do môjho kalendára {}|pridaj {} do môjho kalendára|pridaj {} do kalendára {}|pridaj {} do kalendára|pridaj do kalendára {}|daj {} do kalendára {}|daj {} do kalendára|nová udalosť {}
+tick=označ ako dokončené {}|označ {} ako dokončené|označ ako splnené {}|označ {} ako splnené|označ {} ako hotové|odškrtni {}
+cueRemind=pridaj pripomienku|vytvor pripomienku|nová pripomienka|pripomeň mi|pripomeňte mi|pripomenúť mi|mi pripomenúť|mi … pripomenúť; cueEvent=pridaj|pridať|nová udalosť; cueTick=odškrtni|ako dokončené|ako hotové|ako splnené
+glue=že|aby|som; no=ak|keď|ale|inak|namiesto|pokiaľ; please=prosím
+claim=pridal som|pridala som|vytvoril som|nastavil som|uložil som|označil som|!pripomeniem ti|!pripomeniem vám

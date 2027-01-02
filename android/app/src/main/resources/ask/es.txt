@@ -1,0 +1,31 @@
+cal=cita|citas|reunión|reuniones|evento|eventos|calendario|agenda|horario|planeado|programado|previsto|compromisos|libre|ocupado|ocupada|disponible
+rem=recordatorio|recordatorios|tarea|tareas|pendiente|pendientes|vence|vencen|por hacer|lista de la compra|lista de compras|se debe|se deben|debe entregarse
+late=vencido|vencida|vencidos|vencidas|atrasado|atrasada|atrasados|atrasadas|retrasado|retrasadas|con retraso|atrasos
+sleep=!dormí|!he dormido|dormido|sueño|dormir; move=paso|pasos|!caminé|!he caminado|caminado|!anduve|andado|activo|activa|actividad|recorrido|!recorrí|recuento de pasos|!caminé|he caminado|!anduve
+heart=frecuencia cardíaca|frecuencia cardiaca|ritmo cardíaco|pulso|pulsaciones; weight=!peso|pesado; gym=entrenamiento|entrenamientos|!entrené|entreno|entrenos|ejercicio|ejercicios|!entrené|entrenado
+myday=mi día; myweek=mi semana
+on=qué tengo|tengo algo|qué hay|hay algo|qué me espera|qué toca|qué pasa|tengo|qué más hay|qué más tengo
+mine=yo|mi|mis|me|mí|tengo|he|estoy|fui|estuve|hice|di
+ask=cuándo|quién|quiénes|dónde|cómo|cuál|cuáles|cuánto|cuánta|cuántos|cuántas|por qué
+make=escribe|escribir|redacta|explica|traduce|cuenta|cuéntame|resume|poema|historia|chiste|receta|correo|email|carta|código|ideas|consejos|recomienda|ayuda|ayúdame|niño|niños|principiantes|mejor|adulto|elefante|bajar de peso|perder peso|adelgazar
+recall=el|la|los|las|lo|un|una|unos|mi|mis|ese|esa
+count=un/una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce
+hours=una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce
+coming=próximo|próxima|que viene
+how=cómo
+done=recordatorio … añadido|recordatorio … creado|evento … añadido
+fill=es|son|está|están|fue|era|he|ha|hay|que|qué|de|del|el|la|los|las|un|una|en|a|al|para|por|y|o|algo|alguna|alguno|algún|algunos|bien|horas|muestra|muéstrame|enséñame|dime|lista|hacer|hecho|dado|programada|planificado|cosas|anoche no|número|reposo|en reposo|tal|se|ve|mucho|noche|más|otra|otras|otros|además|otra cosa
+today=hoy|esta mañana|de hoy; tonight=esta noche; tomorrow=mañana|mañana mismo; after=pasado mañana; week=semana|esta semana|fin de semana|este fin de semana; next=próxima semana|la próxima semana|semana que viene|la semana que viene|semana próxima
+past=ayer|anoche|la noche pasada|última noche|la última noche|semana pasada
+sun=domingo|!domingos; mon=lunes|!los lunes; tue=martes|!los martes; wed=miércoles|!los miércoles; thu=jueves|!los jueves; fri=viernes|!los viernes; sat=sábado|!sábados
+at=a las|a la|sobre las; h24=h|horas; am=de la mañana|por la mañana|am|a m|de la madrugada; pm=de la tarde|por la tarde|pm|p m|tarde; evening=de la noche|por la noche|noche; night=
+unsure=mediodía|medianoche|media|cuarto|más tarde|luego|próximo mes
+every=todos los|cada; daily=todos los días|cada día|a diario|diariamente; workday=entre semana|días laborables|los días laborables
+in=en|dentro de; min=minuto|minutos|min; hr=hora|horas; dy=día|días; wk=semana|semanas; one=una|un; half=en media hora|dentro de media hora; pre=el|este|para el|para
+remind=recuérdame que {}|añade un recordatorio para {}|añade un recordatorio {}|crea un recordatorio para {}|crea un recordatorio {}|pon un recordatorio para {}|pon un recordatorio {}|nuevo recordatorio {}|@recuérdame {}|@recuerdame {}|@recuérdeme {}
+event=añade {} a mi calendario {}|añade {} a mi calendario|agrega {} a mi calendario {}|agrega {} a mi calendario|añade {} al calendario {}|añade {} al calendario|agrega {} al calendario|pon {} en mi calendario {}|pon {} en mi calendario|añade {} a mi agenda|añadir {} a mi calendario {}|añadir {} a mi calendario|agregar {} a mi calendario {}|nuevo evento {}
+tick=marca como completado {}|marca como completada {}|marca como hecho {}|marca {} como completado|marca {} como completada|marca {} como hecho|marca {} como hecha|marca {} como realizado|marque {} como hecho|marcar {} como hecho
+cueRemind=recuérdame|recuerdame|recuérdeme|recordarme|añade un recordatorio|crea un recordatorio|pon un recordatorio|nuevo recordatorio; cueEvent=añade|agrega|agregar|añadir|pon|nuevo evento|prográmame|programa una|programa un; cueTick=como hecho|como completado|como hecha|como completada|como realizado
+glue=que|de; no=si|salvo|pero|sino|en vez; please=por favor
+claim=he añadido|he agregado|he creado|he programado|he guardado|he marcado|añadí|agregué|creé|programé|!te recordaré|!te lo recordaré
+move=!cuánta actividad he tenido

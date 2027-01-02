@@ -1,0 +1,13 @@
+de	Erinnere mich, wer Hamlet geschrieben hat
+de	Wie füge ich einen Termin hinzu?
+de	Übersetze „Erinnere mich daran, Milch zu kaufen“ ins Englische
+fr	Rappelle-moi le théorème de Pythagore
+fr	Rappelle-moi qui a écrit Hamlet
+es	Completa la frase: el perro corre
+ko	내일 일정 알려줘
+ja	量子物理学をわかるように教えて
+ar	ذكرني من كتب هاملت
+hi	मुझे याद दिलाएँ कि हैमलेट किसने लिखा
+de	Wie erstelle ich eine Erinnerung auf dem iPhone?
+sv	Kom ihåg att jag är vegetarian
+zh-Hans	完成这个故事

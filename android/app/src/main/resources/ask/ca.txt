@@ -1,0 +1,30 @@
+cal=cita|cites|reunió|reunions|esdeveniment|esdeveniments|calendari|agenda|horari|previst|programat|planificat|compromisos|lliure|ocupat|ocupada|planejat
+rem=recordatori|recordatoris|tasca|tasques|pendent|pendents|venç|vencen|per fer|llista de la compra
+late=vençut|vençuda|vençuts|vençudes|endarrerit|endarrerits|endarrerides|amb retard|retard|fora de termini
+sleep=!he dormit|dormit|son|!vaig dormir|!he dormit; move=pas|passos|passes|!he caminat|caminat|actiu|activa|activitat|!vaig caminar|recompte de passos|!he caminat|he fet
+heart=freqüència cardíaca|ritme cardíac|pols|pulsacions; weight=!peso|pes|peso; gym=entrenament|entrenaments|!he entrenat|exercicis|exercici|m he entrenat|he entrenat
+myday=el meu dia|meu dia; myweek=la meva setmana|meva setmana
+on=què tinc|tinc alguna cosa|tinc res|què hi ha|hi ha res|què m espera|tinc
+mine=jo|meu|meva|meus|meves|em|m|tinc|he|estic|vaig
+ask=quan|qui|on|com|per què|quin|quina|quins|quines|quant|quanta|quants|quantes
+make=escriu|escriure|redacta|explica|tradueix|resumeix|poema|història|acudit|recepta|correu|carta|codi|idees|consells|recomana|ajuda|nen|nens|millor|adult|perdre pes|aprimar me
+recall=el|la|els|les|l|un|una
+count=un/una|dos/dues|tres|quatre|cinc|sis|set|vuit|nou|deu|onze|dotze
+hours=una|dues|tres|quatre|cinc|sis|set|vuit|nou|deu|onze|dotze
+coming=proper|propera|vinent|que ve
+how=com
+done=recordatori … afegit|esdeveniment … afegit
+fill=és|són|està|he|ha|hi|que|què|de|d|del|el|la|l|els|les|un|una|en|a|al|per|i|o|alguna|cosa|res|bé|hores|mostra|mostra m|digues|llista|fer|fet|nit|repòs|en repòs|avui no|tal|anat|més|altres|altra
+today=avui|d avui|aquest matí; tonight=aquest vespre|aquesta nit|avui a la nit; tomorrow=demà|de demà; after=demà passat|passat demà; week=setmana|aquesta setmana|cap de setmana|aquest cap de setmana; next=setmana que ve|la setmana que ve|setmana vinent|pròxima setmana|la pròxima setmana
+past=ahir|anit|ahir a la nit|aquesta nit passada|la nit passada|nit passada|setmana passada
+sun=diumenge|!diumenges; mon=dilluns; tue=dimarts; wed=dimecres; thu=dijous; fri=divendres; sat=dissabte|!dissabtes
+at=a les|a la|cap a les; h24=h|hores; am=del matí|al matí|de la matinada; pm=de la tarda|a la tarda; evening=del vespre|al vespre|de la nit; night=
+unsure=migdia|mitjanit|dos quarts|un quart|tres quarts|més tard|després|mes que ve|pròxim|pròxima
+every=cada|tots els; daily=cada dia|tots els dies|diàriament; workday=els dies feiners|cada dia feiner|entre setmana
+in=d aquí a|en|en els propers; min=minut|minuts|min; hr=hora|hores; dy=dia|dies; wk=setmana|setmanes; one=una|un; half=d aquí a mitja hora; pre=el|per al|per a
+remind=recorda m de {}|recorda m que {}|recorda’m de {}|afegeix un recordatori per a {}|afegeix un recordatori {}|crea un recordatori {}|nou recordatori {}|@recorda m {}
+event=afegeix {} al meu calendari {}|afegeix {} al meu calendari|afegeix {} al calendari {}|afegeix {} al calendari|posa {} al meu calendari {}|posa {} al meu calendari|nou esdeveniment {}
+tick=marca {} com a completat|marca {} com a completada|marca {} com a fet|marca {} com a feta|marca com a completat {}
+cueRemind=recorda m|recordar me|afegeix un recordatori|crea un recordatori|nou recordatori; cueEvent=afegeix|posa|nou esdeveniment; cueTick=com a completat|com a fet|com a completada|com a feta
+glue=de|d|que; no=si|excepte|però|sinó|en lloc; please=si us plau|sisplau
+claim=he afegit|he creat|he programat|he desat|he marcat|!t ho recordaré|!et recordaré

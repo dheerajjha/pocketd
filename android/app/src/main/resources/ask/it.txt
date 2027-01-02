@@ -1,0 +1,30 @@
+cal=appuntamento|appuntamenti|riunione|riunioni|evento|eventi|calendario|agenda|impegno|impegni|programma|programmi|in programma|previsto|libero|libera|occupato|occupata|impegnato|impegnata|incontro|incontri|pianificato|in agenda|programmato
+rem=promemoria|attività da fare|compito|compiti|scadenza|scadenze|scade|scadono|da fare|cose da fare|lista della spesa|in scadenza|dovuto|dovuta
+late=scaduto|scaduta|scaduti|scadute|in ritardo|arretrati
+sleep=!ho dormito|dormito|sonno|dormire; move=passo|passi|!ho camminato|camminato|attivo|attiva|percorso|movimento|attività|numero di passi
+heart=frequenza cardiaca|battito|battito cardiaco|pulsazioni|battiti|polso|battito del polso|!mio polso; weight=!peso|pesato; gym=allenamento|allenamenti|!mi sono allenato|!mi sono allenata|esercizi|allenato|allenata|esercizio
+myday=la mia giornata|mia giornata|mio giorno|il mio giorno; myweek=la mia settimana|mia settimana
+on=cosa ho|che cosa ho|che ho|cosa c è|che cosa c è|cosa mi aspetta|ho qualcosa|c è qualcosa|ho|cosa prevede|cos altro ho|che altro ho|cos altro c è
+mine=io|mio|mia|miei|mie|mi|ho|sono|sono stato|sono stata
+ask=quando|chi|dove|come|perché|quale|quali|quanto|quanta|quanti|quante|cosa|che cosa
+make=scrivi|scrivere|spiega|traduci|racconta|raccontami|riassumi|poesia|storia|barzelletta|ricetta|email|mail|lettera|codice|idee|consigli|consiglia|consigliami|aiutami|bambino|bambini|principianti|meglio|adulto|elefante|frase|frasi|testo|tabella|equazione|paragrafo|perdere peso|dimagrire
+recall=il|lo|la|i|gli|le|l|un|una|uno|mio|mia
+count=un/una/uno|due|tre|quattro|cinque|sei|sette|otto|nove|dieci|undici|dodici
+hours=una|due|tre|quattro|cinque|sei|sette|otto|nove|dieci|undici|dodici
+coming=prossimo|prossima
+how=come
+done=promemoria … aggiunto|promemoria … impostato|evento … aggiunto
+fill=è|c|ci|sono|era|erano|ho|ha|hai|che|di|del|della|dei|delle|il|lo|la|l|i|gli|le|un|una|uno|in|nel|nella|a|al|alla|per|su|sul|sulla|mio|e|qualcosa|qualche|bene|ore|mostra|mostrami|dimmi|elenco|fare|fatto|fatti|stato|stata|com|si|presenta|a riposo|riposo|notte|delle ore|programmato|altro|altri|altre|ancora|c altro
+today=oggi|di oggi|stamattina|stamani|questa mattina; tonight=stasera|questa sera|stanotte; tomorrow=domani|di domani; after=dopodomani; week=settimana|questa settimana|fine settimana|weekend|questo weekend; next=prossima settimana|la prossima settimana|settimana prossima|la settimana prossima
+past=ieri|la scorsa notte|scorsa notte|la notte scorsa|notte scorsa|ieri sera|settimana scorsa|ieri notte
+sun=domenica|!domeniche; mon=lunedì; tue=martedì; wed=mercoledì; thu=giovedì; fri=venerdì; sat=sabato|!sabati
+at=alle ore|alle|all|verso le|ore; h24=h; am=di mattina|del mattino|la mattina|mattina; pm=del pomeriggio|di pomeriggio|pomeriggio; evening=di sera|la sera|sera; night=di notte
+unsure=mezzogiorno|mezzanotte|mezza|mezzo|un quarto|più tardi|dopo pranzo|dopo cena|mese prossimo
+every=ogni|tutti i|tutte le; daily=ogni giorno|tutti i giorni|quotidianamente; workday=nei giorni feriali|ogni giorno feriale|dal lunedì al venerdì
+in=tra|fra|in; min=minuto|minuti|min; hr=ora|ore; dy=giorno|giorni; wk=settimana|settimane; one=un|una; half=tra mezz ora|fra mezz ora|tra mezzora; pre=di|il|per
+remind=ricordami di {}|ricordami che {}|aggiungi un promemoria per {}|aggiungi un promemoria {}|crea un promemoria per {}|crea un promemoria {}|nuovo promemoria {}|@ricordami {}|@ricordamelo {}
+event=aggiungi {} al mio calendario {}|aggiungi {} al mio calendario|aggiungi {} al calendario {}|aggiungi {} al calendario|aggiungere {} al mio calendario {}|metti {} nel mio calendario {}|metti {} nel mio calendario|metti {} in calendario {}|metti {} in calendario|aggiungi {} alla mia agenda|nuovo evento {}
+tick=segna {} come completato|segna {} come fatto|segna {} come completata|segna {} come fatta|segna come completato {}|contrassegna {} come completato|contrassegna {} come fatto|contrassegnare {} come fatto|?completa {}
+cueRemind=ricordami|ricordarmi|aggiungi un promemoria|crea un promemoria|nuovo promemoria; cueEvent=aggiungi|aggiungere|metti|nuovo evento; cueTick=come completato|come fatto|come completata|come fatta
+glue=di|che|per; no=se|tranne|ma|altrimenti|invece; please=per favore|per piacere
+claim=ho aggiunto|ho creato|ho impostato|ho programmato|ho salvato|ho completato|ho segnato|!ti ricorderò|!te lo ricorderò

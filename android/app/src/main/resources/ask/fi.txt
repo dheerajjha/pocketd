@@ -1,0 +1,29 @@
+cal=tapaaminen|tapaamisia|tapaamiset|tapaamista|!tapaamiseni|kokous|kokouksia|kokoukset|kokousta|!kokoukseni|tapahtuma|tapahtumia|tapahtumat|tapahtumaa|kalenteri*|aikataulu*|suunnitteilla|suunniteltu|varattu|vapaa|vapaata|kiireinen|kiire|ohjelmassa|ohjelma|menoja|menot|menoa|sovittu|suunniteltu*|ajanvarau*|tapaami*|sovittu*|varattu*|tapahtum*|!tapaamani|!aikatauluni
+rem=muistutus|muistutuksia|muistutukset|!muistutukseni|!muistutuksiani|muistutuksen|tehtävä|tehtäviä|tehtävät|!tehtäväni|!tehtäviäni|tehtävälista*|erääntyy|erääntyvät|erääntyvä|erääntyviä|ostoslista*|tehtävälistallani|erääntymässä|eräpäivä
+late=myöhässä|erääntynyt|erääntyneet|erääntyneitä|erääntyneiden|myöhästynyt|myöhästyneet|myöhästyn*
+sleep=!nukuin|nukuttu|uni|!uneni|unta|nukkua|unen|!nukuinko|!nukahdin|!nukahdinko|nukkunut|!olen nukkunut; move=askel|askelta|askeleita|askeleet|!kävelin|kävelty|kävellyt|!olin aktiivinen|aktiivinen|aktiivisuus|liikkunut|!liikuin|askelmäär*|askele*|kävel*|!askelmääräni|!kävelinkö
+heart=syke|!sykkeeni|leposyke|!leposykkeeni|sykettä|pulssi|!pulssini|sykkeen|sydämen syke|!sydämenlyöntini|sydämen sykkeeni|sydämen|!sydämen sykeeni|!sydämeni|sydänkäyrä|syke*|pulssi*|leposyke*; weight=paino|!painoni|!painan|painoa|paino*|!painan; gym=treeni|treenit|treenejä|!treenini|!treenasin|!treenasin|harjoitus|harjoituksia|harjoitukset|!harjoitukseni|treene*|treenannut|harjoitel*|urheil*|liikuntaa|!treenejäni
+myday=päiväni; myweek=viikkoni
+on=mitä minulla on|mitä mulla on|onko minulla mitään|onko minulla|mitä on|onko mitään|mitä tapahtuu|mitä kuuluu
+mine=minulla|minun|minä|mulla|mun|olen|olin|minua|minut|minulle|minusta
+ask=mitä|mikä|mitkä|milloin|koska|kuka|missä|miten|miksi|kuinka|kuinka monta|kuinka paljon|kuinka pitkään|kuinka pitkälle|paljonko|montako|onko
+make=kirjoita|selitä|käännä|tiivistä|runo|runoa|tarina|tarinaa|vitsi|vitsin|resepti|sähköposti|sähköpostia|kirje|koodi|koodia|ideoita|vinkkejä|suosittele|auta|lapsi|lapsen|aloittelijoille|paremmin|aikuisen|norsu|laihtua|laihduttaa
+count=yhden|kahden|kolmen|neljän|viiden|kuuden|seitsemän|kahdeksan|yhdeksän|kymmenen|yhdentoista|kahdentoista
+hours=yksi|kaksi|kolme|neljä|viisi|kuusi|seitsemän|kahdeksan|yhdeksän|kymmenen|yksitoista|kaksitoista
+coming=ensi|seuraava|seuraavana
+how=miten|kuinka
+done=muistutus … lisätty|muistutus … asetettu|tapahtuma … lisätty
+fill=on|ovat|oli|ei|ja|tai|jotain|mitään|joitain|yhtään|hyvin|tuntia|näytä|lista|listalla|tehdä|tehtävä|ottanut|otin|viime|yöllä|yön|asioita|jokin|joka|kuin|miltä|näyttää|muuta|vielä|lisää|kerro|kerro minulle
+today=tänään|tämän päivän|tänä aamuna|täksi päiväksi; tonight=tänä iltana|illalla|tänä yönä; tomorrow=huomenna|huomisen|huomiselle|huominen|huomiseksi; after=ylihuomenna; week=viikko|viikon|tällä viikolla|tämän viikon|viikonloppu|viikonloppuna|tänä viikonloppuna; next=ensi viikolla|ensi viikon|ensi viikko|seuraavalla viikolla
+past=eilen|viime yönä|viime yö|viime viikolla|eilisen
+sun=sunnuntaina|sunnuntai|!sunnuntaisin; mon=maanantaina|maanantai|!maanantaisin; tue=tiistaina|tiistai|!tiistaisin; wed=keskiviikkona|keskiviikko|!keskiviikkoisin; thu=torstaina|torstai|!torstaisin; fri=perjantaina|perjantai|!perjantaisin; sat=lauantaina|lauantai|!lauantaisin
+at=klo|kello; h24=; am=aamulla|aamupäivällä|aamuisin; pm=iltapäivällä|ip; evening=illalla|iltaisin; night=yöllä
+unsure=puoli|varttia|keskipäivällä|keskiyöllä|myöhemmin|ensi kuussa|kohta
+every=joka; daily=joka päivä|päivittäin; workday=arkisin|joka arkipäivä|arkipäivisin
+in=; later=kuluttua|päästä|sisällä; min=minuutin|minuuttia|min; hr=tunnin|tuntia; dy=päivän|päivää; wk=viikon|viikkoa; one=yhden; half=puolen tunnin kuluttua|puolen tunnin päästä; pre=
+remind=muistuta minua että {}|muistuta minua {}|muistuta mua {}|lisää muistutus {}|luo muistutus {}|uusi muistutus {}
+event=lisää kalenteriini {}|lisää kalenteriin {}|lisää {} kalenteriini {}|lisää {} kalenteriini|lisää {} kalenteriin {}|lisää {} kalenteriin|laita {} kalenteriini {}|laita {} kalenteriin|uusi tapahtuma {}
+tick=merkitse suoritetuksi {}|merkitse {} suoritetuksi|merkitse {} tehdyksi|merkitse tehdyksi {}|merkitse {} valmiiksi|merkitse valmiiksi {}
+cueRemind=lisää muistutus|luo muistutus|uusi muistutus|muistuta minua|muistuta mua|muistuttaa minua; cueEvent=lisää|laita|uusi tapahtuma; cueTick=suoritetuksi|tehdyksi|merkitse valmiiksi
+glue=että; no=jos|paitsi|mutta|muuten|sijaan; please=ole hyvä|kiitos|voisitko
+claim=lisäsin|olen lisännyt|loin|olen luonut|asetin|olen asettanut|tallensin|merkitsin|!muistutan sinua

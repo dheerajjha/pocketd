@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="canvas">#030709</color>
+    <color name="accent">#36E9FF</color>
+    <color name="mark">#F2FAFF</color>
+    <color name="mark_dot">#00E9FF</color>
+    <color name="ink_quiet">#A39F97</color>
+</resources>

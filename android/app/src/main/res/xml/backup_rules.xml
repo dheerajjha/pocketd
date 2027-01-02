@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and older. The same choice as data_extraction_rules.xml, which says why. -->
+<full-backup-content>
+    <include domain="sharedpref" path="settings.xml" requireFlags="clientSideEncryption" />
+    <include domain="database" path="day.db" requireFlags="clientSideEncryption" />
+    <include domain="database" path="day.db-wal" requireFlags="clientSideEncryption" />
+    <include domain="database" path="day.db-shm" requireFlags="clientSideEncryption" />
+</full-backup-content>

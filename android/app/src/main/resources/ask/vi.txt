@@ -1,0 +1,28 @@
+cal=lịch|lịch trình|lịch hẹn|cuộc hẹn|cuộc họp|buổi họp|sự kiện|hẹn|họp|kế hoạch|rảnh|bận|dự định|lên lịch|lịch của tôi
+rem=lời nhắc|nhắc nhở|việc cần làm|nhiệm vụ|công việc|đến hạn|hạn chót|phải làm|cần làm|danh sách việc cần làm|danh sách mua sắm|tác vụ|đáo hạn|việc|phải nộp|phải trả
+late=quá hạn|trễ hạn|muộn hạn|bị trễ
+sleep=ngủ|giấc ngủ; move=bước|bước chân|đi bộ|vận động|hoạt động|năng động
+heart=nhịp tim|nhịp tim khi nghỉ|nhịp tim lúc nghỉ|nhịp tim nghỉ ngơi; weight=cân nặng|nặng|kí|cân; gym=tập luyện|bài tập|buổi tập|tập thể dục|luyện tập
+myday=ngày của tôi; myweek=tuần của tôi
+on=!tôi có gì|có gì|!tôi có việc gì|có việc gì|có gì không|!tôi có|có chuyện gì|!tôi có những gì|có những gì
+mine=tôi|của tôi|mình|của mình
+ask=gì|cái gì|khi nào|ai|ở đâu|thế nào|như thế nào|tại sao|vì sao|nào|những gì|bao nhiêu|bao lâu|bao xa|mấy|là gì|ra sao
+make=viết|hãy viết|giải thích|dịch|kể|tóm tắt|bài thơ|câu chuyện|truyện|truyện cười|công thức|email|thư|mã|ý tưởng|mẹo|gợi ý|đề xuất|giúp|trẻ em|trẻ|người mới|tốt hơn|người lớn|voi|tốt nhất|giảm cân
+count=một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười|mười một|mười hai
+hours=một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười|mười một|mười hai
+how=làm sao|làm thế nào|cách
+done=đã thêm lời nhắc|đã đặt lời nhắc|đã tạo lời nhắc|đã thêm sự kiện
+fill=có|không|là|những|các|một|của|cho|vào|trên|trong|ở|và|hoặc|này|đó|đã|đang|sẽ|được|bất kỳ|nào|giờ|tiếng|tốt|ngon|hiển thị|cho tôi xem|xem|danh sách|làm|phải|với|trông|vậy|thế|à|ạ|nhỉ|số|khi|nghỉ|rồi|đi|ngày|chưa|đêm|về|dự kiến|đêm qua|thực hiện|nữa|khác|còn|nộp|trả
+today=hôm nay|ngày hôm nay|sáng nay|chiều nay|trưa nay; tonight=tối nay|đêm nay; tomorrow=ngày mai|mai|sáng mai|chiều mai; after=ngày kia|ngày mốt|mốt; week=tuần này|tuần|cuối tuần|cuối tuần này; next=tuần sau|tuần tới
+past=hôm qua|đêm qua|tối qua|đêm hôm qua|tuần trước
+sun=chủ nhật; mon=thứ hai|thứ 2; tue=thứ ba|thứ 3; wed=thứ tư|thứ 4; thu=thứ năm|thứ 5; fri=thứ sáu|thứ 6; sat=thứ bảy|thứ 7
+at=lúc|vào lúc|khoảng; h12=giờ|h|g; am=sáng|buổi sáng|giờ sáng; pm=chiều|buổi chiều; evening=tối|buổi tối; midday=trưa; night=đêm|khuya
+thirty=rưỡi; unsure=nửa|kém|giữa trưa|nửa đêm|lát nữa|tháng sau|sau này
+every=mỗi|hàng|hằng; daily=mỗi ngày|hàng ngày|hằng ngày; workday=ngày trong tuần|mỗi ngày làm việc|các ngày làm việc
+in=sau|trong vòng|trong; later=nữa|tới|sau; min=phút; hr=giờ|tiếng; dy=ngày; wk=tuần; one=một; half=nửa tiếng nữa|nửa giờ nữa|sau nửa tiếng|sau nửa giờ; pre=vào|hôm|ngày
+remind=nhắc tôi {} rằng {}|nhắc tôi rằng {}|nhắc tôi {}|hãy nhắc tôi {}|nhắc mình {}|nhắc nhở tôi {}|thêm lời nhắc {}|tạo lời nhắc {}|đặt lời nhắc {}|lời nhắc mới {}|~nhắc tôi về {}
+event=thêm {} vào lịch của tôi {}|thêm {} vào lịch của tôi|thêm {} vào lịch {}|thêm {} vào lịch|thêm vào lịch của tôi {}|đặt {} vào lịch của tôi {}|sự kiện mới {}
+tick=đánh dấu hoàn tất {}|đánh dấu {} là đã hoàn tất|đánh dấu {} là đã hoàn thành|đánh dấu {} là đã xong|đánh dấu {} là hoàn tất|đánh dấu {} hoàn tất|đánh dấu {} đã xong|đánh dấu {} là xong
+cueRemind=nhắc tôi|nhắc mình|nhắc nhở tôi|thêm lời nhắc|tạo lời nhắc|đặt lời nhắc; cueEvent=thêm|đặt lịch|sự kiện mới; cueTick=là đã hoàn tất|là đã hoàn thành|là đã xong|là hoàn tất|là xong
+name=ăn trưa|ăn tối|ăn sáng|bữa trưa|bữa tối|bữa sáng|cơm trưa|cơm tối; glue=rằng|về|là; no=nếu|trừ khi|nhưng|nếu không|thay vì; please=làm ơn|vui lòng|hãy|nhé|nha|với
+claim=tôi đã thêm|tôi đã tạo|tôi đã đặt|tôi đã lưu|tôi đã đánh dấu|!tôi sẽ nhắc

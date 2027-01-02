@@ -1,0 +1,30 @@
+cal=întâlnire|întâlniri|întâlnirile|întâlnirea|ședință|ședințe|ședințele|eveniment|evenimente|evenimentele|calendar|calendarul|calendarului|programare|programări|programările|programat|programul|program|agendă|agenda|planificat|liber|liberă|ocupat|ocupată|programată
+rem=memento|mementouri|mementourile|mementoul|sarcină|sarcini|sarcinile|scadent|scadentă|scadente|de făcut|lista de cumpărături|listă de sarcini|lista de sarcini|termen|reamintiri
+late=restant|restante|restanță|restanțe|întârziat|întârziate|depășit|depășite|expirat
+sleep=!am dormit|dormit|somn|somnul|dormi|!am dormit; move=pas|pași|pașii|!am mers|mers|activ|activă|activitate|activitatea|!am parcurs|!m am mișcat|numărul de pași|!am mers|am umblat
+heart=puls|pulsul|ritm cardiac|ritmul cardiac|frecvența cardiacă|bătăi; weight=!cântăresc|greutate|greutatea|greutății|!cântăresc; gym=antrenament|antrenamente|antrenamentele|!m am antrenat|exerciții|exercițiile|am făcut sport|m am antrenat
+myday=ziua mea; myweek=săptămâna mea
+on=ce am|am ceva|ce este|este ceva|ce se întâmplă|ce mă așteaptă|ce urmează|am|ce altceva am|ce altceva mai am|ce mai am
+mine=eu|meu|mea|mei|mele|mă|m|mie|îmi|am|sunt|am fost|fost
+ask=ce|când|cine|unde|cum|de ce|care|cât|câtă|câți|câte|cât de|cât timp
+make=scrie|scrieți|explică|explicați|tradu|traduceți|povestește|rezumă|poezie|poem|poveste|glumă|rețetă|mail|e mail|email|scrisoare|cod|idei|sfaturi|recomandă|ajută|copil|copii|începători|mai bine|adult|elefant|propoziția|propozițiile|povestea|textul|tabelul|ecuația|poezia|codul|paragraful|slăbi|slăbesc
+recall=un|o
+count=un/o|doi/două|trei|patru|cinci|șase|șapte|opt|nouă|zece|unsprezece|doisprezece/douăsprezece
+hours=unu|două|trei|patru|cinci|șase|șapte|opt|nouă|zece|unsprezece|douăsprezece
+coming=viitoare|viitor|următoare|următor
+how=cum
+done=memento … adăugat|memento … setat|eveniment … adăugat
+fill=este|e|sunt|era|au|am|a|al|ai|ale|în|din|de|la|pe|pentru|și|sau|un|o|ceva|vreo|vreun|bine|ore|arată|lista|listă|fac|făcut|că|cu|să|noaptea|mea|meu|repaus|în repaus|cum|arăta|mi|altceva|mai|alte|mult|cât de mult|spune|spuneți
+today=azi|astăzi|de azi|de astăzi|azi dimineață; tonight=diseară|în seara asta|în această seară; tomorrow=mâine|de mâine; after=poimâine; week=săptămâna|săptămână|săptămâna aceasta|săptămâna asta|această săptămână|weekend|în weekend|weekendul acesta; next=săptămâna viitoare|săptămâna care vine|săptămâna următoare
+past=ieri|azi noapte|noaptea trecută|aseară|săptămâna trecută
+sun=duminică|duminica; mon=luni|lunea; tue=marți|marțea; wed=miercuri|miercurea; thu=joi|joia; fri=vineri|vinerea; sat=sâmbătă|sâmbăta
+at=la ora|la|ora|pe la; h24=h; am=dimineața|dimineață|am; pm=după amiaza|după amiază|pm; evening=seara|seară; night=noaptea
+unsure=la prânz|la amiază|miezul nopții|jumătate|sfert|mai târziu|luna viitoare
+every=în fiecare|fiecare; daily=în fiecare zi|zilnic; workday=în zilele lucrătoare|în fiecare zi lucrătoare|în timpul săptămânii
+in=peste|în; min=minut|minute|de minute|min; hr=oră|ore|de ore; dy=zi|zile|de zile; wk=săptămână|săptămâni; one=o|un; half=peste o jumătate de oră|peste jumătate de oră; pre=pe|de|pentru
+remind=amintește mi să {}|amintește mi că {}|amintește mi {} să {}|adu mi aminte să {}|reamintește mi să {}|adaugă un memento {}|creează un memento {}|memento nou {}|@amintește mi {}|@adu mi aminte {}|@reamintește mi {}|~amintește mi de {}|~adu mi aminte de {}
+event=adaugă {} în calendarul meu {}|adaugă {} în calendarul meu|adaugă {} în calendar {}|adaugă {} în calendar|adaugă în calendar {}|pune {} în calendar {}|pune {} în calendar|eveniment nou {}
+tick=marchează {} ca finalizat|marchează {} ca finalizată|marchează {} ca terminat|marchează {} ca făcut|marchează ca finalizat {}|bifează {}|?finalizează {}
+cueRemind=amintește mi|adu mi aminte|reamintește mi|să mi amintești|adaugă un memento|creează un memento|memento nou; cueEvent=adaugă|adăuga|pune|eveniment nou; cueTick=bifează|ca finalizat|ca făcut|ca finalizată|ca terminat
+glue=să|că|de; no=dacă|decât dacă|dar|altfel|în loc; please=te rog|vă rog
+claim=am adăugat|am creat|am setat|am programat|am salvat|am marcat|!îți voi aminti|!vă voi aminti|!o să ți amintesc

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the widget picker shows. It describes the widget rather than inventing somebody's day. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_card"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:drawableStart="@drawable/ic_mark_colour"
+        android:drawablePadding="6dp"
+        android:gravity="center_vertical"
+        android:text="@string/routines"
+        android:textAllCaps="true"
+        android:textColor="#36E9FF"
+        android:textStyle="bold"
+        android:textSize="11sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="@string/widget_routines_about"
+        android:textColor="#F7FCFF"
+        android:textSize="14sp" />
+</LinearLayout>

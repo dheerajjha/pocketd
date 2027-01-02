@@ -1,0 +1,30 @@
+cal=compromisso|compromissos|reunião|reuniões|evento|eventos|calendário|agenda|agendado|programado|programação|marcado|planejado|previsto|livre|ocupado|ocupada|consulta|consultas|horário
+rem=lembrete|lembretes|tarefa|tarefas|pendente|pendentes|vence|vencem|a fazer|afazeres|lista de tarefas|lista de compras|devido|devida|devidos|devidas
+late=atrasado|atrasada|atrasados|atrasadas|em atraso|vencido|vencida|vencidos|vencidas
+sleep=!dormi|dormido|sono|dormir|!dormi; move=passo|passos|!caminhei|!andei|ativo|ativa|atividade|percorri|!percorri|caminhada|!caminhei|!andei|contagem de passos
+heart=frequência cardíaca|batimentos cardíacos|batimentos|batimento|pulso|pulsação; weight=!peso|meu peso; gym=treino|treinos|!treinei|exercício|exercícios|!treinei|!exercitei|!me exercitei|!malhei
+myday=meu dia; myweek=minha semana
+on=o que tenho|o que eu tenho|que tenho|tenho algo|tenho alguma coisa|tem algo|o que há|o que tem|o que me espera|tenho|o que está|o que mais tenho|o que mais tem
+mine=eu|meu|minha|meus|minhas|me|mim|tenho|estou|fui|estive|dei|fiz
+ask=quando|quem|onde|como|por que|qual|quais|quanto|quanta|quantos|quantas
+make=escreva|escrever|redija|explique|traduza|conte|resuma|poema|história|piada|receita|email|e mail|carta|código|ideias|dicas|recomende|ajude|ajuda|criança|iniciantes|melhor|adulto|elefante|frase|frases|texto|tabela|equação|parágrafo|perder peso|emagrecer
+recall=o|a|os|as|um|uma|meu|minha
+count=um/uma|dois/duas|três|quatro|cinco|seis|sete|oito|nove|dez|onze|doze
+hours=uma|duas|três|quatro|cinco|seis|sete|oito|nove|dez|onze|doze
+coming=próximo|próxima|que vem
+how=como
+done=lembrete … adicionado|lembrete … criado|evento … adicionado
+fill=é|são|está|estão|foi|era|há|tem|tenho|que|o|a|os|as|de|do|da|dos|das|um|uma|em|no|na|nos|nas|para|pra|e|ou|algo|alguma|algum|alguns|coisa|bem|horas|mostre|mostrar|diga|lista|fazer|feito|programado|número|em repouso|repouso|noite|muito|se|parece|meu|já|eu|à|às|mais|outro|outros|outra|outras
+today=hoje|de hoje|hoje de manhã|hoje cedo; tonight=hoje à noite|esta noite; tomorrow=amanhã|de amanhã; after=depois de amanhã; week=semana|esta semana|nesta semana|essa semana|fim de semana|este fim de semana; next=próxima semana|na próxima semana|semana que vem|na semana que vem
+past=ontem|ontem à noite|noite passada|na noite passada|última noite|semana passada|na última noite
+sun=domingo|!domingos; mon=segunda|segunda feira|!segundas; tue=terça|terça feira|!terças|!terças feiras; wed=quarta|quarta feira|!quartas; thu=quinta|quinta feira|!quintas; fri=sexta|sexta feira|!sextas; sat=sábado|!sábados
+at=às|as|à|por volta das; h24=h|horas|hrs; am=da manhã|de manhã|da madrugada; pm=da tarde|de tarde|à tarde; evening=da noite|à noite|de noite; night=
+name=café da manhã; unsure=meio dia|meia noite|e meia|meia|quinze para|mais tarde|depois do almoço|próximo mês|mês que vem
+every=toda|todo|todas as|todos os|cada; daily=todo dia|todos os dias|diariamente; workday=dias úteis|todo dia útil|durante a semana
+in=em|daqui a|dentro de; min=minuto|minutos|min; hr=hora|horas; dy=dia|dias; wk=semana|semanas; one=uma|um; half=em meia hora|daqui a meia hora; pre=na|no|para
+remind=lembre me de {}|lembre me que {}|me lembre de {}|me lembre que {}|me lembra de {}|adicione um lembrete para {}|adicione um lembrete {}|crie um lembrete para {}|crie um lembrete {}|novo lembrete {}|@lembre me {}|@me lembre {}|@me lembra {}
+event=adicione {} ao meu calendário {}|adicione {} ao meu calendário|adicione {} à minha agenda {}|adicione {} à minha agenda|adicionar {} ao meu calendário {}|adicione {} ao calendário {}|adicione {} ao calendário|coloque {} no meu calendário {}|coloque {} no meu calendário|coloque {} na minha agenda|novo evento {}
+tick=marque {} como concluído|marque {} como concluída|marque {} como feito|marque {} como feita|marcar {} como feito|marque como concluído {}|marque como concluída {}|?conclua {}
+cueRemind=lembre me|me lembre|me lembra|me lembrar|adicione um lembrete|crie um lembrete|novo lembrete; cueEvent=adicione|adicionar|coloque|agende|novo evento; cueTick=como concluído|como feito|como concluída|como feita
+glue=de|que|para; no=se|exceto|mas|senão|em vez; please=por favor
+claim=adicionei|criei|agendei|programei|salvei|marquei|defini|!vou te lembrar|!vou lembrar você|!lembrarei você|!eu vou lembrar

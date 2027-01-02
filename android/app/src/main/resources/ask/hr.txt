@@ -1,0 +1,30 @@
+cal=sastanak|sastanci|sastanke|sastanaka|sastanka|događaj|događaji|događaje|događaja|kalendar|kalendaru|kalendara|termin|termini|termine|termina|zakazano|planirano|planirane|plan|planovi|raspored|rasporedu|obaveza|obaveze|obaveza|slobodan|slobodna|zauzet|zauzeta
+rem=podsjetnik|podsjetnici|podsjetnike|podsjetnika|zadatak|zadaci|zadatke|zadataka|rok|rokovi|dospijeva|dospijevaju|za obaviti|popis zadataka|popis za kupnju|dospijeće|treba obaviti|obaviti|treba napraviti
+late=zakašnjelo|zakašnjeli|zakašnjele|zakašnjelih|kasni|kasne|prekoračen|prekoračeni|istekao|istekli|prošao rok
+sleep=!spavao sam|!spavala sam|!sam spavao|!sam spavala|san|sna|spavanje|spavati|naspavao|naspavala|spavao|spavala; move=korak|koraci|korake|koraka|!prohodao sam|!sam prohodao|!sam prešao|!hodao sam|aktivan|aktivna|aktivnost|broj koraka|hodao|hodala|prošetao|prošetala
+heart=puls|otkucaji srca|otkucaja srca|broj otkucaja|otkucaji|srčani ritam|puls u mirovanju; weight=!težim|težina|težinu|kilaža|težak|teška; gym=trening|treninzi|treninge|treninga|!vježbao sam|!sam vježbao|!sam vježbala|vježbe|vježbao|vježbala|trenirao|trenirala
+myday=moj dan; myweek=moj tjedan
+on=što imam|imam li nešto|imam li|imam li što|što ima|ima li nešto|ima li što|što se događa|što je|što me čeka|imam
+mine=ja|moj|moja|moje|mojem|mom|mojim|mojih|mi|me|mene|imam|sam|svoj
+ask=što|kada|kad|tko|gdje|kako|zašto|koji|koja|koje|kakav|kakvi|kakve|koliko|koliko dugo|koliko daleko|čega
+make=napiši|objasni|prevedi|ispričaj|sažmi|pjesmu|pjesma|priču|priča|vic|recept|mail|e mail|email|pismo|kod|ideje|savjeti|preporuči|pomozi|dijete|djetetu|početnike|bolje|odrasle|slon|rečenicu|rečenice|tekst|tablicu|jednadžbu|odlomak|smršavjeti
+count=jedan/jednu/jedna|dva/dvije|tri|četiri|pet|šest|sedam|osam|devet|deset|jedanaest|dvanaest
+hours=jedan|dva|tri|četiri|pet|šest|sedam|osam|devet|deset|jedanaest|dvanaest
+coming=sljedeći|sljedeću|sljedeće|idući|iduću
+how=kako
+done=podsjetnik … dodan|podsjetnik … postavljen|događaj … dodan
+fill=je|su|bio|bila|bilo|li|sam|imam|u|na|s|i|a|za|od|do|nešto|neki|neke|neku|ikakve|ikakvih|dobro|sati|pokaži|popis|napraviti|napravio|napravila|se|to|izgleda|noć|prošle|prošlu|noći|koju|obaviti|danas ne|još|drugo|treba|reci|recite
+today=danas|današnji|današnje|jutros; tonight=večeras|noćas; tomorrow=sutra|sutrašnji|sutrašnje|za sutra; after=prekosutra; week=tjedan|ovaj tjedan|ovog tjedna|ovoga tjedna|tjedna|vikend|ovaj vikend|za vikend; next=sljedeći tjedan|sljedećeg tjedna|idući tjedan|idućeg tjedna
+past=jučer|sinoć|prošle noći|prošlu noć|noćas|prošli tjedan
+sun=nedjelja|nedjelju|nedjelje; mon=ponedjeljak|ponedjeljka; tue=utorak|utorka; wed=srijeda|srijedu|srijede; thu=četvrtak|četvrtka; fri=petak|petka; sat=subota|subotu|subote
+at=u|oko; h24=sati|sata|sat|h; am=ujutro|prijepodne; pm=popodne|poslijepodne; evening=navečer; night=noću
+unsure=podne|ponoć|pola|četvrt|kasnije|sljedeći mjesec
+every=svaki|svake|svakog|svaku; daily=svaki dan|svakodnevno|svakog dana; workday=radnim danom|svaki radni dan|radnim danima
+in=za; min=minutu|minute|minuta|min; hr=sat|sata|sati; dy=dan|dana; wk=tjedan|tjedna|tjedana; one=jedan|jednu; half=za pola sata; pre=u|na
+remind=podsjeti me da {}|podsjeti me {} da {}|podsjeti me {} na {}|podsjeti me {}|podsjetite me da {}|podsjetite me {}|dodaj podsjetnik {}|napravi podsjetnik {}|novi podsjetnik {}|~podsjeti me na {}
+event=dodaj {} u moj kalendar {}|dodaj {} u moj kalendar|dodaj {} u kalendar {}|dodaj {} u kalendar|dodaj u kalendar {}|stavi {} u kalendar {}|stavi {} u kalendar|novi događaj {}
+tick=označi {} kao dovršeno|označi {} kao dovršen|označi {} kao gotovo|označi {} kao obavljeno|označi kao dovršeno {}|označi kao gotovo {}|?dovrši {}
+cueRemind=dodaj podsjetnik|napravi podsjetnik|novi podsjetnik|podsjeti me|podsjetite me|podsjetiti me|me podsjetiti|me … podsjetiti; cueEvent=dodaj|dodati|stavi|novi događaj; cueTick=kao dovršeno|kao gotovo|kao obavljeno
+glue=da|na; no=ako|osim|ali|inače|umjesto; please=molim te|molim vas|molim
+claim=dodao sam|dodala sam|napravio sam|postavio sam|spremio sam|označio sam|!podsjetit ću
+sleep=!kakvo je bilo moje spavanje; move=!kakva je danas bila moja aktivnost

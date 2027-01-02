@@ -1,0 +1,23 @@
+de	Wie viel Schlaf braucht ein Kind?
+de	Schreib eine Geschichte über ein Treffen
+de	Wie wird das Wetter morgen?
+de	Kannst du dich an unser Gespräch erinnern?
+de	Was bedeutet abhaken?
+de	Wie plane ich ein gutes Treffen?
+ja	健康的な心拍数は？
+ja	カレンダーの歴史を説明して
+ja	明日の天気は？
+ja	この文を完了して
+ar	كم ساعة نوم يحتاج الطفل؟
+ar	اكتب قصة عن اجتماع
+ar	كيف سيكون الطقس غدًا؟
+ar	أكمل الجملة التالية
+hi	एक बच्चे को कितनी नींद चाहिए?
+hi	मीटिंग के बारे में एक कहानी लिखो
+hi	कल मौसम कैसा रहेगा?
+hi	इस वाक्य को पूरा करें
+sv	Vad är huvudstaden i Frankrike?
+fr	Ça me fait rire, pourquoi ?
+ko	로마 제국에 대해 뭔가 알려줘.
+es	¿Qué marca de coche es la mejor?
+zh-Hans	完成这个故事

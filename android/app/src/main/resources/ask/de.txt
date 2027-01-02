@@ -1,0 +1,31 @@
+cal=termin|termine|terminen|termins|meeting|meetings|kalender|kalenders|terminkalender|veranstaltung|veranstaltungen|verabredung|verabredungen|besprechung|besprechungen|ereignis|ereignisse|frei|beschäftigt|verplant|geplant|zeitplan|tagesplan|wochenplan|agenda|treffen|eingeplant|terminplan
+rem=erinnerung|erinnerungen|aufgabe|aufgaben|todo|todos|to do|to dos|to do liste|einkaufsliste|fällig|fällige|fälligen
+late=überfällig|überfällige|überfälligen|überfälliges
+sleep=schlaf|schlafe|schlafen|geschlafen|schlief|schlafdauer; move=schritt|schritte|schritten|gelaufen|gegangen|aktiv|aktivität|bewegt|bewegung|spaziert|schrittzahl
+heart=herzfrequenz|ruheherzfrequenz|puls|ruhepuls|herzschlag|ruhepulses; weight=gewicht|wiege|gewogen|!wie schwer bin ich|!wiege ich; gym=workout|workouts|training|trainings|trainiert|trainingseinheiten|sport gemacht
+myday=mein tag|meinen tag|meinem tag|mein heutiger tag|mein morgiger tag; myweek=meine woche|meiner woche
+on=was steht|steht|was liegt|was habe ich|was hab ich|habe ich etwas|habe ich was|hab ich was|was kommt|los|vor|ansteht
+mine=ich|mein|meine|meinen|meinem|meiner|meines|mir|mich
+ask=was|wann|wer|wen|wem|wo|woran|wohin|wie|warum|welche|welcher|welches|welchen|wieviel|wieviele|wie viel|wie viele|wie lange|wie weit|wie oft
+make=schreib|schreibe|schreiben|verfasse|erklär|erkläre|übersetze|übersetz|fasse|gedicht|geschichte|witz|rezept|email|mail|brief|aufsatz|code|ideen|tipps|empfiehl|hilf|kind|kinder|anfänger|besser|abnehmen|gewicht verlieren
+recall=der|die|das|den|dem|ein|eine|einen|mein|meine|meinen|diese|dieses
+count=ein/eine/einer/einem|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf
+hours=ein/eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf
+coming=nächsten|nächster|nächstes|nächste|nächstem|kommenden|kommende|übernächsten
+how=wie
+done=erinnerung … erstellt|erinnerung … hinzugefügt|termin … eingetragen
+fill=ist|sind|war|waren|bin|habe|hab|haben|hatte|steht|sieht|aus|an|es|da|etwas|irgendetwas|irgendwelche|alles|so|der|die|das|den|dem|des|ein|eine|einen|am|im|in|auf|für|von|und|zeig|zeige|sag|gibt|gut|stunden|anstehenden|zurückgelegt|gemacht|zu erledigen|liste|sonst|sonst noch|noch|noch etwas|erzähl|erzähle
+today=heute|heutige|heutigen|heutiger|heute morgen|heute früh; tonight=heute abend; tomorrow=morgen|morgige|morgigen; after=übermorgen
+week=woche|diese woche|dieser woche|wochenende|am wochenende|dieses wochenende; next=nächste woche|nächster woche|nächsten woche|kommende woche|kommenden woche
+past=gestern|letzte nacht|letzter nacht|vergangene nacht|vorgestern|letzte woche
+sun=sonntag|!sonntags; mon=montag|!montags; tue=dienstag|!dienstags; wed=mittwoch|!mittwochs; thu=donnerstag|!donnerstags; fri=freitag|!freitags; sat=samstag|!samstags|sonnabend
+at=um|gegen; h24=uhr; am=morgens|vormittags|früh|am morgen|am vormittag|in der früh; pm=nachmittags|am nachmittag|nachmittag; evening=abends|am abend|abend; night=nachts|in der nacht
+unsure=halb|viertel|mittag|mittags|mitternacht|später|nachher|nächsten monat|nächstes jahr
+every=jeden|jede; daily=jeden tag|täglich; workday=an werktagen|werktags|jeden werktag
+in=in; min=minute|minuten|min; hr=stunde|stunden|std; dy=tag|tagen|tage; wk=woche|wochen; one=einer|einem; half=in einer halben stunde; pre=am|an|für
+remind=erinnere mich daran {}|erinner mich daran {}|erinnere mich {} daran {}|erinner mich {} daran {}|erinnere mich {} an {}|erinner mich {} an {}|neue erinnerung {}|@erinnere mich {}|@erinner mich {}|~erinnere mich an {}|~erinner mich an {}
+event=füge {} zu meinem kalender hinzu|füge {} zu meinem kalender {} hinzu|füge {} meinem kalender hinzu|füge {} zum kalender hinzu|füge {} in meinen kalender ein|trage {} in meinen kalender ein|trag {} in meinen kalender ein|trage {} in den kalender ein|setze {} in meinen kalender|setz {} in meinen kalender|neuer termin {}
+tick=hake {} ab|hak {} ab|markiere {} als erledigt|markier {} als erledigt|{} abhaken|{} als erledigt markieren
+cueRemind=erinnere mich|erinner mich|neue erinnerung|stelle eine erinnerung|setze eine erinnerung|erstelle eine erinnerung|mich … erinnern|mich … daran erinnern; cueEvent=füge|trage|trag|eintragen|hinzufügen|erstelle einen termin|neuer termin; cueTick=abhaken|als erledigt|hake … ab
+glue=daran|dass|zu|an; no=wenn|falls|sonst|aber|sondern|statt; please=bitte
+claim=ich habe … hinzugefügt|ich habe … erstellt|ich habe … eingetragen|ich habe … gesetzt|ich habe … gespeichert|ich habe … eingerichtet|ich habe … abgehakt|!ich erinnere dich|!ich werde dich … erinnern

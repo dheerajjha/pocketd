@@ -1,0 +1,29 @@
+cal=janji temu|temu janji|acara|mesyuarat|perjumpaan|kalendar|jadual|agenda|sibuk|lapang|rancangan|dirancang|dijadualkan|kegiatan|temujanji|bebas|sibuk*
+rem=peringatan|tugas|tugasan|perlu siap|tarikh akhir|yang perlu dibuat|perlu saya buat|perlu dilakukan|senarai tugas|senarai tugasan|senarai beli belah|to do|perlu dibayar|perlu diselesaikan|diselesaikan
+late=lewat|tertunggak|terlepas tarikh akhir|sudah lewat|lampau tempoh|melepasi tarikh|terlewat|yang terlewat
+sleep=tidur|tertidur; move=langkah|berjalan|berjalan kaki|aktif|aktiviti|bergerak
+heart=kadar denyutan jantung|kadar jantung|degupan jantung|denyutan jantung|denyut nadi|kadar denyut jantung|kadar degupan jantung|nadi|nadi saya|kadar nadi; weight=berat badan|berat; gym=senaman|bersenam|latihan
+myday=hari saya; myweek=minggu saya
+on=apa yang saya ada|saya ada apa|ada apa|apa yang ada|adakah saya ada|ada apa apa|saya ada|apa yang berlaku|adakah saya mempunyai|apakah yang saya ada|ada yang|apa lagi yang ada|apa yang saya ada lagi
+mine=saya|aku|milik saya
+ask=apa|apakah|bila|bilakah|siapa|siapakah|di mana|bagaimana|bagaimanakah|mengapa|kenapa|berapa|berapakah|mana|yang mana|adakah|sejauh mana|berapa lama|berapa banyak|sejauh manakah
+make=tulis|tuliskan|terangkan|jelaskan|terjemahkan|ceritakan|ringkaskan|puisi|sajak|cerita|jenaka|resipi|e mel|emel|email|surat|kod|idea|petua|cadangan|cadangkan|syorkan|bantu|kanak kanak|pemula|lebih baik|dewasa|gajah|terbaik|menurunkan berat badan
+count=satu|dua|tiga|empat|lima|enam|tujuh|lapan|sembilan|sepuluh|sebelas|dua belas
+hours=satu|dua|tiga|empat|lima|enam|tujuh|lapan|sembilan|sepuluh|sebelas|dua belas
+coming=depan|hadapan|berikutnya
+how=bagaimana
+done=peringatan … ditambah|peringatan … ditetapkan|acara … ditambah|peringatan … ditambahkan
+fill=ada|yang|di|ke|dari|untuk|pada|dan|atau|ini|itu|sesuatu|mempunyai|adalah|sudah|telah|jam|baik|nyenyak|tunjukkan|paparkan|lihat|senarai|buat|lakukan|perlu|akan|dengan|kelihatan|seperti|malam|rehat|ketika rehat|semua|apa apa|sebarang|dalam|ambil|boleh|bagi|dibuat|lagi|lain|lain lain
+today=hari ini|pagi ini; tonight=malam ini; tomorrow=esok|hari esok|besok; after=lusa; week=minggu ini|hujung minggu|hujung minggu ini; next=minggu depan|minggu hadapan
+past=semalam|malam tadi|malam semalam|kelmarin|minggu lepas
+sun=ahad|hari ahad; mon=isnin|hari isnin; tue=selasa|hari selasa; wed=rabu|hari rabu; thu=khamis|hari khamis; fri=jumaat|hari jumaat; sat=sabtu|hari sabtu
+at=pukul|jam|pada pukul|pada jam|pada; h24=; am=pagi|pg; pm=petang|ptg; midday=tengah hari; night=malam|mlm
+unsure=setengah|suku|tengah malam|nanti|kemudian nanti|bulan depan
+every=setiap|tiap; daily=setiap hari|tiap hari|harian; workday=hari bekerja|setiap hari bekerja
+in=dalam; later=lagi|kemudian; min=minit; hr=jam; dy=hari; wk=minggu; one=satu; half=dalam setengah jam|setengah jam lagi; pre=pada|hari
+remind=ingatkan saya untuk {}|ingatkan saya bahawa {}|ingatkan saya supaya {}|ingatkan saya {} untuk {}|ingatkan saya {} supaya {}|ingatkan saya {}|tambah peringatan untuk {}|tambah peringatan {}|buat peringatan {}|peringatan baharu {}|~ingatkan saya tentang {}
+event=tambah {} ke kalendar saya {}|tambah {} ke kalendar saya|tambahkan {} ke kalendar saya {}|tambahkan {} ke kalendar saya|tambah {} pada kalendar saya {}|tambah {} pada kalendar saya|tambahkan {} pada kalendar saya {}|tambah {} dalam kalendar saya {}|tambah {} ke kalendar {}|tambah {} ke kalendar|masukkan {} ke dalam kalendar saya {}|masukkan {} dalam kalendar saya|acara baharu {}
+tick=tandakan {} selesai|tandakan {} sebagai selesai|tandakan {} sudah selesai|tandakan selesai {}|tandai {} sebagai selesai
+cueRemind=tambah peringatan|buat peringatan|peringatan baharu|ingatkan saya|ingatkan aku|mengingatkan saya; cueEvent=tambah|tambahkan|masukkan|acara baharu|jadualkan; cueTick=sebagai selesai|tandakan selesai
+name=makan tengah hari|makan malam|sarapan pagi|makan tengahari; glue=untuk|supaya|bahawa; no=jika|kalau|kecuali|tetapi|tapi|sebaliknya; please=tolong|sila
+claim=saya sudah menambah|saya telah menambah|saya telah menambahkan|saya telah mencipta|saya telah menetapkan|!saya akan mengingatkan|saya telah menyimpan

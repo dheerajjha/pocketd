@@ -1,0 +1,29 @@
+cal=toplantı|!toplantım|toplantılar|!toplantılarım|toplantıları|toplantısı|etkinlik|etkinlikler|etkinliğim|!etkinliklerim|takvim|!takvimim|!takvimimde|takvimde|takvimime|randevu|!randevum|randevular|!randevularım|program|!programım|!programımda|programda|planlanan|planlandı|!planım|!planlarım|planlı|müsait|müsait miyim|boş|boş muyum|meşgul|meşgul müyüm|ajanda|!ajandam|!ajandamda|özgür müyüm|özgür müyim|planlanıyor|planlanmış|!planlamam|randevuları|!randevularımı|!takvimimi|!programımı|etkinliklerini|etkinlikleri
+rem=anımsatıcı|anımsatıcılar|anımsatıcım|!anımsatıcılarım|!anımsatıcılarımı|hatırlatıcı|hatırlatıcılar|hatırlatıcım|!hatırlatıcılarım|hatırlatma|!hatırlatmalarım|görev|!görevler|görevim|!görevlerim|!yapılacak|yapılacaklar|!yapılacaklar listem|!yapılacaklar listemde|yapılacaklar listesi|!yapmam gereken|!yapmam gerekenler|alışveriş listesi|son tarihi|son tarih|süresi doluyor|teslim|vadesi dolan|!hatırlatmam|!hatırlatmalarımı|!hatırlatmalar|!ödenecek
+late=gecikmiş|geciken|gecikenler|geciken var|süresi geçmiş|süresi geçen|vadesi geçmiş|vadesi geçen|geç kalmış|geç kalan|gecikti
+sleep=!uyudum|uyku|!uykum|uyumak|!uyumuşum|!uyudum mu|!uykumu; move=adım|adımlar|!adımım|!yürüdüm|yürüyüş|aktif|!aktiftim|aktivite|hareketli|!attım|!aktifdim|!yürüdüğüm|!adım sayım|adım sayısı|!yürüdüm|!yürümüşüm
+heart=nabız|!nabzım|!nabzım kaç|!kalp atış hızım|kalp atış hızı|!dinlenme nabzım|!kalp ritmim|kalp atışı|kalp atış hızım|dinlenme kalp atış hızı; weight=!kilom|!ağırlığım|!kiloyum|kilo|!kilo ağırlığındayım|!ağırlığındayım|!kaç kiloyum|!tartıyorum; gym=antrenman|antrenmanlar|!antrenmanlarım|!antrenmanım|egzersiz|egzersizler|!egzersizlerim|!antrenman yaptım|!spor yaptım|egzersizleri|antrenmanları|!antrenmanlarımı|spor|egzersiz yaptım
+myday=günüm; myweek=haftam
+on=ne var|neler var|neyim var|nelerim var|bir şey var mı|bir şeyim var mı|ne yapacağım|beni ne bekliyor|neler oluyor|var mı|var|başka ne var|başka neler var|daha ne var
+mine=ben|benim|bana|bende|beni|miyim|muyum|müyüm|mıyım|yaptım|ettim|kaldım
+ask=ne|neler|ne zaman|kim|nerede|nasıl|neden|niçin|hangi|kaç|ne kadar|kaç saat|nedir
+make=yaz|yazar|açıkla|çevir|özetle|şiir|hikaye|hikâye|öykü|fıkra|şaka|tarif|tarifi|e posta|eposta|mail|mektup|kod|fikirler|fikir|ipuçları|öner|önerir|yardım|çocuk|çocuğun|başlayanlar|daha iyi|yetişkin|yetişkinin|fil|kilo ver*|zayıfla*
+count=bir|iki|üç|dört|beş|altı|yedi|sekiz|dokuz|on|on bir|on iki
+h12=da|de|te|ta
+coming=gelecek|önümüzdeki
+how=nasıl
+done=anımsatıcı … eklendi|anımsatıcı … kuruldu|hatırlatıcı … eklendi|etkinlik … eklendi
+fill=mı|mi|mu|mü|bir|şey|için|ve|ile|da|de|bu|o|var|yok|neydi|iyi|saat|göster|listele|liste|olan|oldu|geçen|hiç|herhangi|nasıldı|görünüyor|atmışım|yapmam|gerekiyor|gereken|başka|daha|diğer|anlat|söyle|göstersene
+today=bugün|bugünkü|bu sabah|bugün için; tonight=bu akşam|bu gece; tomorrow=yarın|yarınki|yarın için; after=öbür gün|yarından sonra; week=hafta|bu hafta|haftaki|bu haftaki|haftasonu|hafta sonu|bu hafta sonu|bu haftanın; next=gelecek hafta|önümüzdeki hafta|haftaya|gelecek haftaki|gelecek haftanın|önümüzdeki haftanın|önümüzdeki haftaki
+past=dün|dün gece|geçen gece|dün akşam|geçen hafta
+sun=pazar|pazar günü|!pazarları; mon=pazartesi|pazartesi günü|!pazartesileri; tue=salı|salı günü|!salıları; wed=çarşamba|çarşamba günü|!çarşambaları; thu=perşembe|perşembe günü|!perşembeleri; fri=cuma|cuma günü|!cumaları; sat=cumartesi|cumartesi günü|!cumartesileri
+at=saat|saat tam; h24=; am=sabah|sabahleyin|öğleden önce; pm=öğleden sonra; evening=akşam|akşamüstü; midday=öğlen; night=gece
+name=öğle yemeği|akşam yemeği|sabah kahvaltısı; unsure=gece yarısı|buçuk|buçukta|çeyrek|daha sonra|sonra görüşürüz|gelecek ay|birde|ikide|üçte|dörtte|beşte|altıda|yedide|sekizde|dokuzda|onda
+every=her; daily=her gün|günlük; workday=hafta içi|hafta içi her gün|iş günleri
+in=; later=sonra|içinde|da|de|te|ta|için; min=dakika|dk; hr=saat; dy=gün; wk=hafta; one=bir; half=yarım saat sonra|yarım saat içinde; pre=
+remind=bana şunu anımsat {}|bana şunu hatırlat {}|şunu anımsat {}|şunu hatırlat {}|bana {} hatırlat|bana {} anımsat|{} bana hatırlat|{} bana anımsat|{} hatırlat|{} anımsat|{} için anımsatıcı ekle|{} için hatırlatıcı ekle|yeni anımsatıcı {}|anımsatıcı ekle {}
+event={} için takvimime {} ekle|takvimime {} ekle|takvime {} ekle|{} takvimime ekle|{} takvime ekle|{} takvimime {} ekle|yeni etkinlik {}
+tick={} anımsatıcısını tamamla|{} hatırlatıcısını tamamla|{} tamamlandı olarak işaretle|{} yapıldı olarak işaretle|{} bitti olarak işaretle
+cueRemind=hatırlat|anımsat|hatırlatır mısın|anımsatır mısın|hatırlatıcı ekle|anımsatıcı ekle|yeni anımsatıcı; cueEvent=ekle|ekler misin|yeni etkinlik; cueTick=tamamlandı olarak|yapıldı olarak|bitti olarak|tamamlanmış olarak|yapılmış olarak
+glue=şunu|bunu; no=eğer|ama|yoksa|yerine|hariç; please=lütfen
+claim=ekledim|oluşturdum|ayarladım|kurdum|kaydettim|işaretledim|tamamladım|!hatırlatacağım|!anımsatacağım

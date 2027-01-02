@@ -1,0 +1,30 @@
+cal=avtale|avtaler|møte|møter|hendelse|hendelser|kalender|kalenderen|planlagt|program|timeplan|opptatt|ledig|fri|travel|travelt|plan|planer|arrangement|arrangementer|tidsplan|timeplanen|avtalen
+rem=påminnelse|påminnelser|oppgave|oppgaver|forfaller|gjøremål|gjøremålsliste|to do|todo|handleliste|huskeliste|frist|frister|å gjøre|påminnelsene|oppgavene
+late=forfalt|forfalte|forsinket|forsinkede|over fristen|for sent|forfaltne|på overtid
+sleep=sovet|sov|søvn|sove|søvnen; move=skritt|skrittene|gått|gikk|gåtur|aktiv|aktivitet|beveget|stegtelling|stegtellingen|antall skritt|skrittelling
+heart=puls|hvilepuls|hjerterytme|pulsen|hvilepulsen|hjertefrekvens|hvilehjertefrekvens|hjertefrekvens*|hjerteslag; weight=vekt|vekten|veier|veid; gym=trening|treninger|trent|treningsøkt|treningsøkter|økt|økter|trente|øvelser|treningsøvelser|treningsøktene|trener
+myday=dagen min; myweek=uken min|uka mi
+on=hva har jeg|har jeg noe|hva skjer|skjer det noe|hva er det|er det noe|hva skal jeg|hva står|hva annet skjer|hva mer har jeg|hva har jeg ellers|hva annet
+mine=jeg|min|mitt|mine|mi|meg
+ask=hva|når|hvem|hvor|hvordan|hvorfor|hvilke|hvilken|hvilket|hvor mange|hvor mye|hvor langt|hvor lenge
+make=skriv|skrive|forklar|oversett|oppsummer|dikt|historie|vits|oppskrift|e post|epost|mail|brev|kode|ideer|idéer|tips|anbefal|hjelp|barn|nybegynnere|bedre|voksen|elefant|setningen|setningene|historien|teksten|tabellen|ligningen|diktet|koden|avsnittet|gå ned i vekt
+recall=den|det|de|en|et|ei|min|mitt|mine
+count=en/et/ett|to|tre|fire|fem|seks|sju/syv|åtte|ni|ti|elleve|tolv
+hours=ett|to|tre|fire|fem|seks|sju/syv|åtte|ni|ti|elleve|tolv
+coming=neste|kommende
+how=hvordan
+done=påminnelse … lagt til|påminnelse … satt|hendelse … lagt til
+fill=er|var|har|hadde|i|på|en|et|den|det|de|som|til|for|av|og|om|noe|noen|godt|bra|timer|vis|si|liste|listen|gjøre|gjort|ut|ser|kommende|tatt|natt|mitt|ellers|mer|annet|flere|fortell|fortell meg
+today=i dag|idag|dagens|i dag tidlig|i dag morges; tonight=i kveld|ikveld; tomorrow=i morgen|imorgen|morgendagens; after=i overmorgen|overimorgen; week=uke|uken|uka|denne uken|denne uka|helg|helgen|helga|i helgen|i helga|denne ukens|ukens; next=neste uke|i neste uke|neste ukes
+past=i går|igår|i natt|inatt|natt til i dag|sist natt|i går kveld|forrige uke
+sun=søndag|!søndager; mon=mandag; tue=tirsdag; wed=onsdag; thu=torsdag; fri=fredag; sat=lørdag
+at=kl|klokken|klokka|ved; h24=; am=om morgenen|om formiddagen|morgen|formiddag; pm=om ettermiddagen|ettermiddag; evening=om kvelden|kveld; night=om natten|om natta
+unsure=halv|kvart|midnatt|senere|neste måned
+every=hver; daily=hver dag|daglig; workday=på hverdager|hver hverdag|hverdager
+in=om; min=minutt|minutter|min; hr=time|timer; dy=dag|dager; wk=uke|uker; one=en|et; half=om en halvtime|om en halv time; pre=på|til
+remind=minn meg på å {}|minn meg på at {}|minn meg {} på å {}|minn meg {} på {}|minn meg om å {}|påminn meg om å {}|påminn meg på å {}|legg til en påminnelse om {}|legg til en påminnelse {}|lag en påminnelse {}|ny påminnelse {}|husk å {}|@minn meg {}|~minn meg på {}|~minn meg om {}|~påminn meg om {}
+event=legg til {} i kalenderen min {}|legg til {} i kalenderen min|legg til {} i kalenderen {}|legg til {} i kalenderen|legg {} i kalenderen min {}|legg {} til i kalenderen min {}|legg {} til i kalenderen min|sett {} i kalenderen min|legg til {} i min kalender {}|ny hendelse {}
+tick=merk {} som fullført|marker {} som fullført|merk {} som ferdig|marker {} som ferdig|marker {} som utført|merk {} som utført|kryss av {}|kryss {} av|?fullfør {}
+cueRemind=minn meg|påminn meg|minne meg|legg til en påminnelse|lag en påminnelse|ny påminnelse|husk å; cueEvent=legg til|legg|legge til|ny hendelse; cueTick=som ferdig|som fullført|som utført|som gjort|som ferdigt
+glue=på|å|at|om; no=hvis|med mindre|men|ellers|i stedet; please=vennligst|er du snill|vær så snill
+claim=jeg har … lagt til|jeg la til|jeg har … opprettet|jeg har … satt|jeg har … lagret|jeg har … fullført|!jeg minner deg|!jeg skal minne deg

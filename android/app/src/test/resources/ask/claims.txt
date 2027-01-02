@@ -1,0 +1,8 @@
+de	Ich habe dir eine Erinnerung für morgen um 9 Uhr hinzugefügt.
+de	Klar, ich erinnere dich morgen daran.
+ja	明日の午前9時にリマインダーを設定しました。
+ar	لقد أضفت تذكيرًا لك غدًا.
+hi	मैंने आपके लिए रिमाइंडर सेट कर दिया है।
+fr	J’ai ajouté un rappel pour demain.
+ru	Я добавил напоминание на завтра.
+zh-Hans	已为你添加提醒。

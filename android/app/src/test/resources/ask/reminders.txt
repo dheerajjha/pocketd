@@ -1,0 +1,47 @@
+ar	ذكّرني أن أتصل بأمي غدًا الساعة 9:00	أتصل بأمي	tomorrow at 9:00
+ca	Recorda'm de trucar a la mare demà a les 9:00	trucar a la mare	tomorrow at 9:00
+cs	Připomeň mi zítra v 9:00, abych zavolal mámě	zavolal mámě	tomorrow at 9:00
+da	Mind mig om at ringe til mor i morgen kl. 9:00	ringe til mor	tomorrow at 9:00
+de	Erinnere mich morgen um 9:00 Uhr daran, Mama anzurufen	Mama anzurufen	tomorrow at 9:00
+el	Υπενθύμισέ μου να πάρω τη μαμά αύριο στις 9:00	πάρω τη μαμά	tomorrow at 9:00
+es	Recuérdame llamar a mamá mañana a las 9:00	llamar a mamá	tomorrow at 9:00
+fi	Muistuta minua soittamaan äidille huomenna klo 9:00	soittamaan äidille	tomorrow at 9:00
+fr	Rappelle-moi d’appeler maman demain à 9 h	appeler maman	tomorrow at 9:00
+he	תזכיר לי להתקשר לאמא מחר ב-9:00	להתקשר לאמא	tomorrow at 9:00
+hi	मुझे कल सुबह 9 बजे माँ को फ़ोन करने की याद दिलाएँ	माँ को फ़ोन करने	tomorrow at 9am
+hr	Podsjeti me da nazovem mamu sutra u 9:00	nazovem mamu	tomorrow at 9:00
+hu	Emlékeztess holnap 9:00-kor, hogy hívjam fel anyát	hívjam fel anyát	tomorrow at 9:00
+id	Ingatkan saya untuk menelepon Ibu besok pukul 9.00	menelepon Ibu	tomorrow at 9:00
+it	Ricordami di chiamare mamma domani alle 9:00	chiamare mamma	tomorrow at 9:00
+ja	明日の午前9時に母に電話することをリマインドして	母に電話する	tomorrow at 9am
+ko	내일 9시에 엄마에게 전화하라고 알려줘	엄마에게 전화하라고	tomorrow at 9
+ms	Ingatkan saya untuk menelefon Ibu esok pukul 9:00	menelefon Ibu	tomorrow at 9:00
+nb	Minn meg på å ringe mamma i morgen kl. 9:00	ringe mamma	tomorrow at 9:00
+nl	Herinner me eraan om morgen om 9:00 mama te bellen	mama te bellen	tomorrow at 9:00
+pl	Przypomnij mi, żebym zadzwonił do mamy jutro o 9:00	zadzwonił do mamy	tomorrow at 9:00
+pt-BR	Me lembre de ligar para a mamãe amanhã às 9:00	ligar para a mamãe	tomorrow at 9:00
+pt-PT	Lembre-me de ligar à mãe amanhã às 9:00	ligar à mãe	tomorrow at 9:00
+ro	Amintește-mi să o sun pe mama mâine la 9:00	o sun pe mama	tomorrow at 9:00
+ru	Напомни мне завтра в 9:00 позвонить маме	позвонить маме	tomorrow at 9:00
+sk	Pripomeň mi zajtra o 9:00 zavolať mame	zavolať mame	tomorrow at 9:00
+sv	Påminn mig om att ringa mamma imorgon kl. 9:00	ringa mamma	tomorrow at 9:00
+th	เตือนฉันให้โทรหาแม่พรุ่งนี้เวลา 9:00	โทรหาแม่	tomorrow at 9:00
+tr	Bana yarın saat 9:00'da annemi aramayı hatırlat	annemi aramayı	tomorrow at 9:00
+uk	Нагадай мені завтра о 9:00 зателефонувати мамі	зателефонувати мамі	tomorrow at 9:00
+vi	Nhắc tôi gọi cho mẹ lúc 9:00 ngày mai	gọi cho mẹ	tomorrow at 9:00
+zh-Hans	明天上午9点提醒我给妈妈打电话	给妈妈打电话	tomorrow at 9am
+zh-Hant	明天上午9點提醒我打電話給媽媽	打電話給媽媽	tomorrow at 9am
+de	Erinnere mich in zwei Stunden daran, den Ofen zu prüfen	den Ofen zu prüfen	in 2 hours
+de	Erinnere mich jeden Montag um 8 Uhr daran, den Müll rauszubringen	den Müll rauszubringen	every Monday at 8:00
+de	Erinnere mich in einer halben Stunde an die Wäsche	die Wäsche	in 30 minutes
+de	Erinnere mich morgen um sieben daran, Mama anzurufen	Mama anzurufen	tomorrow at 7
+ja	2時間後に薬を飲むことをリマインドして	薬を飲む	in 2 hours
+ja	毎日午後8時に薬を飲むことをリマインドして	薬を飲む	every day at 8pm
+ar	ذكرني بعد ساعتين أن أشرب الماء	أشرب الماء	in 2 hours
+ar	ذكرني كل يوم الساعة 7 مساءً أن أتناول الدواء	أتناول الدواء	every day at 7pm
+hi	मुझे दो घंटे बाद पानी पीने की याद दिलाएँ	पानी पीने	in 2 hours
+hi	मुझे याद दिलाएँ कि दूध खरीदना है	दूध खरीदना है	-
+pl	Przypomnij mi jutro o siódmej zadzwonić do mamy	zadzwonić do mamy	tomorrow at 7
+zh-Hans	提醒我明天早上七点半起床	起床	tomorrow at 7:30 am
+es	Recuérdame llamar a mamá mañana a las siete de la tarde	llamar a mamá	tomorrow at 7pm
+sv	Påminn mig om två timmar om att dricka vatten	dricka vatten	in 2 hours

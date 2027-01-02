@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings, reminders and routines are somebody's own work and exist nowhere else. Conversations can hold what a calendar
+     or a health reading said, so they move straight to a new phone and never to a cloud. The server's key, the brains and
+     anything measured on this phone belong to this phone. -->
+<data-extraction-rules>
+    <cloud-backup disableIfNoEncryptionCapabilities="true">
+        <include domain="sharedpref" path="settings.xml" />
+        <include domain="database" path="day.db" />
+        <include domain="database" path="day.db-wal" />
+        <include domain="database" path="day.db-shm" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="sharedpref" path="settings.xml" />
+        <include domain="database" path="day.db" />
+        <include domain="database" path="day.db-wal" />
+        <include domain="database" path="day.db-shm" />
+        <include domain="database" path="chats.db" />
+        <include domain="database" path="chats.db-wal" />
+        <include domain="database" path="chats.db-shm" />
+    </device-transfer>
+</data-extraction-rules>

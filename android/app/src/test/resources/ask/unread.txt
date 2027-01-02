@@ -1,0 +1,15 @@
+de	Erinnere mich am 26. Dezember um 10 Uhr daran, Oma anzurufen
+de	Erinnere mich nächsten Montag daran, die Miete zu zahlen
+de	Erinnere mich in ein paar Stunden daran, zu trinken
+de	Erinnere mich morgen oder am Freitag um 9 Uhr daran, Mama anzurufen
+de	Erinnere mich daran, Milch zu kaufen, wenn es regnet
+ja	来週の月曜日に家賃を払うことをリマインドして
+ar	ذكرني يوم 26 ديسمبر الساعة 10 أن أتصل بجدتي
+hi	मुझे अगले सोमवार किराया देने की याद दिलाएँ
+es	Recuérdame el próximo lunes pagar el alquiler
+zh-Hans	提醒我下周一交房租
+de	Erinnere mich an die Handlung von Hamlet
+ar	ذكرني بشراء الحليب
+hi	मुझे हैमलेट की कहानी याद दिलाओ
+de	Kannst du mich daran erinnern, den Zahnarzt anzurufen?
+hi	क्या आप मुझे कल दूध खरीदने की याद दिला सकते हैं?

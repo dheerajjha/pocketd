@@ -1,0 +1,29 @@
+cal=találkozó|!találkozóm|találkozóim|találkozók|megbeszélés|megbeszélések|megbeszélésem|megbeszéléseim|esemény|események|eseményem|eseményeim|naptár|naptáram|naptáramban|naptárban|naptáramba|időpont|!időpontom|időpontjaim|program|programom|programjaim|napirend|beosztásom|szabad|szabad vagyok|elfoglalt|tervezve|tervezett|teendő|programban|betervezve|beütemezve|időpontok|!ráérek
+rem=emlékeztető|emlékeztetőm|emlékeztetők|!emlékeztetőim|emlékeztetőt|emlékeztetőket|feladat|feladatok|feladatom|!feladataim|feladatokat|esedékes|teendőlista|teendőlistámon|!teendőim|bevásárlólista|határidő|határideje|teendőlistám|teendő|teendők
+late=lejárt|késésben|elmaradt|lejártak|késik|elkésett|késnek|lejártan
+sleep=!aludtam|alvás|!alvásom|aludni|alvást|!aludtam|!kialudtam; move=lépés|lépést|lépések|!lépésem|!gyalogoltam|!sétáltam|aktív|!aktív voltam|aktivitás|!mentem|!lépéseim|lépésszám|lépésszámom|!gyalogoltam|!sétáltam
+heart=pulzus|!pulzusom|nyugalmi pulzus|!nyugalmi pulzusom|szívverés|!szívritmusom|!pulzusom; weight=!súlyom|súly|!testsúlyom|!nyomok|testsúly|kilós vagyok|nyomok; gym=edzés|edzések|!edzésem|!edzéseim|!edzettem|edzést|edzéseket|!edzettem|!sportoltam|!edzéseim
+myday=a napom|napom; myweek=a hetem|hetem
+on=mi van|mim van|mim lesz|van valami|van valamim|van|mi lesz|mi vár rám|mi történik|van e valami|lesz valamim
+mine=én|nekem|voltam|vagyok|tettem|megtettem|mim
+ask=mi|mit|mik|mikor|ki|hol|hogyan|hogy|miért|melyik|milyen|hány|mennyi|mennyit|meddig|mennyire|milyen messzire
+make=írj|írd|magyarázd|fordítsd|fordíts|mesélj|mondj|foglald|verset|vers|történetet|viccet|vicc|recept|receptet|e mailt|emailt|levelet|kódot|ötletek|tippek|ajánlj|segíts|gyerek|gyereknek|kezdőknek|jobban|felnőtt|elefánt|lefogyni|fogyni
+recall=a|az|egy
+count=egy|két/kettő|három|négy|öt|hat|hét|nyolc|kilenc|tíz|tizenegy|tizenkettő/tizenkét
+coming=jövő|következő
+how=hogyan
+done=emlékeztető … hozzáadva|emlékeztető … beállítva|esemény … hozzáadva
+fill=a|az|egy|van|volt|vannak|és|e|valami|valamilyen|bármilyen|jól|órát|óra|mutasd|meg|listám|lista|csinálni|kell|néz|ki|tegnapi|éjjel|milyen|esik|szerepel|rajta|mai napra|más|még|egyéb|mondd|mondja
+today=ma|mai|a mai|ma reggel; tonight=ma este; tomorrow=holnap|holnapi|holnapra; after=holnapután; week=hét|héten|ezen a héten|a héten|heti|hétvége|hétvégén|a hétvégén; next=jövő hét|jövő héten|a jövő héten|következő héten|jövő heti|a jövő heti|következő heti
+past=tegnap|tegnap éjjel|múlt éjjel|az éjjel|ma éjjel|múlt héten|az éjszaka|tegnap este
+sun=vasárnap|vasárnapra; mon=hétfő|hétfőn|hétfőre; tue=kedd|kedden|keddre; wed=szerda|szerdán|szerdára; thu=csütörtök|csütörtökön|csütörtökre; fri=péntek|pénteken|péntekre; sat=szombat|szombaton|szombatra
+at=; h24=kor|óra|órakor; am=reggel|délelőtt|hajnali|hajnalban|de; pm=délután|du; evening=este; night=éjjel|éjszaka
+unsure=dél|délben|éjfél|éjfélkor|negyed|háromnegyed|később|jövő hónapban|egykor|kettőkor|háromkor|négykor|ötkor|hatkor|hétkor|nyolckor|kilenckor|tízkor|tizenegykor|tizenkettőkor
+every=minden; daily=minden nap|naponta; workday=minden hétköznap|hétköznapokon|munkanapokon
+in=; later=múlva; min=perc|percen; hr=óra; dy=nap; wk=hét; one=egy; half=fél óra múlva; pre=
+remind=emlékeztess hogy {}|emlékeztess {} hogy {}|emlékeztess arra hogy {}|emlékeztessen hogy {}|adj hozzá egy emlékeztetőt {}|új emlékeztető {}|@emlékeztess {}|@emlékeztessen {}
+event=vedd fel a naptáramba {}|vedd fel a naptárba {}|vedd fel {} a naptáramba|vedd fel {} a naptárba|add hozzá a naptáramhoz {}|add hozzá a naptárhoz {}|add hozzá {} a naptáramhoz|add hozzá {} a naptárhoz|tedd be a naptáramba {}|új esemény {}
+tick=jelöld befejezettnek {}|jelöld befejezettként {}|jelöld késznek {}|jelöld {} befejezettnek|jelöld {} késznek|pipáld ki {}
+cueRemind=emlékeztess|emlékeztessen|emlékeztetni|emlékeztetnél|új emlékeztető|adj hozzá egy emlékeztetőt; cueEvent=vedd fel|add hozzá|tedd be|új esemény; cueTick=pipáld|befejezettnek|késznek|befejezettként|jelöld késznek|pipáld ki
+glue=hogy|arra; no=ha|kivéve|hacsak|de|különben|helyett; please=kérlek|kérem|légy szíves
+claim=hozzáadtam|felvettem|létrehoztam|beállítottam|elmentettem|megjelöltem|!emlékeztetni foglak|!emlékeztetlek

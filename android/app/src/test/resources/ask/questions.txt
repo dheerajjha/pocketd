@@ -1,0 +1,33 @@
+ar	ماذا لدي غدًا؟	ما المهام المتأخرة؟	كيف نمت الليلة الماضية؟	لماذا ينام الناس؟
+ca	Què tinc demà?	Quines tasques estan fora de termini?	Quant he dormit aquesta nit?	Per què dormim?
+cs	Co mám zítra?	Které úkoly jsou po termínu?	Jak jsem spal?	Proč lidé spí?
+da	Hvad har jeg i morgen?	Hvilke opgaver er forsinkede?	Hvordan har jeg sovet?	Hvorfor sover mennesker?
+de	Was habe ich morgen vor?	Welche Aufgaben sind überfällig?	Wie lange habe ich letzte Nacht geschlafen?	Warum schlafen Menschen?
+el	Τι έχω αύριο;	Ποιες εργασίες είναι εκπρόθεσμες;	Πόσο κοιμήθηκα χθες το βράδυ;	Γιατί κοιμούνται οι άνθρωποι;
+es	¿Qué tengo mañana?	¿Qué tareas tengo vencidas?	¿Cuánto dormí anoche?	¿Por qué dormimos?
+fi	Mitä minulla on huomenna?	Mitkä tehtävät ovat myöhässä?	Miten nukuin viime yönä?	Miksi ihmiset nukkuvat?
+fr	Qu'est-ce que j'ai demain ?	Quelles tâches sont en retard ?	Combien d'heures ai-je dormi ?	Pourquoi dort-on ?
+he	מה יש לי מחר?	אילו משימות באיחור?	כמה ישנתי הלילה?	למה אנשים ישנים?
+hi	कल मेरे पास क्या है?	कौन से काम अतिदेय हैं?	मैं कल रात कैसे सोया?	लोग क्यों सोते हैं?
+hr	Što imam sutra?	Koji zadaci kasne?	Kako sam spavao?	Zašto ljudi spavaju?
+hu	Mi lesz holnap a naptáramban?	Mely feladatok késnek?	Hogyan aludtam?	Miért alszanak az emberek?
+id	Apa yang saya punya besok?	Tugas apa yang terlambat?	Berapa lama saya tidur semalam?	Mengapa manusia tidur?
+it	Che cosa ho domani?	Quali attività sono in ritardo?	Quanto ho dormito stanotte?	Perché si dorme?
+ja	明日は何がある？	期限が切れているタスクは？	昨夜はどのくらい寝た？	人はなぜ眠るの？
+ko	내일 뭐 있어요?	기한이 지난 할 일이 있어요?	어젯밤에 얼마나 잤어요?	사람은 왜 잠을 자나요?
+ms	Apa yang saya ada esok?	Tugas apa yang lewat?	Berapa lama saya tidur semalam?	Mengapa manusia tidur?
+nb	Hva har jeg i morgen?	Hvilke oppgaver er på overtid?	Hvordan sov jeg?	Hvorfor sover mennesker?
+nl	Wat heb ik morgen?	Welke taken zijn te laat?	Hoe heb ik geslapen?	Waarom slapen mensen?
+pl	Co mam jutro?	Które zadania są zaległe?	Ile spałem tej nocy?	Dlaczego ludzie śpią?
+pt-BR	O que eu tenho amanhã?	Quais tarefas estão atrasadas?	Quanto eu dormi esta noite?	Por que as pessoas dormem?
+pt-PT	O que tenho amanhã?	Que tarefas estão em atraso?	Quanto dormi esta noite?	Porque é que as pessoas dormem?
+ro	Ce am mâine?	Ce sarcini sunt restante?	Cât am dormit azi-noapte?	De ce dorm oamenii?
+ru	Что у меня завтра?	Какие задачи просрочены?	Как я спал?	Почему люди спят?
+sk	Čo mám zajtra?	Ktoré úlohy sú po termíne?	Ako som spal?	Prečo ľudia spia?
+sv	Vad har jag imorgon?	Vilka uppgifter är försenade?	Hur sov jag?	Varför sover människor?
+th	พรุ่งนี้ฉันมีอะไรบ้าง	งานไหนเลยกำหนดแล้ว	เมื่อคืนฉันนอนหลับเป็นอย่างไร	ทำไมคนเราต้องนอน
+tr	Yarın neyim var?	Hangi görevlerim gecikti?	Dün gece nasıl uyudum?	İnsanlar neden uyur?
+uk	Що в мене завтра?	Які завдання прострочені?	Як я спав?	Чому люди сплять?
+vi	Ngày mai tôi có gì?	Việc nào đã quá hạn?	Đêm qua tôi ngủ thế nào?	Tại sao con người ngủ?
+zh-Hans	我明天有什么安排？	哪些任务已经逾期？	我昨晚睡得怎么样？	人为什么要睡觉？
+zh-Hant	我明天有什麼行程？	哪些任務已經逾期？	我昨晚睡得怎麼樣？	人為什麼要睡覺？

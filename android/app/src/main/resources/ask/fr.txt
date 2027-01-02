@@ -1,0 +1,31 @@
+cal=rendez vous|rdv|réunion|réunions|événement|événements|évènement|évènements|agenda|calendrier|planning|emploi du temps|prévu|prévue|prévus|programme|libre|disponible|occupé|occupée|planifié|programmé
+rem=rappel|rappels|tâche|tâches|à faire|échéance|échéances|échéant|liste de courses|à rendre|dû|due|dus|dues
+late=en retard|retard|dépassé|dépassée|dépassés|dépassées|échéance dépassée|en souffrance
+sleep=!j ai dormi|dormi|sommeil|dormais; move=pas|marché|marche|parcouru|actif|active|activité|bougé|kilomètres|marchés|nombre de pas
+heart=fréquence cardiaque|rythme cardiaque|pouls|battements; weight=poids|!je pèse|pèse; gym=entraînement|entraînements|séance|séances|entraîné|entraînée|exercices|séance de sport|séances d entraînement|fait de l exercice|de l exercice|exercice|sport
+myday=ma journée|mon programme; myweek=ma semaine
+on=qu est ce que j ai|qu est ce qui m attend|qu ai je|qu y a t il|quoi de prévu|j ai quoi|quoi|que se passe t il|y a t il quelque chose|qu est ce qu il y a|ai je quelque chose|est ce que j ai quelque chose|qu est ce qui se passe|quoi d autre|qu y a t il d autre|qu ai je d autre|qu est ce que j ai d autre
+mine=je|j|mon|ma|mes|moi|me|m|ai je|suis je
+ask=quand|qui|où|comment|pourquoi|quel|quelle|quels|quelles|combien|qu est ce que|qu est ce qui|est ce que|lequel
+make=écris|écrire|rédige|explique|traduis|traduire|raconte|résume|poème|histoire|blague|recette|mail|email|e mail|lettre|code|idées|conseils|recommande|aide|enfant|enfants|débutants|mieux|adulte|perdre du poids|maigrir
+recall=le|la|les|l|un|une|des|mon|ma|mes|ce|cette|ces
+count=un/une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze
+hours=une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze
+coming=prochain|prochaine
+how=comment
+done=rappel … ajouté|rappel … créé|événement … ajouté
+fill=est|sont|suis|était|ai|as|a|ont|ce|c|cette|que|qu|de|d|du|des|le|la|l|les|un|une|en|au|aux|à|pour|sur|dans|et|il|elle|y|t|quelque chose|choses|chose|bien|heures|montre|affiche|liste|dois|faire|fait|faites|effectués|ressemble|se|présente|quoi|nombre|au repos|repos|mal|bon|bonne|d autre|autre|autres|encore|d autres
+today=aujourd hui|ce matin|cet après midi; tonight=ce soir; tomorrow=demain; after=après demain; week=semaine|cette semaine|ce week end|week end; next=semaine prochaine|la semaine prochaine|semaine suivante
+past=hier|cette nuit|la nuit dernière|nuit dernière|la nuit passée|semaine dernière|hier soir
+sun=dimanche|!dimanches; mon=lundi|!lundis; tue=mardi|!mardis; wed=mercredi|!mercredis; thu=jeudi|!jeudis; fri=vendredi|!vendredis; sat=samedi|!samedis
+at=à|vers; h24=h|heures|heure; am=du matin|le matin|matin; pm=de l après midi|l après midi|après midi; evening=du soir|le soir|soir; night=de la nuit
+unsure=midi|minuit|demie|quart|plus tard|mois prochain
+every=tous les|chaque|toutes les; daily=tous les jours|chaque jour|quotidiennement; workday=en semaine|tous les jours ouvrés|les jours ouvrés
+in=dans|d ici; min=minute|minutes|min|mn; hr=heure|heures|h; dy=jour|jours; wk=semaine|semaines; one=une|un; half=dans une demi heure; pre=le|ce|pour
+remind=rappelle moi de {}|rappelle moi d {}|rappelle moi que {}|rappelez moi de {}|rappelez moi d {}|ajoute un rappel pour {}|ajoute un rappel {}|crée un rappel pour {}|crée un rappel {}|nouveau rappel {}|@rappelle moi {}|@rappelez moi {}
+event=ajoute {} à mon calendrier {}|ajoute {} à mon calendrier|ajoute {} à mon agenda {}|ajoute {} à mon agenda|ajoutez {} à mon calendrier {}|ajoutez {} à mon calendrier|ajoute {} au calendrier {}|ajoute {} au calendrier|ajoute {} dans mon calendrier|mets {} dans mon calendrier {}|mets {} dans mon calendrier|mets {} dans mon agenda|nouvel événement {}
+tick=coche {}|cochez {}|marque {} comme terminé|marque {} comme fait|marquez {} comme terminé|marquez {} comme fait|marque {} comme terminée|marque {} comme effectué
+cueRemind=rappelle moi|rappelez moi|me rappeler|ajoute un rappel|crée un rappel|nouveau rappel; cueEvent=ajoute|ajoutez|ajouter|mets|nouvel événement; cueTick=comme terminé|comme fait|comme terminée|comme effectué
+glue=de|d|que|pour; no=si|sauf|mais|sinon|plutôt|au lieu; please=s il te plaît|s il vous plaît|stp|svp|est ce que tu peux|peux tu|pouvez vous|tu peux
+claim=j ai ajouté|j ai créé|j ai programmé|j ai enregistré|j ai mis|j ai coché|!je te rappellerai|!je vous rappellerai|!je vais vous rappeler
+move=!quelle a été mon activité

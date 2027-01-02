@@ -1,0 +1,29 @@
+cal=schůzka|schůzku|schůzky|schůzek|schůze|událost|události|událostí|kalendář|kalendáři|kalendáře|naplánováno|naplánovaného|naplánované|plán|plány|plánu|rozvrh|program|volno|volný|volná|obsazeno|zaneprázdněný|jednání|programu|na programu
+rem=připomínka|připomínku|připomínky|připomínek|úkol|úkoly|úkolů|k vyřízení|splnit|termín splnění|nákupní seznam|nákupním seznamu|má termín|termín
+late=po termínu|zpožděné|zpožděno|prošlé|prošlý|opožděné|po splatnosti|propadlé
+sleep=!spal jsem|!spala jsem|!spal|!spala|spánek|spánku|spát|!jsem spal|!jsem spala|!spalo|!se mi spalo|vyspal|vyspala|spal|spala; move=krok|kroky|kroků|!ušel jsem|!ušla jsem|!jsem ušel|!jsem ušla|aktivní|aktivita|aktivitu|počet kroků|ušel|ušla|chodil|chodila
+heart=tep|tepovou frekvenci|tepová frekvence|klidový tep|klidová tepová frekvence|srdeční tep|srdeční frekvence|puls; weight=!vážím|váha|váhu|hmotnost|!vážím; gym=trénink|tréninky|tréninků|cvičení|!cvičil jsem|!cvičila jsem|!jsem cvičil|!jsem cvičila|cvičil|cvičila|trénoval|trénovala
+myday=můj den; myweek=můj týden
+on=co mám|mám něco|co se děje|děje se něco|co je|co mě čeká|mám|je něco|co dalšího je|co dalšího mám
+mine=já|můj|moje|má|mého|mém|mému|mé|mně|mi|mě|mám|jsem|svůj|svém
+ask=co|kdy|kdo|kde|jak|proč|který|která|které|jaké|jaký|jaká|kolik|jak dlouho|jak daleko|na co
+make=napiš|napište|vysvětli|přelož|vyprávěj|shrň|báseň|příběh|povídku|vtip|recept|mail|e mail|email|dopis|kód|nápady|tipy|doporuč|pomoz|dítě|začátečníky|lépe|dospělého|slon|větu|text|tabulku|rovnici|odstavec|věty|zhubnout
+count=jeden/jednu/jedna|dva/dvě|tři|čtyři|pět|šest|sedm|osm|devět|deset|jedenáct|dvanáct
+hours=jednu|dvě|tři|čtyři|pět|šest|sedm|osm|devět|deset|jedenáct|dvanáct
+coming=příští|příštího|nadcházející
+how=jak
+done=připomínka … přidána|připomínka … nastavena|událost … přidána
+fill=je|jsou|byl|byla|bylo|jsem|mám|v|ve|na|s|se|k|a|i|do|něco|nějaké|nějaký|nějakou|dobře|hodin|hodiny|ukaž|seznam|udělat|udělal|udělala|pro|si|to|vypadá|noci|minulé|z|o|dalšího|další|ještě|jiného|porovnání|obvyklým|obvykle|řekni|řekněte
+today=dnes|dneska|dnešní|dnes ráno; tonight=dnes večer; tomorrow=zítra|zítřejší|na zítra; after=pozítří; week=týden|tento týden|tohoto týdne|tomto týdnu|víkend|o víkendu|tento víkend; next=příští týden|příštím týdnu|v příštím týdnu
+past=včera|minulou noc|dnes v noci|včera v noci|poslední noc|minulé noci|minulý týden
+sun=neděle|neděli; mon=pondělí; tue=úterý; wed=středa|středu|středy; thu=čtvrtek; fri=pátek; sat=sobota|sobotu|soboty
+at=v|ve|kolem|od; h24=hodin|hodiny|hod|h; am=ráno|dopoledne; pm=odpoledne; evening=večer; night=v noci
+unsure=poledne|půlnoc|půl|čtvrt|tři čtvrtě|později|příští měsíc
+every=každý|každou|každé; daily=každý den|denně; workday=ve všední dny|každý všední den|každý pracovní den
+in=za; min=minutu|minuty|minut|min; hr=hodinu|hodiny|hodin; dy=den|dny|dní; wk=týden|týdny|týdnů; one=jednu|jeden; half=za půl hodiny; pre=v|ve|na
+remind=připomeň mi abych {}|připomeň mi že {}|připomeň mi {} abych {}|připomeň mi {}|připomeňte mi abych {}|připomeňte mi {}|přidej připomínku {}|vytvoř připomínku {}|nová připomínka {}
+event=přidej {} do mého kalendáře {}|přidej {} do mého kalendáře|přidej {} do kalendáře {}|přidej {} do kalendáře|přidej do kalendáře {}|dej {} do kalendáře {}|dej {} do kalendáře|nová událost {}
+tick=označ {} jako splněné|označ {} jako dokončené|označ {} jako hotové|označ jako splněné {}|označ jako dokončené {}|odškrtni {}|?dokonči {}
+cueRemind=přidej připomínku|vytvoř připomínku|nová připomínka|připomeň mi|připomeňte mi|připomenout mi|mi připomenout|mi … připomenout; cueEvent=přidej|přidat|nová událost; cueTick=odškrtni|jako splněné|jako hotové|jako dokončené
+glue=abych|že|aby; no=pokud|když|jestli|ledaže|ale|jinak|místo; please=prosím
+claim=přidal jsem|přidala jsem|vytvořil jsem|nastavil jsem|uložil jsem|označil jsem|!připomenu ti|!připomenu vám

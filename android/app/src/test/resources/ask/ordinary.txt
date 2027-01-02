@@ -1,0 +1,4 @@
+de	Die Hauptstadt ist Paris. Ich habe den Text für dich erstellt.\n1. Einkaufen\n2. Kochen um 18.30 Uhr
+ja	首都はパリです。文章を作成しました。
+ar	العاصمة هي باريس. لقد أنشأت القصيدة.
+hi	राजधानी पेरिस है। मैंने कविता बना दी है।

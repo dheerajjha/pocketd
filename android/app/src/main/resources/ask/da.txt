@@ -1,0 +1,30 @@
+cal=aftale|aftaler|møde|møder|begivenhed|begivenheder|kalender|kalenderen|planlagt|program|skema|optaget|ledig|fri|travlt|plan|planer|tidsplan|tidsplanen|arrangement|arrangementer|travl|skemalagt|aftalen
+rem=påmindelse|påmindelser|opgave|opgaver|forfalder|to do|todo|to do liste|indkøbsliste|huskeliste|deadline|at gøre|betales|betale
+late=overskredet|overskredne|forfalden|forfaldne|forfaldent|forsinket|forsinkede|for sent|forfaldet
+sleep=sovet|sov|søvn|sove; move=skridt|gået|gik|gåtur|aktiv|aktivitet|bevæget|skridtantal|skridttæller
+heart=puls|hvilepuls|hjerterytme|pulsen|hjertefrekvens|hvilehjertefrekvens|hjertefrekvens*|pulsering|hjerteslag; weight=vægt|vejer|vejet; gym=træning|træninger|trænet|træningspas|workout|workouts|træningsøvelser|øvelser|trænede|motionerede|motioneret
+myday=min dag; myweek=min uge
+on=hvad har jeg|har jeg noget|hvad sker der|sker der noget|hvad er der|er der noget|hvad skal jeg|hvad står der|hvad venter|hvad sker der ellers|hvad mere har jeg|hvad har jeg ellers
+mine=jeg|min|mit|mine|mig
+ask=hvad|hvornår|hvem|hvor|hvordan|hvorfor|hvilke|hvilken|hvilket|hvor mange|hvor meget|hvor langt|hvor længe
+make=skriv|skrive|forklar|oversæt|opsummer|digt|historie|vittighed|opskrift|mail|e mail|email|brev|kode|idéer|ideer|tips|anbefal|hjælp|barn|børn|begyndere|bedre|voksen|elefant|tabe mig|tabe vægt
+recall=den|det|de|en|et|min|mit|mine
+count=en/et|to|tre|fire|fem|seks|syv|otte|ni|ti|elleve|tolv
+hours=et|to|tre|fire|fem|seks|syv|otte|ni|ti|elleve|tolv
+coming=næste|kommende
+how=hvordan
+done=påmindelse … oprettet|påmindelse … tilføjet|begivenhed … tilføjet
+fill=er|var|har|havde|i|på|en|et|den|det|de|der|til|for|af|og|om|noget|nogen|nogle|godt|timer|vis|sig|liste|listen|gøre|gjort|ud|ser|kommende|taget|nat|hvilende|mit|ellers|mere|andet|flere|fortæl|fortæl mig
+today=i dag|idag|dagens|i dags|her til morgen; tonight=i aften; tomorrow=i morgen|imorgen|morgendagens; after=i overmorgen|overmorgen; week=uge|denne uge|ugen|i denne uge|weekend|weekenden|i weekenden|denne uges|ugens; next=næste uge|i næste uge|næste uges
+past=i går|igår|i nat|sidste nat|i aftes|sidste uge
+sun=søndag|!søndage; mon=mandag; tue=tirsdag; wed=onsdag; thu=torsdag; fri=fredag; sat=lørdag
+at=kl|klokken|ved; h24=; am=om morgenen|om formiddagen|morgen|formiddag; pm=om eftermiddagen|eftermiddag; evening=om aftenen|aften; night=om natten
+unsure=halv|kvart|midnat|senere|næste måned
+every=hver; daily=hver dag|dagligt; workday=på hverdage|hver hverdag|hverdage
+in=om; min=minut|minutter|min; hr=time|timer; dy=dag|dage; wk=uge|uger; one=en|et; half=om en halv time; pre=på|til
+remind=mind mig om at {}|mind mig {} om at {}|mind mig {} om {}|mind mig på at {}|påmind mig om at {}|tilføj en påmindelse om {}|tilføj en påmindelse {}|opret en påmindelse {}|ny påmindelse {}|påmind mig {} om at {}|påmind mig {} om {}|@mind mig {}|@påmind mig {}|~mind mig om {}|~mind mig på {}|~påmind mig om {}
+event=tilføj {} til min kalender {}|tilføj {} til min kalender|tilføj {} i min kalender {}|tilføj {} i min kalender|tilføj {} til kalenderen {}|tilføj {} til kalenderen|sæt {} i min kalender {}|sæt {} i min kalender|ny begivenhed {}
+tick=marker {} som færdig|markér {} som færdig|marker {} som udført|markér {} som udført|marker {} som fuldført|kryds {} af
+cueRemind=mind mig|påmind mig|minde mig|tilføj en påmindelse|opret en påmindelse|ny påmindelse; cueEvent=tilføj|tilføje|sæt|ny begivenhed; cueTick=som færdig|som udført|som fuldført|som færdigt|som gjort
+glue=om|at|på; no=hvis|medmindre|men|ellers|i stedet; please=venligst|vær så venlig at|vil du
+claim=jeg har … tilføjet|jeg har … oprettet|jeg har … indstillet|jeg har … gemt|jeg har … sat|jeg har … markeret|!jeg minder dig|!jeg vil minde dig

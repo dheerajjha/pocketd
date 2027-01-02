@@ -1,0 +1,30 @@
+cal=spotkanie|spotkania|spotkań|spotkaniu|wydarzenie|wydarzenia|wydarzeń|kalendarz|kalendarzu|kalendarza|wizyta|wizyty|wizytę|wizyt|terminy|terminów|zaplanowane|zaplanowano|zaplanowanego|plan|plany|planach|harmonogram|grafik|wolny|wolna|zajęty|zajęta|umówione|w planie|planie|umówiony|umówiona|zaplanowany
+rem=przypomnienie|przypomnienia|przypomnień|zadanie|zadania|zadań|do zrobienia|lista zadań|liście zadań|lista zakupów|terminie|mija termin|ma termin|mają termin|mijają|do zapłaty|termin
+late=zaległe|zaległy|zaległa|zaległych|zaległości|po terminie|spóźnione|przeterminowane|przeterminowanego|zaległego
+sleep=!spałem|!spałam|sen|snu|spać|!wyspałem się|!wyspałam się|!mi się spało|!spało|!wyspałem|!wyspałam|!spałem|!spałam; move=krok|kroki|kroków|!przeszedłem|!przeszłam|!chodziłem|aktywny|aktywna|aktywność|!zrobiłem kroków|szedłem|szłam|przeszedłem|przeszłam|przespacerowałem|!spacerowałem|!spacerowałam|!chodziłem|!chodziłam|liczba kroków
+heart=tętno|tętna|puls|pulsu|tętno spoczynkowe|spoczynkowe tętno|bicia serca|częstotliwość bicia serca|rytm serca; weight=!ważę|waga|wagę|moja waga|wagi; gym=trening|treningi|treningów|!ćwiczyłem|!ćwiczyłam|!trenowałem|!trenowałam|ćwiczenia|treningu|!ćwiczyłem|!ćwiczyłam|!trenowałem|!trenowałam
+myday=mój dzień; myweek=mój tydzień
+on=co mam|mam coś|czy mam coś|czy mam jakieś|co jest|co się dzieje|co mnie czeka|mam|co jutro|co dzisiaj|co dziś|co jeszcze mam|co jeszcze
+mine=ja|mój|moja|moje|moich|mojego|mojej|mojemu|mojm|moim|mnie|mi|mam|jestem|byłem|byłam|zrobiłem|zrobiłam|miałem|miałam
+ask=co|kiedy|kto|gdzie|jak|dlaczego|który|która|które|jakie|jaki|jaka|ile|czy|jak długo|jak daleko|z kim
+make=napisz|wyjaśnij|przetłumacz|podsumuj|streść|wiersz|historię|opowiadanie|dowcip|żart|przepis|mail|maila|e mail|email|list|kod|pomysły|porady|poleć|pomóż|dziecko|dziecka|początkujących|lepiej|dorosłego|słoń|schudnąć
+count=jeden/jedną/jedna|dwa/dwie|trzy|cztery|pięć|sześć|siedem|osiem|dziewięć|dziesięć|jedenaście|dwanaście
+hours=pierwszej|drugiej|trzeciej|czwartej|piątej|szóstej|siódmej|ósmej|dziewiątej|dziesiątej|jedenastej|dwunastej
+coming=następny|następną|następnym|przyszły|przyszłą|przyszłym|najbliższy|najbliższą
+how=jak
+done=przypomnienie … dodane|przypomnienie … ustawione|wydarzenie … dodane|dodano|ustawiono
+fill=jest|są|był|była|było|mam|w|we|na|z|do|i|a|coś|jakieś|jakiś|się|dobrze|godzin|godziny|pokaż|powiedz|lista|listę|zrobić|zrobiłem|zrobiłam|minionej|nocy|dla|mojm|o|za|cokolwiek|wygląda|czegoś|to|jeszcze|innego|więcej|porównaniu|normą|opowiedz
+today=dziś|dzisiaj|dzisiejsze|dzisiejszy|dziś rano|dzisiejszych; tonight=dziś wieczorem|dzisiaj wieczorem; tomorrow=jutro|jutrzejsze|jutrzejszy|na jutro; after=pojutrze; week=tydzień|tygodniu|w tym tygodniu|ten tydzień|tygodnia|weekend|w ten weekend; next=przyszłym tygodniu|w przyszłym tygodniu|przyszły tydzień|następnym tygodniu|w następnym tygodniu
+past=wczoraj|ostatniej nocy|zeszłej nocy|minionej nocy|dziś w nocy|w zeszłym tygodniu|tej nocy
+sun=niedziela|niedzielę|niedziele; mon=poniedziałek|!poniedziałki; tue=wtorek|!wtorki; wed=środa|środę|środy; thu=czwartek|!czwartki; fri=piątek|!piątki; sat=sobota|sobotę|soboty
+at=o godzinie|o godz|o|około; h24=; am=rano|przed południem; pm=po południu; evening=wieczorem; night=w nocy
+unsure=południe|północy|wpół|pół|kwadrans|później|w przyszłym miesiącu
+every=co|w każdy|w każdą|każdy|każdą; daily=codziennie|każdego dnia|co dzień; workday=w dni robocze|w każdy dzień roboczy
+in=za; min=minutę|minuty|minut|min; hr=godzinę|godziny|godzin; dy=dzień|dni; wk=tydzień|tygodnie|tygodni; one=jedną|jeden; half=za pół godziny; pre=w|we|na
+remind=przypomnij mi że mam {}|przypomnij mi żebym {}|przypomnij mi aby {}|przypomnij mi żeby {}|przypomnij mi {}|przypomnij mi {} żebym {}|przypomnij mi {} o {}|dodaj przypomnienie o {}|dodaj przypomnienie {}|utwórz przypomnienie {}|nowe przypomnienie {}|~przypomnij mi o {}
+event=dodaj {} do mojego kalendarza {}|dodaj {} do mojego kalendarza|dodaj {} do kalendarza {}|dodaj {} do kalendarza|dodaj do mojego kalendarza {}|dodaj do kalendarza {}|wpisz {} do kalendarza {}|wpisz {} do kalendarza|nowe wydarzenie {}
+tick=oznacz jako ukończone {}|oznacz {} jako ukończone|oznacz jako wykonane {}|oznacz {} jako wykonane|oznacz {} jako zrobione|oznacz jako zrobione {}|odhacz {}
+cueRemind=dodaj przypomnienie|utwórz przypomnienie|nowe przypomnienie|przypomnij mi|przypomnieć mi|mi przypomnieć|mi … przypomnieć; cueEvent=dodaj|dodać|wpisz|nowe wydarzenie; cueTick=odhacz|jako ukończone|jako wykonane|jako zrobione
+glue=o|że|żebym|aby|żeby|mam; no=jeśli|jeżeli|chyba|ale|inaczej|zamiast; please=proszę|czy możesz|czy mógłbyś|czy mogłabyś
+claim=dodałem|dodałam|utworzyłem|utworzyłam|ustawiłem|ustawiłam|zapisałem|zapisałam|oznaczyłem|oznaczyłam|!przypomnę ci
+move=!jaka była moja dzisiejsza aktywność

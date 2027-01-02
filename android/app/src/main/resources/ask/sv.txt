@@ -1,0 +1,30 @@
+cal=möte|möten|händelse|händelser|kalender|kalendern|bokning|bokningar|bokat|inbokat|planerat|planerad|schema|program|upptagen|ledig|ledigt|besök|avtalad tid|agenda|inplanerat|tider|schemalagt|schemaläggning|evenemang|bokad
+rem=påminnelse|påminnelser|uppgift|uppgifter|förfaller|att göra|att göra lista|att göra listan|todo|inköpslista|inköpslistan|deadline|deadlines
+late=försenad|försenade|försenat|förfallen|förfallna|förfallet|för sent
+sleep=sovit|sov|sömn|sömnen|sova; move=steg|gått|gick|promenerat|promenerade|aktiv|aktivitet|rört|stegräkning|stegräknare|antal steg
+heart=puls|vilopuls|hjärtfrekvens|pulsen|vilopulsen|hjärtrytm|hjärtslag; weight=vikt|väger|vägt|vikten; gym=träning|träningar|träningspass|tränat|tränade|pass|motionerade
+myday=min dag; myweek=min vecka
+on=vad har jag|har jag något|har jag nåt|vad händer|händer det något|vad finns|är det något|vad ska jag|vad står|vad gäller|vad mer har jag|vad har jag mer
+mine=jag|min|mitt|mina|mig
+ask=vad|när|vem|vilka|var|hur|varför|vilken|vilket|hur många|hur mycket|hur långt|hur länge
+make=skriv|skriva|förklara|översätt|sammanfatta|dikt|historia|skämt|recept|mejl|mail|e post|brev|kod|idéer|tips|rekommendera|hjälp|barn|nybörjare|bättre|vuxen|elefant|gå ner i vikt
+recall=den|det|de|en|ett|min|mitt|mina
+count=en/ett|två|tre|fyra|fem|sex|sju|åtta|nio|tio|elva|tolv
+hours=ett|två|tre|fyra|fem|sex|sju|åtta|nio|tio|elva|tolv
+coming=nästa|kommande
+how=hur
+done=påminnelse … tillagd|påminnelse … skapad|händelse … tillagd
+fill=är|var|har|hade|i|på|en|ett|den|det|de|som|till|för|av|och|om|något|några|nåt|bra|timmar|visa|säg|lista|listan|göra|gjort|ut|ser|kommande|tagit|natt|mitt|att|sett|mer|annat|fler|övrigt|berätta|berätta för mig
+today=idag|i dag|dagens|i morse; tonight=ikväll|i kväll; tomorrow=imorgon|i morgon|morgondagens; after=i övermorgon|övermorgon; week=vecka|veckan|denna vecka|den här veckan|i veckan|helg|helgen|i helgen|veckans; next=nästa vecka|i nästa vecka|nästa veckas
+past=igår|i går|i natt|inatt|natten|igår natt|igår kväll|förra veckan|senaste natten|förra natten
+sun=söndag|!söndagar; mon=måndag|!måndagar; tue=tisdag|!tisdagar; wed=onsdag|!onsdagar; thu=torsdag|!torsdagar; fri=fredag|!fredagar; sat=lördag|!lördagar
+at=kl|klockan|vid; h24=; am=på morgonen|på förmiddagen|morgon|förmiddag; pm=på eftermiddagen|eftermiddag; evening=på kvällen|kväll; night=på natten
+unsure=halv|kvart|lunch tid|lunchtid|middagstid|midnatt|senare|nästa månad
+every=varje|var; daily=varje dag|dagligen; workday=på vardagar|varje vardag|vardagar
+in=om; min=minut|minuter|min; hr=timme|timmar; dy=dag|dagar; wk=vecka|veckor; one=en|ett; half=om en halvtimme|om en halv timme; pre=på|till
+remind=påminn mig om att {}|påminn mig {} om att {}|påminn mig {} om {}|påminn mig att {}|lägg till en påminnelse om {}|lägg till en påminnelse {}|skapa en påminnelse om {}|skapa en påminnelse {}|ny påminnelse {}|@påminn mig {}|~påminn mig om {}
+event=lägg till {} i min kalender {}|lägg till {} i min kalender|lägg till {} i kalendern {}|lägg till {} i kalendern|lägg {} i min kalender {}|lägg {} i min kalender|lägg {} i kalendern|boka {} i min kalender {}|boka {} i kalendern|ny händelse {}
+tick=bocka av {}|bocka {} av|markera {} som klar|markera {} som klart|markera {} som slutförd|markera {} som slutfört|markera {} som färdig|markera {} som färdigt|markera {} som gjord|markera {} som gjort
+cueRemind=påminn mig|påminna mig|lägg till en påminnelse|skapa en påminnelse|ny påminnelse; cueEvent=lägg till|lägg|lägga till|boka|ny händelse; cueTick=bocka|som klar|som slutförd|bocka av|som klart|som färdig|som gjord|som gjort
+glue=om|att; no=om inte|men|annars|istället|såvida; please=snälla|tack|vänligen
+claim=jag har … lagt till|jag la till|jag har … skapat|jag har … ställt in|jag har … sparat|jag har … bockat av|!jag påminner dig|!jag ska påminna dig|!jag kommer att påminna dig

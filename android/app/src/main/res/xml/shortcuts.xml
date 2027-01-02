@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="ask" android:icon="@drawable/ic_shortcut_ask" android:shortcutShortLabel="@string/shortcut_ask" android:shortcutLongLabel="@string/shortcut_ask">
+        <intent android:action="android.intent.action.VIEW" android:data="pocketd://ask" />
+    </shortcut>
+    <shortcut android:shortcutId="reminders" android:icon="@drawable/ic_shortcut_reminders" android:shortcutShortLabel="@string/reminders" android:shortcutLongLabel="@string/reminders">
+        <intent android:action="android.intent.action.VIEW" android:data="pocketd://reminders" />
+    </shortcut>
+    <shortcut android:shortcutId="routines" android:icon="@drawable/ic_shortcut_routines" android:shortcutShortLabel="@string/routines" android:shortcutLongLabel="@string/routines">
+        <intent android:action="android.intent.action.VIEW" android:data="pocketd://routines" />
+    </shortcut>
+</shortcuts>
